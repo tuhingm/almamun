@@ -1,0 +1,366 @@
+# Lecture 07 — Calibration, Filtering and Matching Moments
+
+**Level:** Graduate | **Field:** DSGE Modelling
+
+## Learning objectives
+- Calibrate parameters from facts that are not the business-cycle moments the model will be tested against, and compute the Solow residual to calibrate the shock.
+- Apply the HP filter consistently to model and data, and name its main weaknesses.
+- Distinguish the model's theoretical moments from the moments in one sample of 200 quarters, and report a range, not a point.
+- Write a moment-matching table that a referee can read.
+
+<div class="remark" markdown="1">
+
+**When this lecture applies**
+
+**Question:** How do I choose parameters, filter data and decide whether my model fits?\
+**Tools:** Calibration, the Hodrick–Prescott (HP) filter, simulated moments, and a moment-matching table.\
+**Data:** *Your own* quarterly series for output, consumption, investment, hours and wages. This lecture uses simulated “pseudo-data” generated from the model, so every number is reproducible and no published data set is used.
+
+</div>
+
+
+
+
+
+<div class="remark" markdown="1">
+
+**Story: The blank column**
+
+The ministry has given Ayesha a USB stick: thirty years of quarterly data from the island. Output, consumption, investment, hours, wages. Her data.
+
+She builds a table with the model’s numbers in one column and leaves the next column blank. It stays blank for an hour. She is afraid, in a way she cannot quite explain, that the model will fail. The model feels, by now, a little like a friend.
+
+Her supervisor walks past, glances at the empty column, and softens when he sees her face. “I know it is frightening,” he says. Then: “A model that fails against the data has told you something. A model you never confronted has told you nothing.”
+
+She picks up her pen, her heart beating faster than the task deserves.
+
+</div>
+
+
+
+## Calibration: choosing parameters without fitting the cycle
+
+The calibration strategy, popularised by Kydland and Prescott (1982), is to set parameters from facts *other than the business-cycle moments you will test against*. Then the model faces the cycle with no free parameters to bend. A calibration table should say, for every parameter, where it comes from.
+
+|      \(\)       | Governs       | How to calibrate it from *your* data                                                                           | Used here  |
+|:---------------:|:--------------|:---------------------------------------------------------------------------------------------------------------|:----------:|
+|    \(\beta\)    | patience      | From the average real interest rate: \(r=1/\beta-1+\delta\) gives \(\beta\) once you know \(r\) and \(\delta\) |    0.99    |
+|   \(\alpha\)    | capital share | One minus the labour share of income in your national accounts, with a note on how you treat mixed income      |    0.33    |
+|   \(\delta\)    | depreciation  | Depreciation of capital divided by the capital stock, converted to quarterly                                   |   0.025    |
+|   \(\bar n\)    | hours worked  | Average hours worked divided by hours available (a time-use survey gives this)                                 |    1/3     |
+|   \(\varphi\)   | labour supply | Micro studies, or a range of values you report results for (the Frisch elasticity is \(1/\varphi\))            |     1      |
+| \(\rho,\sigma\) | luck          | The Solow residual (see below)                                                                                 | 0.95, 0.01 |
+
+**Calibrating the shock from your data (the Solow residual).**
+
+1.  Build a capital series (or use one from the accounts).
+
+2.  Compute \(\ln z_t = \ln y_t - \alpha\ln k_t - (1-\alpha)\ln n_t\).
+
+3.  Remove a trend (HP or linear).
+
+4.  Fit an AR(1): \(\ln z_t=\rho\ln z_{t-1}+\varepsilon_t\) by least squares. \(\hat\rho\) is the slope; \(\hat\sigma\) is the standard deviation of the residuals.
+
+**Caveat.** The Solow residual absorbs everything the production function omits: unmeasured utilisation, demand shifts, measurement error. Treat \(\hat\sigma\) as an *upper bound* on true technology shocks, and say so in the paper. In this course, \(\rho=0.95\) and \(\sigma=0.01\) are illustrative values, not estimates from any data set.
+
+## Filtering: what “business cycle” means in practice
+
+Raw data contain a trend and a cycle. The **HP filter** splits a series \(x_t\) into trend \(\tau_t\) and cycle \(x_t-\tau_t\) by choosing the trend that minimises 
+
+\[\sum_t (x_t-\tau_t)^2 + \lambda\sum_t\big[(\tau_{t+1}-\tau_t)-(\tau_t-\tau_{t-1})\big]^2 .\]
+
+ The first term keeps the trend close to the data; the second keeps it smooth. The parameter \(\lambda\) sets the trade-off: the usual conventions are \(\lambda=1600\) for quarterly data, \(\lambda=6.25\) for annual data and \(\lambda=129{,}600\) for monthly data (Ravn and Uhlig, 2002).
+
+![One simulated 200-quarter economy generated by `rbc.mod`. Left: log output and its HP trend. Right: the HP cycle, which is what we compare with the model’s moments.](../figs/ch07_hp_example.png)
+
+**Always apply the same filter to model and data.** Dynare’s `hp_filter=1600` option computes the theoretical HP-filtered moments directly, as in Lecture 5. For your data, here is the code I used (in Python; any language works):
+
+``` {style="py"}
+import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl
+
+def hp(y, lam=1600):
+    n = len(y)
+    D = sp.diags([1, -2, 1], [0, 1, 2], shape=(n-2, n))
+    trend = spl.spsolve((sp.identity(n) + lam * D.T @ D).tocsc(), y)
+    return trend, y - trend           # trend, cycle
+
+# y, c, i, n, w: your series in logs, as numpy arrays
+cycles = {k: 100 * hp(v)[1] for k, v in dict(y=y, c=c, i=i, n=n, w=w).items()}
+sd_y = cycles['y'].std()
+rel  = {k: cycles[k].std() / sd_y for k in cycles}
+corr_yn = np.corrcoef(cycles['y'], cycles['n'])[0, 1]
+```
+
+**Warnings that referees will raise.** The HP filter can create spurious cycles and has an unreliable end of sample; Hamilton (2018) argues against it and proposes a regression-based alternative. Report the main results with your filter and one alternative, and say so.
+
+## Matching moments: how much should a single sample tell you?
+
+**The experiment.** We simulate the baseline model for 100,000 quarters in Dynare, cut the simulation into about 500 independent samples of 200 quarters (a typical length of a macro data set), HP-filter each sample and compute its moments. This shows how much a single data set can differ from theory *even if the model is exactly right*.
+
+| Moment                     | Theory | One sample | 5th–95th percentile |
+|:---------------------------|-------:|-----------:|--------------------:|
+| sd(output), %              |   1.71 |       1.88 |         1.44 – 2.00 |
+| sd(consumption)/sd(output) |   0.34 |       0.35 |         0.32 – 0.36 |
+| sd(investment)/sd(output)  |   3.29 |       3.26 |         3.26 – 3.32 |
+| sd(hours)/sd(output)       |   0.35 |       0.35 |         0.35 – 0.36 |
+| sd(wage)/sd(output)        |   0.66 |       0.66 |         0.65 – 0.66 |
+| corr(output, hours)        |   0.98 |       0.98 |         0.97 – 0.99 |
+| corr(output, consumption)  |   0.91 |       0.90 |         0.89 – 0.93 |
+| autocorrelation of output  |   0.72 |       0.76 |         0.62 – 0.78 |
+
+![Left: the volatility of output across 500 simulated samples of 200 quarters; the line is the theoretical value. Right: relative volatility of hours.](../figs/ch07_hist_sd.png)
+
+
+
+<div class="remark" markdown="1">
+
+**Read this first**
+
+**Two lessons from this table.**
+
+**(1) Levels are noisy; ratios are not.** The standard deviation of output varies a lot across samples (from 1.44% to 2.00%) and so does its autocorrelation. Do not call the model wrong because one number is 10% off: use standard errors, or compare against the range a correct model could produce.
+
+**(2) The ratios and correlations barely move.** The relative volatilities have intervals only a few hundredths wide, and correlations with output are very close to one. This is because one shock drives every variable, so they are almost perfectly linked. Real data rarely show correlations that tight. If yours show a correlation of 0.7 between output and hours, a single-shock model will struggle, because its correlations come from one source of variation propagated through the model, not from independent sources. A closely related problem is **stochastic singularity**: with more observed variables than shocks, the model’s covariance matrix is singular and the likelihood cannot be computed. This is why Part VII estimates models with at least as many shocks as observed variables.
+
+</div>
+
+
+
+## Your moment-matching table
+
+Fill the empty column with the output of the code above.
+
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Moment</th>
+<th style="text-align: right;">Model</th>
+<th style="text-align: center;"><strong>Your data</strong></th>
+<th style="text-align: center;">Targeted?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sd(output), %</td>
+<td style="text-align: right;">1.71</td>
+<td style="text-align: center;"><hr /></td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sd(consumption)/sd(output)</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: center;"><hr /></td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sd(investment)/sd(output)</td>
+<td style="text-align: right;">3.29</td>
+<td style="text-align: center;"><hr /></td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sd(hours)/sd(output)</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: center;"><hr /></td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sd(wage)/sd(output)</td>
+<td style="text-align: right;">0.66</td>
+<td style="text-align: center;"><hr /></td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">corr(output, hours)</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: center;"><hr /></td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">autocorrelation of output</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: center;"><hr /></td>
+<td style="text-align: center;">no</td>
+</tr>
+</tbody>
+</table>
+
+**How to read the finished table.**
+
+-   Mark which moments were *targeted* in calibration (for example, the hours share) and which are genuine tests. Credit only the tests.
+
+-   A gap in one direction is informative. If your data show hours more volatile than 0.35 of output, Lecture 6’s indivisible-labour model moves in the right direction (0.75). If your data show smooth hours, it overshoots.
+
+-   Do not hide the failures. A paragraph on what the model misses is the most credible part of a paper.
+
+
+
+<div class="remark" markdown="1">
+
+**How to write it**
+
+**Wording for a paper.** “Table X compares business-cycle moments from the calibrated model with those in the data, after applying the HP filter (\(\lambda=1600\)) to both. The model reproduces 
+
+\[the relative volatility of investment and consumption\]
+
+ but 
+
+\[generates less/more\]
+
+ volatility in hours than the data. Because the model has a single shock, correlations among variables are close to one, which the data reject; Section Y extends the model with additional shocks. Sampling uncertainty is assessed by simulating 500 samples of the same length as the data.”
+
+</div>
+
+
+
+
+
+<div class="remark" markdown="1">
+
+**What breaks silently: Five traps when comparing a model to data**
+
+**1. Filtering the model one way and the data another.** Always use the same \(\lambda\) on both, and say which.
+
+**2. Comparing levels with logs.** Dynare reports in levels unless you use `loglinear`; standard deviations of levels are not percentages. Use `loglinear`, or divide by the steady state.
+
+**3. Calling a model wrong from one sample.** The table above shows the sd of output ranging from 1.44% to 2.00% when the model is exactly right. Use ranges.
+
+**4. Targeting what you then test.** If you chose \(\bar n\) so that hours match the data, you cannot count hours as a test.
+
+**5. Treating \(\rho\) and \(\sigma\) as facts.** They come from a Solow residual that is contaminated by demand and mismeasurement. Report results for a range.
+
+</div>
+
+
+
+
+
+<div class="remark" markdown="1">
+
+**Questions a referee will ask**
+
+1.  Which of the moments did you target, and which are genuine tests?
+
+2.  How sensitive are the conclusions to the filter? Does Hamilton’s filter change them?
+
+3.  How do you know the technology shock is exogenous?
+
+4.  How does uncertainty about the calibrated parameters carry through to your moments?
+
+5.  Why does the model’s correlation structure look so different from the data’s?
+
+</div>
+
+
+
+
+
+<div class="remark" markdown="1">
+
+**Story: The filled column**
+
+She fills the blank column on a Sunday, with the window open and a cup of tea she actually drinks. Some numbers match. Some do not. One is surprisingly far off.
+
+She does not feel afraid, and she notices this with some surprise. A model that fails in a specific, measurable way is not a disappointment. It is a map. The place where it is wrong is exactly where the next lecture begins.
+
+On the first page of her notebook, below *“Count before you code,”* she writes a second line: *“Confront the data, and report the miss.”*
+
+</div>
+
+## Problem set
+1. Given a real interest rate of 4% per year and depreciation of 10% per year, compute the quarterly \(\beta\) and \(\delta\) of the calibration strategy in the lecture.
+2. Describe the four steps that turn \(y_t,k_t,n_t\) into estimates of \(\rho\) and \(\sigma\) for technology, and give two reasons the estimate of \(\sigma\) is an upper bound.
+3. Show that the HP filter with \(\lambda=1600\) is a linear filter whose gain is close to one at business-cycle frequencies and close to zero at low frequencies. Why must the same filter be applied to model and data?
+4. A model's sd(output) is 1.71% in theory. In 500 samples of 200 quarters the 5th–95th percentile range is about 1.43–1.97%. Explain why a data value of 1.9% does not reject the model.
+5. Run Lab 7.1 and write the moment-matching table of the lecture.
+
+<details class="solution" markdown="1"><summary>Solutions</summary>
+
+**1.** Depreciation: \(\delta=0.10/4=0.025\) per quarter. The quarterly real interest rate (net of depreciation) is about \(0.04/4=0.01\), and the household's Euler equation at the steady state gives \(1/\beta=1+r_q\), so \(\beta=1/1.01\approx0.990\). The rental rate of capital, which Dynare's steady state reports, is then \(\bar r=1/\beta-1+\delta=0.0351\). The values in the lecture, \(\beta=0.99,\ \delta=0.025\), come from this arithmetic.
+
+**2.** (1) Build or take a capital series; (2) compute \(\ln z_t=\ln y_t-\alpha\ln k_t-(1-\alpha)\ln n_t\); (3) remove a trend; (4) fit an AR(1) by least squares and take the slope as \(\rho\) and the residual standard deviation as \(\sigma\). The residual absorbs unmeasured utilisation, demand shifts and measurement error, so it contains more than technology; the true technology volatility is smaller.
+
+**3.** The HP trend minimises \(\sum(x_t-\tau_t)^2+\lambda\sum[(\tau_{t+1}-\tau_t)-(\tau_t-\tau_{t-1})]^2\), which is linear in \(x\); its cycle filter passes fluctuations of 8–32 quarters and removes slow ones. If the data are filtered and the model is not (or the filters differ), a difference in moments may be an artefact of the filter and not of the economics.
+
+**4.** The sampling distribution of sd(output) in 200 quarters is wide: 5th–95th percentile 1.43–1.97%. A data value of 1.9% lies inside it, so the model does not reject on this moment. Comparing one sample statistic to a theoretical moment without the range overstates the evidence.
+
+**5.** See the lab output; the percentile columns of the lab are the "range" columns of the table.
+</details>
+
+## Computational lab
+
+### Lab 7.1 — What does one sample of 200 quarters tell you?
+
+*Data:* simulated. *Software:* Octave or MATLAB. Files `rbc_model.m`, `hp_trend.m`, `solve_lre.m`, `lre_add.m`.
+
+1. Simulate the baseline RBC model for 20,000 quarters; HP-filter (\(\lambda=1600\)) output, consumption, investment, hours and the wage; report standard deviations relative to output and two correlations.
+2. Repeat for 500 independent samples of 200 quarters and report the median and the 5th–95th percentile of each moment.
+3. In the same 500 samples, estimate \(\rho\) of technology by an AR(1) and report its range.
+
+*Starter*
+
+```matlab
+randn('seed',7);
+[P,Q,info] = rbc_model(1); sig = 0.01; lam = 1600;
+% TODO: write simulate(P,Q,T,sig) and moments(z,lam) as local functions
+% TODO: one long run, then 500 samples of 200 quarters; print median, 5th and 95th percentile
+```
+
+<details class="solution" markdown="1"><summary>Solution and output</summary>
+
+*File `lab07_moments.m`*
+
+```matlab
+% Lab 7: HP-filtered moments of the RBC model, in theory-length and sample-length simulations
+randn('seed',7);
+[P,Q,info] = rbc_model(1);
+sig = 0.01; lam = 1600;
+function m = moments(z, lam)
+  % z: 8 x T log-deviations ordered y c i n k w r a ; returns HP-cycle moments
+  T = size(z,2); cyc = zeros(5,T); idx = [1 2 3 4 6];
+  for j = 1:5, x = z(idx(j),:)'; cyc(j,:) = (x - hp_trend(x,lam))'; end
+  sd = std(cyc,0,2);
+  m = [100*sd(1); sd(2)/sd(1); sd(3)/sd(1); sd(4)/sd(1); sd(5)/sd(1); corr(cyc(1,:)',cyc(4,:)'); corr(cyc(1,:)',cyc(2,:)')];
+end
+function z = simulate(P,Q,T,sig)
+  z = zeros(8,T); e = sig*randn(T,1);
+  for t = 2:T, z(:,t) = P*z(:,t-1) + Q*e(t); end
+end
+lab = {'sd(output), %','sd(c)/sd(y)','sd(i)/sd(y)','sd(n)/sd(y)','sd(w)/sd(y)','corr(y,n)','corr(y,c)'};
+long = moments(simulate(P,Q,20000,sig),lam);
+R = zeros(7,500);
+for r = 1:500, R(:,r) = moments(simulate(P,Q,200,sig),lam); end
+printf('%-14s %10s %10s %10s %10s\n','moment','long run','sample med','5th pct','95th pct');
+for j = 1:7
+  q = sort(R(j,:)); printf('%-14s %10.2f %10.2f %10.2f %10.2f\n', lab{j}, long(j), median(q), q(25), q(475));
+end
+% calibrating the shock from a 200-quarter sample (Solow residual logic): AR(1) fit of a
+rhohat = zeros(500,1);
+for r = 1:500
+  z = simulate(P,Q,200,sig); a = z(8,:)'; rhohat(r) = a(1:end-1)\a(2:end);
+end
+q = sort(rhohat); printf('rho-hat from 200 quarters: median %.2f, 5th-95th percentile %.2f - %.2f (true 0.95)\n', median(q), q(25), q(475));
+```
+
+Output (GNU Octave, seed 7):
+
+```text
+moment           long run sample med    5th pct   95th pct
+sd(output), %        1.72       1.68       1.43       1.97
+sd(c)/sd(y)          0.34       0.34       0.32       0.35
+sd(i)/sd(y)          3.29       3.29       3.26       3.31
+sd(n)/sd(y)          0.35       0.35       0.35       0.36
+sd(w)/sd(y)          0.66       0.66       0.65       0.66
+corr(y,n)            0.98       0.98       0.97       0.99
+corr(y,c)            0.91       0.91       0.89       0.93
+rho-hat from 200 quarters: median 0.95, 5th-95th percentile 0.89 - 0.97 (true 0.95)
+```
+
+The long-run column is the model's theoretical business-cycle profile (the lecture reports sd(output) 1.71% from Dynare's HP-filtered moments; a 20,000-quarter simulation gives 1.72%). The range columns show how much a single 200-quarter sample can differ: output volatility can be anywhere from about 1.4% to 2.0% even if the model is exactly right, while the ratios of volatilities are very tightly determined. The AR(1) estimate of the technology persistence from 200 quarters has a 5–95% range of 0.89–0.97 around a true value of 0.95. Calibrating the shock from one short sample is therefore uncertain, which is why the lecture asks you to report a range of values.
+</details>
+
+## Further reading
+- Kydland, F. and E. Prescott (1982), "Time to Build and Aggregate Fluctuations," *Econometrica*.
+- Hodrick, R. and E. Prescott (1997), "Postwar U.S. Business Cycles: An Empirical Investigation," *Journal of Money, Credit and Banking*.
+- Hamilton, J. (2018), "Why You Should Never Use the Hodrick–Prescott Filter," *Review of Economics and Statistics*.
+- Cogley, T. and J. Nason (1995), "Effects of the Hodrick–Prescott Filter on Trend and Difference Stationary Time Series," *Journal of Economic Dynamics and Control*.
