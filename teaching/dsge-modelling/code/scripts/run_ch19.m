@@ -1,0 +1,20 @@
+global M_ oo_ options_
+dynare dmp.mod noclearall nograph; export_irf('d0'); export_mom('d0', cellstr(M_.endo_names)); export_ss('d0');
+vrun('dmp','dhm',{'b    = 0.40; ','b    = 0.955;'}); export_mom('dhm', cellstr(M_.endo_names)); export_ss('dhm');
+vrun('dmp','drig',{'rig  = 0;','rig  = 1;'}); export_mom('drig', cellstr(M_.endo_names));
+pfrun2('dmp','dsmall','e_a',0.01,100); pfrun2('dmp','dbig','e_a',0.10,100);
+vrun('dmp','dpers',{'rho_a = 0.95;','rho_a = 0.9999;','irf=40','irf=1500'});
+vrun('dmp','dpersh',{'rho_a = 0.95;','rho_a = 0.9999;','b    = 0.40; ','b    = 0.955;','irf=40','irf=1500'});
+vrun('dmp','s_cur',{'kappa/q = beta*((a(+1) - w(+1)) + (1-s)*kappa/q(+1));','kappa/q = beta*((a - w) + (1-s)*kappa/q(+1));'});
+vrun('dmp','s_exp',{'m  = mu*us^xi*v^(1-xi);','m  = mu*us^(1-xi)*v^xi;'});
+vrun('dmp','s_beta',{'beta = 0.99;','beta = 0.5;'});
+brk('ch19_a','dmp',{'kappa/q = beta*','kapa/q = beta*'});
+kp=@(tag) dlmwrite(['kap_' tag '.csv'], M_.params(strcmp(cellstr(M_.param_names),'kappa')), 'precision','%.10g');
+vrun('dmp','s_b101',{'beta = 0.99; ','beta = 1.01; '}); export_ss('s_b101'); export_irf('s_b101'); kp('s_b101');
+vrun('dmp','s_ft',{'ft   = 0.5;','ft   = 1.2;'}); export_ss('s_ft'); kp('s_ft');
+vrun('dmp','s_eta',{'eta  = 0.5; ','eta  = 1.5; '}); export_ss('s_eta'); export_irf('s_eta'); kp('s_eta');
+vrun('dmp','d0b',{'b    = 0.40; ','b    = 0.40; '}); kp('d0');
+brk('ch19_d','dmp',{'  w  = rig*wbar + (1-rig)*(eta*(a + kappa*th) + (1-eta)*b);','  w  = rig*wbar + (1-rig)*((1-eta)*(a + kappa*th) + eta*b);'});
+brk('ch19_e','dmp',{'  u  = 1 - n; ','  u  = 1 - n'});
+brk('ch19_g','dmp',{'eta  = 0.5; ','eta  = 0.4; ','  w  = rig*wbar + (1-rig)*(eta*(a + kappa*th) + (1-eta)*b);','  w  = rig*wbar + (1-rig)*((1-eta)*(a + kappa*th) + eta*b);'});
+disp('CH19DONE');

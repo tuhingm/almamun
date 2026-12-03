@@ -1406,5 +1406,700 @@
 "15 lectures",
 "Graduate"
 ]
+},
+{
+"out": "assets/og/dsge-modelling/index.jpg",
+"kicker": "Course 07 · Graduate",
+"title": "DSGE Modelling",
+"sub": "From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.",
+"tags": [
+"Ramsey model",
+"RBC",
+"New Keynesian",
+"Taylor rules"
+]
+},
+{
+"out": "assets/og/dsge-modelling/syllabus.jpg",
+"kicker": "DSGE Modelling · Course 07",
+"title": "Syllabus",
+"sub": "From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.",
+"tags": [
+"36 lectures",
+"Graduate"
+]
+},
+{
+"out": "assets/og/dsge-modelling/problem-sets-solutions.jpg",
+"kicker": "DSGE Modelling · Course 07",
+"title": "Assignments: Problem Sets and Solutions",
+"sub": "From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.",
+"tags": [
+"36 lectures",
+"Graduate"
+]
+},
+{
+"out": "assets/og/dsge-modelling/examinations.jpg",
+"kicker": "DSGE Modelling · Course 07",
+"title": "Exams",
+"sub": "From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.",
+"tags": [
+"36 lectures",
+"Graduate"
+]
+},
+{
+"out": "assets/og/dsge-modelling/outline.jpg",
+"kicker": "DSGE Modelling · Course 07",
+"title": "Topic Outline",
+"sub": "From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.",
+"tags": [
+"36 lectures",
+"Graduate"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/01-what-is-a-dsge-model.jpg",
+"kicker": "DSGE Modelling · Lecture 1 of 36",
+"title": "What Is a DSGE Model",
+"sub": "Part I — Foundations",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/02-the-toolkit.jpg",
+"kicker": "DSGE Modelling · Lecture 2 of 36",
+"title": "The Toolkit",
+"sub": "Part I — Foundations",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/03-dynare-from-zero.jpg",
+"kicker": "DSGE Modelling · Lecture 3 of 36",
+"title": "Dynare from Zero",
+"sub": "Part I — Foundations",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/04-the-ramsey-model.jpg",
+"kicker": "DSGE Modelling · Lecture 4 of 36",
+"title": "The Ramsey Model",
+"sub": "Part I — Foundations",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/05-the-real-business-cycle-model.jpg",
+"kicker": "DSGE Modelling · Lecture 5 of 36",
+"title": "The Real Business Cycle Model",
+"sub": "Part II — The real business cycle model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/06-frictions-in-the-real-model.jpg",
+"kicker": "DSGE Modelling · Lecture 6 of 36",
+"title": "Frictions in the Real Model",
+"sub": "Part II — The real business cycle model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/07-calibration-filtering-and-matching-moments.jpg",
+"kicker": "DSGE Modelling · Lecture 7 of 36",
+"title": "Calibration, Filtering and Matching Moments",
+"sub": "Part II — The real business cycle model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.jpg",
+"kicker": "DSGE Modelling · Lecture 8 of 36",
+"title": "The Three-Equation New Keynesian Model",
+"sub": "Part III — The New Keynesian core",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/09-taylor-rules-and-determinacy.jpg",
+"kicker": "DSGE Modelling · Lecture 9 of 36",
+"title": "Taylor Rules and Determinacy",
+"sub": "Part III — The New Keynesian core",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/10-optimal-monetary-policy.jpg",
+"kicker": "DSGE Modelling · Lecture 10 of 36",
+"title": "Optimal Monetary Policy",
+"sub": "Part III — The New Keynesian core",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/11-the-policy-frontier-and-forward-guidance.jpg",
+"kicker": "DSGE Modelling · Lecture 11 of 36",
+"title": "The Policy Frontier and Forward Guidance",
+"sub": "Part III — The New Keynesian core",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/12-the-small-open-economy.jpg",
+"kicker": "DSGE Modelling · Lecture 12 of 36",
+"title": "The Small Open Economy",
+"sub": "Part IV — The open economy",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/13-two-countries.jpg",
+"kicker": "DSGE Modelling · Lecture 13 of 36",
+"title": "Two Countries",
+"sub": "Part IV — The open economy",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/14-commodity-exporters.jpg",
+"kicker": "DSGE Modelling · Lecture 14 of 36",
+"title": "Commodity Exporters",
+"sub": "Part IV — The open economy",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/15-the-financial-accelerator.jpg",
+"kicker": "DSGE Modelling · Lecture 15 of 36",
+"title": "The Financial Accelerator",
+"sub": "Part V — Frictions and sectors",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/16-banks.jpg",
+"kicker": "DSGE Modelling · Lecture 16 of 36",
+"title": "Banks",
+"sub": "Part V — Frictions and sectors",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/17-houses.jpg",
+"kicker": "DSGE Modelling · Lecture 17 of 36",
+"title": "Houses",
+"sub": "Part V — Frictions and sectors",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/18-fiscal-policy.jpg",
+"kicker": "DSGE Modelling · Lecture 18 of 36",
+"title": "Fiscal Policy",
+"sub": "Part V — Frictions and sectors",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/19-search-and-matching.jpg",
+"kicker": "DSGE Modelling · Lecture 19 of 36",
+"title": "Search and Matching",
+"sub": "Part V — Frictions and sectors",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/20-two-kinds-of-households.jpg",
+"kicker": "DSGE Modelling · Lecture 20 of 36",
+"title": "Two Kinds of Households",
+"sub": "Part V — Frictions and sectors",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/21-energy-and-climate.jpg",
+"kicker": "DSGE Modelling · Lecture 21 of 36",
+"title": "Energy and Climate",
+"sub": "Part V — Frictions and sectors",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/22-perturbation-beyond-first-order.jpg",
+"kicker": "DSGE Modelling · Lecture 22 of 36",
+"title": "Perturbation Beyond First Order",
+"sub": "Part VI — Solving the model well",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/23-welfare-and-rules.jpg",
+"kicker": "DSGE Modelling · Lecture 23 of 36",
+"title": "Welfare and Rules",
+"sub": "Part VI — Solving the model well",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/24-the-zero-lower-bound.jpg",
+"kicker": "DSGE Modelling · Lecture 24 of 36",
+"title": "The Zero Lower Bound",
+"sub": "Part VI — Solving the model well",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/25-global-methods.jpg",
+"kicker": "DSGE Modelling · Lecture 25 of 36",
+"title": "Global Methods",
+"sub": "Part VI — Solving the model well",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/26-identification.jpg",
+"kicker": "DSGE Modelling · Lecture 26 of 36",
+"title": "Identification",
+"sub": "Part VII — Estimating the model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/27-the-kalman-filter.jpg",
+"kicker": "DSGE Modelling · Lecture 27 of 36",
+"title": "The Kalman Filter",
+"sub": "Part VII — Estimating the model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/28-bayesian-estimation.jpg",
+"kicker": "DSGE Modelling · Lecture 28 of 36",
+"title": "Bayesian Estimation",
+"sub": "Part VII — Estimating the model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/29-habit-and-indexation.jpg",
+"kicker": "DSGE Modelling · Lecture 29 of 36",
+"title": "Habit and Indexation",
+"sub": "Part VII — Estimating the model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/30-comparing-models.jpg",
+"kicker": "DSGE Modelling · Lecture 30 of 36",
+"title": "Comparing Models",
+"sub": "Part VII — Estimating the model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/31-smoothing-and-shock-decomposition.jpg",
+"kicker": "DSGE Modelling · Lecture 31 of 36",
+"title": "Smoothing and Shock Decomposition",
+"sub": "Part VII — Estimating the model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/32-when-the-model-is-wrong.jpg",
+"kicker": "DSGE Modelling · Lecture 32 of 36",
+"title": "When the Model Is Wrong",
+"sub": "Part VII — Estimating the model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/33-heterogeneous-households.jpg",
+"kicker": "DSGE Modelling · Lecture 33 of 36",
+"title": "Heterogeneous Households",
+"sub": "Part VIII — Beyond the basic model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/34-regimes-and-changing-variance.jpg",
+"kicker": "DSGE Modelling · Lecture 34 of 36",
+"title": "Regimes and Changing Variance",
+"sub": "Part VIII — Beyond the basic model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/35-a-neural-network-solver.jpg",
+"kicker": "DSGE Modelling · Lecture 35 of 36",
+"title": "A Neural-Network Solver",
+"sub": "Part VIII — Beyond the basic model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lectures/36-writing-it-up.jpg",
+"kicker": "DSGE Modelling · Lecture 36 of 36",
+"title": "Writing It Up",
+"sub": "Part VIII — Beyond the basic model",
+"tags": [
+"Lecture notes",
+"Problem set",
+"Coding exercises"
+]
+},
+{
+"out": "assets/og/dsge-modelling/lecture-notes.jpg",
+"kicker": "DSGE Modelling · Course 07",
+"title": "Lecture Notes",
+"sub": "From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.",
+"tags": [
+"36 lectures",
+"Graduate"
+]
+},
+{
+"out": "assets/og/dsge-modelling/calendar.jpg",
+"kicker": "DSGE Modelling · Course 07",
+"title": "Calendar",
+"sub": "From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.",
+"tags": [
+"36 lectures",
+"Graduate"
+]
+},
+{
+"out": "assets/og/dsge-modelling/readings.jpg",
+"kicker": "DSGE Modelling · Course 07",
+"title": "Readings",
+"sub": "From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.",
+"tags": [
+"36 lectures",
+"Graduate"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Training Course · Analysis · Practitioner level",
+"title": "Stock Market Analysis",
+"sub": "A 15-week training course in price action analysis of stocks, from reading the daily chart to a written trading plan.",
+"tags": [
+"Price action",
+"Trend",
+"Key levels",
+"Pin bar"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Training Course · Analysis",
+"title": "Syllabus",
+"sub": "A 15-week training course in price action analysis of stocks, from reading the daily chart to a written trading plan.",
+"tags": [
+"15 lectures",
+"Practitioner level"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Training Course · Analysis",
+"title": "Trading Plan and Journal",
+"sub": "A 15-week training course in price action analysis of stocks, from reading the daily chart to a written trading plan.",
+"tags": [
+"15 lectures",
+"Practitioner level"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 1 of 15",
+"title": "How Stocks Are Traded: Brokers and Orders",
+"sub": "Part I — Reading the market",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 2 of 15",
+"title": "Reading Price Bars and Time Frames",
+"sub": "Part I — Reading the market",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 3 of 15",
+"title": "Trend and Swing Points",
+"sub": "Part I — Reading the market",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 4 of 15",
+"title": "Key Levels: Support and Resistance",
+"sub": "Part II — Key levels and the 21 EMA",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 5 of 15",
+"title": "The 21 EMA as Dynamic Support and Resistance",
+"sub": "Part II — Key levels and the 21 EMA",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 6 of 15",
+"title": "The Pin Bar",
+"sub": "Part III — The three signals",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 7 of 15",
+"title": "The Inside Bar",
+"sub": "Part III — The three signals",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 8 of 15",
+"title": "The Fakey",
+"sub": "Part III — The three signals",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 9 of 15",
+"title": "Trading with the Trend: The Retracement Entry",
+"sub": "Part IV — Putting the trade together",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 10 of 15",
+"title": "Sideways Markets, Reversals and Counter-Trend Trades",
+"sub": "Part IV — Putting the trade together",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 11 of 15",
+"title": "Confluence",
+"sub": "Part IV — Putting the trade together",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 12 of 15",
+"title": "Stop Loss, Risk Reward and Position Sizing",
+"sub": "Part V — Risk and trade management",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 13 of 15",
+"title": "Trade Management",
+"sub": "Part V — Risk and trade management",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 14 of 15",
+"title": "Gaps, News and the Daily Routine",
+"sub": "Part VI — Plan, routine and going live",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Week 15 of 15",
+"title": "The Trading Plan, Psychology and Going Live",
+"sub": "Part VI — Plan, routine and going live",
+"tags": [
+"Training course",
+"Analysis",
+"Chart lab"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Training Course · Analysis",
+"title": "Weekly Sessions",
+"sub": "A 15-week training course in price action analysis of stocks, from reading the daily chart to a written trading plan.",
+"tags": [
+"15 lectures",
+"Practitioner level"
+]
+},
+{
+"out": "assets/og/teaching.jpg",
+"kicker": "Stock Market Analysis · Training Course · Analysis",
+"title": "Calendar",
+"sub": "A 15-week training course in price action analysis of stocks, from reading the daily chart to a written trading plan.",
+"tags": [
+"15 lectures",
+"Practitioner level"
+]
 }
 ]
