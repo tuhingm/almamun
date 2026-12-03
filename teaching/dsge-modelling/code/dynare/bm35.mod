@@ -1,0 +1,18 @@
+var c k a;
+varexo e;
+parameters alpha beta rho;
+alpha = 0.36; beta = 0.96; rho = 0.9;
+model;
+1/c = beta*(1/c(+1))*alpha*exp(a(+1))*k^(alpha-1);
+c + k = exp(a)*k(-1)^alpha;
+a = rho*a(-1) + e;
+end;
+initval;
+a = 0;
+k = (alpha*beta)^(1/(1-alpha));
+c = k^alpha - k;
+end;
+steady;
+check;
+shocks; var e; stderr 0.02; end;
+stoch_simul(order=1, irf=20, nograph, noprint);
