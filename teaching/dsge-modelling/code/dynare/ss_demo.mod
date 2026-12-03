@@ -1,0 +1,11 @@
+var y c;
+varexo e;
+parameters a b;
+a = 0.5; b = 0.9;
+model;
+y = a*y(-1) + e;
+c = b*y;
+end;
+shocks; var e; stderr 0.01; end;
+steady;
+stoch_simul(order=1, irf=0, nograph, noprint);

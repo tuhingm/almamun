@@ -107,6 +107,27 @@ courses:
       - [12, 13, "Part IV · Heterogeneity and estimation"]
       - [14, 15, "Part V · Evidence and practice"]
 
+  dsge-modelling:
+    code: Course 07
+    title: DSGE Modelling
+    subtitle: From a decision problem to a defensible number — building, solving, estimating and writing up DSGE models, in 36 lectures with problem sets and labs.
+    level: Graduate
+    format: problem sets with solutions, Dynare / MATLAB / Python labs, estimation project
+    prerequisites: Graduate macroeconomics, calculus, linear algebra, probability, introductory econometrics
+    software: Dynare 6, MATLAB / Octave, Python (simulated data only)
+    summary: Graduate DSGE course in 36 lectures covering the Ramsey and RBC models, the New Keynesian core and policy rules, open economies, financial, housing, fiscal, labour-market and energy extensions, perturbation, occasionally binding constraints and global solution methods, identification, the Kalman filter, Bayesian estimation, model comparison, misspecification, heterogeneous households, regime switching and neural-network solvers.
+    topics: [Ramsey model, RBC, New Keynesian, Taylor rules, Optimal policy, Open economy, Financial frictions, Fiscal policy, Perturbation, Occasionally binding constraints, Identification, Kalman filter, Bayesian estimation, HANK, Neural-network solvers]
+    calendar_intro: "<p>One lecture session per week for 36 weeks, or two per week over a semester. Problem sets are due after the last session of each part; see <a href=\"problem-sets-solutions.html\">Assignments</a>.</p>"
+    units:
+      - [1, 4, "Part I · Foundations"]
+      - [5, 7, "Part II · The real business cycle model"]
+      - [8, 11, "Part III · The New Keynesian core"]
+      - [12, 14, "Part IV · The open economy"]
+      - [15, 21, "Part V · Frictions and sectors"]
+      - [22, 25, "Part VI · Solving the model well"]
+      - [26, 32, "Part VII · Estimating the model"]
+      - [33, 36, "Part VIII · Beyond the basic model"]
+
   stock-market-analysis:
     code: Training Course · Analysis
     kind: Training course
