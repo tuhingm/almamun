@@ -1,4 +1,12 @@
 // Shared navigation dropdowns. Tools is injected into every page using the shared menu.
+// Load the shared motion file from the same folder as this script.
+(function (me) {
+  if (!me) return;
+  var s = document.createElement('script');
+  s.src = new URL('motion.js', me.src).href;
+  document.head.appendChild(s);
+})(document.currentScript);
+
 (function () {
   var nav = document.querySelector('header.site-header nav#nav');
   if (!nav) return;
