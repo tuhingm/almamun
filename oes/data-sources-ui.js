@@ -71,12 +71,47 @@
         esc(x.name) + ' (' + esc(x.iso3 || x.code) + ')' + (x.aggregate ? " · aggregate" : "") + '</option>'
       ).join("");
       Array.from($("dsEntities").options).forEach(o => { o.selected = selected.has(o.value); });
+      renderCountryPicker();
       status("Loaded " + state.entities.length.toLocaleString() + " " + ($("dsIncludeAggregates").checked ? "countries and aggregates" : "country/economy entities") + ".");
     } catch (e) {
       status(e.message || "Could not load World Bank entities.", true);
     } finally {
       $("dsLoadEntities").disabled = false;
     }
+  }
+  let catalogPromise = null;
+  function ensureCatalog() {
+    if (state.catalog.length) return Promise.resolve();
+    if (!catalogPromise) catalogPromise = loadCatalog(false).finally(() => { if (!state.catalog.length) catalogPromise = null; });
+    return catalogPromise;
+  }
+  async function addById(id) {
+    await ensureCatalog();
+    const item = state.catalog.find(x => x.id === id);
+    if (item) { addToBasket(item); status("Added: " + item.title + "."); }
+    else status("Indicator " + id + " is not in the catalog.", true);
+  }
+  // ---- country picker: a searchable checklist kept in sync with the (hidden) multi-select
+  const GROUPS = {
+    "G7": ["USA", "JPN", "DEU", "GBR", "FRA", "ITA", "CAN"],
+    "BRICS": ["BRA", "RUS", "IND", "CHN", "ZAF"],
+    "ASEAN": ["IDN", "MYS", "PHL", "SGP", "THA", "VNM", "BRN", "KHM", "LAO", "MMR"],
+    "South Asia": ["BGD", "IND", "PAK", "LKA", "NPL", "BTN", "MDV", "AFG"],
+    "East Asia": ["CHN", "JPN", "KOR", "MNG", "HKG"],
+    "EU-27": ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"]
+  };
+  const iso = x => x.iso3 || x.code;
+  function selectedSet() { return new Set(Array.from($("dsEntities").selectedOptions).map(o => o.value)); }
+  function setSelected(code, on) { const o = Array.from($("dsEntities").options).find(o => o.value === code); if (o) o.selected = on; }
+  function renderCountryPicker() {
+    const box = $("dsCountryList"); if (!box) return;
+    const q = ($("dsCountrySearch").value || "").trim().toLowerCase();
+    const sel = selectedSet();
+    const list = state.entities.filter(x => !q || (x.name + " " + iso(x)).toLowerCase().includes(q));
+    box.innerHTML = list.map(x => '<label class="ds-cty"><input type="checkbox" data-code="' + esc(x.code) + '"' + (sel.has(x.code) ? " checked" : "") + '><span>' + esc(x.name) + '</span><small>' + esc(iso(x)) + (x.aggregate ? " · aggregate" : "") + '</small></label>').join("") || '<p class="sub">No country matches.</p>';
+    const chosen = state.entities.filter(x => sel.has(x.code));
+    $("dsCountryCount").textContent = chosen.length ? chosen.length + " selected" : "None selected";
+    $("dsCountryChips").innerHTML = chosen.slice(0, 40).map(x => '<button type="button" class="ds-chip" data-uncode="' + esc(x.code) + '" title="Remove">' + esc(x.name) + ' ×</button>').join("") + (chosen.length > 40 ? '<span class="sub">+' + (chosen.length - 40) + ' more</span>' : "");
   }
   function addToBasket(item) {
     if (state.basket.some(x => x.id === item.id && x.source_id === item.source_id)) return;
@@ -203,6 +238,21 @@
     $("dsDownloadXlsx").addEventListener("click", downloadXlsx);
     $("dsSendToCleaning").addEventListener("click", sendToCleaning);
     $("dsTestConnection").addEventListener("click", testConnection);
+    // automatic catalog load: searching just works
+    $("dsSearch").addEventListener("focus", () => { ensureCatalog(); });
+    $("dsSearch").addEventListener("input", () => { if (!state.catalog.length) ensureCatalog(); });
+    if ($("dsPopular")) $("dsPopular").addEventListener("click", e => { const b = e.target.closest("[data-ind]"); if (b) addById(b.dataset.ind); });
+    if ($("dsCountryList")) {
+      $("dsCountrySearch").addEventListener("input", renderCountryPicker);
+      $("dsCountryList").addEventListener("change", e => { const c = e.target.closest("[data-code]"); if (c) { setSelected(c.dataset.code, c.checked); renderCountryPicker(); } });
+      $("dsCountryChips").addEventListener("click", e => { const c = e.target.closest("[data-uncode]"); if (c) { setSelected(c.dataset.uncode, false); renderCountryPicker(); } });
+      $("dsGroups").addEventListener("click", e => {
+        const g = e.target.closest("[data-group]"); if (!g) return;
+        if (g.dataset.group === "clear") { Array.from($("dsEntities").options).forEach(o => { o.selected = false; }); }
+        else { const want = new Set(GROUPS[g.dataset.group]); state.entities.forEach(x => { if (want.has(iso(x))) setSelected(x.code, true); }); }
+        renderCountryPicker();
+      });
+    }
     renderBasket();
     loadEntities();
   }
