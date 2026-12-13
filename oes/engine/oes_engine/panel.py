@@ -101,9 +101,9 @@ def _cd_residuals(d, e):
     return test_row("Pesaran CD on residuals", cd, p, f"H0: no cross-sectional dependence; mean |rho| = {f(r, 3)}") if cd is not None else None
 
 
-# ------------------------------------------------------------------------------------------------ Stata-style output
+# ------------------------------------------------------------------------------------------------ panel statistics block
 def _xt_output(d, y, x, unit, time, b, V, kind, method, extra=(), wald="F", wald_df2=None, sigmas=None, r2w_two_way=None):
-    """Header and statistics as Stata's xtreg prints them. b, V: slope coefficients (no constant) and their covariance."""
+    """Header and statistics of a linear panel model. b, V: slope coefficients (no constant) and their covariance."""
     u = d["_u"].to_numpy()
     Y = d[y].to_numpy(float)
     Xv = d[x].to_numpy(float)
@@ -152,7 +152,7 @@ def _xt_output(d, y, x, unit, time, b, V, kind, method, extra=(), wald="F", wald
                  ["Standard errors", COV_LABEL[kind]], ["Panel", "balanced" if Ti.min() == Ti.max() else "unbalanced"]])
     st = table("Panel regression statistics", ["Statistic", "Value", "Statistic", "Value"], rows,
                "R-squared within, between and overall are squared correlations of y with the linear prediction from the slopes, "
-               "computed as in Stata's xtreg.")
+               "computed for the fitted slopes.")
     return [head, st]
 
 
