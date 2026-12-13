@@ -318,9 +318,22 @@ def dcc(df, spec):
     ch = []
     for i, j in pairs[:3]:
         ch.append(chart(f"Conditional correlation: {ys[i]} and {ys[j]}", labels[::kk], [("DCC", Rt[::kk, i, j]), ("Constant", [S[i, j]] * len(labels[::kk]))], "", "Correlation"))
-    return result("dcc", "Dynamic conditional correlation (DCC-GARCH)", n, [stat("Observations", n), stat("DCC a", float(a), 4), stat("DCC b", float(b), 4), stat("LR against constant correlation", float(lr), 2)], tabs, ch,
+    _dcc_out = None
+    try:
+        from . import _fitstats as FS
+        _dcc_out = FS.stats_block("DCC-GARCH, two-step quasi-maximum likelihood", None,
+                                  [["Log likelihood, step 2 (DCC)", f(ll_dcc, 4)], ["Log likelihood, constant correlation", f(ll_ccc, 4)],
+                                   ["LR statistic (2 df)", f(lr, 4)], ["Prob(LR)", f(float(stats.chi2.sf(lr, 2)), 6)]],
+                                  [["Included observations", n], ["Series", k], ["Step-2 parameters", 2]] + FS.ic(ll_dcc, n, 2),
+                                  "Step-2 (correlation) likelihood conditional on the univariate GARCH estimates; criteria use its 2 parameters.")
+    except Exception:
+        _dcc_out = None
+    _r = result("dcc", "Dynamic conditional correlation (DCC-GARCH)", n, [stat("Observations", n), stat("DCC a", float(a), 4), stat("DCC b", float(b), 4), stat("LR against constant correlation", float(lr), 2)], tabs, ch,
                   ["Engle (2002): standardised residuals from univariate GARCH(1,1) models drive the correlation recursion Q_t = (1 - a - b) S + a z z' + b Q_{t-1}.",
                    "Correlations that rise in turbulent periods are the reason to use a dynamic model for risk and hedging."])
+    if _dcc_out:
+        _r["estimation_output"] = _dcc_out
+    return _r
 
 
 # ================================================================================================ portfolio optimisation

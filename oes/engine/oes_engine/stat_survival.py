@@ -439,6 +439,17 @@ def cox_ph(df, spec):
             table("Test of proportional hazards (Schoenfeld residuals, rank time)", ["Covariate", "Chi-square", "df", "p-value"], ph_rows,
                   "Grambsch-Therneau score test of a time trend in the scaled Schoenfeld residuals. A small p-value signals that the hazard ratio changes over time.")]
     summary = [stat("Subjects", n), stat("Events", nev), stat("Concordance (Harrell C)", C), stat("Likelihood-ratio chi-square", lr), stat("LR p-value", float(stats.chi2.sf(lr, p)), 6)]
+    _cox_out = None
+    try:
+        from . import _fitstats as FS
+        _cox_out = FS.stats_block(f"Cox proportional hazards, partial likelihood ({'Efron' if ties == 'efron' else 'Breslow'} ties)", None,
+                                  [["Log partial likelihood", f(fit["ll"], 4)], ["Log partial likelihood (null)", f(fit["ll0"], 4)],
+                                   [f"LR chi2({p})", f(lr, 4)], ["Prob > chi2", f(float(stats.chi2.sf(lr, p)), 6)], ["Harrell's C", f(C, 4)]],
+                                  [["Number of subjects", n], ["Number of events", nev], ["Estimated parameters", p],
+                                   ["AIC (total)", f(-2 * fit["ll"] + 2 * p, 4)], ["BIC (total)", f(-2 * fit["ll"] + p * np.log(n), 4)]],
+                                  "Information criteria from the partial likelihood, with N = number of subjects.")
+    except Exception:
+        _cox_out = None
     notes = []
     if nev < 10 * p:
         notes.append(f"Only {nev} events for {p} covariate coefficient(s); the usual guideline is about ten events per coefficient, so estimates may be unstable.")
@@ -446,7 +457,10 @@ def cox_ph(df, spec):
         notes.append("The global proportional-hazards test rejects at the chosen level; consider stratifying, adding time interactions or using an AFT model.")
     if dropped:
         notes.append(f"{dropped} row(s) with missing values were dropped.")
-    return result("stat_cox", "Cox proportional hazards regression", n, summary, tabs, charts, notes)
+    _r = result("stat_cox", "Cox proportional hazards regression", n, summary, tabs, charts, notes)
+    if _cox_out:
+        _r["estimation_output"] = _cox_out
+    return _r
 
 
 # ---------------------------------------------------------------------------------------------------------------
