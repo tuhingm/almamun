@@ -13,7 +13,7 @@
   const progress = (message, detail) => {
     status(message + (detail && detail.count != null ? " · " + Number(detail.count).toLocaleString() + " records" : ""));
     const bar = $("dsProgressBar");
-    if (bar && detail && detail.pages) bar.style.width = Math.max(3, Math.min(100, 100 * detail.page / detail.pages)) + "%";
+    if (bar && detail && detail.pages && state.fetching) { $("dsProgress").hidden = false; bar.style.width = Math.max(3, Math.min(100, 100 * detail.page / detail.pages)) + "%"; }
   };
   function renderCatalog(items) {
     state.filtered = items;
@@ -152,6 +152,7 @@
     $("dsPreviewButton").disabled = true;
     $("dsResult").classList.add("hidden");
     $("dsProgressBar").style.width = "0%";
+    state.fetching = true;
     try {
       const result = await window.OESDataSources.worldBank.fetchData(basketRequest(preview));
       state.lastResult = result;
@@ -160,6 +161,9 @@
     } catch (e) {
       status(e.message || "World Bank data request failed.", true);
     } finally {
+      state.fetching = false;
+      $("dsProgress").hidden = true;
+      $("dsProgressBar").style.width = "0%";
       $("dsFetch").disabled = false;
       $("dsPreviewButton").disabled = false;
     }
