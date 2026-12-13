@@ -137,6 +137,18 @@ def bma(df, spec):
         sc[i, idx] = np.sqrt(s2 * dg * (n - 3) / (n - 1))
     bm = w @ mu
     bv = w @ (var + mu ** 2) - bm ** 2
+    try:
+        from . import _fitstats as FS
+        fit_ = Y.mean() + Xc @ bm
+        r2_ = 1 - float(((Y - fit_) ** 2).sum()) / sst
+        r2_full = 1 - float(((yc - Xc @ np.linalg.lstsq(Xc, yc, rcond=None)[0]) ** 2).sum()) / sst
+        if -1e-9 <= r2_ <= r2_full + 1e-9:
+            L_, R_ = FS.resid_rows(Y, Y - fit_, k + 1)
+            FS.offer(FS.stats_block("Bayesian model averaging (posterior-mean coefficients over models)", y,
+                                    L_ + [["R-squared of the full OLS model", f(r2_full, 6)]], R_,
+                                    "Fit of the model-averaged posterior mean; the parameter count used in the criteria is the full set of candidate regressors."))
+    except Exception:
+        pass
     with np.errstate(divide="ignore", invalid="ignore"):
         cm = np.where(pip > 1e-12, bm / pip, 0.0)
         cvv = np.where(pip > 1e-12, (w @ ((var + mu ** 2) * inc_mat)) / pip - cm ** 2, 0.0)
@@ -337,6 +349,19 @@ def bayes_binary(df, spec):
     charts = [chart(f"Trace of {names[j0]} (all chains)", list(range(1, len(draws) + 1, ds)), [(names[j0], draws[::ds, j0])], "draw", names[j0])]
     hist, edges = np.histogram(draws[:, j0], bins=30)
     charts.append(chart(f"Posterior density of {names[j0]}", [f((a + b) / 2, 4) for a, b in zip(edges[:-1], edges[1:])], [("draws", hist)], names[j0], "count", kind="bar"))
+    try:
+        from . import _fitstats as FS
+        bpm = draws.mean(0); etp = bpm[0] + X @ bpm[1:]; pp = np.clip(F(etp), 1e-12, 1 - 1e-12)
+        llp = float(np.sum(Y * np.log(pp) + (1 - Y) * np.log(1 - pp))); yb = float(Y.mean())
+        ll0 = float(n * (yb * np.log(yb) + (1 - yb) * np.log(1 - yb)))
+        FS.offer(FS.stats_block(f"Bayesian binary {link} (MCMC, {nch} chains x {ndraw} draws)", y,
+                                [["Log likelihood at the posterior mean", f(llp, 4)], ["Log likelihood, intercept only", f(ll0, 4)],
+                                 ["McFadden R-squared (at posterior mean)", f(1 - llp / ll0, 6)], ["Maximum-likelihood log likelihood", f(float(ml.llf), 4)],
+                                 ["Area under the ROC curve", f(auc, 4)]],
+                                [["Included observations", n], ["Estimated coefficients", k + 1], ["Share of ones", f(yb, 4)]] + FS.ic(llp, n, k + 1),
+                                "Likelihood-based statistics evaluated at the posterior mean of the coefficients."))
+    except Exception:
+        pass
     summary = [stat("Observations", n), stat("Link", link), stat("Share of ones", Y.mean(), 3), stat("Chains x draws", f"{nch} x {ndraw}"),
                stat("Largest R-hat", max(float(r_[1]) for r_ in rows), 3), stat("Smallest effective sample size", min(float(r_[2]) for r_ in rows), 0),
                stat("Area under the ROC curve", auc, 3)]
@@ -477,6 +502,13 @@ def bayes_shrink(df, spec):
         charts.append(chart("Probability that the effect is non-negligible", [x[j] for j in order], [("P(non-negligible)", notneg[order])], "", "probability", kind="bar"))
     fit = ym + Xs @ Bs.mean(0)
     r2 = 1 - ((Y - fit) ** 2).sum() / ((Y - ym) ** 2).sum()
+    try:
+        from . import _fitstats as FS
+        L_, R_ = FS.resid_rows(Y, Y - fit, p + 1)
+        FS.offer(FS.stats_block(f"Bayesian shrinkage regression ({prior} prior, MCMC)", y, L_ + [["OLS R-squared (for comparison)", f(float(ols.rsquared), 6)]], R_,
+                                "Fit statistics at the posterior mean; with shrinkage, the parameter count used in the criteria (all coefficients) overstates the effective number."))
+    except Exception:
+        pass
     summary = [stat("Observations", n), stat("Regressors", p), stat("Prior", prior), stat("In-sample R-squared", r2, 4),
                stat("Posterior mean of sigma", float(np.sqrt(S2).mean())), stat("Effective number of non-negligible coefficients", eff, 2),
                stat("Largest R-hat", max(float(r_[1]) for r_ in diag), 3), stat("Smallest effective sample size", min(float(r_[2]) for r_ in diag), 0)]
@@ -1212,6 +1244,17 @@ def bayes_count(df, spec):
     # average marginal effects on the expected count
     Bs = B[sel]; Xo = np.column_stack([np.ones(n), X]); mus = np.exp(np.clip(Xo @ Bs.T + off[:, None], -30, 30))
     ame = np.array([(Bs[:, j] * mus).mean(0) for j in range(1, k + 1)])
+    try:
+        from . import _fitstats as FS
+        muh = mus.mean(1)
+        FS.offer(FS.stats_block("Bayesian count regression (" + ("Poisson" if fam == "poisson" else "negative binomial") + ", MCMC)", y_,
+                                [["elpd (WAIC), Poisson", f(waic["poisson"][0], 4)], ["Effective parameters (WAIC), Poisson", f(waic["poisson"][1], 3)],
+                                 ["elpd (WAIC), negative binomial", f(waic["nbinom"][0], 4)], ["Effective parameters (WAIC), negative binomial", f(waic["nbinom"][1], 3)],
+                                 ["Squared correlation of y and posterior mean of mu", f(float(np.corrcoef(Y, muh)[0, 1] ** 2), 6)]],
+                                [["Included observations", n], ["Coefficients", k + 1], ["Mean dependent var", f(float(Y.mean()), 6)], ["S.D. dependent var", f(float(Y.std(ddof=1)), 6)]],
+                                "WAIC is the Bayesian counterpart of AIC: -2 x elpd is on the deviance scale; higher elpd is better."))
+    except Exception:
+        pass
     tabs.append(table("Average marginal effects on the expected count", ["Variable", "Mean", "Std. dev.", "2.5%", "97.5%"],
                       [[x[j], f(ame[j].mean()), f(ame[j].std(ddof=1)), f(np.percentile(ame[j], 2.5)), f(np.percentile(ame[j], 97.5))] for j in range(k)],
                       "Change in the expected count per one-unit increase, averaged over the sample (exposure included): the rate ratio translated to counts."))

@@ -522,7 +522,8 @@ def var_equation_block(names, Yl, Xl, Bm, Sm, method):
     eq = table("Equation statistics (at the posterior mean)", ["Equation", "R-squared", "Adj. R-squared", "Sum sq. resids", "S.E. equation",
                                                               "Mean dependent", "S.D. dependent"], rows,
                "Fit of each equation evaluated at the posterior mean of the coefficients.")
-    sysr = table("System statistics", ["Statistic", "Value"], [["Determinant resid covariance (at posterior mean)", f(float(np.exp(logdet)), 10)],
-                                                               ["Log determinant", f(float(logdet), 6)],
-                                                               ["Determinant of the posterior-mean Sigma", f(float(np.linalg.det(np.asarray(Sm, float))), 10)]])
+    srows = [["Determinant resid covariance (at posterior mean)", f(float(np.exp(logdet)), 10)], ["Log determinant", f(float(logdet), 6)]]
+    if Sm is not None:
+        srows.append(["Determinant of the posterior-mean Sigma", f(float(np.linalg.det(np.asarray(Sm, float))), 10)])
+    sysr = table("System statistics", ["Statistic", "Value"], srows)
     return [head, eq, sysr]
