@@ -575,6 +575,11 @@ def favar(df, spec):
     for i, v in enumerate(yv):
         tabs.append(post_table(f"Equation: {v}", reg_names(names, p), Bs[:, :, K + i]))
     tabs.append(D.resid_tests(Yt - X @ Bs.mean(0), names, title="Residual diagnostics of the FAVAR (at the posterior mean)"))
+    try:
+        from . import _fitstats as FS
+        FS.offer(FS.var_equation_block(names, Yt, X, Bs.mean(0), Ss.mean(0), f"FAVAR({p}) with {K} factor(s), {len(Bs)} posterior draws"))
+    except Exception:
+        pass
     tabs.append(D.fevd_table(I, names))
     summary = [stat("Observations", len(Yt)), stat("Factors", K), stat("Informational series", len(xv)), stat("Variance explained", float(share[:K].sum()), 3),
                stat("Prior", PRIORS[prior])]
@@ -705,13 +710,28 @@ def tvar(df, spec):
                    ["Log Bayes factor, threshold vs linear VAR", f(float(np.log(np.exp(P - P.max()).mean()) + P.max() - lin), 3)]],
                   f"Regime is high when {zname}(t - d) > r. Bayes factor averages the marginal likelihood over the grid (uniform prior).")]
     I_reg = {}
+    _treg = []
     h = int_option(spec, "horizon", 20, 1, 60, "IRF horizon")
     for lab, mask in (("low", ~hi), ("high", hi)):
         pst = nw_posterior(Yt[mask], X[mask], B0, Phi0, S0, a0)
         Bs, Ss = nw_draws(*pst, ndraw, rng)
+        _treg.append((lab, mask, Bs.mean(0), Ss.mean(0)))
         for i, v in enumerate(names):
             tabs.append(post_table(f"{lab.capitalize()} regime, equation: {v}", reg_names(names, p), Bs[:, :, i]))
         I_reg[lab] = np.array([irf(Bs[q], Ss[q], n, p, h) for q in range(ndraw)])
+    try:
+        from . import _fitstats as FS
+        _blk = None
+        for lab_, m_, Bm_, Sm_ in _treg:
+            b_ = FS.var_equation_block(names, Yt[m_], X[m_], Bm_, Sm_, f"Threshold BVAR({p}), threshold {zname}(t-{dl}) = {r:.4g}")
+            b_[1]["title"] = f"Equation statistics, {lab_} regime (at the posterior mean)"
+            b_[2]["title"] = f"System statistics, {lab_} regime"
+            _blk = b_ if _blk is None else _blk + b_[1:]
+        if _blk:
+            _blk[0]["rows"][1] = ["Included observations", int(len(Yt))]
+            FS.offer(_blk)
+    except Exception:
+        pass
     charts = []
     pr = {}
     for (q, wi) in zip(post, w):
