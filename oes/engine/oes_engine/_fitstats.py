@@ -431,7 +431,11 @@ def evt_output(result, model, spec, df):
 
 
 def add_other_output(result, model, spec, df):
+    offered = take_offer()
     if result.get("estimation_output"):
+        return
+    if offered:
+        result["estimation_output"] = offered
         return
     for fn in (ml_output, linear_output, evt_output):
         try:
@@ -484,3 +488,41 @@ def resid_rows(y, e, k, ts=False):
     right = [["Included observations", n], ["Estimated coefficients", k], ["Mean dependent var", f(float(y.mean()), 6)],
              ["S.D. dependent var", f(float(y.std(ddof=1)), 6)]] + _ic_rows(llf, n, k)
     return left, right
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Estimators can offer a statistics block computed from their own internals; it is used when nothing better exists.
+import contextvars as _cv
+_OFFER = _cv.ContextVar("oes_offer", default=None)
+
+
+def offer(blocks):
+    _OFFER.set(blocks)
+
+
+def take_offer():
+    b = _OFFER.get()
+    _OFFER.set(None)
+    return b
+
+
+def var_equation_block(names, Yl, Xl, Bm, Sm, method):
+    """Equation statistics of a VAR at given coefficients (posterior means for Bayesian VARs)."""
+    E = Yl - Xl @ Bm
+    T, k = Xl.shape
+    rows = []
+    for i, v in enumerate(names):
+        e = E[:, i]; y = Yl[:, i]; ssr = float(e @ e); tss = float(((y - y.mean()) ** 2).sum())
+        rows.append([v, f(1 - ssr / tss, 6), f(1 - (ssr / (T - k)) / (tss / (T - 1)), 6), f(ssr, 6), f(math.sqrt(ssr / (T - k)), 6),
+                     f(float(y.mean()), 6), f(float(y.std(ddof=1)), 6)])
+    S_ml = E.T @ E / T
+    sign, logdet = np.linalg.slogdet(S_ml)
+    head = table("Estimation summary", ["Item", "Value"], [["Method", method], ["Included observations", T], ["Coefficients per equation", k],
+                                                         ["Equations", len(names)]])
+    eq = table("Equation statistics (at the posterior mean)", ["Equation", "R-squared", "Adj. R-squared", "Sum sq. resids", "S.E. equation",
+                                                              "Mean dependent", "S.D. dependent"], rows,
+               "Fit of each equation evaluated at the posterior mean of the coefficients.")
+    sysr = table("System statistics", ["Statistic", "Value"], [["Determinant resid covariance (at posterior mean)", f(float(np.exp(logdet)), 10)],
+                                                               ["Log determinant", f(float(logdet), 6)],
+                                                               ["Determinant of the posterior-mean Sigma", f(float(np.linalg.det(np.asarray(Sm, float))), 10)]])
+    return [head, eq, sysr]

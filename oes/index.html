@@ -173,7 +173,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
   number      = {1},
 }</pre>
   <div class="row" style="margin:10px 0 14px">
-    <a class="btn" href="citation-checker.html">Open In-text Citation Checker →</a>
+    <a class="btn" href="../tools/citation-checker/index.html">Open In-text Citation Checker →</a>
     <button class="btn" id="copy-oes-bibtex" type="button">Copy BibTeX</button>
     <button class="btn2" id="copy-oes-reference" type="button">Copy reference</button>
     <span class="hint" id="oes-copy-status" role="status" aria-live="polite"></span>
@@ -580,11 +580,7 @@ function renderResult() {
   $("notes").innerHTML = out.notes.map(n => `<p>${esc(n)}</p>`).join("");
   $("res-guide").style.display = out.guide ? "" : "none"; if (out.guide) $("res-guide").href = "../" + out.guide;
   const s = JSON.stringify(spec, null, 1).replace(/\n\s*/g, " ");
-  if (model.division === "statistics") {
-  $("code").textContent = `# Replicate this result in Python. The engine is the folder oes/engine/oes_engine of this website\n# (engine version ${out.engine}); it needs numpy, pandas and scipy.\nimport sys; sys.path.insert(0, "oes/engine")\nimport oes_engine\n\ncsv = ${model.nodata ? '""' : `open("${RESULT.data}").read()`}\nresult = oes_engine.run("${model.id}", csv, ${s})\nprint(result.get("log", ""))   # the full output, as on this page`;
-  } else {
-  $("code").textContent = `# git clone https://github.com/tuhingm/open-econometric-systems\n# pip install -e open-econometric-systems/oes-engine\nimport oes_engine\n\nresult = oes_engine.run("${model.id}", open("${RESULT.data}").read(), ${s})\nprint(result.get("log", ""))   # the full output, as on this page`;
-  }
+  $("code").textContent = `# Replicate this result in Python. The engine is the folder oes/engine/oes_engine of this website\n# (engine version ${out.engine}); it needs numpy, pandas, scipy and statsmodels (scikit-learn and xgboost for the machine-learning models).\nimport sys; sys.path.insert(0, "oes/engine")\nimport oes_engine\n\ncsv = ${model.nodata ? '""' : `open("${RESULT.data}").read()`}\nresult = oes_engine.run("${model.id}", csv, ${s})\nprint(result.get("log", ""))   # the full output, as on this page`;
   $("s-results").scrollIntoView({behavior: "smooth"});
 }
 
