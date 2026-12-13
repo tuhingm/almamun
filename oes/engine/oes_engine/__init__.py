@@ -22,7 +22,7 @@ from .report import frame, plot, show, summary, tables
 from .interpret import enrich, explain
 from . import _fitstats
 
-__version__ = "1.6.5"
+__version__ = "1.6.6"
 
 # field helpers -------------------------------------------------------------------------------------------------
 def col(key, label, required=True, help=""):

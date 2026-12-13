@@ -387,7 +387,27 @@ def quantile(df, spec):
     fq = np.sort(fit_q, axis=1)
     ch.append(chart("Observed outcome and fitted quantiles (rearranged)", labels, [("Outcome", yv), (f"q{lo5:g}", fq[:, 0]), (f"q{taus[len(taus) // 2]:g}", fq[:, len(taus) // 2]), (f"q{hi5:g}", fq[:, -1])]))
     summary = [stat("Observations", n), stat("Quantiles", len(taus)), stat("Bootstrap replications", R), stat("Crossing observations", int(cross.sum()))]
-    return result("quantile", f"Quantile regression: {y}", n, summary, tabs, ch, ["Fitted quantiles can cross; the final chart rearranges them by sorting (Chernozhukov, Fernandez-Val and Galichon)."])
+    _qo = None
+    try:
+        from . import _fitstats as FS
+        rows_ = []
+        for i_, t_ in enumerate(taus):
+            u_ = yv - fit_q[:, i_]
+            rho_ = float(np.sum(u_ * (t_ - (u_ < 0))))
+            u0 = yv - np.quantile(yv, t_)
+            rho0 = float(np.sum(u0 * (t_ - (u0 < 0))))
+            rows_.append([t_, f(rho0, 6), f(rho_, 6), f(1 - rho_ / rho0, 6), f(float((yv < fit_q[:, i_]).mean()), 4)])
+        _qo = [table("Estimation summary", ["Item", "Value"], [["Method", "Quantile regression (linear programming)"], ["Dependent variable", y],
+                                                             ["Included observations", n], ["Coefficients per quantile", X.shape[1]],
+                                                             ["Bootstrap replications (standard errors)", R]]),
+               table("Fit by quantile", ["Quantile", "Raw sum of deviations", "Min sum of deviations", "Pseudo R-squared", "Share below fitted quantile"], rows_,
+                     "Raw sum: check-function loss of the unconditional quantile; min sum: loss of the fitted model; pseudo R-squared = 1 - min / raw (Koenker and Machado 1999).")]
+    except Exception:
+        _qo = None
+    _r = result("quantile", f"Quantile regression: {y}", n, summary, tabs, ch, ["Fitted quantiles can cross; the final chart rearranges them by sorting (Chernozhukov, Fernandez-Val and Galichon)."])
+    if _qo:
+        _r["estimation_output"] = _qo
+    return _r
 
 
 # ---------------------------------------------------------------------------------------------------------------
