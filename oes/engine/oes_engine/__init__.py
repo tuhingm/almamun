@@ -20,8 +20,9 @@ from . import stat_registry
 from .core import OESError, read_csv, time_order, start_test_log, stop_test_log
 from .report import frame, plot, show, summary, tables
 from .interpret import enrich, explain
+from . import _fitstats
 
-__version__ = "1.6.0"
+__version__ = "1.6.1"
 
 # field helpers -------------------------------------------------------------------------------------------------
 def col(key, label, required=True, help=""):
@@ -938,7 +939,13 @@ def run(model_id, csv_text, spec=None):
                 spec[k] = int(spec[k])
         tok = start_test_log()
         try:
-            out = m["fn"](df, spec)
+            with _fitstats.capture() as fits:
+                out = m["fn"](df, spec)
+            try:
+                _fitstats.add_fit_output(out, fits, m, spec)
+            except Exception:  # descriptive only: never break an estimate
+                pass
+            del fits
         finally:
             tlog = stop_test_log(tok)
         out["guide"] = m["guide"]

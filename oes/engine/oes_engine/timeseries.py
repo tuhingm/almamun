@@ -20,8 +20,8 @@ def _series_frame(df, spec, cols):
 
 
 def _diagnostics(res, lags=4):
-    """Residual tests with EViews-style detailed reports (see _eviews.py)."""
-    from ._eviews import diagnostics
+    """Residual tests with detailed reports (see _regout.py)."""
+    from ._regout import diagnostics
     return diagnostics(res, lags)
 
 
@@ -64,7 +64,7 @@ def ols(df, spec):
     charts = [chart("Actual and fitted values", labels, [(y, d[y]), ("fitted", base.fittedvalues)]),
               chart("Residuals", labels, [("residual", base.resid)])]
     out = result("ols", f"OLS: {y}", res.nobs, summary, tables, charts)
-    from ._eviews import regression_output
+    from ._regout import regression_output
     out["estimation_output"] = regression_output(base, y, "Least Squares (OLS)", cov_label, res if robust else None)
     return out
 

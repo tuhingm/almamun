@@ -1,9 +1,9 @@
-"""Full regression output in the style of EViews and Stata for least-squares models.
+"""Full regression output for least-squares models: header, analysis of variance, statistics and residual tests.
 
     regression_output(res, y, method, cov_label, robust_res)  -> list of tables (header, ANOVA, statistics)
     diagnostics(res, lags)                                     -> rows for the tests table; detailed reports recorded
 
-Each residual test is reported as EViews does: the F version and the Obs*R-squared (LM) version with their
+Each residual test is reported with the F version and the Obs*R-squared (LM) version with their
 distributions, the null and alternative hypotheses, and the test equation (the auxiliary regression).
 """
 import numpy as np
@@ -43,7 +43,7 @@ def regression_output(res, y, method="Least Squares", cov_label="conventional", 
         ["Model", f(ess, 6), dfm, f(ess / dfm, 6) if dfm else None],
         ["Residual", f(ssr, 6), dfr, f(ssr / dfr, 6)],
         ["Total", f(tss, 6), n - 1, f(tss / (n - 1), 6)]],
-        f"F({dfm}, {dfr}) = {f(res.fvalue, 4)}, Prob > F = {f(res.f_pvalue, 4)}; Root MSE = {f(np.sqrt(ssr / dfr), 6)} (conventional, as in Stata's header).")
+        f"F({dfm}, {dfr}) = {f(res.fvalue, 4)}, Prob > F = {f(res.f_pvalue, 4)}; Root MSE = {f(np.sqrt(ssr / dfr), 6)} (conventional).")
     aic, sc = -2 * llf / n + 2 * k / n, -2 * llf / n + k * np.log(n) / n
     hq = -2 * llf / n + 2 * k * np.log(np.log(n)) / n
     rows = [["R-squared", f(res.rsquared, 6), "Mean dependent var", f(yv.mean(), 6)],
@@ -61,7 +61,7 @@ def regression_output(res, y, method="Least Squares", cov_label="conventional", 
         except Exception:
             pass
     st = table("Regression statistics", ["Statistic", "Value", "Statistic", "Value"], rows,
-               "Information criteria per observation as in EViews: AIC = -2 lnL/n + 2k/n. Root MSE here is sqrt(SSR/n).")
+               "Information criteria per observation: AIC = -2 lnL/n + 2k/n. Root MSE here is sqrt(SSR/n).")
     return [head, anova, st]
 
 
@@ -88,7 +88,7 @@ def _rep_for(covers):
 
 
 def diagnostics(res, lags=4):
-    """EViews-style residual tests for an OLS result; returns rows for the summary tests table."""
+    """Detailed residual tests for an OLS result; returns rows for the summary tests table."""
     from statsmodels.stats.diagnostic import acorr_breusch_godfrey, het_arch, het_breuschpagan, het_white, linear_reset
     from statsmodels.stats.stattools import durbin_watson, jarque_bera
     import statsmodels.api as sm
