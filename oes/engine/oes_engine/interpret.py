@@ -398,7 +398,7 @@ def interpret(model, spec, df, result):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Full test reports (EViews / Stata style) for every test of every model
+# Full test reports for every test of every model
 from scipy import stats as _st
 
 H1_RULES = [
@@ -753,7 +753,7 @@ def _simple(name, x, p, detail, dist, df, h1, source, rounded=False):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# A complete plain-text log, like a Stata log or an EViews output window
+# A complete plain-text output log
 W = 92
 
 
