@@ -415,10 +415,25 @@ def linear_output(result, model, spec, df):
     return blocks
 
 
+def evt_output(result, model, spec, df):
+    if model.get("id") != "evt":
+        return None
+    t = next((t for t in result["tables"] if t["title"].startswith("Generalised Pareto fit")), None)
+    if t is None:
+        return None
+    rows = {str(r[0]): r[1] for r in t["rows"]}
+    llf, nu = rows.get("Log-likelihood"), rows.get("Exceedances")
+    if not isinstance(llf, (int, float)) or not isinstance(nu, (int, float)):
+        return None
+    return stats_block("Generalised Pareto distribution, maximum likelihood (peaks over threshold)", None,
+                       [["Log likelihood", f(llf, 4)], ["Shape xi", rows.get("Shape xi")], ["Scale sigma", rows.get("Scale sigma")], ["Threshold u", rows.get("Threshold u")]],
+                       [["Exceedances (observations used)", int(nu)], ["Estimated parameters", 2]] + ic(llf, nu, 2))
+
+
 def add_other_output(result, model, spec, df):
     if result.get("estimation_output"):
         return
-    for fn in (ml_output, linear_output):
+    for fn in (ml_output, linear_output, evt_output):
         try:
             out = fn(result, model, spec, df)
         except Exception:
@@ -426,3 +441,46 @@ def add_other_output(result, model, spec, df):
         if out:
             result["estimation_output"] = out
             return
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Helpers the estimators call directly with their own exact quantities
+def stats_block(method, dep=None, left=(), right=(), note=None, extra_head=()):
+    head = table("Estimation summary", ["Item", "Value"], [["Method", method]] + ([["Dependent variable", dep]] if dep else []) + [list(r) for r in extra_head])
+    return [head, table("Estimation statistics", ["Statistic", "Value", "Statistic", "Value"], _pair([list(r) for r in left], [list(r) for r in right]), note)]
+
+
+def ic(llf, n, k):
+    return _ic_rows(float(llf), float(n), int(k))
+
+
+def group_rows(codes):
+    Ti = np.bincount(np.asarray(codes, int))
+    Ti = Ti[Ti > 0]
+    return [["Number of groups", int(len(Ti))], ["Obs per group: min", int(Ti.min())], ["Obs per group: avg", f(float(Ti.mean()), 1)],
+            ["Obs per group: max", int(Ti.max())]]
+
+
+def wald_rows(b, V, label="Wald chi2"):
+    b = np.asarray(b, float); V = np.asarray(V, float)
+    W = float(b @ np.linalg.pinv(V) @ b)
+    k = len(b)
+    report_test(name="Joint significance of the coefficients (Wald)", h0="all coefficients tested are zero", h1="at least one is non-zero",
+                aux=None, main=0, covers=None, extra=[],
+                rows=[{"label": f"{label}({k})", "stat": W, "dist": "chi2", "df": k, "p": float(stats.chi2.sf(W, k)),
+                       "crit": [float(stats.chi2.ppf(1 - a, k)) for a in (0.10, 0.05, 0.01)]}])
+    return [[f"{label}({k})", f(W, 4)], ["Prob > chi2", f(float(stats.chi2.sf(W, k)), 6)]]
+
+
+def resid_rows(y, e, k, ts=False):
+    y = np.asarray(y, float); e = np.asarray(e, float)
+    n = len(e)
+    ssr, tss = float(e @ e), float(((y - y.mean()) ** 2).sum())
+    llf = -n / 2 * (1 + math.log(2 * math.pi) + math.log(ssr / n))
+    left = [["R-squared", f(1 - ssr / tss, 6)], ["Adjusted R-squared", f(1 - (ssr / (n - k)) / (tss / (n - 1)), 6)],
+            ["S.E. of regression", f(math.sqrt(ssr / (n - k)), 6)], ["Sum squared resid", f(ssr, 6)], ["Log likelihood (Gaussian)", f(llf, 4)]]
+    if ts:
+        left.append(["Durbin-Watson stat", f(float(np.sum(np.diff(e) ** 2)) / ssr, 6)])
+    right = [["Included observations", n], ["Estimated coefficients", k], ["Mean dependent var", f(float(y.mean()), 6)],
+             ["S.D. dependent var", f(float(y.std(ddof=1)), 6)]] + _ic_rows(llf, n, k)
+    return left, right

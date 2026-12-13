@@ -872,8 +872,20 @@ def hausman_taylor(df, spec):
                             title="Specification test"))
     tabs.append(table("Variance components", ["Component", "Estimate"], [["sigma_e (idiosyncratic)", f(np.sqrt(se2), 4)], ["sigma_u (unit effect)", f(np.sqrt(su2), 4)], ["rho = sigma_u^2 / (sigma_u^2 + sigma_e^2)", f(su2 / (su2 + se2), 4)],
                                                       ["theta (weight removed from unit means)", f(float(theta.mean()), 4)]], "A large share of the variance is between units; theta near 1 means the estimator is close to the within estimator."))
-    return result("hausman_taylor", f"Hausman-Taylor: {y}", n, [stat("Observations", n), stat("Units", N), stat("Hausman test p-value", float(stats.chi2.sf(H, max(dfh, 1))), 4), stat("rho", su2 / (su2 + se2), 3)], tabs, [],
+    _hto = None
+    try:
+        from . import _fitstats as FS
+        _hto = FS.stats_block("Hausman-Taylor (random-effects IV)", y,
+                              FS.wald_rows(b[1:], V[1:, 1:]) + [["R-squared overall (corr^2)", f(float(np.corrcoef(Y, W @ b)[0, 1] ** 2), 4)],
+                                                               ["sigma_u", f(np.sqrt(su2), 6)], ["sigma_e", f(np.sqrt(se2), 6)], ["rho", f(su2 / (su2 + se2), 6)]],
+                              [["Number of obs", n]] + FS.group_rows(u))
+    except Exception:
+        _hto = None
+    _r = result("hausman_taylor", f"Hausman-Taylor: {y}", n, [stat("Observations", n), stat("Units", N), stat("Hausman test p-value", float(stats.chi2.sf(H, max(dfh, 1))), 4), stat("rho", su2 / (su2 + se2), 3)], tabs, [],
                   ["The classification of each variable as exogenous or endogenous is an assumption; the Hausman test checks it only partly.", "Time-invariant endogenous variables are identified only because some time-varying variables are assumed uncorrelated with the unit effect."])
+    if _hto:
+        _r["estimation_output"] = _hto
+    return _r
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1139,7 +1151,20 @@ def cre(df, spec):
     var_t = table("Variance components (random effects)", ["Component", "Estimate"], [["sigma_e (idiosyncratic)", f(np.sqrt(se2), 4)], ["sigma_u (unit effect)", f(np.sqrt(su2), 4)], ["rho", f(su2 / (su2 + se2 + 1e-300), 4)], ["theta (mean)", f(float(th.mean()), 4)]])
     ch = [chart("Within and random-effects coefficients", xs, [("Fixed effects", bf[:k]), ("Random effects", br[1: 1 + k])], "", "Coefficient", kind="bar")]
     notes = ["The Mundlak test is robust to heteroskedasticity and serial correlation, unlike the classical Hausman test.", "A rejection means the random-effects estimates of the time-varying coefficients are inconsistent; use the within (CRE) estimates for them."]
-    return result("cre", f"Correlated random effects: {y}", len(d), [stat("Observations", len(d)), stat("Units", N), stat("Mundlak chi-squared", Wm, 3), stat("Mundlak p-value", pm, 4)], [cre_t, cmp_t, tests, var_t], ch, notes)
+    _cro = None
+    try:
+        from . import _fitstats as FS
+        xb_ = Wc @ bc
+        _cro = FS.stats_block("Correlated random effects (Mundlak), cluster-robust", y,
+                              FS.wald_rows(bc[1:], Vc[1:, 1:]) + [["R-squared overall (corr^2)", f(float(np.corrcoef(Y, xb_)[0, 1] ** 2), 4)],
+                                                                 ["sigma_u", f(np.sqrt(su2), 6)], ["sigma_e", f(np.sqrt(se2), 6)], ["rho", f(su2 / (su2 + se2 + 1e-300), 6)]],
+                              [["Number of obs", len(d)]] + FS.group_rows(u))
+    except Exception:
+        _cro = None
+    _r = result("cre", f"Correlated random effects: {y}", len(d), [stat("Observations", len(d)), stat("Units", N), stat("Mundlak chi-squared", Wm, 3), stat("Mundlak p-value", pm, 4)], [cre_t, cmp_t, tests, var_t], ch, notes)
+    if _cro:
+        _r["estimation_output"] = _cro
+    return _r
 
 
 # ---------------------------------------------------------------------------------------------------------------

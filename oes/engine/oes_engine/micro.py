@@ -1302,7 +1302,28 @@ def systems(df, spec):
              "SUR is more efficient than OLS when the equation errors are correlated and the equations do not have identical regressors. "
              "3SLS combines instrumental variables (for endogenous regressors) with the SUR weighting; it is more efficient than 2SLS if the system is correctly specified, "
              "but a specification error in one equation can contaminate the others, so compare with 2SLS equation by equation."]
-    return result("systems", f"System of equations ({est.upper()})", n, summary, tabs, [ch], notes)
+    _so = None
+    try:
+        from . import _fitstats as FS
+        eq_rows = []
+        for j in range(M):
+            e_ = Yv[j] - Xs[j] @ bs[j]; ssr_ = float(e_ @ e_); tss_ = float(((Yv[j] - Yv[j].mean()) ** 2).sum())
+            idx = [i for i, nm in enumerate(names[j]) if nm != "const"]
+            if Vfull is not None:
+                Vj = Vfull[ofs[j]:ofs[j + 1], ofs[j]:ofs[j + 1]][np.ix_(idx, idx)]
+            else:
+                Vj = np.linalg.inv(Xs[j].T @ Xs[j])[np.ix_(idx, idx)] * ssr_ / n
+            bj = np.asarray(bs[j], float)[idx]; W_ = float(bj @ np.linalg.pinv(Vj) @ bj)
+            eq_rows.append([eqs[j][0], n, Xs[j].shape[1], f(np.sqrt(ssr_ / n), 6), f(1 - ssr_ / tss_, 4), f(W_, 4), f(float(stats.chi2.sf(W_, len(idx))), 4)])
+        _so = [table("Estimation summary", ["Item", "Value"], [["Method", est.upper() if est != "ols" else "OLS, equation by equation"], ["Equations", M], ["Observations", n]]),
+               table("Equation statistics", ["Equation", "Obs", "Parms", "RMSE", "R-sq", "chi2", "P"], eq_rows,
+                     "RMSE = sqrt(SSR/n); chi2: Wald test that the equation's slopes are jointly zero, with the system covariance.")]
+    except Exception:
+        _so = None
+    _r = result("systems", f"System of equations ({est.upper()})", n, summary, tabs, [ch], notes)
+    if _so:
+        _r["estimation_output"] = _so
+    return _r
 
 
 _QX = np.linspace(-6.0, 6.0, 61)                              # equally spaced nodes for the standard-normal unit effect: the trapezoid rule

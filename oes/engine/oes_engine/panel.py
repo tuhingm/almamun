@@ -424,7 +424,22 @@ def diff_gmm(df, spec):
         notes.append(f"There are more instruments ({r['instruments']}) than units ({r['units']}): consider collapsing the instruments or limiting the lags.")
     tabs = [_df_table(tb.loc[keep], "Difference GMM estimates (one-step, robust)", "Year dummies included but not shown."), tests_table(rows)]
     summary = [stat("Observations", r["nobs"]), stat("Units", r["units"]), stat("Instruments", r["instruments"])]
-    return result("diff_gmm", f"Difference GMM: {y}", r["nobs"], summary, tabs, notes=notes)
+    _go = None
+    try:
+        from . import _fitstats as FS
+        tbk = tb.loc[keep]
+        _go = FS.stats_block("Arellano-Bond difference GMM, one-step with robust standard errors", y,
+                             [["Number of instruments", r["instruments"]], ["Hansen J statistic", f(h, 4)], ["Prob > chi2", f(ph, 4)],
+                              ["AR(1) z", f(r["ar1"][0], 4)], ["AR(2) z", f(r["ar2"][0], 4)]],
+                             [["Number of obs", r["nobs"]], ["Number of groups", r["units"]], ["Obs per group: avg", f(r["nobs"] / r["units"], 2)],
+                              ["Coefficients shown", len(tbk)], ["Instruments / groups", f(r["instruments"] / r["units"], 3)]],
+                             "A ratio of instruments to groups above 1 weakens the Hansen test (Roodman 2009).")
+    except Exception:
+        _go = None
+    _r = result("diff_gmm", f"Difference GMM: {y}", r["nobs"], summary, tabs, notes=notes)
+    if _go:
+        _r["estimation_output"] = _go
+    return _r
 
 
 def _long_panel_tests(d, unit, y, x):
@@ -465,7 +480,19 @@ def mg(df, spec):
     names = d.drop_duplicates("_u").set_index("_u")[unit].astype(str)
     s = U[x[0]].sort_values()
     charts = [chart(f"Unit slopes of {x[0]} (sorted)", [names.get(i, str(i)) for i in s.index], [(x[0], s.values)], "unit", "slope", kind="bar")]
-    return result("mg", f"{title}: {y}", len(d), [stat("Units used", r["n"]), stat("Periods", T), stat("Observations", len(d))], tabs, charts)
+    _mo = None
+    try:
+        from . import _fitstats as FS
+        Ux = U[x].dropna()
+        _mo = FS.stats_block(title, y, FS.wald_rows(Ux.mean().to_numpy(), Ux.cov().to_numpy() / len(Ux)),
+                             [["Number of obs", len(d)]] + FS.group_rows(d["_u"].to_numpy()) + [["Units with unit-by-unit estimates", r["n"]]],
+                             "Wald test of the mean-group slopes with the mean-group covariance (variance of the unit slopes / N).")
+    except Exception:
+        _mo = None
+    _r = result("mg", f"{title}: {y}", len(d), [stat("Units used", r["n"]), stat("Periods", T), stat("Observations", len(d))], tabs, charts)
+    if _mo:
+        _r["estimation_output"] = _mo
+    return _r
 
 
 def pmg(df, spec):
@@ -492,7 +519,20 @@ def pmg(df, spec):
              "of adjustment differ by unit (Pesaran, Shin and Smith 1999)."]
     summary = [stat("Units", res["pmg"]["n"]), stat("Periods", T), stat("PMG speed of adjustment", float(phi)),
                stat("PMG iterations", res["pmg"].get("iterations", 0))]
-    return result("pmg", f"Panel ARDL (PMG / MG / DFE): {y}", len(d), summary, tabs, notes=notes)
+    _po = None
+    try:
+        from . import _fitstats as FS
+        th_ = np.asarray(res[main]["theta"], float).ravel(); V_ = np.asarray(res[main]["V"], float)
+        _po = FS.stats_block(f"{lab[main]} (panel ARDL(1,1) in error-correction form)", y,
+                             FS.wald_rows(th_, V_[:len(th_), :len(th_)]) + [["Speed of adjustment (" + main.upper() + ")", f(float(res[main]["phi"]["coef"].iloc[0]), 6)]],
+                             [["Number of obs", len(d)]] + FS.group_rows(d["_u"].to_numpy()),
+                             "Wald test of the long-run coefficients.")
+    except Exception:
+        _po = None
+    _r = result("pmg", f"Panel ARDL (PMG / MG / DFE): {y}", len(d), summary, tabs, notes=notes)
+    if _po:
+        _r["estimation_output"] = _po
+    return _r
 
 
 def csardl(df, spec):
@@ -510,4 +550,14 @@ def csardl(df, spec):
             tests_table(_long_panel_tests(d, unit, y, x), "Cross-sectional dependence and slope heterogeneity")]
     notes = ["Chudik, Mohaddes, Pesaran and Raissi (2016): unit-by-unit ARDL(1,1) augmented with current and lagged cross-sectional "
              "averages of all variables, which absorb common shocks; mean-group standard errors."]
-    return result("csardl", f"CS-ARDL: {y}", len(d), [stat("Units used", r["n"]), stat("Periods", T), stat("Average lags", r["pt"])], tabs, notes=notes)
+    _co = None
+    try:
+        from . import _fitstats as FS
+        _co = FS.stats_block("CS-ARDL(1,1), mean group with cross-sectional averages", y, [["Lags of the cross-sectional averages", r["pt"]], ["Units with estimates", r["n"]]],
+                             [["Number of obs", len(d)]] + FS.group_rows(d["_u"].to_numpy()))
+    except Exception:
+        _co = None
+    _r = result("csardl", f"CS-ARDL: {y}", len(d), [stat("Units used", r["n"]), stat("Periods", T), stat("Average lags", r["pt"])], tabs, notes=notes)
+    if _co:
+        _r["estimation_output"] = _co
+    return _r
