@@ -17,10 +17,11 @@ from . import bayes, bayes_extra, bayes_more, breaks, causal, causal_extra, lp, 
 from . import panel_extra, ml_extra
 from . import finance, nonparam, productivity
 from . import stat_registry
-from .core import OESError, read_csv, time_order
+from .core import OESError, read_csv, time_order, start_test_log, stop_test_log
 from .report import frame, plot, show, summary, tables
+from .interpret import enrich, explain
 
-__version__ = "1.5.1"
+__version__ = "1.6.0"
 
 # field helpers -------------------------------------------------------------------------------------------------
 def col(key, label, required=True, help=""):
@@ -935,9 +936,14 @@ def run(model_id, csv_text, spec=None):
         for k in ("case",):
             if k in spec and spec[k] not in (None, ""):
                 spec[k] = int(spec[k])
-        out = m["fn"](df, spec)
+        tok = start_test_log()
+        try:
+            out = m["fn"](df, spec)
+        finally:
+            tlog = stop_test_log(tok)
         out["guide"] = m["guide"]
         out["engine"] = __version__
+        enrich(m, spec, None if m.get("nodata") and "_" in df.columns else df, out, tlog)
         return _clean(out)
     except OESError as e:
         return {"error": str(e)}

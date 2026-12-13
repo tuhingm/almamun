@@ -20,34 +20,9 @@ def _series_frame(df, spec, cols):
 
 
 def _diagnostics(res, lags=4):
-    from statsmodels.stats.diagnostic import acorr_breusch_godfrey, het_breuschpagan, het_arch, linear_reset
-    from statsmodels.stats.stattools import durbin_watson, jarque_bera
-    rows = []
-    e = np.asarray(res.resid)
-    try:
-        bg = acorr_breusch_godfrey(res, nlags=lags)
-        rows.append(test_row(f"Breusch-Godfrey serial correlation ({lags} lags)", bg[0], bg[1], "H0: no serial correlation"))
-    except Exception:
-        pass
-    try:
-        bp = het_breuschpagan(e, res.model.exog)
-        rows.append(test_row("Breusch-Pagan heteroskedasticity", bp[0], bp[1], "H0: constant variance"))
-    except Exception:
-        pass
-    try:
-        ar = het_arch(e, nlags=lags)
-        rows.append(test_row(f"ARCH LM ({lags} lags)", ar[0], ar[1], "H0: no ARCH effects"))
-    except Exception:
-        pass
-    jb = jarque_bera(e)
-    rows.append(test_row("Jarque-Bera normality", jb[0], jb[1], "H0: normal errors"))
-    try:
-        rs = linear_reset(res, power=3, use_f=True)
-        rows.append(test_row("Ramsey RESET (powers 2-3)", rs.fvalue, rs.pvalue, "H0: correct functional form"))
-    except Exception:
-        pass
-    rows.append(["Durbin-Watson", f(durbin_watson(e), 4), None, "about 2 means no first-order autocorrelation"])
-    return rows
+    """Residual tests with EViews-style detailed reports (see _eviews.py)."""
+    from ._eviews import diagnostics
+    return diagnostics(res, lags)
 
 
 def _cov_kw(cov, hac_lags):
@@ -88,7 +63,10 @@ def ols(df, spec):
                stat("F-statistic", base.fvalue), stat("Prob (F)", base.f_pvalue), stat("AIC", res.aic, 3), stat("BIC", res.bic, 3)]
     charts = [chart("Actual and fitted values", labels, [(y, d[y]), ("fitted", base.fittedvalues)]),
               chart("Residuals", labels, [("residual", base.resid)])]
-    return result("ols", f"OLS: {y}", res.nobs, summary, tables, charts)
+    out = result("ols", f"OLS: {y}", res.nobs, summary, tables, charts)
+    from ._eviews import regression_output
+    out["estimation_output"] = regression_output(base, y, "Least Squares (OLS)", cov_label, res if robust else None)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ ARDL family
