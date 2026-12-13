@@ -340,7 +340,7 @@ def build() -> int:
             r = h2_section(l["md"], lambda h: READING_RE.match(h))
             if r:
                 parts.append(f'<h2 id="lec-{l["num"]}">Lecture {l["num"]}: <a href="lectures/{l["html"]}">{esc(l["title"])}</a></h2>')
-                parts.append(md_to_html(r))
+                parts.append(md_to_html(r).replace('src="../figs/', 'src="figs/'))   # lecture-relative figure paths
         core = h2_section(syl, lambda h: re.match(r"core|references|textbooks", h, re.I))
         papers = h2_section(syl, lambda h: re.match(r"recommended research papers", h, re.I))
         if core:
