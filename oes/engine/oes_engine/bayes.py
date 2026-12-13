@@ -337,6 +337,14 @@ def bayes_reg(df, spec):
     tdiag = resid_tests(e[:, None], ["residual"], title="Residual diagnostics (at the posterior mean)")
     tdiag["rows"].append(test_row("Breusch-Pagan heteroskedasticity", bp[0], bp[1], "H0: constant variance; if rejected, the normal likelihood understates the uncertainty"))
     tabs.append(tdiag)
+    try:
+        from . import _fitstats as FS
+        L_, R_ = FS.resid_rows(Y, e, k)
+        FS.offer(FS.stats_block("Bayesian linear regression (" + ("exact conjugate posterior" if method == "conjugate" else "Gibbs sampler") + ")", y,
+                                L_ + [["OLS R-squared (for comparison)", f(float(ols.rsquared), 6)]], R_,
+                                "Fit statistics at the posterior mean of the coefficients; the Gaussian log likelihood is evaluated there."))
+    except Exception:
+        pass
     summary = [stat("Observations", n), stat("Prior", "g-prior" if prior == "gprior" else "normal"),
                stat("Method", "exact (conjugate)" if method == "conjugate" else "Gibbs sampler")] + summary
     notes.append("Inverse-gamma(0.01, 0.01) prior on the error variance.")
@@ -438,6 +446,11 @@ def _var_common_out(names, p, Bs, Ss, Yt, X, Y, labels, spec, h, title_extra="",
     Bm, Sm = Bs.mean(0), Ss.mean(0)
     Yl, Xl = lagmat(Y, p)
     tabs.append(D.resid_tests(Yl - Xl @ Bm, names, title="Residual diagnostics (at the posterior mean)"))
+    try:
+        from . import _fitstats as FS
+        FS.offer(FS.var_equation_block(names, Yl, Xl, Bm, Sm, f"Bayesian VAR({p}), {len(Bs)} posterior draws" + (" (Gibbs sampler)" if gibbs else "")))
+    except Exception:
+        pass
     I = np.array([irf(Bs[d], Ss[d], n, p, h) for d in range(len(Bs))])
     tabs.append(D.fevd_table(I, names))
     if evaluate and len(Y) > 60:
