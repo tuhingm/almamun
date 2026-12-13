@@ -779,7 +779,8 @@ def _txt_table(t):
     rows = [[_cell(v) for v in r] for r in t["rows"]]
     textcol = [not any(isinstance(r[i], (int, float)) and not isinstance(r[i], bool) for r in t["rows"] if i < len(r) and r[i] is not None)
                for i in range(len(cols))]
-    w = [min(max([len(c)] + [len(r[i]) for r in rows if i < len(r)]), 40 if i == 0 else (60 if textcol[i] else 22)) for i, c in enumerate(cols)]
+    anytext = [any(isinstance(r[i], str) for r in t["rows"] if i < len(r)) for i in range(len(cols))]
+    w = [min(max([len(c)] + [len(r[i]) for r in rows if i < len(r)]), 40 if i == 0 else (70 if anytext[i] else 22)) for i, c in enumerate(cols)]
     fit = lambda s, n: s if len(s) <= n else s[: n - 1] + "~"
     line = lambda cells: "  ".join(fit(c, w[i]).ljust(w[i]) if (i == 0 or textcol[i]) else fit(c, w[i]).rjust(w[i]) for i, c in enumerate(cells))
     width = min(max(sum(w) + 2 * (len(w) - 1), 40), 140)

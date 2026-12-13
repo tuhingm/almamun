@@ -694,6 +694,7 @@ def spatial(df, spec):
         rows.append([pn, r, float(se[k]), float(r / se[k]), float(2 * stats.norm.sf(abs(r / se[k])))])
         tabs.append(table(lab, ["Variable", "Coefficient", "s.e.", "z", "p"], rows, f"Maximum likelihood; log-likelihood {ll:.2f}; sigma^2 {s2_:.3f}."))
         res[kind] = (b, r, ll, se)
+        res[kind + "_s2"] = s2_
     ll0 = float(-n / 2 * (np.log(2 * np.pi * (e0 @ e0 / n)) + 1))
     cmp = [["OLS", ll0, k + 1, float(2 * (k + 1) - 2 * ll0), float(np.log(n) * (k + 1) - 2 * ll0)]]
     for kind, lab in (("sar", "SAR"), ("sem", "SEM")):
@@ -711,7 +712,26 @@ def spatial(df, spec):
     tabs.append(table("SAR direct, indirect and total effects", ["Variable", "Direct", "Indirect (spillover)", "Total"], imp,
                       "LeSage and Pace (2009): with a spatial lag the coefficient is not the marginal effect; effects are averages of the matrix (I - rho W)^-1 b."))
     ch = [chart("OLS residuals against their spatial lag", [f"{v:.1f}" for v in np.sort(e0)], [("Spatial lag of the residuals", (W @ e0)[np.argsort(e0)])], "Residual", "W x residual", "line")]
-    return result("spatial_cs", "Spatial regression (SAR and SEM)", n, [stat("Areas", n), stat("Moran's I of residuals", float(I), 3), stat("SAR rho", float(res["sar"][1]), 3), stat("SEM lambda", float(res["sem"][1]), 3),
+    _sp_out = None
+    try:
+        from . import _fitstats as FS
+        s2o = float(e0 @ e0 / n)
+        lls = {"OLS": (ll0, k + 1, s2o), "SAR": (res["sar"][2], k + 2, res["sar_s2"]), "SEM": (res["sem"][2], k + 2, res["sem_s2"])}
+        rws = [["Log likelihood"] + [f(v[0], 4) for v in lls.values()], ["Estimated parameters"] + [v[1] for v in lls.values()],
+               ["sigma^2"] + [f(v[2], 6) for v in lls.values()]]
+        for lab_, fn_ in (("Akaike info criterion", lambda L, K: -2 * L / n + 2 * K / n), ("Schwarz criterion", lambda L, K: -2 * L / n + K * np.log(n) / n),
+                          ("Hannan-Quinn criter.", lambda L, K: -2 * L / n + 2 * K * np.log(np.log(n)) / n), ("AIC (total)", lambda L, K: -2 * L + 2 * K),
+                          ("BIC (total)", lambda L, K: -2 * L + K * np.log(n))):
+            rws.append([lab_] + [f(fn_(v[0], v[1]), 4) for v in lls.values()])
+        _sp_out = [table("Estimation summary", ["Item", "Value"], [["Method", "Maximum likelihood (spatial lag and spatial error), OLS for reference"],
+                                                                   ["Observations (areas)", n], ["Weights", f"{kn} nearest neighbours, row-standardised"]]),
+                   table("Estimation statistics", ["Statistic", "OLS", "SAR", "SEM"], rws, "Information criteria per observation: -2 lnL/n + penalty/n; totals: -2 lnL + penalty.")]
+    except Exception:
+        _sp_out = None
+    _ret = result("spatial_cs", "Spatial regression (SAR and SEM)", n, [stat("Areas", n), stat("Moran's I of residuals", float(I), 3), stat("SAR rho", float(res["sar"][1]), 3), stat("SEM lambda", float(res["sem"][1]), 3),
                                                                    stat("Best model by AIC", min(cmp, key=lambda r: r[3])[0])], tabs, ch,
                   ["Anselin (1988). Weights are k nearest neighbours by Euclidean distance, row-standardised; the results depend on that choice. Maximum likelihood with the Jacobian from the eigenvalues of W; standard errors from the numerical information matrix.",
                    "The robust LM tests guide the choice between lag and error models (Anselin et al. 1996)."])
+    if _sp_out:
+        _ret["estimation_output"] = _sp_out
+    return _ret

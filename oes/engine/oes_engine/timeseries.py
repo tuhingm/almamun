@@ -326,7 +326,39 @@ def vecm(df, spec):
     summary = [stat("Observations", int(res.nobs)), stat("Lags in differences", k_ar_diff), stat("Cointegration rank", rank),
                stat("Deterministic", det), stat("Log-likelihood", res.llf, 3)]
     notes.append("Orthogonalised impulse responses (Cholesky, variable order as chosen), without confidence bands.")
-    return result("vecm", "Vector error-correction model", res.nobs, summary, tabs, charts, notes)
+    _vo = None
+    try:
+        from . import _fitstats as FS
+        E_ = np.asarray(res.resid, float); T_ = E_.shape[0]; K_ = len(names)
+        Dd = np.diff(data.to_numpy(float), axis=0)[-T_:]
+        def _sz(a):
+            try:
+                return int(np.size(getattr(res, a)))
+            except Exception:
+                return 0
+        n_out = int(np.shape(res.det_coef)[1]) if _sz("det_coef") else 0
+        keq = rank + K_ * k_ar_diff + n_out
+        eq_rows = []
+        for i_, v_ in enumerate(names):
+            e_ = E_[:, i_]; yv_ = Dd[:, i_]; ssr_ = float(e_ @ e_); tss_ = float(((yv_ - yv_.mean()) ** 2).sum())
+            ll_ = -T_ / 2 * (1 + np.log(2 * np.pi) + np.log(ssr_ / T_))
+            eq_rows.append([f"D.{v_}", f(1 - ssr_ / tss_, 6), f(1 - (ssr_ / (T_ - keq)) / (tss_ / (T_ - 1)), 6), f(ssr_, 6), f(np.sqrt(ssr_ / (T_ - keq)), 6),
+                            f(ll_, 4), f(-2 * ll_ / T_ + 2 * keq / T_, 6), f(-2 * ll_ / T_ + keq * np.log(T_) / T_, 6), f(float(yv_.mean()), 6), f(float(yv_.std(ddof=1)), 6)])
+        ktot = _sz("alpha") + _sz("gamma") + _sz("det_coef") + _sz("det_coef_coint") + _sz("beta") - rank * rank
+        Sig = E_.T @ E_ / T_
+        _vo = FS.stats_block(f"Vector error correction (Johansen ML), rank {rank}, {k_ar_diff} lag(s) in differences", None,
+                             [["Log likelihood", f(res.llf, 4)], ["Determinant resid covariance", f(float(np.linalg.det(Sig)), 10)]],
+                             [["Included observations", T_], ["Estimated parameters", ktot]] + FS.ic(res.llf, T_, ktot),
+                             "System information criteria use every free parameter: alpha, beta (less the rank x rank normalisation), short-run and deterministic terms.")
+        _vo.insert(1, table("Equation statistics", ["Equation", "R-squared", "Adj. R-squared", "Sum sq. resids", "S.E. equation", "Log likelihood",
+                                                    "Akaike AIC", "Schwarz SC", "Mean dependent", "S.D. dependent"], eq_rows,
+                            f"Each equation has {keq} estimated coefficients (adjustment, short-run and deterministic terms outside the cointegrating relation)."))
+    except Exception:
+        _vo = None
+    _r = result("vecm", "Vector error-correction model", res.nobs, summary, tabs, charts, notes)
+    if _vo:
+        _r["estimation_output"] = _vo
+    return _r
 
 
 # ------------------------------------------------------------------------------------------------ 2SLS / GMM
