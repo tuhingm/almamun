@@ -22,7 +22,7 @@ from .report import frame, plot, show, summary, tables
 from .interpret import enrich, explain
 from . import _fitstats
 
-__version__ = "1.6.1"
+__version__ = "1.6.2"
 
 # field helpers -------------------------------------------------------------------------------------------------
 def col(key, label, required=True, help=""):
@@ -943,6 +943,7 @@ def run(model_id, csv_text, spec=None):
                 out = m["fn"](df, spec)
             try:
                 _fitstats.add_fit_output(out, fits, m, spec)
+                _fitstats.add_other_output(out, m, spec, df)
             except Exception:  # descriptive only: never break an estimate
                 pass
             del fits

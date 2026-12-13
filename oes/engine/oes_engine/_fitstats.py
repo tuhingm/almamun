@@ -275,3 +275,154 @@ def add_fit_output(result, fits, model, spec):
         except Exception:
             pass
     result["estimation_output"] = blocks
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Models estimated outside statsmodels.
+# Likelihood models: the log likelihood the model reports, its number of free parameters (rows of its parameter
+# tables, derived quantities excluded) and the sample give the information criteria. Each entry was checked against
+# the AIC the model itself prints where it prints one.
+ML_PARAMS = {
+    "garch": [("Estimates", ())],
+    "tobit": [("Coefficient estimates", ())],
+    "heckman": [("Outcome equation", ("lambda = rho x sigma",)), ("Selection equation", ())],
+    "sfa": [("Stochastic production frontier", ())],
+    "zero_count": [("Count equation", ()), ("Zero (inflation) equation", ())],
+    "paneldiscrete": [("Random-effects", ())],
+    "choice": [("Conditional logit", ())],
+    "stat_glmm": [("Fixed effects", ()), ("Random intercept", "ALL_BUT_FIRST")],
+    "stat_aft": [("Weibull accelerated failure time model", ()), ("Distribution parameters", "ALL_BUT_FIRST")],
+}
+LINEAR = {"iv_gmm", "fgls", "pcse"}          # y = X b + e, coefficients named after data columns
+
+
+def _ll_from_summary(result):
+    for s in result.get("summary", []):
+        if s["label"].lower().replace("-", " ") in ("log likelihood",) and isinstance(s["value"], (int, float)):
+            return float(s["value"])
+    return None
+
+
+def _k_from_tables(result, rules):
+    k = 0
+    for prefix, excl in rules:
+        t = next((t for t in result["tables"] if t["title"].startswith(prefix)), None)
+        if t is None:
+            return None
+        rows = [r for r in t["rows"] if r and isinstance(r[1] if len(r) > 1 else None, (int, float))]
+        if excl == "ALL_BUT_FIRST":
+            rows = rows[:1]
+        else:
+            rows = [r for r in rows if str(r[0]) not in excl]
+        k += len(rows)
+    return k or None
+
+
+def _dep_moments(df, spec, n):
+    y = spec.get("y")
+    if df is None or not isinstance(y, str) or y not in df.columns:
+        return []
+    try:
+        cols = [c for c in _spec_cols(spec) if c in df.columns]
+        v = df.dropna(subset=cols)[y].astype(float)
+    except Exception:
+        return []
+    if len(v) != n:                      # only when the sample is the model's own
+        return []
+    return [["Mean dependent var", f(float(v.mean()), 6)], ["S.D. dependent var", f(float(v.std(ddof=1)), 6)]]
+
+
+def _spec_cols(spec):
+    out = []
+    for kk, v in spec.items():
+        if kk in ("ops",):
+            continue
+        if isinstance(v, str):
+            out.append(v)
+        elif isinstance(v, list):
+            out += [x for x in v if isinstance(x, str)]
+    return out
+
+
+def _ic_rows(llf, n, k):
+    return [["Akaike info criterion", f(-2 * llf / n + 2 * k / n, 6)], ["Schwarz criterion", f(-2 * llf / n + k * math.log(n) / n, 6)],
+            ["Hannan-Quinn criter.", f(-2 * llf / n + 2 * k * math.log(math.log(n)) / n, 6)],
+            ["AIC (total)", f(-2 * llf + 2 * k, 4)], ["BIC (total)", f(-2 * llf + k * math.log(n), 4)]]
+
+
+def _pair(left, right):
+    return [(left[i] if i < len(left) else ["", ""]) + (right[i] if i < len(right) else ["", ""]) for i in range(max(len(left), len(right)))]
+
+
+def ml_output(result, model, spec, df):
+    rules = ML_PARAMS.get(model.get("id"))
+    llf = _ll_from_summary(result)
+    n = result.get("nobs")
+    if not rules or llf is None or not n:
+        return None
+    k = _k_from_tables(result, rules)
+    if not k:
+        return None
+    left = [["Log likelihood", f(llf, 4)], ["Estimated parameters", k], ["Included observations", int(n)]] + _dep_moments(df, spec, n)
+    head = table("Estimation summary", ["Item", "Value"], [["Method", model.get("name", "") + " (maximum likelihood)"]] +
+                 ([["Dependent variable", spec["y"]]] if isinstance(spec.get("y"), str) else []))
+    return [head, table("Estimation statistics", ["Statistic", "Value", "Statistic", "Value"], _pair(left, _ic_rows(llf, n, k)),
+                        "Information criteria per observation: -2 lnL/n + penalty/n; totals: -2 lnL + penalty. "
+                        "Parameters counted: every free parameter in the estimates tables (derived quantities excluded).")]
+
+
+def linear_output(result, model, spec, df):
+    if model.get("id") not in LINEAR or df is None:
+        return None
+    y = spec.get("y")
+    T = _coef_tables(result)
+    if not T or not isinstance(y, str) or y not in df.columns:
+        return None
+    ti = T[0][0]
+    t = result["tables"][ti]
+    names = [str(r[0]) for r in t["rows"]]
+    b = np.array([r[1] for r in t["rows"]], float)
+    xs = [c for c in names if c not in ("const", "Constant", "(Intercept)")]
+    if any(c not in df.columns for c in xs):
+        return None
+    cols = [c for c in _spec_cols(spec) if c in df.columns]
+    d = df.dropna(subset=list(dict.fromkeys(cols + [y] + xs)))
+    if len(d) != result.get("nobs"):
+        return None
+    X = np.column_stack([np.ones(len(d)) if c in ("const", "Constant", "(Intercept)") else d[c].astype(float).to_numpy() for c in names])
+    Y = d[y].astype(float).to_numpy()
+    e = Y - X @ b
+    n, k = X.shape
+    ssr, tss = float(e @ e), float(((Y - Y.mean()) ** 2).sum())
+    r2 = 1 - ssr / tss
+    left = [["R-squared", f(r2, 6)], ["Adjusted R-squared", f(1 - (1 - r2) * (n - 1) / (n - k), 6)],
+            ["S.E. of regression", f(math.sqrt(ssr / (n - k)), 6)], ["Sum squared resid", f(ssr, 6)]]
+    right = [["Included observations", n], ["Estimated coefficients", k], ["Mean dependent var", f(float(Y.mean()), 6)],
+             ["S.D. dependent var", f(float(Y.std(ddof=1)), 6)]]
+    tsdata = spec.get("time") and not spec.get("unit")
+    if tsdata:
+        de = np.diff(e)
+        left.append(["Durbin-Watson stat", f(float(de @ de) / ssr, 6)])
+    head = table("Estimation summary", ["Item", "Value"], [["Method", model.get("name", "")], ["Dependent variable", y],
+                                                         ["Statistics refer to", t["title"]]])
+    blocks = [head, table("Estimation statistics", ["Statistic", "Value", "Statistic", "Value"], _pair(left, right),
+                          "Residuals e = y - Xb use the observed regressors (for instrumental-variable estimators this is the "
+                          "structural residual, so R-squared can be low or negative and has no goodness-of-fit meaning).")]
+    if tsdata:
+        c = correlogram(e)
+        if c:
+            blocks.append(c)
+    return blocks
+
+
+def add_other_output(result, model, spec, df):
+    if result.get("estimation_output"):
+        return
+    for fn in (ml_output, linear_output):
+        try:
+            out = fn(result, model, spec, df)
+        except Exception:
+            out = None
+        if out:
+            result["estimation_output"] = out
+            return
