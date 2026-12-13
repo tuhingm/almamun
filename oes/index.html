@@ -54,6 +54,9 @@ h2{font:800 22px/1.25 Manrope;letter-spacing:-.4px;margin:0 0 6px}h3{font:800 15
 .status{display:none;align-items:center;gap:10px;font-size:12.5px;color:#41506a;background:#f5f7fc;border:1px solid #e1e7f1;border-radius:8px;padding:9px 12px;margin-top:12px}.status.on{display:flex}.spin{width:15px;height:15px;border:2px solid #c9d4e8;border-top-color:var(--navy);border-radius:50%;animation:sp 0.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .error{color:var(--bad);background:#fff0f0;border:1px solid #f1cccc;padding:10px 12px;border-radius:8px;font-size:12.5px;margin-top:12px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0}.metric{background:#f5f7fc;border:1px solid #e1e7f1;border-radius:8px;padding:10px 12px}.metric small{display:block;font-size:9.5px;color:#77849a;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.metric strong{display:block;font:800 17px Manrope;color:var(--navy);margin-top:2px;word-break:break-word}
+.rx{margin:12px 0;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff}.rx summary{cursor:pointer;font:800 13px Manrope;color:var(--navy)}.setup{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px;margin-top:8px;font-size:12px}.setup div{display:flex;gap:8px;border-bottom:1px dotted #e3e8f1;padding:3px 0}.setup b{color:#5d6a82;font-weight:700;min-width:120px}.setup span{color:#1b2437;word-break:break-word}
+.rx-h{margin:22px 0 2px}.rx-h small{font-weight:600;color:#77849a;font-size:12px}.trep{border:1px solid var(--line);border-left:4px solid #9aa6bd;border-radius:8px;padding:10px 13px;margin:10px 0;background:#fff}.trep.warn{border-left-color:#c2410c}.trep.ok{border-left-color:#0f7a4f}.trep.info{border-left-color:var(--navy)}.trep h4{margin:0 0 4px;font:800 13px Manrope;color:#1b2437}.trep .hyp{font-size:12px;color:#41506a;margin:2px 0}.trep .dec{font-size:12.5px;font-weight:700;margin:6px 0 2px}.trep.warn .dec{color:#9a3412}.trep.ok .dec{color:#0f7a4f}.trep .ext{font-size:11.5px;color:#6b7891;margin:4px 0 0}.trep details{margin-top:6px}.trep details summary{cursor:pointer;font-size:12px;color:var(--navy);font-weight:700}.trep .table-wrap{max-height:none}
+pre.log{max-height:560px;overflow:auto;background:#0f1729;color:#dbe4f3;font:11.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px;border-radius:8px;white-space:pre}
 .tnote{font-size:11.5px;color:#6b7891;margin:2px 0 14px}.notes{margin:12px 0;padding:12px 15px;border-radius:9px;background:#fff7e8;border:1px solid #f1dfb8;border-left:4px solid var(--warn);font-size:12.5px;color:#674a1d}.notes p{margin:3px 0}
 .charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin:10px 0}.chart{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}.chart h4{margin:0 0 4px;font:700 12.5px "DM Sans";color:var(--ink)}.chart svg{width:100%;height:auto;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:middle}
 pre.code{background:#0f1b33;color:#dce6f7;border-radius:10px;padding:14px 16px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;margin:8px 0}
@@ -123,10 +126,14 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 
 <section class="step" id="s-results" hidden><span class="stepno">05 · Results</span><h2 id="res-title">Results</h2><p class="sub" id="res-sub"></p>
 <div class="metrics" id="metrics"></div>
+<details class="rx" id="setup-wrap" open hidden><summary>Model setup</summary><div class="setup" id="setup"></div></details>
+<div id="estout"></div>
 <div class="charts" id="charts"></div>
 <div id="tables"></div>
+<div id="treports-wrap" hidden><h3 class="rx-h">Test reports <small id="treports-n"></small></h3><p class="tnote">Each test in full: hypotheses, statistic, distribution, p-value, critical values at 10%, 5% and 1%, the decision and, where there is one, the test equation. Critical values are upper-tail for chi-squared and F, two-sided for t and N(0,1); unit-root, cointegration and break tests show their own tabulated or simulated values.</p><div id="treports"></div></div>
 <div class="notes" id="notes" hidden></div>
-<div class="row" style="margin:10px 0 4px"><button class="btn2" id="dl-csv" type="button">Download tables (CSV)</button><button class="btn2" id="dl-json" type="button">Download results (JSON)</button><a class="btn2" id="res-guide" href="#">Read the guide</a></div>
+<details class="rx" id="log-wrap" hidden><summary>Full output as text (Stata / EViews-style log)</summary><div class="row" style="margin:8px 0"><button class="btn2" id="log-copy" type="button">Copy</button><button class="btn2" id="dl-log" type="button">Download log (.txt)</button></div><pre class="log" id="log"></pre></details>
+<div class="row" style="margin:10px 0 4px"><button class="btn2" id="dl-csv" type="button">Download tables (CSV)</button><button class="btn2" id="dl-json" type="button">Download results (JSON)</button><button class="btn2" id="dl-log2" type="button">Download full output (.txt)</button><a class="btn2" id="res-guide" href="#">Read the guide</a></div>
 <h3>Reproduce in Python</h3><p class="sub">The page runs the open-source <a href="https://github.com/tuhingm/open-econometric-systems" style="color:var(--navy);text-decoration:underline" target="_blank" rel="noopener">OES engine</a>. The same call on your own computer gives the same numbers:</p>
 <pre class="code" id="code"></pre>
 </section>
@@ -557,25 +564,49 @@ function renderResult() {
   $("res-title").textContent = out.title;
   $("res-sub").textContent = `${model.name} · ${RESULT.data} · ${out.nobs.toLocaleString()} observations · estimated in ${seconds.toFixed(1)} s with OES engine ${out.engine}`;
   $("metrics").innerHTML = out.summary.map(s => `<div class="metric"><small>${esc(s.label)}</small><strong>${esc(NUM(s.value))}</strong></div>`).join("");
-  $("tables").innerHTML = out.tables.map(t => {
-    const pcol = t.columns.indexOf("p-value");
-    return `<h3>${esc(t.title)}</h3><div class="table-wrap"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
-      t.rows.map(r => "<tr>" + r.map((v, j) => `<td${pcol >= 0 && j === 1 && typeof r[pcol] === "number" && r[pcol] < 0.05 ? ' class="sig"' : ""}>${esc(NUM(v))}</td>`).join("") + "</tr>").join("") +
-      `</tbody></table></div>${t.note ? `<p class="tnote">${esc(t.note)}</p>` : ""}`;
-  }).join("");
+  $("tables").innerHTML = out.tables.map(t => tableHTML(t)).join("");
+  $("estout").innerHTML = (out.estimation_output || []).map(t => tableHTML(t)).join("");
+  const hdr = out.header || [];
+  $("setup-wrap").hidden = !hdr.length;
+  $("setup").innerHTML = hdr.map(h => `<div><b>${esc(h.label)}</b><span>${esc(NUM(h.value))}</span></div>`).join("");
+  const tr = out.test_reports || [];
+  $("treports-wrap").hidden = !tr.length;
+  $("treports-n").textContent = tr.length ? `(${tr.length})` : "";
+  $("treports").innerHTML = tr.map(testHTML).join("");
+  $("log-wrap").hidden = !out.log;
+  $("log").textContent = out.log || "";
   $("charts").innerHTML = (out.forest ? forestPlot(out.forest) : "") + out.charts.map(svgChart).join("");
   $("notes").hidden = !out.notes.length;
   $("notes").innerHTML = out.notes.map(n => `<p>${esc(n)}</p>`).join("");
   $("res-guide").style.display = out.guide ? "" : "none"; if (out.guide) $("res-guide").href = "../" + out.guide;
   const s = JSON.stringify(spec, null, 1).replace(/\n\s*/g, " ");
   if (model.division === "statistics") {
-  $("code").textContent = `# Replicate this result in Python. The engine is the folder oes/engine/oes_engine of this website\n# (engine version ${out.engine}); it needs numpy, pandas and scipy.\nimport sys; sys.path.insert(0, "oes/engine")\nimport oes_engine\n\ncsv = ${model.nodata ? '""' : `open("${RESULT.data}").read()`}\nresult = oes_engine.run("${model.id}", csv, ${s})\nfor table in result["tables"]:\n    print(table["title"])\n    for row in table["rows"]:\n        print(row)`;
+  $("code").textContent = `# Replicate this result in Python. The engine is the folder oes/engine/oes_engine of this website\n# (engine version ${out.engine}); it needs numpy, pandas and scipy.\nimport sys; sys.path.insert(0, "oes/engine")\nimport oes_engine\n\ncsv = ${model.nodata ? '""' : `open("${RESULT.data}").read()`}\nresult = oes_engine.run("${model.id}", csv, ${s})\nprint(result.get("log", ""))   # the full output, as on this page`;
   } else {
-  $("code").textContent = `# git clone https://github.com/tuhingm/open-econometric-systems\n# pip install -e open-econometric-systems/oes-engine\nimport oes_engine\n\nresult = oes_engine.run("${model.id}", open("${RESULT.data}").read(), ${s})\nfor table in result["tables"]:\n    print(table["title"])\n    for row in table["rows"]:\n        print(row)`;
+  $("code").textContent = `# git clone https://github.com/tuhingm/open-econometric-systems\n# pip install -e open-econometric-systems/oes-engine\nimport oes_engine\n\nresult = oes_engine.run("${model.id}", open("${RESULT.data}").read(), ${s})\nprint(result.get("log", ""))   # the full output, as on this page`;
   }
   $("s-results").scrollIntoView({behavior: "smooth"});
 }
 
+function tableHTML(t) {
+  const pcol = t.columns.indexOf("p-value");
+  return `<h3>${esc(t.title)}</h3><div class="table-wrap"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+    t.rows.map(r => "<tr>" + r.map((v, j) => `<td${pcol >= 0 && j === 1 && typeof r[pcol] === "number" && r[pcol] < 0.05 ? ' class="sig"' : ""}>${esc(NUM(v))}</td>`).join("") + "</tr>").join("") +
+    `</tbody></table></div>${t.note ? `<p class="tnote">${esc(t.note)}</p>` : ""}`;
+}
+function testHTML(r, i) {
+  const P = v => v == null ? "." : (typeof v === "number" ? NUM(+v.toPrecision(6)) : esc(v));
+  const pv = v => v == null ? "." : (v < 0.0001 ? "&lt; 0.0001" : NUM(+v.toFixed(4)));
+  const rows = r.rows.map(x => `<tr><td>${esc(x.label)}</td><td>${P(x.stat)}</td><td>${esc(x.dist)}</td><td>${pv(x.p)}</td>` +
+    [0, 1, 2].map(k => `<td>${P((x.crit || [])[k])}</td>`).join("") + "</tr>").join("");
+  const ext = (r.extra || []).filter(e => e[0] !== "Reported in").map(e => `${esc(e[0])}: ${esc(NUM(e[1]))}`).join(" · ");
+  const src = (r.extra || []).find(e => e[0] === "Reported in");
+  return `<div class="trep ${esc(r.kind)}"><h4>[${i + 1}] ${esc(r.name)}</h4>` +
+    `<p class="hyp"><b>H0:</b> ${esc(r.h0 || "see note")} &nbsp;·&nbsp; <b>H1:</b> ${esc(r.h1 || "H0 does not hold")}</p>` +
+    `<div class="table-wrap"><table><thead><tr><th></th><th>Statistic</th><th>Distribution</th><th>Prob.</th><th>10% c.v.</th><th>5% c.v.</th><th>1% c.v.</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+    `<p class="dec">${esc(r.decision)}</p>${ext ? `<p class="ext">${ext}</p>` : ""}${src ? `<p class="ext">Reported in: ${esc(src[1])}</p>` : ""}` +
+    (r.aux ? `<details><summary>Test equation</summary>${tableHTML(r.aux)}</details>` : "") + `</div>`;
+}
 function forestPlot(F) {
   const rows = F.labels.length, rowH = 20, L = 190, R = 150, T = 34, W = 640, plotW = W - L - R, H = T + (rows + 3) * rowH + 30;
   const lo = Math.min(...F.lo, F.pooled.lo, ...(F.pred || [])), hi = Math.max(...F.hi, F.pooled.hi, ...(F.pred || []));
@@ -631,7 +662,10 @@ function download(name, text, type) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 const csvCell = v => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-$("dl-csv").onclick = () => RESULT && download(`oes_${RESULT.model.id}.csv`, RESULT.out.tables.map(t => [t.title, t.columns.map(csvCell).join(","), ...t.rows.map(r => r.map(csvCell).join(","))].join("\n")).join("\n\n"), "text/csv");
+const dlLog = () => RESULT && RESULT.out.log && download(`oes_${RESULT.model.id}_output.txt`, RESULT.out.log, "text/plain");
+$("dl-log").onclick = dlLog; $("dl-log2").onclick = dlLog;
+$("log-copy").onclick = async () => { try { await navigator.clipboard.writeText(RESULT.out.log || ""); $("log-copy").textContent = "Copied"; setTimeout(() => $("log-copy").textContent = "Copy", 1500); } catch (e) { /* clipboard blocked */ } };
+$("dl-csv").onclick = () => RESULT && download(`oes_${RESULT.model.id}.csv`, (RESULT.out.estimation_output || []).concat(RESULT.out.tables).map(t => [t.title, t.columns.map(csvCell).join(","), ...t.rows.map(r => r.map(csvCell).join(","))].join("\n")).join("\n\n"), "text/csv");
 $("dl-json").onclick = () => RESULT && download(`oes_${RESULT.model.id}.json`, JSON.stringify({model: RESULT.model.id, data: RESULT.data, spec: RESULT.spec, result: RESULT.out}, null, 1), "application/json");
 
 // ----------------------------------------------------------------------------- in-browser test suite
