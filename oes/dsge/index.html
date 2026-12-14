@@ -55,6 +55,20 @@ details.rx{margin:14px 0;border:1px solid var(--line);border-radius:9px;padding:
 .tips{margin:12px 0;padding:12px 15px;border-radius:9px;background:#e8f8f1;border:1px solid #9fdcc2;border-left:4px solid var(--ok);font-size:13.5px}.tips ul{margin:6px 0 0;padding-left:20px}.tips code{background:#ffffffb0;padding:1px 5px;border-radius:4px;font-size:12.5px}
 .notes{margin:12px 0;padding:12px 15px;border-radius:9px;background:#fff7e8;border:1px solid #f1dfb8;border-left:4px solid var(--warn);font-size:13px}
 #results{display:none}
+.group{margin:16px 0 6px;font:800 10px "DM Sans";letter-spacing:.14em;text-transform:uppercase;color:#6b7891}
+.models button.own{border-color:#7fd1b3;background:#f3fbf7}.models button.own[aria-pressed=true]{border-color:#0f9d6e;box-shadow:0 0 0 2px #0f9d6e33;background:#e8f8f1}
+.models .mine{position:relative}.models .mine .del{position:absolute;top:6px;right:8px;border:0;background:none;color:#9aa6bd;font-size:16px;line-height:1;padding:2px 4px}.models .mine .del:hover{color:var(--bad)}
+#builder{display:none}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 22px}
+.field{display:grid;gap:4px;margin:6px 0}.field>label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#41506a}
+.field input[type=text],.field input[type=number],.field textarea,.prow input{border:1px solid #ccd6e5;border-radius:7px;padding:7px 9px;font:13px "DM Sans",sans-serif;background:#fff;width:100%}
+.field textarea{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:150px;resize:vertical}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;margin:4px 0}.prow button{border:1px solid #e1e7f1;background:#f5f7fc;border-radius:7px;color:#6b7891}
+.vrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.vrow label{display:flex;gap:6px;align-items:center;font-size:12.5px;background:#f5f7fc;border:1px solid #e1e7f1;border-radius:7px;padding:4px 8px}.vrow label span{font-weight:700;min-width:30px}.vrow input[type=number]{width:100%;border:1px solid #ccd6e5;border-radius:6px;padding:3px 6px;font:12.5px "DM Sans"}
+.check{font-size:12.5px;padding:8px 12px;border-radius:8px;margin:10px 0;background:#f5f7fc;border:1px solid #e1e7f1}.check.ok{background:#e8f8f1;border-color:#9fdcc2;color:var(--ok)}.check.bad{background:#fff7e8;border-color:#f1dfb8;color:var(--warn)}
+.radio{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.radio label{display:flex;gap:6px;align-items:center}
+.howto{font-size:12.5px;color:#41506a;background:#f5f8ff;border:1px solid #dbe4f5;border-radius:9px;padding:10px 13px;margin:8px 0 12px}.howto code{background:#fff;border:1px solid #e1e7f1;padding:0 4px;border-radius:4px}
+@media(max-width:860px){.bgrid{grid-template-columns:1fr}}
 footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer a{color:#9fd3f0}
 @media(max-width:860px){.two{grid-template-columns:1fr}.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){section.step{padding:18px 16px}.charts{grid-template-columns:1fr}.hero{padding:38px 0 34px}}
@@ -69,22 +83,56 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="crumbs"><a href="../index.html">Open Econometric Systems</a><span>/</span>DSGE Lab</div>
 <div class="kicker">OES · DSGE practice</div>
 <h1>DSGE Lab: Dynare online</h1>
-<p class="lead">Pick a model, change its equations or parameters, and solve it with <b>GNU Octave + Dynare</b>. You get the steady state, the Blanchard-Kahn check, impulse responses and moments, as in Dynare on your own computer. Each model links to its page in the <a href="../../dsge-guide/index.html">DSGE Guide</a>.</p>
-<div class="hstats"><div><b>Dynare 6</b><span>real Dynare syntax</span></div><div><b>Octave 8.4</b><span>free, no MATLAB licence</span></div><div><b>1 model</b><span>more coming</span></div><div><b>Free</b><span>and open source</span></div></div>
+<p class="lead">Build your own model, or start from a guide model and change its equations or parameters, and solve it with <b>GNU Octave + Dynare</b>. You get the steady state, the Blanchard-Kahn check, impulse responses and moments, as in Dynare on your own computer. Each model links to its page in the <a href="../../dsge-guide/index.html">DSGE Guide</a>.</p>
+<div class="hstats"><div><b>Dynare 6</b><span>real Dynare syntax</span></div><div><b>Octave 8.4</b><span>free, no MATLAB licence</span></div><div><b>Your models</b><span>build, save and share</span></div><div><b>Free</b><span>and open source</span></div></div>
 </div></section>
 
 <main class="wrap">
-<section class="step" id="s-model"><span class="stepno">01 · Model</span><h2>Choose a model</h2>
-<p class="sub">The model file loads into the editor below. Every model is the one used in the DSGE Guide.</p>
-<div class="models" id="models"></div>
+<section class="step" id="s-model"><span class="stepno">01 · Model</span><h2>Build a model or start from one</h2>
+<p class="sub">Write your own DSGE model with the builder or straight in Dynare code, or open a model from the DSGE Guide and change it. Your models are saved in this browser and can be shared as a link.</p>
+<div class="group">Build your own</div>
+<div class="models" id="m-own"></div>
+<div class="group">Start from a guide model</div>
+<div class="models" id="m-guide"></div>
+<div id="m-mine-wrap" style="display:none"><div class="group">My models <span style="text-transform:none;letter-spacing:0;font-weight:600">(saved in this browser)</span></div>
+<div class="models" id="m-mine"></div></div>
+</section>
+
+<section class="step" id="builder"><span class="stepno">01b · Model builder</span><h2>Model builder</h2>
+<p class="sub">Fill in the pieces of your model; the builder writes the Dynare file below as you type. No Dynare syntax needed except for the equations.</p>
+<div class="howto"><b>Writing equations:</b> one equation per line, with <code>=</code>. Use <code>x(-1)</code> for last period, <code>x(+1)</code> for the expected value next period, and <code>exp()</code>, <code>log()</code>, <code>^</code> as usual. You need one equation per endogenous variable. <button class="btn2" id="b-example" type="button" style="margin-left:8px;padding:6px 10px">Fill with an example (New Keynesian)</button> <button class="btn2" id="b-clear" type="button" style="padding:6px 10px">Clear</button></div>
+<div class="bgrid">
+<div>
+<div class="field"><label for="b-name">Model name</label><input type="text" id="b-name" placeholder="e.g. My NK model"></div>
+<div class="field"><label for="b-var">Endogenous variables (separate with spaces)</label><input type="text" id="b-var" placeholder="e.g. y pi r"></div>
+<div class="field"><label for="b-exo">Shocks (exogenous innovations)</label><input type="text" id="b-exo" placeholder="e.g. e_v e_a"></div>
+<div class="field"><label>Parameters and values</label><div id="b-par"></div><button class="btn2" id="b-addpar" type="button" style="justify-self:start;padding:6px 10px">+ Parameter</button></div>
+</div>
+<div>
+<div class="field"><label for="b-eq">Model equations (one per line)</label><textarea id="b-eq" spellcheck="false" placeholder="y = y(+1) - (1/sigma)*(r - pi(+1));&#10;pi = beta*pi(+1) + kappa*y;&#10;r = phi_pi*pi + v;"></textarea></div>
+<div id="b-check" class="check"></div>
+</div>
+</div>
+<h3>Steady state</h3>
+<div class="radio"><label><input type="radio" name="b-ssm" value="init" checked> Let Dynare find it from starting values</label><label><input type="radio" name="b-ssm" value="ssm"> I'll write it (steady_state_model)</label></div>
+<div id="b-init" class="vrow" style="margin-top:8px"></div>
+<div class="field" id="b-ssm-box" style="display:none"><textarea id="b-ssm" spellcheck="false" placeholder="y = 0;&#10;pi = 0;&#10;r = 1/beta - 1;"></textarea></div>
+<div class="bgrid">
+<div><h3>Shock standard deviations</h3><div id="b-sd" class="vrow"></div></div>
+<div><h3>Solution options</h3>
+<div class="vrow"><label><span>IRF</span><input type="number" id="b-irf" value="40" min="0" max="200"> qtrs</label><label><span>Order</span><input type="number" id="b-order" value="1" min="1" max="3"></label><label><input type="checkbox" id="b-hp"> HP filter (1600)</label></div>
+<div class="field"><label for="b-show">Variables to report (blank = all)</label><input type="text" id="b-show" placeholder="e.g. y pi r"></div>
+</div></div>
 </section>
 
 <section class="step" id="s-edit"><span class="stepno">02 · Model file</span><h2>Read and edit the .mod file</h2>
-<p class="sub">This is an ordinary Dynare file. Change a parameter, an equation or the <code>stoch_simul</code> options, then run it. Graph options are ignored; the page draws the charts.</p>
+<p class="sub">This is an ordinary Dynare file: edit anything, then run it. Graph options are ignored; the page draws the charts. <span id="sync-note"></span> New to Dynare syntax? See the <a href="https://www.dynare.org/manual/the-model-file.html" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">model file reference</a>.</p>
 <div class="bar">
 <button class="btn2" id="reset" type="button">Reset to original</button>
 <button class="btn2" id="upload" type="button">Open a .mod file</button><input type="file" id="file" accept=".mod,.txt" hidden>
 <button class="btn2" id="download" type="button">Download .mod</button>
+<button class="btn2" id="save-mine" type="button">★ Save to My models</button>
+<button class="btn2" id="share" type="button">Copy share link</button>
 <span class="hint" id="guide-link"></span>
 </div>
 <textarea class="editor" id="mod" spellcheck="false" aria-label="Dynare model file"></textarea>
@@ -138,8 +186,8 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 // Address of the OES Dynare service (oes-dynare in render.yaml). ?api=... overrides it for testing.
 const API = (new URLSearchParams(location.search).get("api") || "https://oes-dynare.onrender.com").replace(/\/$/, "");
 
-// Models of the lab. Add a model: put its .mod file in dsge-guide/models/<id>/ and add a line here.
-const MODELS = [
+// Guide models of the lab. Add one: put its .mod file in dsge-guide/models/<id>/ and add a line here.
+const GUIDE = [
   { id: "rbc", name: "Real business cycle (RBC)", file: "../../dsge-guide/models/rbc/rbc.mod",
     guide: "../../dsge-guide/rbc.html", units: "x100",
     blurb: "Households, firms, capital and a productivity shock. The starting point of every DSGE course.",
@@ -149,49 +197,247 @@ const MODELS = [
       "Raise the capital share: <code>alpha = 0.40;</code>. Watch the steady state and the persistence of output.",
       "Look at the raw responses: delete <code>hp_filter=1600</code> to get moments of the unfiltered series."
     ] },
-  { id: "nk", name: "New Keynesian (3 equations)", soon: true, blurb: "Coming next: IS curve, Phillips curve and Taylor rule." },
+  { id: "nk", name: "New Keynesian (guide version)", soon: true, blurb: "Coming next from the DSGE Guide. Meanwhile, the builder has a 3-equation NK example." },
   { id: "soe", name: "Small open economy", soon: true, blurb: "Coming later." }
 ];
+const OWN = [
+  { id: "builder", name: "Model builder", blurb: "Type your variables, parameters and equations in a form; the builder writes the Dynare file for you." },
+  { id: "blank", name: "Blank Dynare file", blurb: "Start from a short .mod template and write the model in Dynare code yourself." },
+  { id: "open", name: "Open a .mod file", blurb: "Load a Dynare model file from your computer and run it here." }
+];
+const BLANK = `// My DSGE model
+// A complete small example: replace it with your own model and press Run.
+
+// ---- 1. Declarations ----
+var y x;              // endogenous variables
+varexo e;             // shocks
+parameters rho a;     // parameters
+
+// ---- 2. Parameter values ----
+rho = 0.9;
+a   = 0.5;
+
+// ---- 3. Equations: one per endogenous variable ----
+// x(-1) = last period, y(+1) = expected next period
+model;
+  x = rho*x(-1) + e;
+  y = a*y(+1) + x;
+end;
+
+// ---- 4. Starting values for the steady-state solver ----
+initval;
+  x = 0;
+  y = 0;
+end;
+
+// ---- 5. Shocks ----
+shocks;
+  var e; stderr 0.01;
+end;
+
+// ---- 6. Solve and simulate ----
+steady;
+check;
+stoch_simul(order=1, irf=20) y x;
+`;
+const NK_EXAMPLE = {
+  name: "3-equation New Keynesian model", vars: "y pi r v rn", exo: "e_v e_a",
+  pars: [["sigma", "1"], ["beta", "0.99"], ["kappa", "0.1"], ["phi_pi", "1.5"], ["phi_y", "0.125"], ["rho_v", "0.5"], ["rho_a", "0.8"]],
+  eqs: "y = y(+1) - (1/sigma)*(r - pi(+1) - rn);   // IS curve\npi = beta*pi(+1) + kappa*y;               // Phillips curve\nr = phi_pi*pi + phi_y*y + v;              // Taylor rule\nv = rho_v*v(-1) + e_v;                    // monetary policy shock\nrn = rho_a*rn(-1) + e_a;                  // natural-rate shock",
+  ssMode: "init", init: {}, ssm: "", sd: { e_v: "0.0025", e_a: "0.01" }, irf: "20", order: "1", hp: false, show: "y pi r"
+};
+const EMPTY_B = { name: "", vars: "", exo: "", pars: [["", ""]], eqs: "", ssMode: "init", init: {}, ssm: "", sd: {}, irf: "40", order: "1", hp: false, show: "" };
+const FUNCS = new Set(["exp", "log", "ln", "log10", "sqrt", "abs", "sign", "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh",
+  "min", "max", "normcdf", "normpdf", "erf", "erfc", "steady_state", "expectation", "diff", "adl", "STEADY_STATE"]);
 const SAMPLE = {};
-let current = null, last = null, wokeUp = false;
+let current = null, last = null, wokeUp = false, B = JSON.parse(JSON.stringify(NK_EXAMPLE)), editedByHand = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (v, d = 4) => (v === null || v === undefined || !isFinite(v)) ? "–" :
   (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-4 && v !== 0)) ? Number(v).toExponential(3) : Number(v).toFixed(d);
+const words = s => (s || "").split(/[\s,;]+/).filter(Boolean);
+const slug = s => (s || "model").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "model";
 $("year").textContent = new Date().getFullYear();
 
+// ---------- My models (localStorage; may be unavailable) ----------
+const KEY = "oes-dsge-mine";
+function mine() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+function setMine(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+
 // ---------- model picker ----------
+const card = (m, cls = "") => m.soon
+  ? `<button type="button" class="soon" disabled><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></button>`
+  : `<button type="button" class="${cls}" data-id="${esc(m.id)}" aria-pressed="${!!(current && current.id === m.id)}"><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></button>`;
 function drawModels() {
-  $("models").innerHTML = MODELS.map(m => m.soon
-    ? `<button type="button" class="soon" disabled><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></button>`
-    : `<button type="button" data-id="${m.id}" aria-pressed="${current && current.id === m.id}"><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></button>`).join("");
-  $("models").querySelectorAll("button[data-id]").forEach(b => b.onclick = () => choose(b.dataset.id));
+  $("m-own").innerHTML = OWN.map(m => card(m, "own")).join("");
+  $("m-guide").innerHTML = GUIDE.map(m => card(m)).join("");
+  const my = mine();
+  $("m-mine-wrap").style.display = my.length ? "block" : "none";
+  $("m-mine").innerHTML = my.map(m => `<div class="mine">${card({ id: m.id, name: m.name, blurb: (m.builder ? "Builder model · " : "Dynare file · ") + "saved " + new Date(m.saved).toLocaleDateString() }, "own")}<button type="button" class="del" data-del="${esc(m.id)}" title="Delete from My models" aria-label="Delete ${esc(m.name)}">×</button></div>`).join("");
+  document.querySelectorAll("#s-model button[data-id]").forEach(b => b.onclick = () => choose(b.dataset.id));
+  document.querySelectorAll("#m-mine .del").forEach(b => b.onclick = () => {
+    const m = mine().find(x => x.id === b.dataset.del);
+    if (m && confirm(`Delete "${m.name}" from My models? This cannot be undone.`)) { setMine(mine().filter(x => x.id !== m.id)); if (current && current.id === m.id) current = null; drawModels(); }
+  });
+}
+function setContext(m) {
+  $("guide-link").innerHTML = m.guide ? `Explained in the guide: <a href="${m.guide}" style="color:var(--navy);font-weight:700">${esc(m.name)} →</a>` : "";
+  $("tips").innerHTML = m.tips ? `<b>Try this</b><ul>${m.tips.map(t => `<li>${t}</li>`).join("")}</ul>` : "";
+  $("tips").style.display = m.tips ? "block" : "none";
+  $("units").value = m.units || "raw";
+  $("builder").style.display = m.builder ? "block" : "none";
+  $("sync-note").textContent = m.builder ? "This file is written by the builder above: changes typed here are replaced when you edit the builder." : "";
 }
 async function choose(id) {
-  current = MODELS.find(m => m.id === id);
-  drawModels();
-  $("guide-link").innerHTML = current.guide ? `Explained in the guide: <a href="${current.guide}" style="color:var(--navy);font-weight:700">${esc(current.name)} →</a>` : "";
-  $("tips").innerHTML = current.tips ? `<b>Try this</b><ul>${current.tips.map(t => `<li>${t}</li>`).join("")}</ul>` : "";
-  $("units").value = current.units || "x100";
-  if (!SAMPLE[id]) {
-    $("mod").value = "Loading…";
-    try { const r = await fetch(current.file, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); SAMPLE[id] = await r.text(); }
-    catch (e) { SAMPLE[id] = "// Could not load the model file (" + e.message + ")."; }
+  if (id === "open") { $("file").click(); return; }
+  const g = GUIDE.find(m => m.id === id), o = OWN.find(m => m.id === id), my = mine().find(m => m.id === id);
+  if (g) {
+    current = { ...g }; setContext(current); drawModels();
+    if (!SAMPLE[id]) {
+      $("mod").value = "Loading…";
+      try { const r = await fetch(g.file, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); SAMPLE[id] = await r.text(); }
+      catch (e) { SAMPLE[id] = "// Could not load the model file (" + e.message + ")."; }
+    }
+    $("mod").value = SAMPLE[id];
+  } else if (id === "blank") {
+    current = { id: "blank", name: "My model", units: "raw", original: BLANK }; setContext(current); drawModels(); $("mod").value = BLANK;
+  } else if (id === "builder") {
+    current = { id: "builder", name: B.name || "My model", builder: true, units: "raw" }; setContext(current); drawModels(); fillBuilder(); gen();
+    $("builder").scrollIntoView({ behavior: "smooth" });
+  } else if (my) {
+    current = { id: my.id, name: my.name, units: my.units || "raw", builder: !!my.builder, original: my.mod, mine: true };
+    setContext(current); drawModels();
+    if (my.builder) { B = JSON.parse(JSON.stringify(my.builder)); fillBuilder(); }
+    $("mod").value = my.mod;
   }
-  $("mod").value = SAMPLE[id];
+  editedByHand = false;
 }
+
+// ---------- model builder ----------
+function fillBuilder() {
+  $("b-name").value = B.name; $("b-var").value = B.vars; $("b-exo").value = B.exo; $("b-eq").value = B.eqs; $("b-ssm").value = B.ssm;
+  $("b-irf").value = B.irf; $("b-order").value = B.order; $("b-hp").checked = B.hp; $("b-show").value = B.show;
+  document.querySelectorAll("input[name=b-ssm]").forEach(r => r.checked = r.value === B.ssMode);
+  drawPars(); drawVarInputs();
+}
+function drawPars() {
+  if (!B.pars.length) B.pars.push(["", ""]);
+  $("b-par").innerHTML = B.pars.map((p, i) => `<div class="prow"><input type="text" data-p="${i}" data-k="0" value="${esc(p[0])}" placeholder="name, e.g. beta" aria-label="Parameter name"><input type="text" data-p="${i}" data-k="1" value="${esc(p[1])}" placeholder="value, e.g. 0.99" aria-label="Parameter value"><button type="button" data-rm="${i}" title="Remove" aria-label="Remove parameter">×</button></div>`).join("");
+  $("b-par").querySelectorAll("input").forEach(el => el.oninput = () => { B.pars[+el.dataset.p][+el.dataset.k] = el.value.trim(); gen(); });
+  $("b-par").querySelectorAll("button[data-rm]").forEach(el => el.onclick = () => { B.pars.splice(+el.dataset.rm, 1); drawPars(); gen(); });
+}
+function drawVarInputs() {
+  const vs = words(B.vars), xs = words(B.exo);
+  $("b-init").innerHTML = vs.map(v => `<label><span>${esc(v)}</span><input type="number" step="any" data-init="${esc(v)}" value="${esc(B.init[v] ?? "0")}"></label>`).join("") || '<span class="hint">Add endogenous variables first.</span>';
+  $("b-sd").innerHTML = xs.map(x => `<label><span>${esc(x)}</span><input type="number" step="any" min="0" data-sd="${esc(x)}" value="${esc(B.sd[x] ?? "0.01")}"></label>`).join("") || '<span class="hint">Add shocks first.</span>';
+  $("b-init").querySelectorAll("input").forEach(el => el.oninput = () => { B.init[el.dataset.init] = el.value; gen(); });
+  $("b-sd").querySelectorAll("input").forEach(el => el.oninput = () => { B.sd[el.dataset.sd] = el.value; gen(); });
+  $("b-init").style.display = B.ssMode === "init" ? "grid" : "none";
+  $("b-ssm-box").style.display = B.ssMode === "ssm" ? "grid" : "none";
+}
+function readBuilder() {
+  B.name = $("b-name").value; B.vars = $("b-var").value; B.exo = $("b-exo").value; B.eqs = $("b-eq").value; B.ssm = $("b-ssm").value;
+  B.irf = $("b-irf").value; B.order = $("b-order").value; B.hp = $("b-hp").checked; B.show = $("b-show").value;
+  B.ssMode = (document.querySelector("input[name=b-ssm]:checked") || {}).value || "init";
+}
+const eqLines = t => (t || "").split("\n").map(l => l.replace(/\/\/.*$/, "").trim()).filter(Boolean)
+  .join("\n").split(";").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+function checkBuilder() {
+  const vs = words(B.vars), xs = words(B.exo), ps = B.pars.map(p => p[0]).filter(Boolean), eqs = eqLines(B.eqs), msgs = [];
+  const bad = [...vs, ...xs, ...ps].filter(n => !/^[A-Za-z_]\w*$/.test(n));
+  if (bad.length) msgs.push("Names must start with a letter and use only letters, digits and _: " + bad.join(", "));
+  const all = [...vs, ...xs, ...ps], dup = all.filter((n, i) => all.indexOf(n) !== i);
+  if (dup.length) msgs.push("Used twice: " + [...new Set(dup)].join(", "));
+  const known = new Set(all), unknown = new Set();
+  eqs.forEach(e => (e.match(/[A-Za-z_]\w*/g) || []).forEach(w => { if (!known.has(w) && !FUNCS.has(w)) unknown.add(w); }));
+  if (unknown.size) msgs.push("Not declared: " + [...unknown].join(", ") + " (add to variables, shocks or parameters)");
+  const miss = B.pars.filter(p => p[0] && !p[1]).map(p => p[0]);
+  if (miss.length) msgs.push("Parameters without a value: " + miss.join(", "));
+  const eqOk = vs.length > 0 && eqs.length === vs.length;
+  const head = `${eqs.length} equation${eqs.length === 1 ? "" : "s"} for ${vs.length} endogenous variable${vs.length === 1 ? "" : "s"}` + (eqOk ? " ✓" : vs.length ? " (they must be equal)" : "");
+  $("b-check").className = "check " + (eqOk && !msgs.length ? "ok" : "bad");
+  $("b-check").innerHTML = esc(head) + (msgs.length ? "<br>" + msgs.map(esc).join("<br>") : eqOk ? "<br>Ready to run." : "");
+}
+function gen() {
+  if (!current || !current.builder) return;
+  readBuilder(); drawVarInputs(); checkBuilder();
+  current.name = B.name || "My model";
+  const vs = words(B.vars), xs = words(B.exo), ps = B.pars.filter(p => p[0]);
+  const L = [`// ${B.name || "My DSGE model"}`, "// Written with the OES model builder", ""];
+  if (vs.length) L.push(`var ${vs.join(" ")};`);
+  if (xs.length) L.push(`varexo ${xs.join(" ")};`);
+  if (ps.length) { L.push(`parameters ${ps.map(p => p[0]).join(" ")};`, ""); ps.forEach(p => L.push(`${p[0]} = ${p[1] || "NaN"};`)); }
+  L.push("", "model;");
+  B.eqs.split("\n").forEach(l => { const t = l.trim(); if (!t) return; const code = t.replace(/\/\/.*$/, "").trim(), cm = t.slice(code.length).trim();
+    L.push("  " + (code && !code.endsWith(";") ? code + ";" : code) + (cm ? "   " + cm : "")); });
+  L.push("end;", "");
+  if (B.ssMode === "ssm") { L.push("steady_state_model;"); B.ssm.split("\n").forEach(l => { const t = l.trim(); if (t) L.push("  " + (t.endsWith(";") || t.startsWith("//") ? t : t + ";")); }); L.push("end;", ""); }
+  else if (vs.length) { L.push("initval;"); vs.forEach(v => L.push(`  ${v} = ${B.init[v] ?? 0};`)); L.push("end;", ""); }
+  if (xs.length) { L.push("shocks;"); xs.forEach(x => L.push(`  var ${x}; stderr ${B.sd[x] ?? 0.01};`)); L.push("end;", ""); }
+  const opts = [`order=${Math.max(1, Math.min(3, parseInt(B.order) || 1))}`, `irf=${Math.max(0, parseInt(B.irf) || 0)}`];
+  if (B.hp) opts.push("hp_filter=1600");
+  L.push("steady;", "check;", `stoch_simul(${opts.join(", ")})${words(B.show).length ? " " + words(B.show).join(" ") : ""};`);
+  $("mod").value = L.join("\n") + "\n";
+  editedByHand = false;
+}
+["b-name", "b-var", "b-exo", "b-eq", "b-ssm", "b-irf", "b-order", "b-hp", "b-show"].forEach(id => $(id).addEventListener("input", gen));
+document.querySelectorAll("input[name=b-ssm]").forEach(r => r.onchange = gen);
+$("b-addpar").onclick = () => { readBuilder(); B.pars.push(["", ""]); drawPars(); gen(); };
+$("b-example").onclick = () => { B = JSON.parse(JSON.stringify(NK_EXAMPLE)); fillBuilder(); gen(); };
+$("b-clear").onclick = () => { if (confirm("Clear the builder?")) { B = JSON.parse(JSON.stringify(EMPTY_B)); fillBuilder(); gen(); } };
 
 // ---------- editor helpers ----------
 $("mod").addEventListener("keydown", e => {
   if (e.key === "Tab") { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText("  ", s, t.selectionEnd, "end"); }
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
 });
-$("reset").onclick = () => { if (current && SAMPLE[current.id]) $("mod").value = SAMPLE[current.id]; };
+$("mod").addEventListener("input", () => { editedByHand = true; });
+$("reset").onclick = () => {
+  if (!current) return;
+  if (current.builder) gen();
+  else if (SAMPLE[current.id]) $("mod").value = SAMPLE[current.id];
+  else if (current.original !== undefined) $("mod").value = current.original;
+};
 $("upload").onclick = () => $("file").click();
-$("file").onchange = async e => { const f = e.target.files[0]; if (f) $("mod").value = await f.text(); e.target.value = ""; };
+$("file").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const text = await f.text();
+  current = { id: "file", name: f.name.replace(/\.(mod|txt)$/i, ""), units: "raw", original: text }; setContext(current); drawModels();
+  $("mod").value = text; $("s-edit").scrollIntoView({ behavior: "smooth" });
+};
 const save = (text, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
-$("download").onclick = () => save($("mod").value, (current ? current.id : "model") + ".mod");
-$("dl-log").onclick = () => last && save(last.log || "", (current ? current.id : "model") + "_dynare_log.txt");
+$("download").onclick = () => save($("mod").value, slug(current && current.name) + ".mod");
+$("dl-log").onclick = () => last && save(last.log || "", slug(current && current.name) + "_dynare_log.txt");
+$("save-mine").onclick = () => {
+  const list = mine(), isMine = current && current.mine;
+  const name = prompt("Name for this model:", (current && current.name) || "My model");
+  if (!name) return;
+  const entry = { id: isMine ? current.id : "mine-" + Date.now(), name: name.trim(), mod: $("mod").value, units: $("units").value,
+    builder: current && current.builder && !editedByHand ? JSON.parse(JSON.stringify(B)) : null, saved: Date.now() };
+  const i = list.findIndex(m => m.id === entry.id);
+  if (i >= 0) list[i] = entry; else list.unshift(entry);
+  if (!setMine(list)) { alert("This browser does not allow saving. Use Download .mod instead."); return; }
+  current = { id: entry.id, name: entry.name, units: entry.units, builder: !!entry.builder, original: entry.mod, mine: true };
+  if (entry.builder) B = JSON.parse(JSON.stringify(entry.builder));
+  setContext(current); drawModels(); note("Saved to My models.");
+};
+const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
+$("share").onclick = async () => {
+  const url = location.origin + location.pathname + "#m=" + b64(JSON.stringify({ n: (current && current.name) || "Shared model", m: $("mod").value, u: $("units").value }));
+  try { await navigator.clipboard.writeText(url); note("Share link copied. Anyone who opens it gets this model in the editor."); }
+  catch (e) { prompt("Copy this link:", url); }
+};
+function note(t) { $("server-note").textContent = t; setTimeout(() => { if (wokeUp) $("server-note").textContent = "Dynare server ready. Ctrl+Enter also runs the model."; }, 4000); }
+function loadShared() {
+  const m = location.hash.match(/^#m=([\w-]+)/); if (!m) return false;
+  try {
+    const d = JSON.parse(unb64(m[1]));
+    current = { id: "shared", name: d.n || "Shared model", units: d.u || "raw", original: d.m }; setContext(current); drawModels();
+    $("mod").value = d.m; $("guide-link").innerHTML = `<b>Shared model:</b> ${esc(current.name)}. Press ★ Save to keep a copy.`;
+    return true;
+  } catch (e) { return false; }
+}
 
 // ---------- server ----------
 async function wake() {
@@ -294,7 +540,7 @@ function drawIrfs() {
 }
 $("units").onchange = drawIrfs;
 
-drawModels(); choose("rbc"); wake();
+drawModels(); if (!loadShared()) choose("builder"); wake();
 })();
 </script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
