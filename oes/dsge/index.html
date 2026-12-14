@@ -136,6 +136,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <span class="hint" id="guide-link"></span>
 </div>
 <textarea class="editor" id="mod" spellcheck="false" aria-label="Dynare model file"></textarea>
+<p class="hint" id="empty-hint" style="display:none">The editor is empty. Write your model here, or use the model builder above. <button class="btn2" id="ins-template" type="button" style="padding:5px 10px">Insert a short template</button></p>
 <div class="tips" id="tips"></div>
 <div class="bar" style="margin-top:14px"><button class="btn" id="run" type="button">▶ Run in Dynare</button><span class="hint" id="server-note"></span></div>
 <div class="status" id="status" role="status"><span class="spin"></span><span id="status-text">Running…</span></div>
@@ -202,7 +203,7 @@ const GUIDE = [
 ];
 const OWN = [
   { id: "builder", name: "Model builder", blurb: "Type your variables, parameters and equations in a form; the builder writes the Dynare file for you." },
-  { id: "blank", name: "Blank Dynare file", blurb: "Start from a short .mod template and write the model in Dynare code yourself." },
+  { id: "blank", name: "Blank Dynare file", blurb: "An empty editor: write your whole model in Dynare code yourself." },
   { id: "open", name: "Open a .mod file", blurb: "Load a Dynare model file from your computer and run it here." }
 ];
 const BLANK = `// My DSGE model
@@ -250,7 +251,7 @@ const EMPTY_B = { name: "", vars: "", exo: "", pars: [["", ""]], eqs: "", ssMode
 const FUNCS = new Set(["exp", "log", "ln", "log10", "sqrt", "abs", "sign", "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh",
   "min", "max", "normcdf", "normpdf", "erf", "erfc", "steady_state", "expectation", "diff", "adl", "STEADY_STATE"]);
 const SAMPLE = {};
-let current = null, last = null, wokeUp = false, B = JSON.parse(JSON.stringify(NK_EXAMPLE)), editedByHand = false;
+let current = null, last = null, wokeUp = false, B = JSON.parse(JSON.stringify(EMPTY_B)), editedByHand = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (v, d = 4) => (v === null || v === undefined || !isFinite(v)) ? "–" :
@@ -300,7 +301,7 @@ async function choose(id) {
     }
     $("mod").value = SAMPLE[id];
   } else if (id === "blank") {
-    current = { id: "blank", name: "My model", units: "raw", original: BLANK }; setContext(current); drawModels(); $("mod").value = BLANK;
+    current = { id: "blank", name: "My model", units: "raw", original: "" }; setContext(current); drawModels(); $("mod").value = ""; $("mod").focus();
   } else if (id === "builder") {
     current = { id: "builder", name: B.name || "My model", builder: true, units: "raw" }; setContext(current); drawModels(); fillBuilder(); gen();
     $("builder").scrollIntoView({ behavior: "smooth" });
@@ -353,6 +354,7 @@ function checkBuilder() {
   if (unknown.size) msgs.push("Not declared: " + [...unknown].join(", ") + " (add to variables, shocks or parameters)");
   const miss = B.pars.filter(p => p[0] && !p[1]).map(p => p[0]);
   if (miss.length) msgs.push("Parameters without a value: " + miss.join(", "));
+  if (!vs.length && !eqs.length && !xs.length) { $("b-check").className = "check"; $("b-check").textContent = "Start by typing your endogenous variables, shocks, parameters and equations."; return; }
   const eqOk = vs.length > 0 && eqs.length === vs.length;
   const head = `${eqs.length} equation${eqs.length === 1 ? "" : "s"} for ${vs.length} endogenous variable${vs.length === 1 ? "" : "s"}` + (eqOk ? " ✓" : vs.length ? " (they must be equal)" : "");
   $("b-check").className = "check " + (eqOk && !msgs.length ? "ok" : "bad");
@@ -363,6 +365,7 @@ function gen() {
   readBuilder(); drawVarInputs(); checkBuilder();
   current.name = B.name || "My model";
   const vs = words(B.vars), xs = words(B.exo), ps = B.pars.filter(p => p[0]);
+  if (!vs.length && !xs.length && !ps.length && !B.eqs.trim()) { $("mod").value = ""; editedByHand = false; return; }
   const L = [`// ${B.name || "My DSGE model"}`, "// Written with the OES model builder", ""];
   if (vs.length) L.push(`var ${vs.join(" ")};`);
   if (xs.length) L.push(`varexo ${xs.join(" ")};`);
@@ -391,7 +394,10 @@ $("mod").addEventListener("keydown", e => {
   if (e.key === "Tab") { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText("  ", s, t.selectionEnd, "end"); }
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
 });
-$("mod").addEventListener("input", () => { editedByHand = true; });
+$("mod").addEventListener("input", () => { editedByHand = true; emptyHint(); });
+function emptyHint() { $("empty-hint").style.display = $("mod").value.trim() ? "none" : "block"; }
+$("ins-template").onclick = () => { $("mod").value = BLANK; emptyHint(); };
+setInterval(emptyHint, 800);
 $("reset").onclick = () => {
   if (!current) return;
   if (current.builder) gen();
