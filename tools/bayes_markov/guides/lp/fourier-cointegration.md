@@ -1,7 +1,7 @@
 title: Fourier Cointegration Test (Smooth Breaks)
 short: Fourier cointegration
 when: You want to test for a long-run relation whose intercept may shift gradually over time
-data: U.S. real dividends and real earnings per share, annual, 1871-2019 (Shiller)
+data: U.S. real dividends and real earnings per share, annual, 1871-2022 (Shiller)
 tools: Python · OES engine
 oes: fourier_coint
 lead: Use this guide when a cointegration test may give the wrong answer because the long-run relation has shifted. Over 150 years, the share of earnings that firms pay out has drifted, and an ordinary test can read that drift as the absence of a long-run relation. The Fourier cointegration test of Tsong, Lee, Tsai and Hu (2016) lets the intercept of the cointegrating relation move smoothly, approximated by low-frequency sine and cosine terms. Its null hypothesis is cointegration. The guide runs the test, checks whether the Fourier terms are needed, and reads the cointegrating coefficient.
@@ -76,7 +76,7 @@ The dynamic OLS coefficient on log real earnings is 0.73 with and without the Fo
 <div class="write" markdown="1">
 **How to write it: results**
 
-The Fourier cointegration test does not reject cointegration between real dividends and real earnings (statistic 0.039 against a simulated 5 per cent critical value of 0.26, frequency \(k = 2\)). The Fourier terms are significant (F test p = 0.01), so the intercept of the long-run relation has shifted smoothly over 1871-2019; the Shin test without these terms gives the same conclusion. The dynamic OLS estimate of the long-run elasticity of dividends with respect to earnings is 0.73.
+The Fourier cointegration test does not reject cointegration between real dividends and real earnings (statistic 0.039 against a simulated 5 per cent critical value of 0.26, frequency \(k = 2\)). The Fourier terms are significant (F test p = 0.01), so the intercept of the long-run relation has shifted smoothly over 1871-2022; the Shin test without these terms gives the same conclusion. The dynamic OLS estimate of the long-run elasticity of dividends with respect to earnings is 0.73.
 </div>
 
 | Report | What | Where |
