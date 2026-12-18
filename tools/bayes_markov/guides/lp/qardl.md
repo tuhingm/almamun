@@ -1,7 +1,7 @@
 title: Quantile ARDL (QARDL)
 short: Quantile ARDL
 when: You want the long-run relation and the speed of adjustment at different quantiles of the outcome, not only at the mean
-data: U.S. real dividends and real earnings per share, annual, 1871-2019 (Shiller)
+data: U.S. real dividends and real earnings per share, annual, 1871-2022 (Shiller)
 tools: Python · OES engine
 oes: qardl
 lead: Use this guide when an ARDL or error-correction model is the right tool but you suspect that the adjustment back to equilibrium, or the long-run coefficient itself, differs between periods of unusually weak and unusually strong growth in the outcome. The quantile ARDL of Cho, Kim and Shin (2015) estimates the ARDL by quantile regression. The guide selects the lags, estimates the error-correction form at five quantiles, reads the speed of adjustment and the long-run elasticity at each quantile, tests whether they really differ, and writes up the results.
@@ -33,7 +33,7 @@ Q_\tau(\Delta y_t \mid \mathcal F_{t-1}, \Delta x_t) = c(\tau) + \rho(\tau)\,y_{
 <div class="write" markdown="1">
 **How to write it: the model**
 
-We estimate the quantile ARDL model of Cho, Kim and Shin (2015) for U.S. real dividends and earnings per share, 1871-2019. The model is written in error-correction form and estimated by quantile regression at the 10th, 25th, 50th, 75th and 90th percentiles of dividend growth. The lag orders are chosen by BIC from the OLS ARDL. Standard errors and intervals come from a moving-block bootstrap of the regression rows, which keeps the serial dependence; the long-run elasticity at each quantile is \(-\theta(\tau)/\rho(\tau)\).
+We estimate the quantile ARDL model of Cho, Kim and Shin (2015) for U.S. real dividends and earnings per share, 1871-2022. The model is written in error-correction form and estimated by quantile regression at the 10th, 25th, 50th, 75th and 90th percentiles of dividend growth. The lag orders are chosen by BIC from the OLS ARDL. Standard errors and intervals come from a moving-block bootstrap of the regression rows, which keeps the serial dependence; the long-run elasticity at each quantile is \(-\theta(\tau)/\rho(\tau)\).
 </div>
 
 ## Estimates
