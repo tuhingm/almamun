@@ -149,7 +149,7 @@
   "col_index": 1,
   "value": 25.916,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 0.2,
   "summary": {
    "label": "Trimming",
    "value": 0.15
@@ -197,7 +197,7 @@
   "col_index": 1,
   "value": 0.080002,
   "rtol": 0.001,
-  "seconds": 1.8,
+  "seconds": 1.6,
   "summary": {
    "label": "Within R-squared",
    "value": 0.0216
@@ -213,7 +213,7 @@
   "col_index": 1,
   "value": 7.351593,
   "rtol": 0.001,
-  "seconds": 1.6,
+  "seconds": 1.5,
   "summary": {
    "label": "sigma2 unit effect",
    "value": 0.0254
@@ -305,7 +305,7 @@
   "col_index": 1,
   "value": 0.918886,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 0.2,
   "summary": {
    "label": "Persistence (sum of lags)",
    "value": 0.9189
@@ -321,7 +321,7 @@
   "col_index": 1,
   "value": 0.345675,
   "rtol": 0.001,
-  "seconds": 0.4
+  "seconds": 0.3
  },
  "amg": {
   "nobs": 342,
@@ -349,7 +349,7 @@
   "col_index": 1,
   "value": 0.347794,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.0,
   "summary": {
    "label": "Group-mean FMOLS: lincomep",
    "value": 0.3478
@@ -381,7 +381,7 @@
   "col_index": 1,
   "value": -0.76606,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 0.1,
   "summary": {
    "label": "PMG speed of adjustment",
    "value": -0.1927
@@ -397,7 +397,7 @@
   "col_index": 1,
   "value": 0.144108,
   "rtol": 0.001,
-  "seconds": 0.5
+  "seconds": 0.4
  },
  "plp": {
   "nobs": 1242,
@@ -441,7 +441,7 @@
   "col_index": 1,
   "value": 0.0024,
   "rtol": 0.001,
-  "seconds": 2.9,
+  "seconds": 2.2,
   "summary": {
    "label": "ATT",
    "value": 0.0024
@@ -457,7 +457,7 @@
   "col_index": 1,
   "value": 0.0194,
   "rtol": 0.001,
-  "seconds": 8.5,
+  "seconds": 5.5,
   "summary": {
    "label": "ATT",
    "value": 0.0194
@@ -537,7 +537,7 @@
   "col_index": 1,
   "value": 0.0211,
   "rtol": 0.001,
-  "seconds": 0.9,
+  "seconds": 0.8,
   "summary": {
    "label": "ATT",
    "value": 0.0211
@@ -553,7 +553,7 @@
   "col_index": 1,
   "value": 9.2658,
   "rtol": 0.05,
-  "seconds": 0.8,
+  "seconds": 0.7,
   "summary": {
    "label": "CV RMSE (training)",
    "value": 10.359
@@ -585,7 +585,7 @@
   "col_index": 1,
   "value": 3.5496,
   "rtol": 0.05,
-  "seconds": 1.1,
+  "seconds": 1.2,
   "summary": {
    "label": "CV RMSE (training)",
    "value": 2.712
@@ -601,7 +601,7 @@
   "col_index": 1,
   "value": 0.6518,
   "rtol": 0.05,
-  "seconds": 3.5,
+  "seconds": 3.6,
   "summary": {
    "label": "CV RMSE (training)",
    "value": 0.649
@@ -617,7 +617,7 @@
   "col_index": 1,
   "value": 0.9811,
   "rtol": 0.05,
-  "seconds": 2.9,
+  "seconds": 3.0,
   "summary": {
    "label": "CV RMSE (training)",
    "value": 0.9936
@@ -633,7 +633,7 @@
   "col_index": 1,
   "value": 0.6161,
   "rtol": 0.05,
-  "seconds": 1.5,
+  "seconds": 1.4,
   "summary": {
    "label": "CV RMSE (training)",
    "value": 0.7036
@@ -649,7 +649,7 @@
   "col_index": 1,
   "value": 0.4184,
   "rtol": 0.05,
-  "seconds": 0.5,
+  "seconds": 0.4,
   "summary": {
    "label": "CV RMSE (training)",
    "value": 0.3582
@@ -665,7 +665,7 @@
   "col_index": 1,
   "value": -0.049038,
   "rtol": 0.05,
-  "seconds": 4.0,
+  "seconds": 4.2,
   "summary": {
    "label": "Estimate",
    "value": -0.0359
@@ -681,7 +681,7 @@
   "col_index": 1,
   "value": 8629.22613,
   "rtol": 0.05,
-  "seconds": 17.8,
+  "seconds": 17.9,
   "summary": {
    "label": "Estimate",
    "value": 8629.2261
@@ -697,7 +697,7 @@
   "col_index": 1,
   "value": 13446.618386,
   "rtol": 0.05,
-  "seconds": 16.6,
+  "seconds": 16.4,
   "summary": {
    "label": "Estimate",
    "value": 13446.6184
@@ -713,7 +713,7 @@
   "col_index": 1,
   "value": 8629.22613,
   "rtol": 0.05,
-  "seconds": 16.3,
+  "seconds": 16.1,
   "summary": {
    "label": "ATE",
    "value": 8629.2261
@@ -793,7 +793,7 @@
   "col_index": 1,
   "value": 0.00132,
   "rtol": 0.05,
-  "seconds": 1.3,
+  "seconds": 1.2,
   "summary": {
    "label": "Double-selection estimate",
    "value": -0.05001
@@ -809,7 +809,7 @@
   "col_index": 1,
   "value": 427.7,
   "rtol": 0.05,
-  "seconds": 0.5,
+  "seconds": 0.4,
   "summary": {
    "label": "Average silhouette",
    "value": 0.3907
@@ -917,7 +917,7 @@
   "col_index": 1,
   "value": 0.0271,
   "rtol": 0.05,
-  "seconds": 17.6,
+  "seconds": 16.7,
   "summary": {
    "label": "kQ",
    "value": 0.01
@@ -949,7 +949,7 @@
   "col_index": 3,
   "value": 0.0,
   "rtol": 0.05,
-  "seconds": 14.1
+  "seconds": 13.7
  },
  "tvar": {
   "nobs": 200,
@@ -977,7 +977,7 @@
   "col_index": 1,
   "value": 0.2934,
   "rtol": 0.001,
-  "seconds": 0.8,
+  "seconds": 0.7,
   "summary": {
    "label": "Log-likelihood",
    "value": -508.636
@@ -993,7 +993,7 @@
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.001,
-  "seconds": 8.6,
+  "seconds": 8.7,
   "summary": {
    "label": "Log-likelihood",
    "value": -181.263
@@ -1009,7 +1009,7 @@
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.001,
-  "seconds": 1.5,
+  "seconds": 1.4,
   "summary": {
    "label": "Log-likelihood",
    "value": -937.439
@@ -1025,7 +1025,7 @@
   "col_index": 1,
   "value": 0.0573,
   "rtol": 0.001,
-  "seconds": 1.9,
+  "seconds": 1.4,
   "summary": {
    "label": "Log-likelihood",
    "value": -985.409
@@ -1057,7 +1057,7 @@
   "col_index": 1,
   "value": 0.830932,
   "rtol": 0.05,
-  "seconds": 0.7,
+  "seconds": 0.6,
   "summary": {
    "label": "Acceptance rate",
    "value": 0.0701
@@ -1073,7 +1073,7 @@
   "col_index": 1,
   "value": -0.035506,
   "rtol": 0.05,
-  "seconds": 4.1,
+  "seconds": 3.9,
   "summary": {
    "label": "Average slope",
    "value": -0.0355
@@ -1089,7 +1089,7 @@
   "col_index": 1,
   "value": 5.023908,
   "rtol": 0.001,
-  "seconds": 1.5,
+  "seconds": 1.4,
   "summary": {
    "label": "Log-likelihood",
    "value": -161.3
@@ -1185,7 +1185,7 @@
   "col_index": 1,
   "value": -0.060317,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.2,
   "summary": {
    "label": "Log-likelihood",
    "value": -8621.7735
@@ -1249,7 +1249,7 @@
   "col_index": 1,
   "value": 0.271468,
   "rtol": 0.001,
-  "seconds": 7.6,
+  "seconds": 6.7,
   "summary": {
    "label": "Average periods per unit",
    "value": 8.0
@@ -1297,7 +1297,7 @@
   "col_index": 1,
   "value": -0.138574,
   "rtol": 0.001,
-  "seconds": 4.9,
+  "seconds": 4.5,
   "summary": {
    "label": "Pre-trend Wald p-value",
    "value": 0.0266
@@ -1313,7 +1313,7 @@
   "col_index": 1,
   "value": 29779.75875,
   "rtol": 0.001,
-  "seconds": 22.5,
+  "seconds": 21.8,
   "summary": {
    "label": "Synthetic DiD effect",
    "value": 19477.1278
@@ -1329,7 +1329,7 @@
   "col_index": 1,
   "value": 0.30343,
   "rtol": 0.001,
-  "seconds": 1.6,
+  "seconds": 1.1,
   "summary": {
    "label": "AIPW ATE",
    "value": 0.3763
@@ -1361,7 +1361,7 @@
   "col_index": 1,
   "value": 0.1704,
   "rtol": 0.001,
-  "seconds": 0.6,
+  "seconds": 0.5,
   "summary": {
    "label": "2SLS estimate",
    "value": 0.1704
@@ -1377,7 +1377,7 @@
   "col_index": 1,
   "value": 1.7943,
   "rtol": 0.001,
-  "seconds": 0.5,
+  "seconds": 0.3,
   "summary": {
    "label": "Effect",
    "value": 1.6216
@@ -1409,7 +1409,7 @@
   "col_index": 2,
   "value": 0.6462,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.0,
   "summary": {
    "label": "Share trimmed",
    "value": 0.1462
@@ -1425,7 +1425,7 @@
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 0.2,
   "summary": {
    "label": "Average effect",
    "value": 1.7943
@@ -1457,7 +1457,7 @@
   "col_index": 1,
   "value": 8.8621,
   "rtol": 0.001,
-  "seconds": 11.9,
+  "seconds": 10.5,
   "summary": {
    "label": "Persistence",
    "value": 0.882
@@ -1473,7 +1473,7 @@
   "col_index": 1,
   "value": 0.05,
   "rtol": 0.001,
-  "seconds": 4.7
+  "seconds": 4.2
  },
  "cointegration": {
   "nobs": 240,
@@ -1501,7 +1501,7 @@
   "col_index": 2,
   "value": -0.205022,
   "rtol": 0.001,
-  "seconds": 7.8,
+  "seconds": 7.1,
   "summary": {
    "label": "rho at tau = 0.5",
    "value": -0.1734
@@ -1517,7 +1517,7 @@
   "col_index": 1,
   "value": 0.1293,
   "rtol": 0.001,
-  "seconds": 1.3,
+  "seconds": 1.2,
   "summary": {
    "label": "Slope, low y and low x",
    "value": 0.1293
@@ -1565,7 +1565,7 @@
   "col_index": 1,
   "value": 0.766,
   "rtol": 0.001,
-  "seconds": 0.5,
+  "seconds": 0.4,
   "summary": {
    "label": "Share significant",
    "value": 0.143
@@ -1597,7 +1597,7 @@
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.001,
-  "seconds": 0.6,
+  "seconds": 0.5,
   "summary": {
    "label": "Log-likelihood",
    "value": -249.38
@@ -1749,7 +1749,7 @@
   "col_index": 1,
   "value": -16.352,
   "rtol": 0.001,
-  "seconds": 1.2,
+  "seconds": 1.1,
   "summary": {
    "label": "Share of units rejecting at 5%",
    "value": 0.676
@@ -1825,7 +1825,7 @@
   "col_index": 1,
   "value": 0.476,
   "rtol": 0.001,
-  "seconds": 1.1,
+  "seconds": 1.0,
   "summary": {
    "label": "Threshold",
    "value": 2.79
@@ -1857,7 +1857,7 @@
   "col_index": 1,
   "value": 0.1,
   "rtol": 0.001,
-  "seconds": 14.4
+  "seconds": 14.6
  },
  "spatial": {
   "nobs": 816,
@@ -1901,7 +1901,7 @@
   "col_index": 1,
   "value": 0.851502,
   "rtol": 0.05,
-  "seconds": 0.5,
+  "seconds": 0.4,
   "summary": {
    "label": "Share of ones",
    "value": 0.568
@@ -1949,7 +1949,7 @@
   "col_index": 2,
   "value": 112.671972,
   "rtol": 0.05,
-  "seconds": 1.6,
+  "seconds": 1.4,
   "summary": {
    "label": "Largest R-hat",
    "value": 1.023
@@ -1965,7 +1965,7 @@
   "col_index": 1,
   "value": 0.012471,
   "rtol": 0.05,
-  "seconds": 2.5,
+  "seconds": 2.2,
   "summary": {
    "label": "Posterior mean of the signal-to-noise ratio",
    "value": 2.373
@@ -1997,7 +1997,7 @@
   "col_index": 2,
   "value": -0.20519,
   "rtol": 0.001,
-  "seconds": 7.9,
+  "seconds": 7.7,
   "summary": {
    "label": "Largest R-hat",
    "value": 1.031
@@ -2077,7 +2077,7 @@
   "col_index": 1,
   "value": 0.25,
   "rtol": 0.001,
-  "seconds": 1.0,
+  "seconds": 0.9,
   "summary": {
    "label": "Max-Sharpe in-sample Sharpe",
    "value": 1.405
@@ -2105,7 +2105,7 @@
   "col_index": 1,
   "value": 3.461887,
   "rtol": 0.001,
-  "seconds": 3.8,
+  "seconds": 3.4,
   "summary": {
    "label": "SADF",
    "value": 3.462
@@ -2137,7 +2137,7 @@
   "col_index": 1,
   "value": 4.9853,
   "rtol": 0.001,
-  "seconds": 13.3,
+  "seconds": 14.4,
   "summary": {
    "label": "Mean efficiency",
    "value": 0.867
@@ -2153,7 +2153,7 @@
   "col_index": 1,
   "value": 0.862283,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.2,
   "summary": {
    "label": "Mean CCR efficiency",
    "value": 0.862
@@ -2169,7 +2169,7 @@
   "col_index": 1,
   "value": 1.004427,
   "rtol": 0.001,
-  "seconds": 1.4,
+  "seconds": 1.7,
   "summary": {
    "label": "Mean TFP change",
    "value": 1.0016
@@ -2185,7 +2185,7 @@
   "col_index": 1,
   "value": 6.844414,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.2,
   "summary": {
    "label": "Capital share (restricted)",
    "value": 0.338
@@ -2249,7 +2249,7 @@
   "col_index": 1,
   "value": 0.05478,
   "rtol": 0.001,
-  "seconds": 7.1,
+  "seconds": 8.7,
   "summary": {
    "label": "nkids coefficient",
    "value": 0.0548
