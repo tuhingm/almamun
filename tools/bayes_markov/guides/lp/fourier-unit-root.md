@@ -28,7 +28,7 @@ with \(H_0: \rho = 0\) (unit root). The frequency \(k\) is chosen by the smalles
 <div class="write" markdown="1">
 **How to write it: the model**
 
-We test for a unit root in the U.S. 10-year Treasury yield with the Fourier ADF test of Enders and Lee (2012) and the Fourier KPSS test of Becker, Enders and Lee (2006), which allow for smooth structural change of unknown form. The frequency is chosen from 1 to 5 by the smallest sum of squared residuals, the ADF lag length by BIC, and critical values are simulated for this sample size and frequency.
+We test for a unit root in the U.S. 10-year Treasury yield with the Fourier ADF test of Enders and Lee (2012) and the Fourier KPSS test of Becker, Enders and Lee (2006), which allow for smooth structural change of unknown form. The frequency is chosen from 1 to 5 by the smallest sum of squared residuals, the ADF lag length by BIC, and critical values are simulated for this sample size, frequency and lag order.
 </div>
 
 ## The tests
@@ -49,7 +49,7 @@ oes.plot(r, "gs10 and its Fourier", ncols=1, size=(6.5, 3))
 <div class="read" markdown="1">
 **How to read it**
 
-The selected frequency is \(k = 1\): one slow cycle over the whole sample, which tracks the rise of yields to the early 1980s and their long fall afterwards. The Fourier ADF statistic is -3.43 against a simulated 5 per cent critical value of -3.69 (p = 0.10), so it does not reject a unit root, and the Fourier KPSS statistic of 0.32 is well above its 5 per cent critical value of 0.17 (p = 0.006), so it rejects stationarity around the Fourier mean. Both tests point the same way. The F test of the Fourier terms (6.8, p = 0.06) does not reject at 5 per cent either, so the smooth mean shift is not needed to describe the data, and the ordinary tests, which have more power in that case, apply: the ADF does not reject a unit root (p = 0.54) and the KPSS rejects stationarity. The 10-year yield is treated as I(1) over this sample.
+The selected frequency is \(k = 1\): one slow cycle over the whole sample, which tracks the rise of yields to the early 1980s and their long fall afterwards. The Fourier ADF statistic is -3.43 against a simulated 5 per cent critical value of -3.75 (p = 0.11), so it does not reject a unit root, and the Fourier KPSS statistic of 0.32 is well above its 5 per cent critical value of 0.17 (p = 0.006), so it rejects stationarity around the Fourier mean. Both tests point the same way. The F test of the Fourier terms (6.8, p = 0.07) does not reject at 5 per cent either, so the smooth mean shift is not needed to describe the data, and the ordinary tests, which have more power in that case, apply: the ADF does not reject a unit root (p = 0.54) and the KPSS rejects stationarity. The 10-year yield is treated as I(1) over this sample.
 </div>
 
 ## Constant and trend
@@ -70,7 +70,7 @@ Adding a linear trend lets the deterministic part follow the long fall in yields
 <div class="write" markdown="1">
 **How to write it: results**
 
-The Fourier ADF test does not reject a unit root in the 10-year Treasury yield (statistic -3.43, simulated p = 0.10, frequency \(k = 1\)), and the Fourier KPSS test rejects stationarity around a smooth Fourier mean (0.32, p = 0.006). The F test does not reject the absence of the Fourier terms at 5 per cent (p = 0.06), so we rely on the ordinary ADF and KPSS tests, which also point to a unit root. The results are the same with a linear trend. We treat the yield as integrated of order one; smooth structural change does not explain its persistence.
+The Fourier ADF test does not reject a unit root in the 10-year Treasury yield (statistic -3.43, simulated p = 0.11, frequency \(k = 1\)), and the Fourier KPSS test rejects stationarity around a smooth Fourier mean (0.32, p = 0.006). The F test does not reject the absence of the Fourier terms at 5 per cent (p = 0.07), so we rely on the ordinary ADF and KPSS tests, which also point to a unit root. The results are the same with a linear trend. We treat the yield as integrated of order one; smooth structural change does not explain its persistence.
 </div>
 
 | Report | What | Where |
