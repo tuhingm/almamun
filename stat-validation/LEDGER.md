@@ -21,6 +21,7 @@ Status of the 31 Statistics Division methods. 'MC reps' is the total number of M
 | C4 | Linear discriminant analysis (LDA) | yes | yes | yes | yes | 2291 | 5 | Validated |
 | C5 | Canonical correlation analysis (CCA) | yes | yes | yes | yes | 12954 | 6 | Validated |
 | C6 | Correspondence analysis (CA) | yes | yes | yes | yes | 20000 | 0 | Validated |
+| C7 | Structural equation model (SEM) | yes | yes | yes | yes | 5134 | 8 | Validated |
 | D1 | Kaplan-Meier estimator and log-rank test | yes | yes | yes | yes | 13043 | 14 | Validated |
 | D2 | Cox proportional hazards model | yes | yes | yes | yes | 13638 | 25 | Validated |
 | D3 | Accelerated failure time model | yes | yes | yes | yes | 5678 | 15 | Validated |

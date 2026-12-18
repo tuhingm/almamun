@@ -204,6 +204,18 @@
   "cells": 10
  },
  {
+  "id": "stat_sem",
+  "code": "C7",
+  "name": "Structural equation model (SEM)",
+  "group": "Multivariate analysis",
+  "status": "Validated",
+  "reason": "Compared with reference software on identical data and specifications, and checked by Monte Carlo simulation.",
+  "mc": true,
+  "reps": 5134,
+  "capped": 8,
+  "cells": 8
+ },
+ {
   "id": "stat_km",
   "code": "D1",
   "name": "Kaplan-Meier estimator and log-rank test",

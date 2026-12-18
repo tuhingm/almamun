@@ -1,6 +1,6 @@
 # OES Method Validation Protocol (OMVP) - Statistics Division
 
-This folder holds everything that validates the 31 statistical methods of the OES Statistics Division.
+This folder holds everything that validates the 32 statistical methods of the OES Statistics Division.
 
 | Path | What it is |
 |---|---|
