@@ -116,6 +116,20 @@ def ex_cfa(r):
     t = next(t for t in r["tables"] if t["title"].startswith("Factor loadings")); c = t["columns"]
     row = next(x for x in t["rows"] if x[0] == "f =~ x2")
     return dict(est=row[c.index("Estimate")], se=row[c.index("Std. err.")], lo=row[c.index("95% CI low")], hi=row[c.index("CI high")])
+def g_sem(b21=0.6, b31=0.3, b32=0.5, tdf=None):
+    """xi -> eta1 -> eta2 and xi -> eta2, three indicators each (loadings 1, 0.8, 0.7; error variance 0.5)."""
+    lam = np.array([1.0, 0.8, 0.7])
+    def gen(n, rng):
+        xi = rng.standard_normal(n); e1 = b21 * xi + np.sqrt(0.6) * rng.standard_normal(n)
+        e2 = b31 * xi + b32 * e1 + np.sqrt(0.5) * rng.standard_normal(n)
+        X = np.column_stack([np.outer(f, lam) for f in (xi, e1, e2)]) + np.sqrt(0.5) * tdraw(rng, (n, 9), tdf)
+        c = [f"x{i}" for i in range(1, 4)] + [f"y{i}" for i in range(1, 7)]
+        return pd.DataFrame(X, columns=c), dict(model="xi =~ x1 + x2 + x3\neta1 =~ y1 + y2 + y3\neta2 =~ y4 + y5 + y6\neta1 ~ xi\neta2 ~ xi + eta1")
+    return gen
+def ex_sem(r):
+    t = next(t for t in r["tables"] if t["title"].startswith("Regressions")); c = t["columns"]
+    row = next(x for x in t["rows"] if x[0] == "eta2 ~ eta1")
+    return dict(est=row[c.index("Estimate")], se=row[c.index("Std. err.")], lo=row[c.index("95% CI low")], hi=row[c.index("CI high")])
 def g_lda(delta=2.0, p=3):
     def gen(n, rng):
         g = np.arange(n) % 2; X = rng.standard_normal((n, p)); X[:, 0] += delta * g
@@ -315,6 +329,8 @@ EXPERIMENTS = {
  "stat_efa": [Scenario("Loading of v0, one factor lambda=0.7", "stat_efa", g_efa(), ex_efa, truth=0.7), Scenario("Loading, t(5) noise (robustness)", "stat_efa", g_efa(tdf=5), ex_efa, truth=0.7)],
  "stat_cfa": [Scenario("Loading of x2 (truth 0.8), normal", "stat_cfa", g_cfa(), ex_cfa, truth=0.8, ns=(100, 250, 500, 1000)),
               Scenario("Loading of x2, t(5) errors (robustness)", "stat_cfa", g_cfa(tdf=5), ex_cfa, truth=0.8, ns=(100, 250, 500, 1000))],
+ "stat_sem": [Scenario("Path eta2 ~ eta1 (truth 0.5), normal", "stat_sem", g_sem(), ex_sem, truth=0.5, ns=(100, 250, 500, 1000)),
+              Scenario("Path eta2 ~ eta1, t(5) errors (robustness)", "stat_sem", g_sem(tdf=5), ex_sem, truth=0.5, ns=(100, 250, 500, 1000))],
  "stat_lda": [Scenario("CV accuracy vs Bayes accuracy Phi(1)=0.8413 (delta=2, equal priors)", "stat_lda", g_lda(), ex_lda, truth=float(stats.norm.cdf(1.0)))],
  "stat_cca": [Scenario("H0 (rho=0), Bartlett test", "stat_cca", g_cca(), ex_cca, h0=True), Scenario("First canonical correlation, rho=0.5", "stat_cca", g_cca(rho=0.5), ex_cca, truth=0.5, h0=False)],
  "stat_ca": [Scenario("H0 independence, chi-square test", "stat_ca", g_ca(True), ex_ca, h0=True), Scenario("Power (dependence)", "stat_ca", g_ca(False), ex_ca, h0=False)],

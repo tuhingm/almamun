@@ -4,10 +4,12 @@
   "table_index": 0,
   "table": "Coefficient estimates",
   "row": "const",
+  "row_index": 0,
   "col": "Coef.",
+  "col_index": 1,
   "value": 0.715022,
   "rtol": 0.001,
-  "seconds": 0.8,
+  "seconds": 0.0,
   "summary": {
    "label": "R-squared",
    "value": 0.2048
@@ -18,10 +20,12 @@
   "table_index": 1,
   "table": "Bounds test (Pesaran, Shin and Smith 2001), case 3: F = 8.179",
   "row": "10%",
+  "row_index": 0,
   "col": "I(0) bound",
+  "col_index": 1,
   "value": 2.457,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 0.1,
   "summary": {
    "label": "Bounds F",
    "value": 8.179
@@ -32,10 +36,12 @@
   "table_index": 1,
   "table": "Bounds test (Pesaran, Shin and Smith 2001), case 3: F = 9.771",
   "row": "10%",
+  "row_index": 0,
   "col": "I(0) bound",
+  "col_index": 1,
   "value": 2.73,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 0.1,
   "summary": {
    "label": "Bounds F",
    "value": 9.771
@@ -46,10 +52,12 @@
   "table_index": 0,
   "table": "Lag-order selection",
   "row": "0",
+  "row_index": 0,
   "col": "AIC",
+  "col_index": 1,
   "value": -16.8539,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 0.0,
   "summary": {
    "label": "AIC",
    "value": -17.2258
@@ -60,7 +68,9 @@
   "table_index": 0,
   "table": "Johansen trace test (lags in differences = 7, deterministic = 'ci')",
   "row": "r <= 0",
+  "row_index": 0,
   "col": "Trace statistic",
+  "col_index": 1,
   "value": 29.394,
   "rtol": 0.001,
   "seconds": 0.0,
@@ -74,7 +84,9 @@
   "table_index": 0,
   "table": "Two-step efficient GMM estimates",
   "row": "const",
+  "row_index": 0,
   "col": "Coef.",
+  "col_index": 1,
   "value": 0.037817,
   "rtol": 0.001,
   "seconds": 0.0,
@@ -88,10 +100,12 @@
   "table_index": 0,
   "table": "Impulse response by horizon",
   "row": "0",
+  "row_index": 0,
   "col": "Response",
+  "col_index": 1,
   "value": -0.059574,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 0.1,
   "summary": {
    "label": "Shock std. dev.",
    "value": 0.1688
@@ -102,17 +116,21 @@
   "table_index": 0,
   "table": "Impulse responses to the gdp_growth shock",
   "row": "gdp_growth",
-  "col": "Horizon",
-  "value": 0,
+  "row_index": 0,
+  "col": "Response",
+  "col_index": 2,
+  "value": 2.687724,
   "rtol": 0.001,
-  "seconds": 0.5
+  "seconds": 0.2
  },
  "bp": {
   "nobs": 240,
   "table_index": 0,
   "table": "Tests of no break against l breaks",
   "row": "supF(1) : 0 versus 1",
+  "row_index": 0,
   "col": "Statistic",
+  "col_index": 1,
   "value": 106.887,
   "rtol": 0.001,
   "seconds": 0.0,
@@ -126,10 +144,12 @@
   "table_index": 0,
   "table": "Tests for a threshold",
   "row": "Linearity against one threshold (sup-F)",
+  "row_index": 0,
   "col": "Statistic",
+  "col_index": 1,
   "value": 25.916,
   "rtol": 0.001,
-  "seconds": 0.6,
+  "seconds": 0.3,
   "summary": {
    "label": "Trimming",
    "value": 0.15
@@ -140,10 +160,12 @@
   "table_index": 0,
   "table": "Linearity tests (Terasvirta)",
   "row": "H0: linear (all nonlinear terms zero)",
+  "row_index": 0,
   "col": "F",
+  "col_index": 1,
   "value": 4.728,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 0.1,
   "summary": {
    "label": "Linearity F (all terms)",
    "value": 4.728
@@ -154,10 +176,12 @@
   "table_index": 0,
   "table": "Coefficient estimates",
   "row": "const",
+  "row_index": 0,
   "col": "Coef.",
+  "col_index": 1,
   "value": -2.206728,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 0.1,
   "summary": {
    "label": "R-squared",
    "value": 0.5658
@@ -168,10 +192,12 @@
   "table_index": 0,
   "table": "Coefficient estimates",
   "row": "union",
+  "row_index": 0,
   "col": "Coef.",
+  "col_index": 1,
   "value": 0.080002,
   "rtol": 0.001,
-  "seconds": 3.8,
+  "seconds": 1.8,
   "summary": {
    "label": "Within R-squared",
    "value": 0.0216
@@ -182,10 +208,12 @@
   "table_index": 0,
   "table": "Coefficient estimates",
   "row": "const",
+  "row_index": 0,
   "col": "Coef.",
+  "col_index": 1,
   "value": 7.351593,
   "rtol": 0.001,
-  "seconds": 4.3,
+  "seconds": 1.6,
   "summary": {
    "label": "sigma2 unit effect",
    "value": 0.0254
@@ -196,7 +224,9 @@
   "table_index": 0,
   "table": "Coefficient estimates",
   "row": "const",
+  "row_index": 0,
   "col": "Coef.",
+  "col_index": 1,
   "value": 0.019983,
   "rtol": 0.001,
   "seconds": 0.0,
@@ -210,759 +240,15 @@
   "table_index": 0,
   "table": "Coefficient estimates",
   "row": "unem",
+  "row_index": 0,
   "col": "Coef.",
+  "col_index": 1,
   "value": -0.343758,
   "rtol": 0.001,
   "seconds": 0.0,
   "summary": {
    "label": "Within R-squared",
    "value": 0.1516
-  }
- },
- "diff_gmm": {
-  "nobs": 611,
-  "table_index": 0,
-  "table": "Difference GMM estimates (one-step, robust)",
-  "row": "L1.log_emp",
-  "col": "Coef.",
-  "value": 0.686225,
-  "rtol": 0.001,
-  "seconds": 0.1
- },
- "mg": {
-  "nobs": 3125,
-  "table_index": 0,
-  "table": "Mean group (Pesaran and Smith 1995)",
-  "row": "sr",
-  "col": "Coef.",
-  "value": 0.345675,
-  "rtol": 0.001,
-  "seconds": 0.6
- },
- "pmg": {
-  "nobs": 1380,
-  "table_index": 0,
-  "table": "Pooled mean group: long-run coefficients",
-  "row": "dm_log_price",
-  "col": "Coef.",
-  "value": -0.76606,
-  "rtol": 0.001,
-  "seconds": 0.2,
-  "summary": {
-   "label": "PMG speed of adjustment",
-   "value": -0.1927
-  }
- },
- "csardl": {
-  "nobs": 1380,
-  "table_index": 0,
-  "table": "CS-ARDL(1,1) long-run coefficients (mean group), 1 lag(s) of the averages",
-  "row": "log_price",
-  "col": "Coef.",
-  "value": 0.144108,
-  "rtol": 0.001,
-  "seconds": 0.8
- },
- "plp": {
-  "nobs": 1242,
-  "table_index": 0,
-  "table": "Impulse response by horizon",
-  "row": "0",
-  "col": "Response",
-  "value": -0.019222,
-  "rtol": 0.001,
-  "seconds": 0.1,
-  "summary": {
-   "label": "Peak response",
-   "value": -0.0369
-  }
- },
- "pthresh": {
-  "nobs": 630,
-  "table_index": 0,
-  "table": "Tests for the number of thresholds",
-  "row": "No threshold against one threshold",
-  "col": "F statistic",
-  "value": 31.496,
-  "rtol": 0.001,
-  "seconds": 0.2,
-  "summary": {
-   "label": "Threshold estimate",
-   "value": -6.3825
-  }
- },
- "did": {
-  "nobs": 462,
-  "table_index": 0,
-  "table": "Average effect on the treated",
-  "row": "Difference-in-differences ATT",
-  "col": "Coef.",
-  "value": 0.0024,
-  "rtol": 0.001,
-  "seconds": 4.4,
-  "summary": {
-   "label": "ATT",
-   "value": 0.0024
-  }
- },
- "staggered": {
-  "nobs": 550,
-  "table_index": 0,
-  "table": "Average effect on the treated",
-  "row": "Callaway-Sant'Anna ATT (never-treated controls)",
-  "col": "Coef.",
-  "value": 0.0194,
-  "rtol": 0.001,
-  "seconds": 11.5,
-  "summary": {
-   "label": "ATT",
-   "value": 0.0194
-  }
- },
- "its": {
-  "nobs": 192,
-  "table_index": 0,
-  "table": "Segmented regression",
-  "row": "const",
-  "col": "Coef.",
-  "value": 1872.0622,
-  "rtol": 0.001,
-  "seconds": 0.1,
-  "summary": {
-   "label": "Pre-period mean",
-   "value": 1717.7515
-  }
- },
- "iv": {
-  "nobs": 3003,
-  "table_index": 0,
-  "table": "Effect of the treatment",
-  "row": "educ (2SLS)",
-  "col": "Coef.",
-  "value": 0.1242,
-  "rtol": 0.001,
-  "seconds": 0.3,
-  "summary": {
-   "label": "2SLS estimate",
-   "value": 0.1242
-  }
- },
- "rdd": {
-  "nobs": 13566,
-  "table_index": 0,
-  "table": "Sharp RD: local linear estimate (triangular kernel, IK bandwidth h = 0.1084)",
-  "row": "RD effect at demvoteshare = 0.5",
-  "col": "Coef.",
-  "value": 46.7369,
-  "rtol": 0.001,
-  "seconds": 0.1,
-  "summary": {
-   "label": "Bandwidth",
-   "value": 0.1084
-  }
- },
- "scm": {
-  "nobs": 816,
-  "table_index": 0,
-  "table": "Synthetic Texas: donor weights",
-  "row": "Florida",
-  "col": "Weight",
-  "value": 0.373,
-  "rtol": 0.001,
-  "seconds": 0.2,
-  "summary": {
-   "label": "Average gap",
-   "value": 21013.1882
-  }
- },
- "gsc": {
-  "nobs": 550,
-  "table_index": 0,
-  "table": "Average effect on the treated",
-  "row": "ATT (interactive fixed effects)",
-  "col": "Coef.",
-  "value": 0.0211,
-  "rtol": 0.001,
-  "seconds": 1.6,
-  "summary": {
-   "label": "ATT",
-   "value": 0.0211
-  }
- },
- "lasso": {
-  "nobs": 814,
-  "table_index": 0,
-  "table": "Out-of-sample accuracy",
-  "row": "LASSO",
-  "col": "Test RMSE",
-  "value": 9.2658,
-  "rtol": 0.05,
-  "seconds": 2.8,
-  "summary": {
-   "label": "CV RMSE (training)",
-   "value": 10.359
-  }
- },
- "ridge": {
-  "nobs": 663,
-  "table_index": 0,
-  "table": "Out-of-sample accuracy",
-  "row": "Ridge",
-  "col": "Test RMSE",
-  "value": 0.4054,
-  "rtol": 0.05,
-  "seconds": 0.8,
-  "summary": {
-   "label": "CV RMSE (training)",
-   "value": 0.3402
-  }
- },
- "enet": {
-  "nobs": 197,
-  "table_index": 0,
-  "table": "Out-of-sample accuracy",
-  "row": "Elastic net",
-  "col": "Test RMSE",
-  "value": 3.5496,
-  "rtol": 0.05,
-  "seconds": 1.8,
-  "summary": {
-   "label": "CV RMSE (training)",
-   "value": 2.712
-  }
- },
- "rf": {
-  "nobs": 353,
-  "table_index": 0,
-  "table": "Out-of-sample accuracy",
-  "row": "Random forest",
-  "col": "Test RMSE",
-  "value": 0.6518,
-  "rtol": 0.05,
-  "seconds": 6.2,
-  "summary": {
-   "label": "CV RMSE (training)",
-   "value": 0.649
-  }
- },
- "xgb": {
-  "nobs": 6822,
-  "table_index": 0,
-  "table": "Out-of-sample accuracy",
-  "row": "XGBoost",
-  "col": "Test RMSE",
-  "value": 0.9811,
-  "rtol": 0.05,
-  "seconds": 6.4,
-  "summary": {
-   "label": "CV RMSE (training)",
-   "value": 0.9936
-  }
- },
- "dml_plr": {
-  "nobs": 90,
-  "table_index": 0,
-  "table": "Effect of gdpsh465 on growth: partially linear model",
-  "row": "DML with LASSO",
-  "col": "Coef.",
-  "value": -0.049038,
-  "rtol": 0.05,
-  "seconds": 6.7,
-  "summary": {
-   "label": "Estimate",
-   "value": -0.0359
-  }
- },
- "dml_irm": {
-  "nobs": 9915,
-  "table_index": 0,
-  "table": "Effect of e401 on net_tfa: interactive model (ATE)",
-  "row": "DML with random forest",
-  "col": "Coef.",
-  "value": 8629.22613,
-  "rtol": 0.05,
-  "seconds": 30.6,
-  "summary": {
-   "label": "Estimate",
-   "value": 8629.2261
-  }
- },
- "dml_iv": {
-  "nobs": 9915,
-  "table_index": 0,
-  "table": "Effect of p401 on net_tfa: partially linear IV model",
-  "row": "DML with random forest",
-  "col": "Coef.",
-  "value": 13446.618386,
-  "rtol": 0.05,
-  "seconds": 25.6,
-  "summary": {
-   "label": "Estimate",
-   "value": 13446.6184
-  }
- },
- "causal_forest": {
-  "nobs": 9915,
-  "table_index": 0,
-  "table": "Effect of e401 on net_tfa",
-  "row": "Average treatment effect (doubly robust)",
-  "col": "Coef.",
-  "value": 8629.22613,
-  "rtol": 0.05,
-  "seconds": 24.7,
-  "summary": {
-   "label": "ATE",
-   "value": 8629.2261
-  }
- },
- "bayes_reg": {
-  "nobs": 663,
-  "table_index": 0,
-  "table": "Posterior of the coefficients (Zellner g-prior on the slopes, g = 663, flat constant)",
-  "row": "const",
-  "col": "Mean",
-  "value": 5.127229,
-  "rtol": 0.05,
-  "seconds": 0.0,
-  "summary": {
-   "label": "Posterior mean of sigma^2",
-   "value": 0.1256
-  }
- },
- "bvar": {
-  "nobs": 236,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "log_price",
-  "col": "ADF level, constant: p",
-  "value": 0.2934,
-  "rtol": 0.05,
-  "seconds": 0.3,
-  "summary": {
-   "label": "lambda1",
-   "value": 0.1
-  }
- },
- "favar": {
-  "nobs": 200,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "inflation",
-  "col": "ADF level, constant: p",
-  "value": 0.0271,
-  "rtol": 0.05,
-  "seconds": 0.4,
-  "summary": {
-   "label": "Variance explained",
-   "value": 0.605
-  }
- },
- "mabvar": {
-  "nobs": 200,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "gdp_growth",
-  "col": "ADF level, constant: p",
-  "value": 0.0,
-  "rtol": 0.05,
-  "seconds": 0.8,
-  "summary": {
-   "label": "Steady state of gdp_growth",
-   "value": 3.1088
-  }
- },
- "pvar": {
-  "nobs": 336,
-  "table_index": 0,
-  "table": "Panel unit-root and cross-sectional dependence tests",
-  "row": "Fisher ADF (Maddala-Wu): gdp_growth",
-  "col": "Statistic",
-  "value": 131.35,
-  "rtol": 0.05,
-  "seconds": 0.1
- },
- "tvpvar": {
-  "nobs": 160,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "inflation",
-  "col": "ADF level, constant: p",
-  "value": 0.0271,
-  "rtol": 0.05,
-  "seconds": 24.7,
-  "summary": {
-   "label": "kQ",
-   "value": 0.01
-  }
- },
- "svvar": {
-  "nobs": 200,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "inflation",
-  "col": "ADF level, constant: p",
-  "value": 0.0271,
-  "rtol": 0.05,
-  "seconds": 4.5,
-  "summary": {
-   "label": "Last volatility: inflation",
-   "value": 4.5728
-  }
- },
- "mfbvar": {
-  "nobs": 419,
-  "table_index": 2,
-  "table": "Monthly VAR equation: ip_growth",
-  "row": "const",
-  "col": "Mean",
-  "value": 0.231313,
-  "rtol": 0.05,
-  "seconds": 20.0
- },
- "tvar": {
-  "nobs": 200,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "gdp_growth",
-  "col": "ADF level, constant: p",
-  "value": 0.0,
-  "rtol": 0.05,
-  "seconds": 0.5,
-  "summary": {
-   "label": "Threshold",
-   "value": 6.6467
-  }
- },
- "ms_reg": {
-  "nobs": 226,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "dependent variable",
-  "col": "ADF level, constant: p",
-  "value": 0.2934,
-  "rtol": 0.001,
-  "seconds": 1.7,
-  "summary": {
-   "label": "Log-likelihood",
-   "value": -508.636
-  }
- },
- "ms_ar": {
-  "nobs": 131,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "dependent variable",
-  "col": "ADF level, constant: p",
-  "value": 0.0,
-  "rtol": 0.001,
-  "seconds": 12.1,
-  "summary": {
-   "label": "Log-likelihood",
-   "value": -181.263
-  }
- },
- "msvar": {
-  "nobs": 201,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "gdp_growth",
-  "col": "ADF level, constant: p",
-  "value": 0.0,
-  "rtol": 0.001,
-  "seconds": 2.1,
-  "summary": {
-   "label": "Log-likelihood",
-   "value": -937.439
-  }
- },
- "mspvar": {
-  "nobs": 336,
-  "table_index": 0,
-  "table": "Unit-root tests (cross-unit average of the series)",
-  "row": "gdp_growth",
-  "col": "ADF level, constant: p",
-  "value": 0.0573,
-  "rtol": 0.001,
-  "seconds": 2.2,
-  "summary": {
-   "label": "Log-likelihood",
-   "value": -985.409
-  }
- },
- "blp": {
-  "nobs": 202,
-  "table_index": 0,
-  "table": "Impulse response: local projection and Bayesian posterior",
-  "row": "1",
-  "col": "LP estimate",
-  "value": -0.03336,
-  "rtol": 0.05,
-  "seconds": 0.0,
-  "summary": {
-   "label": "Smoothness tau",
-   "value": 0.0619
-  }
- },
- "sign_bvar": {
-  "nobs": 202,
-  "table_index": 0,
-  "table": "Impulse responses to the identified shock (one standard deviation, rate normalised to rise on impact)",
-  "row": "gdp_growth, horizon 0",
-  "col": "Median",
-  "value": 0.830932,
-  "rtol": 0.05,
-  "seconds": 0.6,
-  "summary": {
-   "label": "Acceptance rate",
-   "value": 0.0701
-  }
- },
- "hier_panel": {
-  "nobs": 350,
-  "table_index": 0,
-  "table": "Hyper-parameters and common coefficients",
-  "row": "Average slope on trade",
-  "col": "Mean",
-  "value": -0.035506,
-  "rtol": 0.05,
-  "seconds": 3.9,
-  "summary": {
-   "label": "Average slope",
-   "value": -0.0355
-  }
- },
- "ms_tvtp": {
-  "nobs": 120,
-  "table_index": 0,
-  "table": "Regime parameters (time-varying probabilities)",
-  "row": "p[0->0].tvtp0",
-  "col": "Estimate",
-  "value": 5.023908,
-  "rtol": 0.001,
-  "seconds": 2.5,
-  "summary": {
-   "label": "Log-likelihood",
-   "value": -161.3
-  }
- },
- "eventstudy": {
-  "nobs": 550,
-  "table_index": 0,
-  "table": "Event-study coefficients (reference period: the year before adoption)",
-  "row": "-5",
-  "col": "Conventional TWFE",
-  "value": -0.138574,
-  "rtol": 0.001,
-  "seconds": 4.5,
-  "summary": {
-   "label": "Pre-trend Wald p-value",
-   "value": 0.0266
-  }
- },
- "sdid": {
-  "nobs": 816,
-  "table_index": 0,
-  "table": "Estimates and placebo inference",
-  "row": "Difference-in-differences",
-  "col": "Effect",
-  "value": 29779.75875,
-  "rtol": 0.001,
-  "seconds": 20.2,
-  "summary": {
-   "label": "Synthetic DiD effect",
-   "value": 19477.121
-  }
- },
- "matching": {
-  "nobs": 3003,
-  "table_index": 0,
-  "table": "Treatment-effect estimates",
-  "row": "Matching (1 nearest neighbour), ATT",
-  "col": "Estimate",
-  "value": 0.30343,
-  "rtol": 0.001,
-  "seconds": 1.1,
-  "summary": {
-   "label": "AIPW ATE",
-   "value": 0.3763
-  }
- },
- "bartik": {
-  "nobs": 600,
-  "table_index": 0,
-  "table": "Estimates",
-  "row": "OLS",
-  "col": "Coefficient",
-  "value": 0.999715,
-  "rtol": 0.001,
-  "seconds": 0.0,
-  "summary": {
-   "label": "First-stage F",
-   "value": 487.4
-  }
- },
- "arima": {
-  "nobs": 420,
-  "table_index": 0,
-  "table": "Unit-root tests",
-  "row": "level",
-  "col": "ADF stat",
-  "value": -3.563,
-  "rtol": 0.001,
-  "seconds": 1.1,
-  "summary": {
-   "label": "Hold-out RMSE ratio vs random walk",
-   "value": 0.825
-  }
- },
- "garch": {
-  "nobs": 527,
-  "table_index": 0,
-  "table": "Tests for time-varying volatility",
-  "row": "ARCH LM (1 lags)",
-  "col": "Statistic",
-  "value": 8.8621,
-  "rtol": 0.001,
-  "seconds": 6.3,
-  "summary": {
-   "label": "Persistence",
-   "value": 0.882
-  }
- },
- "quantile": {
-  "nobs": 243,
-  "table_index": 0,
-  "table": "Quantile regression coefficients",
-  "row": "const",
-  "col": "Quantile",
-  "value": 0.05,
-  "rtol": 0.001,
-  "seconds": 4.1
- },
- "cointegration": {
-  "nobs": 240,
-  "table_index": 1,
-  "table": "Engle-Granger test",
-  "row": "fedfunds on the regressors",
-  "col": "Statistic",
-  "value": -2.048,
-  "rtol": 0.001,
-  "seconds": 1.3,
-  "summary": {
-   "label": "Engle-Granger p",
-   "value": 0.503
-  }
- },
- "wavelet": {
-  "nobs": 720,
-  "table_index": 0,
-  "table": "Coherence by period",
-  "row": "16",
-  "col": "Mean coherence",
-  "value": 0.766,
-  "rtol": 0.001,
-  "seconds": 0.4,
-  "summary": {
-   "label": "Share significant",
-   "value": 0.143
-  }
- },
- "twfe": {
-  "nobs": 1380,
-  "table_index": 0,
-  "table": "Variance shares",
-  "row": "log_sales",
-  "col": "Between units",
-  "value": 0.677,
-  "rtol": 0.001,
-  "seconds": 0.1,
-  "summary": {
-   "label": "Coefficient on log_price",
-   "value": -1.0349
-  }
- },
- "dpthresh": {
-  "nobs": 3724,
-  "table_index": 0,
-  "table": "Persistence under three estimators",
-  "row": "Pooled OLS",
-  "col": "Coefficient on lagged lnhr",
-  "value": 0.476,
-  "rtol": 0.001,
-  "seconds": 1.0,
-  "summary": {
-   "label": "Threshold",
-   "value": 2.79
-  }
- },
- "pcoint": {
-  "nobs": 342,
-  "table_index": 0,
-  "table": "Panel unit-root tests",
-  "row": "lgaspcar",
-  "col": "CIPS level",
-  "value": -1.378,
-  "rtol": 0.001,
-  "seconds": 0.9,
-  "summary": {
-   "label": "Kao p",
-   "value": 0.0452
-  }
- },
- "pquant": {
-  "nobs": 4360,
-  "table_index": 0,
-  "table": "Coefficient on union by quantile",
-  "row": "Pooled quantile regression",
-  "col": "Quantile",
-  "value": 0.1,
-  "rtol": 0.001,
-  "seconds": 12.7
- },
- "spatial": {
-  "nobs": 816,
-  "table_index": 0,
-  "table": "Spatial weights",
-  "row": "Units",
-  "col": "Value",
-  "value": 48,
-  "rtol": 0.001,
-  "seconds": 0.1,
-  "summary": {
-   "label": "SAR rho",
-   "value": 0.196
-  }
- },
- "svr": {
-  "nobs": 353,
-  "table_index": 0,
-  "table": "Out-of-sample accuracy",
-  "row": "Support vector regression",
-  "row_index": 0,
-  "col": "Test RMSE",
-  "col_index": 1,
-  "value": 0.6161,
-  "rtol": 0.05,
-  "seconds": 4.0,
-  "summary": {
-   "label": "CV RMSE (training)",
-   "value": 0.7036
-  }
- },
- "krls": {
-  "nobs": 663,
-  "table_index": 0,
-  "table": "Out-of-sample accuracy",
-  "row": "KRLS",
-  "row_index": 0,
-  "col": "Test RMSE",
-  "col_index": 1,
-  "value": 0.4184,
-  "rtol": 0.05,
-  "seconds": 1.0,
-  "summary": {
-   "label": "CV RMSE (training)",
-   "value": 0.3582
   }
  },
  "pcse": {
@@ -975,7 +261,7 @@
   "col_index": 1,
   "value": 1.734233,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.0,
   "summary": {
    "label": "R-squared",
    "value": 0.7358
@@ -995,6 +281,818 @@
   "summary": {
    "label": "R-squared",
    "value": 0.7317
+  }
+ },
+ "diff_gmm": {
+  "nobs": 611,
+  "table_index": 0,
+  "table": "Difference GMM estimates (one-step, robust)",
+  "row": "L1.log_emp",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.686225,
+  "rtol": 0.001,
+  "seconds": 0.1
+ },
+ "sys_gmm": {
+  "nobs": 751,
+  "table_index": 0,
+  "table": "System GMM estimates (two-step with Windmeijer-corrected standard errors)",
+  "row": "L1.log_emp",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.918886,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Persistence (sum of lags)",
+   "value": 0.9189
+  }
+ },
+ "mg": {
+  "nobs": 3125,
+  "table_index": 0,
+  "table": "Mean group (Pesaran and Smith 1995)",
+  "row": "sr",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.345675,
+  "rtol": 0.001,
+  "seconds": 0.4
+ },
+ "amg": {
+  "nobs": 342,
+  "table_index": 0,
+  "table": "Augmented mean group (AMG) estimates",
+  "row": "lincomep",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.130279,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "AMG: lincomep",
+   "value": 0.1303
+  }
+ },
+ "pfmols": {
+  "nobs": 342,
+  "table_index": 0,
+  "table": "Group-mean panel FMOLS (Pedroni): long-run coefficients",
+  "row": "lincomep",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.347794,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Group-mean FMOLS: lincomep",
+   "value": 0.3478
+  }
+ },
+ "gvar": {
+  "nobs": 260,
+  "table_index": 0,
+  "table": "Country models: contemporaneous effect of the foreign variable on its domestic counterpart",
+  "row": "AUS",
+  "row_index": 0,
+  "col": "Impact elasticity",
+  "col_index": 2,
+  "value": 1.755252,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Largest eigenvalue modulus",
+   "value": 0.9528
+  }
+ },
+ "pmg": {
+  "nobs": 1380,
+  "table_index": 0,
+  "table": "Pooled mean group: long-run coefficients",
+  "row": "dm_log_price",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": -0.76606,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "PMG speed of adjustment",
+   "value": -0.1927
+  }
+ },
+ "csardl": {
+  "nobs": 1380,
+  "table_index": 0,
+  "table": "CS-ARDL(1,1) long-run coefficients (mean group), 1 lag(s) of the averages",
+  "row": "log_price",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.144108,
+  "rtol": 0.001,
+  "seconds": 0.5
+ },
+ "plp": {
+  "nobs": 1242,
+  "table_index": 0,
+  "table": "Impulse response by horizon",
+  "row": "0",
+  "row_index": 0,
+  "col": "Response",
+  "col_index": 1,
+  "value": -0.019222,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Peak response",
+   "value": -0.0369
+  }
+ },
+ "pthresh": {
+  "nobs": 630,
+  "table_index": 0,
+  "table": "Tests for the number of thresholds",
+  "row": "No threshold against one threshold",
+  "row_index": 0,
+  "col": "F statistic",
+  "col_index": 1,
+  "value": 31.496,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Threshold estimate",
+   "value": -6.3825
+  }
+ },
+ "did": {
+  "nobs": 462,
+  "table_index": 0,
+  "table": "Average effect on the treated",
+  "row": "Difference-in-differences ATT",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.0024,
+  "rtol": 0.001,
+  "seconds": 2.9,
+  "summary": {
+   "label": "ATT",
+   "value": 0.0024
+  }
+ },
+ "staggered": {
+  "nobs": 550,
+  "table_index": 0,
+  "table": "Average effect on the treated",
+  "row": "Callaway-Sant'Anna ATT (never-treated controls)",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.0194,
+  "rtol": 0.001,
+  "seconds": 8.5,
+  "summary": {
+   "label": "ATT",
+   "value": 0.0194
+  }
+ },
+ "its": {
+  "nobs": 192,
+  "table_index": 0,
+  "table": "Segmented regression",
+  "row": "const",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 1872.0622,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Pre-period mean",
+   "value": 1717.7515
+  }
+ },
+ "iv": {
+  "nobs": 3003,
+  "table_index": 0,
+  "table": "Effect of the treatment",
+  "row": "educ (2SLS)",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.1242,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "2SLS estimate",
+   "value": 0.1242
+  }
+ },
+ "rdd": {
+  "nobs": 13566,
+  "table_index": 0,
+  "table": "Sharp RD: local linear estimate (triangular kernel, IK bandwidth h = 0.1084)",
+  "row": "RD effect at demvoteshare = 0.5",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 46.7369,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Bandwidth",
+   "value": 0.1084
+  }
+ },
+ "scm": {
+  "nobs": 816,
+  "table_index": 0,
+  "table": "Synthetic Texas: donor weights",
+  "row": "Florida",
+  "row_index": 0,
+  "col": "Weight",
+  "col_index": 1,
+  "value": 0.373,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Average gap",
+   "value": 21013.1882
+  }
+ },
+ "gsc": {
+  "nobs": 550,
+  "table_index": 0,
+  "table": "Average effect on the treated",
+  "row": "ATT (interactive fixed effects)",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 0.0211,
+  "rtol": 0.001,
+  "seconds": 0.9,
+  "summary": {
+   "label": "ATT",
+   "value": 0.0211
+  }
+ },
+ "lasso": {
+  "nobs": 814,
+  "table_index": 0,
+  "table": "Out-of-sample accuracy",
+  "row": "LASSO",
+  "row_index": 0,
+  "col": "Test RMSE",
+  "col_index": 1,
+  "value": 9.2658,
+  "rtol": 0.05,
+  "seconds": 0.8,
+  "summary": {
+   "label": "CV RMSE (training)",
+   "value": 10.359
+  }
+ },
+ "ridge": {
+  "nobs": 663,
+  "table_index": 0,
+  "table": "Out-of-sample accuracy",
+  "row": "Ridge",
+  "row_index": 0,
+  "col": "Test RMSE",
+  "col_index": 1,
+  "value": 0.4054,
+  "rtol": 0.05,
+  "seconds": 0.4,
+  "summary": {
+   "label": "CV RMSE (training)",
+   "value": 0.3402
+  }
+ },
+ "enet": {
+  "nobs": 197,
+  "table_index": 0,
+  "table": "Out-of-sample accuracy",
+  "row": "Elastic net",
+  "row_index": 0,
+  "col": "Test RMSE",
+  "col_index": 1,
+  "value": 3.5496,
+  "rtol": 0.05,
+  "seconds": 1.1,
+  "summary": {
+   "label": "CV RMSE (training)",
+   "value": 2.712
+  }
+ },
+ "rf": {
+  "nobs": 353,
+  "table_index": 0,
+  "table": "Out-of-sample accuracy",
+  "row": "Random forest",
+  "row_index": 0,
+  "col": "Test RMSE",
+  "col_index": 1,
+  "value": 0.6518,
+  "rtol": 0.05,
+  "seconds": 3.5,
+  "summary": {
+   "label": "CV RMSE (training)",
+   "value": 0.649
+  }
+ },
+ "xgb": {
+  "nobs": 6822,
+  "table_index": 0,
+  "table": "Out-of-sample accuracy",
+  "row": "XGBoost",
+  "row_index": 0,
+  "col": "Test RMSE",
+  "col_index": 1,
+  "value": 0.9811,
+  "rtol": 0.05,
+  "seconds": 2.9,
+  "summary": {
+   "label": "CV RMSE (training)",
+   "value": 0.9936
+  }
+ },
+ "svr": {
+  "nobs": 353,
+  "table_index": 0,
+  "table": "Out-of-sample accuracy",
+  "row": "Support vector regression",
+  "row_index": 0,
+  "col": "Test RMSE",
+  "col_index": 1,
+  "value": 0.6161,
+  "rtol": 0.05,
+  "seconds": 1.5,
+  "summary": {
+   "label": "CV RMSE (training)",
+   "value": 0.7036
+  }
+ },
+ "krls": {
+  "nobs": 663,
+  "table_index": 0,
+  "table": "Out-of-sample accuracy",
+  "row": "KRLS",
+  "row_index": 0,
+  "col": "Test RMSE",
+  "col_index": 1,
+  "value": 0.4184,
+  "rtol": 0.05,
+  "seconds": 0.5,
+  "summary": {
+   "label": "CV RMSE (training)",
+   "value": 0.3582
+  }
+ },
+ "dml_plr": {
+  "nobs": 90,
+  "table_index": 0,
+  "table": "Effect of gdpsh465 on growth: partially linear model",
+  "row": "DML with LASSO",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": -0.049038,
+  "rtol": 0.05,
+  "seconds": 4.0,
+  "summary": {
+   "label": "Estimate",
+   "value": -0.0359
+  }
+ },
+ "dml_irm": {
+  "nobs": 9915,
+  "table_index": 0,
+  "table": "Effect of e401 on net_tfa: interactive model (ATE)",
+  "row": "DML with random forest",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 8629.22613,
+  "rtol": 0.05,
+  "seconds": 17.8,
+  "summary": {
+   "label": "Estimate",
+   "value": 8629.2261
+  }
+ },
+ "dml_iv": {
+  "nobs": 9915,
+  "table_index": 0,
+  "table": "Effect of p401 on net_tfa: partially linear IV model",
+  "row": "DML with random forest",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 13446.618386,
+  "rtol": 0.05,
+  "seconds": 16.6,
+  "summary": {
+   "label": "Estimate",
+   "value": 13446.6184
+  }
+ },
+ "causal_forest": {
+  "nobs": 9915,
+  "table_index": 0,
+  "table": "Effect of e401 on net_tfa",
+  "row": "Average treatment effect (doubly robust)",
+  "row_index": 0,
+  "col": "Coef.",
+  "col_index": 1,
+  "value": 8629.22613,
+  "rtol": 0.05,
+  "seconds": 16.3,
+  "summary": {
+   "label": "ATE",
+   "value": 8629.2261
+  }
+ },
+ "classify": {
+  "nobs": 1971,
+  "table_index": 0,
+  "table": "Out-of-sample classification accuracy",
+  "row": "Logit",
+  "row_index": 0,
+  "col": "AUC",
+  "col_index": 1,
+  "value": 0.7613,
+  "rtol": 0.05,
+  "seconds": 0.7,
+  "summary": {
+   "label": "Share of ones",
+   "value": 0.8762
+  }
+ },
+ "interpret": {
+  "nobs": 663,
+  "table_index": 0,
+  "table": "Permutation importance on the test set (random forest; test R-squared 0.2646)",
+  "row": "KWW",
+  "row_index": 0,
+  "col": "Importance (fall in test R-squared)",
+  "col_index": 1,
+  "value": 0.0757,
+  "rtol": 0.05,
+  "seconds": 0.9,
+  "summary": {
+   "label": "Test R-squared",
+   "value": 0.2646
+  }
+ },
+ "stacking": {
+  "nobs": 353,
+  "table_index": 0,
+  "table": "Learner weights, cross-validated risk and test performance",
+  "row": "OLS",
+  "row_index": 0,
+  "col": "Weight",
+  "col_index": 1,
+  "value": 0.0,
+  "rtol": 0.05,
+  "seconds": 1.5,
+  "summary": {
+   "label": "Test RMSE, super learner",
+   "value": 0.6322
+  }
+ },
+ "hetero": {
+  "nobs": 445,
+  "table_index": 0,
+  "table": "Best linear predictor of the effect of train on re78",
+  "row": "Average treatment effect (beta1)",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 1.8218,
+  "rtol": 0.05,
+  "seconds": 2.2,
+  "summary": {
+   "label": "Treated share",
+   "value": 0.4157
+  }
+ },
+ "dsel": {
+  "nobs": 90,
+  "table_index": 0,
+  "table": "Effect of gdpsh465 on growth",
+  "row": "No controls",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 0.00132,
+  "rtol": 0.05,
+  "seconds": 1.3,
+  "summary": {
+   "label": "Double-selection estimate",
+   "value": -0.05001
+  }
+ },
+ "cluster": {
+  "nobs": 90,
+  "table_index": 0,
+  "table": "Number of clusters",
+  "row": "2",
+  "row_index": 0,
+  "col": "Within-cluster sum of squares",
+  "col_index": 1,
+  "value": 427.7,
+  "rtol": 0.05,
+  "seconds": 0.5,
+  "summary": {
+   "label": "Average silhouette",
+   "value": 0.3907
+  }
+ },
+ "nnet": {
+  "nobs": 506,
+  "table_index": 0,
+  "table": "Architecture and penalty chosen by 3-fold cross-validation (training sample)",
+  "row": "(16)",
+  "row_index": 0,
+  "col": "L2 penalty (alpha)",
+  "col_index": 1,
+  "value": 0.01,
+  "rtol": 0.05,
+  "seconds": 1.3,
+  "summary": {
+   "label": "Penalty alpha",
+   "value": 0.01
+  }
+ },
+ "bayes_reg": {
+  "nobs": 663,
+  "table_index": 0,
+  "table": "Posterior of the coefficients (Zellner g-prior on the slopes, g = 663, flat constant)",
+  "row": "const",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 1,
+  "value": 5.127229,
+  "rtol": 0.05,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Posterior mean of sigma^2",
+   "value": 0.1256
+  }
+ },
+ "bvar": {
+  "nobs": 236,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "log_price",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.2934,
+  "rtol": 0.05,
+  "seconds": 0.2,
+  "summary": {
+   "label": "lambda1",
+   "value": 0.1
+  }
+ },
+ "favar": {
+  "nobs": 200,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "inflation",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.0271,
+  "rtol": 0.05,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Variance explained",
+   "value": 0.605
+  }
+ },
+ "mabvar": {
+  "nobs": 200,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.0,
+  "rtol": 0.05,
+  "seconds": 0.6,
+  "summary": {
+   "label": "Steady state of gdp_growth",
+   "value": 3.1088
+  }
+ },
+ "pvar": {
+  "nobs": 336,
+  "table_index": 0,
+  "table": "Panel unit-root and cross-sectional dependence tests",
+  "row": "Fisher ADF (Maddala-Wu): gdp_growth",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 131.35,
+  "rtol": 0.05,
+  "seconds": 0.1
+ },
+ "tvpvar": {
+  "nobs": 160,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "inflation",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.0271,
+  "rtol": 0.05,
+  "seconds": 17.6,
+  "summary": {
+   "label": "kQ",
+   "value": 0.01
+  }
+ },
+ "svvar": {
+  "nobs": 200,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "inflation",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.0271,
+  "rtol": 0.05,
+  "seconds": 2.8,
+  "summary": {
+   "label": "Last volatility: inflation",
+   "value": 4.5728
+  }
+ },
+ "mfbvar": {
+  "nobs": 419,
+  "table_index": 0,
+  "table": "Unit-root tests (observed data)",
+  "row": "ip_growth",
+  "row_index": 0,
+  "col": "ADF p-value (level)",
+  "col_index": 3,
+  "value": 0.0,
+  "rtol": 0.05,
+  "seconds": 14.1
+ },
+ "tvar": {
+  "nobs": 200,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.0,
+  "rtol": 0.05,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Threshold",
+   "value": 6.6467
+  }
+ },
+ "ms_reg": {
+  "nobs": 226,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "dependent variable",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.2934,
+  "rtol": 0.001,
+  "seconds": 0.8,
+  "summary": {
+   "label": "Log-likelihood",
+   "value": -508.636
+  }
+ },
+ "ms_ar": {
+  "nobs": 131,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "dependent variable",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.0,
+  "rtol": 0.001,
+  "seconds": 8.6,
+  "summary": {
+   "label": "Log-likelihood",
+   "value": -181.263
+  }
+ },
+ "msvar": {
+  "nobs": 201,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.0,
+  "rtol": 0.001,
+  "seconds": 1.5,
+  "summary": {
+   "label": "Log-likelihood",
+   "value": -937.439
+  }
+ },
+ "mspvar": {
+  "nobs": 336,
+  "table_index": 0,
+  "table": "Unit-root tests (cross-unit average of the series)",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.0573,
+  "rtol": 0.001,
+  "seconds": 1.9,
+  "summary": {
+   "label": "Log-likelihood",
+   "value": -985.409
+  }
+ },
+ "blp": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Impulse response: local projection and Bayesian posterior",
+  "row": "1",
+  "row_index": 0,
+  "col": "LP estimate",
+  "col_index": 1,
+  "value": -0.03336,
+  "rtol": 0.05,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Smoothness tau",
+   "value": 0.0619
+  }
+ },
+ "sign_bvar": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Impulse responses to the identified shock (one standard deviation, rate normalised to rise on impact)",
+  "row": "gdp_growth, horizon 0",
+  "row_index": 0,
+  "col": "Median",
+  "col_index": 1,
+  "value": 0.830932,
+  "rtol": 0.05,
+  "seconds": 0.7,
+  "summary": {
+   "label": "Acceptance rate",
+   "value": 0.0701
+  }
+ },
+ "hier_panel": {
+  "nobs": 350,
+  "table_index": 0,
+  "table": "Hyper-parameters and common coefficients",
+  "row": "Average slope on trade",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 1,
+  "value": -0.035506,
+  "rtol": 0.05,
+  "seconds": 4.1,
+  "summary": {
+   "label": "Average slope",
+   "value": -0.0355
+  }
+ },
+ "ms_tvtp": {
+  "nobs": 120,
+  "table_index": 0,
+  "table": "Regime parameters (time-varying probabilities)",
+  "row": "p[0->0].tvtp0",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 5.023908,
+  "rtol": 0.001,
+  "seconds": 1.5,
+  "summary": {
+   "label": "Log-likelihood",
+   "value": -161.3
   }
  },
  "logit_probit": {
@@ -1071,7 +1169,7 @@
   "col_index": 1,
   "value": 0.10835,
   "rtol": 0.001,
-  "seconds": 0.4,
+  "seconds": 0.2,
   "summary": {
    "label": "Log-likelihood",
    "value": -832.885
@@ -1101,9 +1199,9 @@
   "row_index": 1,
   "col": "Coef.",
   "col_index": 1,
-  "value": 0.327349,
+  "value": 0.327351,
   "rtol": 0.001,
-  "seconds": 1.2,
+  "seconds": 1.1,
   "summary": {
    "label": "Log-likelihood",
    "value": -2139.2327
@@ -1151,7 +1249,7 @@
   "col_index": 1,
   "value": 0.271468,
   "rtol": 0.001,
-  "seconds": 8.9,
+  "seconds": 7.6,
   "summary": {
    "label": "Average periods per unit",
    "value": 8.0
@@ -1189,6 +1287,290 @@
    "value": -184.5067
   }
  },
+ "eventstudy": {
+  "nobs": 550,
+  "table_index": 0,
+  "table": "Event-study coefficients (reference period: the year before adoption)",
+  "row": "-5",
+  "row_index": 0,
+  "col": "Conventional TWFE",
+  "col_index": 1,
+  "value": -0.138574,
+  "rtol": 0.001,
+  "seconds": 4.9,
+  "summary": {
+   "label": "Pre-trend Wald p-value",
+   "value": 0.0266
+  }
+ },
+ "sdid": {
+  "nobs": 816,
+  "table_index": 0,
+  "table": "Estimates and placebo inference",
+  "row": "Difference-in-differences",
+  "row_index": 0,
+  "col": "Effect",
+  "col_index": 1,
+  "value": 29779.75875,
+  "rtol": 0.001,
+  "seconds": 22.5,
+  "summary": {
+   "label": "Synthetic DiD effect",
+   "value": 19477.1278
+  }
+ },
+ "matching": {
+  "nobs": 3003,
+  "table_index": 0,
+  "table": "Treatment-effect estimates",
+  "row": "Matching (1 nearest neighbour), ATT",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 0.30343,
+  "rtol": 0.001,
+  "seconds": 1.6,
+  "summary": {
+   "label": "AIPW ATE",
+   "value": 0.3763
+  }
+ },
+ "bartik": {
+  "nobs": 600,
+  "table_index": 0,
+  "table": "Estimates",
+  "row": "OLS",
+  "row_index": 0,
+  "col": "Coefficient",
+  "col_index": 1,
+  "value": 0.999715,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "First-stage F",
+   "value": 487.4
+  }
+ },
+ "weakiv": {
+  "nobs": 2215,
+  "table_index": 0,
+  "table": "Effect of educ on lwage: point estimates and weak-instrument-robust confidence sets",
+  "row": "2SLS (Wald interval)",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 0.1704,
+  "rtol": 0.001,
+  "seconds": 0.6,
+  "summary": {
+   "label": "2SLS estimate",
+   "value": 0.1704
+  }
+ },
+ "experiment": {
+  "nobs": 445,
+  "table_index": 0,
+  "table": "Average treatment effect of train on re78",
+  "row": "Difference in means (Neyman)",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 1.7943,
+  "rtol": 0.001,
+  "seconds": 0.5,
+  "summary": {
+   "label": "Effect",
+   "value": 1.6216
+  }
+ },
+ "mediation": {
+  "nobs": 445,
+  "table_index": 0,
+  "table": "Mediation of the effect of train on re78 through employed78",
+  "row": "ACME (average mediation effect)",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 0.8183,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "ACME",
+   "value": 0.8183
+  }
+ },
+ "leebounds": {
+  "nobs": 445,
+  "table_index": 0,
+  "table": "Selection (outcome observed) by treatment arm",
+  "row": "Control",
+  "row_index": 0,
+  "col": "Share with an observed outcome",
+  "col_index": 2,
+  "value": 0.6462,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Share trimmed",
+   "value": 0.1462
+  }
+ },
+ "qte": {
+  "nobs": 445,
+  "table_index": 0,
+  "table": "Quantile treatment effects of train on re78",
+  "row": "0.1",
+  "row_index": 0,
+  "col": "Control quantile",
+  "col_index": 1,
+  "value": 0.0,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Average effect",
+   "value": 1.7943
+  }
+ },
+ "arima": {
+  "nobs": 420,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "level",
+  "row_index": 0,
+  "col": "ADF stat",
+  "col_index": 1,
+  "value": -3.563,
+  "rtol": 0.001,
+  "seconds": 1.0,
+  "summary": {
+   "label": "Hold-out RMSE ratio vs random walk",
+   "value": 0.825
+  }
+ },
+ "garch": {
+  "nobs": 527,
+  "table_index": 0,
+  "table": "Tests for time-varying volatility",
+  "row": "ARCH LM (1 lags)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 8.8621,
+  "rtol": 0.001,
+  "seconds": 11.9,
+  "summary": {
+   "label": "Persistence",
+   "value": 0.882
+  }
+ },
+ "quantile": {
+  "nobs": 243,
+  "table_index": 0,
+  "table": "Quantile regression coefficients",
+  "row": "const",
+  "row_index": 0,
+  "col": "Quantile",
+  "col_index": 1,
+  "value": 0.05,
+  "rtol": 0.001,
+  "seconds": 4.7
+ },
+ "cointegration": {
+  "nobs": 240,
+  "table_index": 0,
+  "table": "Unit-root tests",
+  "row": "fedfunds",
+  "row_index": 0,
+  "col": "ADF stat",
+  "col_index": 2,
+  "value": -1.904,
+  "rtol": 0.001,
+  "seconds": 1.4,
+  "summary": {
+   "label": "Engle-Granger p",
+   "value": 0.503
+  }
+ },
+ "qardl": {
+  "nobs": 149,
+  "table_index": 0,
+  "table": "Long-run coefficients and speed of adjustment by quantile",
+  "row": "ECM speed (rho)",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 2,
+  "value": -0.205022,
+  "rtol": 0.001,
+  "seconds": 7.8,
+  "summary": {
+   "label": "rho at tau = 0.5",
+   "value": -0.1734
+  }
+ },
+ "qq": {
+  "nobs": 526,
+  "table_index": 0,
+  "table": "Quantile-on-quantile slopes: effect of sp500_return on krw_change",
+  "row": "0.1",
+  "row_index": 0,
+  "col": "0.1",
+  "col_index": 1,
+  "value": 0.1293,
+  "rtol": 0.001,
+  "seconds": 1.3,
+  "summary": {
+   "label": "Slope, low y and low x",
+   "value": 0.1293
+  }
+ },
+ "fourier_ur": {
+  "nobs": 796,
+  "table_index": 0,
+  "table": "Fourier unit-root and stationarity tests: gs10 (constant)",
+  "row": "Fourier ADF (Enders-Lee 2012)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 4,
+  "value": -3.4261,
+  "rtol": 0.001,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Fourier ADF statistic",
+   "value": -3.4261
+  }
+ },
+ "fourier_coint": {
+  "nobs": 147,
+  "table_index": 0,
+  "table": "Fourier cointegration test (H0: cointegration; constant)",
+  "row": "Fourier Shin (Tsong et al. 2016)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 2,
+  "value": 0.0392,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Fourier Shin statistic",
+   "value": 0.0392
+  }
+ },
+ "wavelet": {
+  "nobs": 720,
+  "table_index": 0,
+  "table": "Coherence by period",
+  "row": "16",
+  "row_index": 0,
+  "col": "Mean coherence",
+  "col_index": 1,
+  "value": 0.766,
+  "rtol": 0.001,
+  "seconds": 0.5,
+  "summary": {
+   "label": "Share significant",
+   "value": 0.143
+  }
+ },
  "unitroot": {
   "nobs": 202,
   "table_index": 0,
@@ -1215,7 +1597,7 @@
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.001,
-  "seconds": 0.7,
+  "seconds": 0.6,
   "summary": {
    "label": "Log-likelihood",
    "value": -249.38
@@ -1231,7 +1613,7 @@
   "col_index": 1,
   "value": 2.8793,
   "rtol": 0.001,
-  "seconds": 1.1
+  "seconds": 1.0
  },
  "connectedness": {
   "nobs": 420,
@@ -1351,7 +1733,7 @@
   "col_index": 2,
   "value": 2.9127,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.0,
   "summary": {
    "label": "Hausman test p-value",
    "value": 0.1491
@@ -1367,7 +1749,7 @@
   "col_index": 1,
   "value": -16.352,
   "rtol": 0.001,
-  "seconds": 1.5,
+  "seconds": 1.2,
   "summary": {
    "label": "Share of units rejecting at 5%",
    "value": 0.676
@@ -1383,7 +1765,7 @@
   "col_index": 1,
   "value": 1.294,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.2,
   "summary": {
    "label": "W-bar (unem to gdp_growth)",
    "value": 1.294
@@ -1417,196 +1799,80 @@
   "rtol": 0.001,
   "seconds": 0.1
  },
- "weakiv": {
-  "nobs": 2215,
+ "twfe": {
+  "nobs": 1380,
   "table_index": 0,
-  "table": "Effect of educ on lwage: point estimates and weak-instrument-robust confidence sets",
-  "row": "2SLS (Wald interval)",
+  "table": "Variance shares",
+  "row": "log_sales",
   "row_index": 0,
-  "col": "Estimate",
+  "col": "Between units",
   "col_index": 1,
-  "value": 0.1704,
-  "rtol": 0.001,
-  "seconds": 0.5,
-  "summary": {
-   "label": "2SLS estimate",
-   "value": 0.1704
-  }
- },
- "experiment": {
-  "nobs": 445,
-  "table_index": 0,
-  "table": "Average treatment effect of train on re78",
-  "row": "Difference in means (Neyman)",
-  "row_index": 0,
-  "col": "Estimate",
-  "col_index": 1,
-  "value": 1.7943,
-  "rtol": 0.001,
-  "seconds": 0.4,
-  "summary": {
-   "label": "Effect",
-   "value": 1.6216
-  }
- },
- "mediation": {
-  "nobs": 445,
-  "table_index": 0,
-  "table": "Mediation of the effect of train on re78 through employed78",
-  "row": "ACME (average mediation effect)",
-  "row_index": 0,
-  "col": "Estimate",
-  "col_index": 1,
-  "value": 0.8183,
+  "value": 0.677,
   "rtol": 0.001,
   "seconds": 0.1,
   "summary": {
-   "label": "ACME",
-   "value": 0.8183
+   "label": "Coefficient on log_price",
+   "value": -1.0349
   }
  },
- "leebounds": {
-  "nobs": 445,
+ "dpthresh": {
+  "nobs": 3724,
   "table_index": 0,
-  "table": "Selection (outcome observed) by treatment arm",
-  "row": "Control",
+  "table": "Persistence under three estimators",
+  "row": "Pooled OLS",
   "row_index": 0,
-  "col": "Share with an observed outcome",
-  "col_index": 2,
-  "value": 0.6462,
+  "col": "Coefficient on lagged lnhr",
+  "col_index": 1,
+  "value": 0.476,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 1.1,
   "summary": {
-   "label": "Share trimmed",
-   "value": 0.1462
+   "label": "Threshold",
+   "value": 2.79
   }
  },
- "qte": {
-  "nobs": 445,
+ "pcoint": {
+  "nobs": 342,
   "table_index": 0,
-  "table": "Quantile treatment effects of train on re78",
-  "row": "0.1",
+  "table": "Panel unit-root tests",
+  "row": "lgaspcar",
   "row_index": 0,
-  "col": "Control quantile",
+  "col": "CIPS level",
   "col_index": 1,
-  "value": 0.0,
+  "value": -1.378,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 0.6,
   "summary": {
-   "label": "Average effect",
-   "value": 1.7943
+   "label": "Kao p",
+   "value": 0.0452
   }
  },
- "classify": {
-  "nobs": 1971,
+ "pquant": {
+  "nobs": 4360,
   "table_index": 0,
-  "table": "Out-of-sample classification accuracy",
-  "row": "Logit",
+  "table": "Coefficient on union by quantile",
+  "row": "Pooled quantile regression",
   "row_index": 0,
-  "col": "AUC",
+  "col": "Quantile",
   "col_index": 1,
-  "value": 0.7613,
-  "rtol": 0.05,
-  "seconds": 1.0,
-  "summary": {
-   "label": "Share of ones",
-   "value": 0.8762
-  }
+  "value": 0.1,
+  "rtol": 0.001,
+  "seconds": 14.4
  },
- "interpret": {
-  "nobs": 663,
-  "table_index": 0,
-  "table": "Permutation importance on the test set (random forest; test R-squared 0.2646)",
-  "row": "KWW",
+ "spatial": {
+  "nobs": 816,
+  "table_index": 1,
+  "table": "Spatial dependence in the non-spatial fixed-effects residuals",
+  "row": "Moran's I of residuals (pooled 0.244; expected -0.021)",
   "row_index": 0,
-  "col": "Importance (fall in test R-squared)",
+  "col": "Statistic",
   "col_index": 1,
-  "value": 0.0757,
-  "rtol": 0.05,
-  "seconds": 1.0,
+  "value": 0.2442,
+  "rtol": 0.001,
+  "seconds": 0.1,
   "summary": {
-   "label": "Test R-squared",
-   "value": 0.2646
-  }
- },
- "stacking": {
-  "nobs": 353,
-  "table_index": 0,
-  "table": "Learner weights, cross-validated risk and test performance",
-  "row": "OLS",
-  "row_index": 0,
-  "col": "Weight",
-  "col_index": 1,
-  "value": 0.0,
-  "rtol": 0.05,
-  "seconds": 1.5,
-  "summary": {
-   "label": "Test RMSE, super learner",
-   "value": 0.6322
-  }
- },
- "hetero": {
-  "nobs": 445,
-  "table_index": 0,
-  "table": "Best linear predictor of the effect of train on re78",
-  "row": "Average treatment effect (beta1)",
-  "row_index": 0,
-  "col": "Estimate",
-  "col_index": 1,
-  "value": 1.8218,
-  "rtol": 0.05,
-  "seconds": 2.5,
-  "summary": {
-   "label": "Treated share",
-   "value": 0.4157
-  }
- },
- "dsel": {
-  "nobs": 90,
-  "table_index": 0,
-  "table": "Effect of gdpsh465 on growth",
-  "row": "No controls",
-  "row_index": 0,
-  "col": "Estimate",
-  "col_index": 1,
-  "value": 0.00132,
-  "rtol": 0.05,
-  "seconds": 1.2,
-  "summary": {
-   "label": "Double-selection estimate",
-   "value": -0.05001
-  }
- },
- "cluster": {
-  "nobs": 90,
-  "table_index": 0,
-  "table": "Number of clusters",
-  "row": "2",
-  "row_index": 0,
-  "col": "Within-cluster sum of squares",
-  "col_index": 1,
-  "value": 427.7,
-  "rtol": 0.05,
-  "seconds": 0.4,
-  "summary": {
-   "label": "Average silhouette",
-   "value": 0.3907
-  }
- },
- "nnet": {
-  "nobs": 506,
-  "table_index": 0,
-  "table": "Architecture and penalty chosen by 3-fold cross-validation (training sample)",
-  "row": "(16)",
-  "row_index": 0,
-  "col": "L2 penalty (alpha)",
-  "col_index": 1,
-  "value": 0.01,
-  "rtol": 0.05,
-  "seconds": 1.9,
-  "summary": {
-   "label": "Penalty alpha",
-   "value": 0.01
+   "label": "SAR rho",
+   "value": 0.196
   }
  },
  "bma": {
@@ -1635,7 +1901,7 @@
   "col_index": 1,
   "value": 0.851502,
   "rtol": 0.05,
-  "seconds": 0.6,
+  "seconds": 0.5,
   "summary": {
    "label": "Share of ones",
    "value": 0.568
@@ -1651,7 +1917,7 @@
   "col_index": 1,
   "value": -0.216129,
   "rtol": 0.05,
-  "seconds": 0.8,
+  "seconds": 0.7,
   "summary": {
    "label": "In-sample R-squared",
    "value": 0.8737
@@ -1681,12 +1947,12 @@
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 112.700837,
+  "value": 112.671972,
   "rtol": 0.05,
-  "seconds": 1.7,
+  "seconds": 1.6,
   "summary": {
    "label": "Largest R-hat",
-   "value": 1.017
+   "value": 1.023
   }
  },
  "bsts": {
@@ -1715,7 +1981,7 @@
   "col_index": 1,
   "value": 0.661167,
   "rtol": 0.05,
-  "seconds": 1.9,
+  "seconds": 1.5,
   "summary": {
    "label": "Mean of the count",
    "value": 2.906
@@ -1731,7 +1997,7 @@
   "col_index": 2,
   "value": -0.20519,
   "rtol": 0.001,
-  "seconds": 7.8,
+  "seconds": 7.9,
   "summary": {
    "label": "Largest R-hat",
    "value": 1.031
@@ -1779,7 +2045,7 @@
   "col_index": 2,
   "value": 1.42998,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.2,
   "summary": {
    "label": "Tail probability",
    "value": 0.01
@@ -1795,7 +2061,7 @@
   "col_index": 1,
   "value": 0.000765,
   "rtol": 0.001,
-  "seconds": 0.5,
+  "seconds": 0.6,
   "summary": {
    "label": "DCC a",
    "value": 0.0093
@@ -1839,7 +2105,7 @@
   "col_index": 1,
   "value": 3.461887,
   "rtol": 0.001,
-  "seconds": 3.2,
+  "seconds": 3.8,
   "summary": {
    "label": "SADF",
    "value": 3.462
@@ -1871,7 +2137,7 @@
   "col_index": 1,
   "value": 4.9853,
   "rtol": 0.001,
-  "seconds": 13.2,
+  "seconds": 13.3,
   "summary": {
    "label": "Mean efficiency",
    "value": 0.867
@@ -1903,7 +2169,7 @@
   "col_index": 1,
   "value": 1.004427,
   "rtol": 0.001,
-  "seconds": 1.3,
+  "seconds": 1.4,
   "summary": {
    "label": "Mean TFP change",
    "value": 1.0016
@@ -1919,7 +2185,7 @@
   "col_index": 1,
   "value": 6.844414,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Capital share (restricted)",
    "value": 0.338
@@ -1935,7 +2201,7 @@
   "col_index": 1,
   "value": 3.071619,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "R-squared",
    "value": 0.982
@@ -1951,7 +2217,7 @@
   "col_index": 1,
   "value": 68.618961,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Moran's I of residuals",
    "value": 0.331
@@ -1983,7 +2249,7 @@
   "col_index": 1,
   "value": 0.05478,
   "rtol": 0.001,
-  "seconds": 5.2,
+  "seconds": 7.1,
   "summary": {
    "label": "nkids coefficient",
    "value": 0.0548
@@ -2031,7 +2297,7 @@
   "col_index": 1,
   "value": 0.028583,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 0.2,
   "summary": {
    "label": "x coefficient",
    "value": 1.0348
