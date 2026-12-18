@@ -814,5 +814,29 @@
   "kicker": "Productivity Guide · Model guide",
   "title": "Stochastic Frontier Analysis",
   "sub": "You have inputs and output for many firms, farms or plants and want to measure how far each is below the best practice…"
+ },
+ {
+  "out": "assets/og/panel-data-guide/amg.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "Augmented Mean Group (AMG)",
+  "sub": "You estimate slopes that differ by country in a macro panel where all countries are hit by the same unobserved shocks, such as…"
+ },
+ {
+  "out": "assets/og/panel-data-guide/gvar.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "Global VAR (GVAR)",
+  "sub": "You want to trace how a shock in one country spreads to many others, with too many countries for one unrestricted VAR.…"
+ },
+ {
+  "out": "assets/og/panel-data-guide/panel-fmols.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "Panel FMOLS and CCR (Pedroni group mean)",
+  "sub": "You have a cointegrated macro panel and want the long-run coefficients with valid inference, letting the short-run dynamics…"
+ },
+ {
+  "out": "assets/og/panel-data-guide/system-gmm.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "System GMM (Blundell-Bond)",
+  "sub": "You estimate a dynamic panel with a persistent dependent variable, many units and few periods, such as firm employment over a…"
  }
 ]

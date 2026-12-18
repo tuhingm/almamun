@@ -1,4 +1,4 @@
-"""Authored documentation of the 31 methods: introduction, background, mathematics, assumptions, algorithm, implementation
+"""Authored documentation of the 32 methods: introduction, background, mathematics, assumptions, algorithm, implementation
 notes, limitations, references and interpretation notes. All numbers (simulation, benchmark, example results) are NOT written here:
 they are read from stat-validation/results and from the engine when the pages are generated."""
 
@@ -24,6 +24,10 @@ REF = {
  "kaiser58": "Kaiser, H. F. (1958). The varimax criterion for analytic rotation in factor analysis. Psychometrika.",
  "bj05": "Bernaards, C. A. and Jennrich, R. I. (2005). Gradient projection algorithms and software for arbitrary rotation criteria in factor analysis. Educational and Psychological Measurement.",
  "jor69": "Joreskog, K. G. (1969). A general approach to confirmatory maximum likelihood factor analysis. Psychometrika.",
+ "bollen89": "Bollen, K. A. (1989). Structural Equations with Latent Variables. Wiley.",
+ "mcardle84": "McArdle, J. J. and McDonald, R. P. (1984). Some algebraic properties of the Reticular Action Model for moment structures. British Journal of Mathematical and Statistical Psychology.",
+ "sobel82": "Sobel, M. E. (1982). Asymptotic confidence intervals for indirect effects in structural equation models. Sociological Methodology.",
+ "rosseel12": "Rosseel, Y. (2012). lavaan: an R package for structural equation modeling. Journal of Statistical Software.",
  "fisher36": "Fisher, R. A. (1936). The use of multiple measurements in taxonomic problems. Annals of Eugenics.",
  "hotelling36": "Hotelling, H. (1936). Relations between two sets of variates. Biometrika.",
  "greenacre84": "Greenacre, M. J. (1984). Theory and Applications of Correspondence Analysis. Academic Press.",
@@ -74,6 +78,7 @@ DATA = {  # provenance of the example datasets (as documented by the packages th
  "usarrests": ("USArrests", "McNeil, D. R. (1977). Interactive Data Analysis. Wiley (R datasets package)."),
  "bfi_items": ("bfi", "Revelle, W., personality items from the Synthetic Aperture Personality Assessment project (psych package)."),
  "holzinger_swineford": ("HolzingerSwineford1939", "Holzinger, K. J. and Swineford, F. (1939). A study in factor analysis: the stability of a bi-factor solution (lavaan package)."),
+ "political_democracy": ("PoliticalDemocracy", "Bollen, K. A. (1989). Structural Equations with Latent Variables. Wiley; industrialisation and political democracy in 75 developing countries, 1960 and 1965 (lavaan package)."),
  "linnerud": ("linnerud", "Tenenhaus, M. (1998). La regression PLS. Technip (R and scikit-learn distribute the data)."),
  "caith": ("caith", "Fisher, R. A. (1940), Caithness hair and eye colour (MASS package)."),
  "veteran": ("veteran", "Kalbfleisch, J. D. and Prentice, R. L. (1980). The Statistical Analysis of Failure Time Data (survival package)."),
@@ -214,6 +219,15 @@ D("stat_cfa", intro="Confirmatory factor analysis tests a pre-specified measurem
   refs=["jor69"],
   interp=["Judge fit by several indices together (CFI/TLI above about 0.95, RMSEA below about 0.06, SRMR below about 0.08 are conventional); standardised loadings are comparable across indicators."],
   bench=["semopy 2.x (loadings, standard errors, χ², fit indices) on the Holzinger-Swineford data."], bench_files=["C", "C2"])
+D("stat_sem", intro="A structural equation model combines a measurement model (latent variables measured by observed indicators) with regressions among latent and observed variables, so that relations between constructs are estimated free of measurement error.",
+  history="Joreskog's LISREL (1973) joined factor analysis and simultaneous equations; Bollen (1989) is the standard text and the lavaan syntax (Rosseel 2012) the common way of writing models.",
+  math=["RAM form: v = A v + u, with v the observed and latent variables, A the directed paths (loadings and regressions) and S = Cov(u); Σ(θ) = F (I − A)⁻¹ S (I − A)⁻ᵀ F', F selecting the observed variables.", "F_ML(θ) = log|Σ(θ)| + tr(S Σ(θ)⁻¹) − log|S| − p with S the covariance matrix divided by N; χ² = N F̂_ML with df = p(p + 1)/2 − q.", "Expected-information standard errors: Cov(θ̂) = (2/N) [J' (Σ⁻¹ ⊗ Σ⁻¹) J]⁻¹, J = ∂vec Σ/∂θ'.", "Total effects (I − A_s)⁻¹ − I among the structural variables; indirect = total − direct, with delta-method standard errors (Sobel 1982)."],
+  assumptions=["Multivariate normality of the observed variables.", "A correctly specified and identified model (each latent variable scaled by a marker loading; enough indicators; df ≥ 0).", "A recursive or stable structural part ((I − A) invertible) and a large sample."],
+  algorithm=["Parser for =~, ~ and ~~ lines; RAM matrices; BFGS on the ML discrepancy with the analytic gradient ∂F/∂A = 2 B'F'GFB S B', ∂F/∂S = B'F'GFB (G = Σ⁻¹(Σ − S)Σ⁻¹, B = (I − A)⁻¹); defaults as lavaan's sem(): marker loadings, free residual variances, free covariances among exogenous latent variables and among exogenous observed predictors."],
+  limitations=["Normal-theory maximum likelihood only: no robust (Satorra-Bentler) or categorical (WLSMV) estimators, no multiple groups, no mean structure.", "Fixed values and equality constraints in the syntax (2*x, a*x) are not supported."],
+  refs=["bollen89", "mcardle84", "sobel82", "rosseel12"],
+  interp=["Read the fit first (χ², CFI, TLI, RMSEA, SRMR), then the structural paths; standardised paths are comparable across the model, and the indirect effect says how much of an influence runs through the mediating constructs."],
+  bench=["Published lavaan estimates for Bollen's industrialisation and political democracy model (Rosseel 2012, lavaan tutorial) and semopy 2.x on the same data."], bench_files=["C"])
 D("stat_lda", intro="Linear discriminant analysis finds linear combinations of predictors that best separate known classes and classifies new observations with Gaussian class densities and a common covariance matrix.",
   history="Fisher (1936) derived the linear discriminant for the iris data.",
   math=["Within-class SSP W, between-class SSP B; discriminant directions are eigenvectors of W⁻¹B scaled to unit pooled within-class variance.", "Classification rule: assign x to class k maximising δ_k(x) = x'Σ⁻¹μ_k − ½ μ_k'Σ⁻¹μ_k + log π_k.", "Wilks' Λ tests of the discriminant functions use Bartlett's χ² approximation.", "Accuracy: resubstitution and leave-one-out cross-validation (closed form where feasible, otherwise 10-fold); Mardia skewness is reported as a normality diagnostic within classes."],

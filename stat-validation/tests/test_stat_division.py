@@ -29,17 +29,17 @@ def summ(r, label): return next(s["value"] for s in r["summary"] if s["label"] =
 # ---------------------------------------------------------------- registry
 def test_registry_counts():
     allm = list(o.MODELS) + list(o.STAT_MODELS)
-    assert len(o.STAT_MODELS) == 31
+    assert len(o.STAT_MODELS) == 32
     assert len({m["id"] for m in allm}) == len(allm)      # every id and every name is unique across both divisions
     assert len({m["name"] for m in allm}) == len(allm)
 
 def test_seven_categories_with_expected_sizes():
     from collections import Counter
     c = Counter(m["group"] for m in o.STAT_MODELS)
-    assert sorted(c.values()) == sorted([6, 5, 6, 5, 4, 3, 2]) and len(c) == 7
+    assert sorted(c.values()) == sorted([7, 5, 6, 5, 4, 3, 2]) and len(c) == 7
 
 def test_guide_pages_declared_unique():
-    g = [m["guide"] for m in o.STAT_MODELS]; assert len(set(g)) == 31
+    g = [m["guide"] for m in o.STAT_MODELS]; assert len(set(g)) == 32
 
 # ---------------------------------------------------------------- integration + regression
 @pytest.mark.parametrize("mid", IDS)
@@ -206,3 +206,24 @@ def test_permutation_exact_matches_bruteforce():
         a = allv[list(idx)]; b = np.delete(allv, list(idx)); tot += 1; cnt += abs(a.mean() - b.mean()) >= obs - 1e-12
     assert "error" not in r
     assert any(abs(float(c) - cnt / tot) < 2e-6 for t in r["tables"] for row in t["rows"] for c in row if isinstance(c, (int, float)))
+
+def test_sem_vs_lavaan_political_democracy():
+    # lavaan (Rosseel 2012) tutorial: Bollen's PoliticalDemocracy model with six residual covariances, ML estimates
+    r = run_example("stat_sem"); assert "error" not in r
+    assert summ(r, "Chi-square") == pytest.approx(38.125, abs=2e-3) and summ(r, "df") == 35
+    reg = {row[0]: row for row in table(r, "Regressions")["rows"]}
+    for k, est, se in (("dem60 ~ ind60", 1.483, 0.399), ("dem65 ~ ind60", 0.572, 0.221), ("dem65 ~ dem60", 0.837, 0.098)):
+        assert reg[k][1] == pytest.approx(est, abs=2e-3) and reg[k][2] == pytest.approx(se, abs=2e-3)
+    lo = {row[0]: row[1] for row in table(r, "Measurement model")["rows"]}
+    for k, est in (("ind60 =~ x2", 2.180), ("ind60 =~ x3", 1.819), ("dem60 =~ y2", 1.257), ("dem65 =~ y8", 1.266)):
+        assert lo[k] == pytest.approx(est, abs=2e-3)
+    va = {row[0].split(" (")[0]: row[1] for row in table(r, "Variances")["rows"]}
+    for k, est in (("y2", 7.373), ("ind60", 0.448), ("dem60", 3.956), ("dem65", 0.172)):
+        assert va[k] == pytest.approx(est, abs=2e-3)
+    ind = {row[0]: row for row in table(r, "Direct, indirect")["rows"]}
+    assert ind["ind60 -> dem65 (indirect)"][1] == pytest.approx(1.242, abs=2e-3)
+
+def test_sem_rejects_unknown_variable_and_bad_syntax():
+    d = pd.read_csv(os.path.join(EX, "political_democracy.csv"))
+    assert "error" in o.run("stat_sem", d.to_csv(index=False), dict(model="f =~ y1 + y2 + nope"))
+    assert "error" in o.run("stat_sem", d.to_csv(index=False), dict(model="y1 y2 y3"))
