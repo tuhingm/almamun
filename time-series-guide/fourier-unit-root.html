@@ -86,7 +86,7 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 </div>
 <div class="write">
 <p><strong>How to write it: the model</strong></p>
-<p>We test for a unit root in the U.S. 10-year Treasury yield with the Fourier ADF test of Enders and Lee (2012) and the Fourier KPSS test of Becker, Enders and Lee (2006), which allow for smooth structural change of unknown form. The frequency is chosen from 1 to 5 by the smallest sum of squared residuals, the ADF lag length by BIC, and critical values are simulated for this sample size and frequency.</p>
+<p>We test for a unit root in the U.S. 10-year Treasury yield with the Fourier ADF test of Enders and Lee (2012) and the Fourier KPSS test of Becker, Enders and Lee (2006), which allow for smooth structural change of unknown form. The frequency is chosen from 1 to 5 by the smallest sum of squared residuals, the ADF lag length by BIC, and critical values are simulated for this sample size, frequency and lag order.</p>
 </div>
 <h2 id="s2"><span class="stepno">Step 2</span>The tests</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
@@ -103,29 +103,29 @@ Fourier ADF statistic: -3.4261
 Frequency k (ADF): 1
 Fourier KPSS statistic: 0.3185
 Fourier unit-root and stationarity tests: gs10 (constant)
-                                                                         H0 Frequency k  Lags  Statistic  1% cv   5% cv  10% cv  Simulated p          At 5%
-Test                                                                                                                                                       
-Fourier ADF (Enders-Lee 2012)                                     unit root           1     2    -3.4261 -4.197 -3.6900 -3.4100       0.0950  do not reject
-F test of the Fourier terms (in the Fourier ADF)  no Fourier terms (linear)           1     2     6.7668  9.450  7.2800  6.2110       0.0630  do not reject
-Fourier KPSS (Becker-Enders-Lee 2006)                            stationary           1     6     0.3185  0.282  0.1738  0.1382       0.0060         reject
-ADF (no Fourier terms)                                            unit root           -     2    -1.4820 -3.439 -2.8650 -2.5690       0.5424  do not reject
-KPSS (no Fourier terms)                                          stationary           -     6     4.5413  0.739  0.4630  0.3470          NaN         reject
-Note: Critical values and p-values of the Fourier tests are simulated for this sample size and frequency (1000 replications). The F test uses the largest F over k = 1 to the maximum frequency, as k is chosen by the smallest SSR.</pre><img class="fig" src="img/fourier-unit-root-1.png" alt="Figure produced by the code above" loading="lazy"></div>
+                                                                         H0 Frequency k  Lags  Statistic   1% cv   5% cv  10% cv  Simulated p          At 5%
+Test                                                                                                                                                        
+Fourier ADF (Enders-Lee 2012)                                     unit root           1     2    -3.4261  -4.242 -3.7520 -3.4450       0.1070  do not reject
+F test of the Fourier terms (in the Fourier ADF)  no Fourier terms (linear)           1     2     6.7668  10.104  7.4030  6.2000       0.0670  do not reject
+Fourier KPSS (Becker-Enders-Lee 2006)                            stationary           1     6     0.3185   0.282  0.1738  0.1382       0.0060         reject
+ADF (no Fourier terms)                                            unit root           -     2    -1.4820  -3.439 -2.8650 -2.5690       0.5424  do not reject
+KPSS (no Fourier terms)                                          stationary           -     6     4.5413   0.739  0.4630  0.3470          NaN         reject
+Note: Critical values and p-values of the Fourier tests are simulated for this sample size, frequency and lag order (1000 replications). The F test uses the largest F over k = 1 to the maximum frequency, as k is chosen by the smallest SSR.</pre><img class="fig" src="img/fourier-unit-root-1.png" alt="Figure produced by the code above" loading="lazy"></div>
 <div class="read">
 <p><strong>How to read it</strong></p>
-<p>The selected frequency is <span class="arithmatex">\(k = 1\)</span>: one slow cycle over the whole sample, which tracks the rise of yields to the early 1980s and their long fall afterwards. The Fourier ADF statistic is -3.43 against a simulated 5 per cent critical value of -3.69 (p = 0.10), so it does not reject a unit root, and the Fourier KPSS statistic of 0.32 is well above its 5 per cent critical value of 0.17 (p = 0.006), so it rejects stationarity around the Fourier mean. Both tests point the same way. The F test of the Fourier terms (6.8, p = 0.06) does not reject at 5 per cent either, so the smooth mean shift is not needed to describe the data, and the ordinary tests, which have more power in that case, apply: the ADF does not reject a unit root (p = 0.54) and the KPSS rejects stationarity. The 10-year yield is treated as I(1) over this sample.</p>
+<p>The selected frequency is <span class="arithmatex">\(k = 1\)</span>: one slow cycle over the whole sample, which tracks the rise of yields to the early 1980s and their long fall afterwards. The Fourier ADF statistic is -3.43 against a simulated 5 per cent critical value of -3.75 (p = 0.11), so it does not reject a unit root, and the Fourier KPSS statistic of 0.32 is well above its 5 per cent critical value of 0.17 (p = 0.006), so it rejects stationarity around the Fourier mean. Both tests point the same way. The F test of the Fourier terms (6.8, p = 0.07) does not reject at 5 per cent either, so the smooth mean shift is not needed to describe the data, and the ordinary tests, which have more power in that case, apply: the ADF does not reject a unit root (p = 0.54) and the KPSS rejects stationarity. The 10-year yield is treated as I(1) over this sample.</p>
 </div>
 <h2 id="s3"><span class="stepno">Step 3</span>Constant and trend</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>rt = oes.run(&quot;fourier_ur&quot;, data, dict(spec, trend=&quot;ct&quot;))
 oes.show(rt, &quot;Fourier unit-root and stationarity tests&quot;)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Fourier unit-root and stationarity tests: gs10 (constant and trend)
                                                                          H0 Frequency k  Lags  Statistic    1% cv   5% cv  10% cv  Simulated p          At 5%
 Test                                                                                                                                                         
-Fourier ADF (Enders-Lee 2012)                                     unit root           1     2    -3.5695  -4.8830 -4.2180 -4.0240       0.2540  do not reject
-F test of the Fourier terms (in the Fourier ADF)  no Fourier terms (linear)           1     2     6.2751  12.1620  8.8800  7.6760       0.1980  do not reject
+Fourier ADF (Enders-Lee 2012)                                     unit root           1     2    -3.5695  -4.7980 -4.3090 -4.0390       0.2530  do not reject
+F test of the Fourier terms (in the Fourier ADF)  no Fourier terms (linear)           1     2     6.2751  12.0680  8.7650  7.6410       0.1950  do not reject
 Fourier KPSS (Becker-Enders-Lee 2006)                            stationary           1     6     0.1935   0.0661  0.0529  0.0463       0.0000         reject
 ADF (no Fourier terms)                                            unit root           -     2    -2.0340  -3.9700 -3.4160 -3.1300       0.5828  do not reject
 KPSS (no Fourier terms)                                          stationary           -     6     1.9206   0.2160  0.1460  0.1190          NaN         reject
-Note: Critical values and p-values of the Fourier tests are simulated for this sample size and frequency (1000 replications). The F test uses the largest F over k = 1 to the maximum frequency, as k is chosen by the smallest SSR.</pre></div>
+Note: Critical values and p-values of the Fourier tests are simulated for this sample size, frequency and lag order (1000 replications). The F test uses the largest F over k = 1 to the maximum frequency, as k is chosen by the smallest SSR.</pre></div>
 <div class="read">
 <p><strong>How to read it</strong></p>
 <p>Adding a linear trend lets the deterministic part follow the long fall in yields directly. The conclusion does not change: the Fourier ADF statistic is -3.57 (p = 0.25), the F test of the Fourier terms has p = 0.20, and the Fourier KPSS rejects stationarity. A robust finding should hold with and without the trend; report the constant-only version and mention the other.</p>
@@ -133,7 +133,7 @@ Note: Critical values and p-values of the Fourier tests are simulated for this s
 <h2 id="s4"><span class="stepno">Step 4</span>Write the results</h2>
 <div class="write">
 <p><strong>How to write it: results</strong></p>
-<p>The Fourier ADF test does not reject a unit root in the 10-year Treasury yield (statistic -3.43, simulated p = 0.10, frequency <span class="arithmatex">\(k = 1\)</span>), and the Fourier KPSS test rejects stationarity around a smooth Fourier mean (0.32, p = 0.006). The F test does not reject the absence of the Fourier terms at 5 per cent (p = 0.06), so we rely on the ordinary ADF and KPSS tests, which also point to a unit root. The results are the same with a linear trend. We treat the yield as integrated of order one; smooth structural change does not explain its persistence.</p>
+<p>The Fourier ADF test does not reject a unit root in the 10-year Treasury yield (statistic -3.43, simulated p = 0.11, frequency <span class="arithmatex">\(k = 1\)</span>), and the Fourier KPSS test rejects stationarity around a smooth Fourier mean (0.32, p = 0.006). The F test does not reject the absence of the Fourier terms at 5 per cent (p = 0.07), so we rely on the ordinary ADF and KPSS tests, which also point to a unit root. The results are the same with a linear trend. We treat the yield as integrated of order one; smooth structural change does not explain its persistence.</p>
 </div>
 <table>
 <thead>
