@@ -532,5 +532,41 @@
   "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
   "title": "Wavelet Coherence",
   "sub": "Step-by-step guide with code, tests and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/qardl.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Quantile ARDL (QARDL)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/quantile-on-quantile.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Quantile-on-Quantile Regression",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/fourier-unit-root.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Fourier Unit-Root Tests (Smooth Breaks)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/fourier-cointegration.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Fourier Cointegration Test (Smooth Breaks)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/stat-guide/sem.jpg",
+  "kicker": "OES Statistics Division",
+  "title": "Structural equation model (SEM)",
+  "sub": "Step-by-step guide with Python code and real output."
+ },
+ {
+  "out": "assets/og/stat-guide/reports/sem.jpg",
+  "kicker": "Tuhin Al Mamun, Ph.D.",
+  "title": "Structural equation model (SEM): technical validation report",
+  "sub": "Technical validation report with simulation, benchmark and real-data results."
  }
 ]

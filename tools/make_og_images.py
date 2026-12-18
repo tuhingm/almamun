@@ -19,7 +19,7 @@ cards += [
          sub="Test your data and follow the path to OLS, VAR, VECM, ARDL, NARDL or GMM. Real examples and Python code.",
          tags=["Unit-root tests", "Cointegration", "Model selection", "Python"]),
     dict(out="assets/og/oes/index.jpg", kicker="Open Econometric Systems", title="Run every model on your data",
-         sub="173 models in 17 method groups, free in your browser. Your data stays on your device.",
+         sub="182 models in 17 method groups, free in your browser. Your data stays on your device.",
          tags=["Time series", "Panel data", "Causal inference", "Machine learning"]),
     dict(out="assets/og/oes/data-cleaning.jpg", kicker="Open Econometric Systems", title="Data Cleaning Lab",
          sub="Download data from the World Bank, ECB, Eurostat, OECD, BIS and IMF, clean it, then run the models.",

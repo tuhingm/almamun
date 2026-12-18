@@ -9,7 +9,7 @@
   "col_index": 2,
   "value": 5.032,
   "rtol": 0.001,
-  "seconds": 0.4,
+  "seconds": 0.3,
   "summary": {
    "label": "F",
    "value": 4.8461
@@ -41,7 +41,7 @@
   "col_index": 2,
   "value": 256.651806,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "F",
    "value": 18.7027
@@ -271,6 +271,22 @@
    "value": 0.23019
   }
  },
+ "stat_sem": {
+  "nobs": 75,
+  "table_index": 0,
+  "table": "Model fit",
+  "row": "Chi-square (N x F_ML)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 38.1252,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Chi-square",
+   "value": 38.125
+  }
+ },
  "stat_km": {
   "nobs": 137,
   "table_index": 0,
@@ -373,7 +389,7 @@
   "col_index": 1,
   "value": -1.39923,
   "rtol": 0.001,
-  "seconds": 0.4,
+  "seconds": 0.3,
   "summary": {
    "label": "Log-likelihood",
    "value": -91.983

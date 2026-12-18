@@ -53,8 +53,16 @@ HUBS = {
     "bayesian-guide/index.html": [("count-regression.html", "Bayesian Count Regression")],
     "markov-guide/index.html": [("markov-chain.html", "Markov Chain Transition Model")],
     "panel-data-guide/index.html": [("interactive-fixed-effects.html", "Interactive Fixed Effects (Bai 2009)"),
+                                    ("system-gmm.html", "System GMM (Blundell-Bond)"),
+                                    ("amg.html", "Augmented Mean Group (AMG)"),
+                                    ("panel-fmols.html", "Panel FMOLS and CCR"),
+                                    ("gvar.html", "Global VAR (GVAR)"),
                                     ("lectures/macro-panel-econometrics.html", "Lecture: Macroeconomic Panel Econometrics")],
-    "time-series-guide/index.html": [("time-varying-parameters.html", "Time-Varying-Parameter Regression (Kalman Filter)")],
+    "time-series-guide/index.html": [("time-varying-parameters.html", "Time-Varying-Parameter Regression (Kalman Filter)"),
+                                     ("qardl.html", "Quantile ARDL (QARDL)"),
+                                     ("quantile-on-quantile.html", "Quantile-on-Quantile Regression"),
+                                     ("fourier-unit-root.html", "Fourier Unit-Root Tests"),
+                                     ("fourier-cointegration.html", "Fourier Cointegration Test")],
 }
 for path, items in HUBS.items():
     block = ('<div class="wrap" style="padding:8px 0 26px;font-size:14px"><strong>Also in this guide:</strong> ' +
