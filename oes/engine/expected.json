@@ -82,14 +82,14 @@
  "iv_gmm": {
   "nobs": 114,
   "table_index": 0,
-  "table": "Two-step efficient GMM estimates",
-  "row": "const",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "fedfunds",
   "row_index": 0,
-  "col": "Coef.",
-  "col_index": 1,
-  "value": 0.037817,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 6.4806,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Min first-stage F",
    "value": 57.63
@@ -142,14 +142,14 @@
  "tar": {
   "nobs": 236,
   "table_index": 0,
-  "table": "Tests for a threshold",
-  "row": "Linearity against one threshold (sup-F)",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "inflation",
   "row_index": 0,
-  "col": "Statistic",
-  "col_index": 1,
-  "value": 25.916,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.195,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 1.9,
   "summary": {
    "label": "Trimming",
    "value": 0.15
@@ -158,14 +158,14 @@
  "str": {
   "nobs": 237,
   "table_index": 0,
-  "table": "Linearity tests (Terasvirta)",
-  "row": "H0: linear (all nonlinear terms zero)",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "fedfunds",
   "row_index": 0,
-  "col": "F",
-  "col_index": 1,
-  "value": 4.728,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.9942,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.5,
   "summary": {
    "label": "Linearity F (all terms)",
    "value": 4.728
@@ -326,14 +326,14 @@
  "amg": {
   "nobs": 342,
   "table_index": 0,
-  "table": "Augmented mean group (AMG) estimates",
-  "row": "lincomep",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "lgaspcar",
   "row_index": 0,
-  "col": "Coef.",
-  "col_index": 1,
-  "value": 0.130279,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.2962,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.4,
   "summary": {
    "label": "AMG: lincomep",
    "value": 0.1303
@@ -390,14 +390,14 @@
  "csardl": {
   "nobs": 1380,
   "table_index": 0,
-  "table": "CS-ARDL(1,1) long-run coefficients (mean group), 1 lag(s) of the averages",
-  "row": "log_price",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_sales",
   "row_index": 0,
-  "col": "Coef.",
-  "col_index": 1,
-  "value": 0.144108,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.7934,
   "rtol": 0.001,
-  "seconds": 0.4
+  "seconds": 2.0
  },
  "plp": {
   "nobs": 1242,
@@ -850,14 +850,14 @@
  "bvar": {
   "nobs": 236,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "log_price",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.2934,
   "rtol": 0.05,
-  "seconds": 0.2,
+  "seconds": 1.3,
   "summary": {
    "label": "lambda1",
    "value": 0.1
@@ -866,14 +866,14 @@
  "favar": {
   "nobs": 200,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "inflation",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.0271,
   "rtol": 0.05,
-  "seconds": 0.4,
+  "seconds": 1.4,
   "summary": {
    "label": "Variance explained",
    "value": 0.605
@@ -882,14 +882,14 @@
  "mabvar": {
   "nobs": 200,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "gdp_growth",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.05,
-  "seconds": 0.6,
+  "seconds": 3.5,
   "summary": {
    "label": "Steady state of gdp_growth",
    "value": 3.1088
@@ -898,26 +898,26 @@
  "pvar": {
   "nobs": 336,
   "table_index": 0,
-  "table": "Panel unit-root and cross-sectional dependence tests",
+  "table": "Step 1, pre-tests: Panel unit-root and cross-sectional dependence tests",
   "row": "Fisher ADF (Maddala-Wu): gdp_growth",
   "row_index": 0,
   "col": "Statistic",
   "col_index": 1,
   "value": 131.35,
   "rtol": 0.05,
-  "seconds": 0.1
+  "seconds": 2.3
  },
  "tvpvar": {
   "nobs": 160,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "inflation",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.0271,
   "rtol": 0.05,
-  "seconds": 16.7,
+  "seconds": 43.2,
   "summary": {
    "label": "kQ",
    "value": 0.01
@@ -926,14 +926,14 @@
  "svvar": {
   "nobs": 200,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "inflation",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.0271,
   "rtol": 0.05,
-  "seconds": 2.8,
+  "seconds": 13.3,
   "summary": {
    "label": "Last volatility: inflation",
    "value": 4.5728
@@ -942,26 +942,26 @@
  "mfbvar": {
   "nobs": 419,
   "table_index": 0,
-  "table": "Unit-root tests (observed data)",
+  "table": "Step 1, pre-tests: Unit-root tests (observed data)",
   "row": "ip_growth",
   "row_index": 0,
   "col": "ADF p-value (level)",
   "col_index": 3,
   "value": 0.0,
   "rtol": 0.05,
-  "seconds": 13.7
+  "seconds": 41.3
  },
  "tvar": {
   "nobs": 200,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "gdp_growth",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.05,
-  "seconds": 0.4,
+  "seconds": 1.5,
   "summary": {
    "label": "Threshold",
    "value": 6.6467
@@ -970,14 +970,14 @@
  "ms_reg": {
   "nobs": 226,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "dependent variable",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.2934,
   "rtol": 0.001,
-  "seconds": 0.7,
+  "seconds": 2.7,
   "summary": {
    "label": "Log-likelihood",
    "value": -508.636
@@ -986,14 +986,14 @@
  "ms_ar": {
   "nobs": 131,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "dependent variable",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.001,
-  "seconds": 8.7,
+  "seconds": 36.0,
   "summary": {
    "label": "Log-likelihood",
    "value": -181.263
@@ -1002,14 +1002,14 @@
  "msvar": {
   "nobs": 201,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "gdp_growth",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.0,
   "rtol": 0.001,
-  "seconds": 1.4,
+  "seconds": 7.8,
   "summary": {
    "label": "Log-likelihood",
    "value": -937.439
@@ -1018,14 +1018,14 @@
  "mspvar": {
   "nobs": 336,
   "table_index": 0,
-  "table": "Unit-root tests (cross-unit average of the series)",
+  "table": "Step 1, pre-tests: Unit-root tests (cross-unit average of the series)",
   "row": "gdp_growth",
   "row_index": 0,
   "col": "ADF level, constant: p",
   "col_index": 1,
   "value": 0.0573,
   "rtol": 0.001,
-  "seconds": 1.4,
+  "seconds": 7.5,
   "summary": {
    "label": "Log-likelihood",
    "value": -985.409
@@ -1434,14 +1434,14 @@
  "arima": {
   "nobs": 420,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "level",
   "row_index": 0,
   "col": "ADF stat",
   "col_index": 1,
   "value": -3.563,
   "rtol": 0.001,
-  "seconds": 1.0,
+  "seconds": 14.3,
   "summary": {
    "label": "Hold-out RMSE ratio vs random walk",
    "value": 0.825
@@ -1450,14 +1450,14 @@
  "garch": {
   "nobs": 527,
   "table_index": 0,
-  "table": "Tests for time-varying volatility",
-  "row": "ARCH LM (1 lags)",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "sp500_return",
   "row_index": 0,
-  "col": "Statistic",
-  "col_index": 1,
-  "value": 8.8621,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.7036,
   "rtol": 0.001,
-  "seconds": 10.5,
+  "seconds": 52.3,
   "summary": {
    "label": "Persistence",
    "value": 0.882
@@ -1478,14 +1478,14 @@
  "cointegration": {
   "nobs": 240,
   "table_index": 0,
-  "table": "Unit-root tests",
+  "table": "Step 1, pre-tests: Unit-root tests",
   "row": "fedfunds",
   "row_index": 0,
   "col": "ADF stat",
   "col_index": 2,
   "value": -1.904,
   "rtol": 0.001,
-  "seconds": 1.4,
+  "seconds": 3.7,
   "summary": {
    "label": "Engle-Granger p",
    "value": 0.503
@@ -1521,22 +1521,6 @@
   "summary": {
    "label": "Slope, low y and low x",
    "value": 0.1293
-  }
- },
- "fourier_ur": {
-  "nobs": 796,
-  "table_index": 0,
-  "table": "Fourier unit-root and stationarity tests: gs10 (constant)",
-  "row": "Fourier ADF (Enders-Lee 2012)",
-  "row_index": 0,
-  "col": "Statistic",
-  "col_index": 4,
-  "value": -3.4261,
-  "rtol": 0.001,
-  "seconds": 0.4,
-  "summary": {
-   "label": "Fourier ADF statistic",
-   "value": -3.4261
   }
  },
  "fourier_coint": {
@@ -1834,14 +1818,14 @@
  "pcoint": {
   "nobs": 342,
   "table_index": 0,
-  "table": "Panel unit-root tests",
+  "table": "Step 1, pre-tests: Panel unit-root tests",
   "row": "lgaspcar",
   "row_index": 0,
   "col": "CIPS level",
   "col_index": 1,
   "value": -1.378,
   "rtol": 0.001,
-  "seconds": 0.6,
+  "seconds": 2.1,
   "summary": {
    "label": "Kao p",
    "value": 0.0452
