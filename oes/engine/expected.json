@@ -181,7 +181,7 @@
   "col_index": 1,
   "value": -2.206728,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.6,
   "summary": {
    "label": "R-squared",
    "value": 0.5658
@@ -197,7 +197,7 @@
   "col_index": 1,
   "value": 0.080002,
   "rtol": 0.001,
-  "seconds": 1.6,
+  "seconds": 16.0,
   "summary": {
    "label": "Within R-squared",
    "value": 0.0216
@@ -213,7 +213,7 @@
   "col_index": 1,
   "value": 7.351593,
   "rtol": 0.001,
-  "seconds": 1.5,
+  "seconds": 18.2,
   "summary": {
    "label": "sigma2 unit effect",
    "value": 0.0254
@@ -229,7 +229,7 @@
   "col_index": 1,
   "value": 0.019983,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "R-squared",
    "value": 0.469
@@ -245,7 +245,7 @@
   "col_index": 1,
   "value": -0.343758,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.2,
   "summary": {
    "label": "Within R-squared",
    "value": 0.1516
@@ -261,7 +261,7 @@
   "col_index": 1,
   "value": 1.734233,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.2,
   "summary": {
    "label": "R-squared",
    "value": 0.7358
@@ -277,7 +277,7 @@
   "col_index": 1,
   "value": 1.693818,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "R-squared",
    "value": 0.7317
@@ -293,7 +293,7 @@
   "col_index": 1,
   "value": 0.686225,
   "rtol": 0.001,
-  "seconds": 0.1
+  "seconds": 2.3
  },
  "sys_gmm": {
   "nobs": 751,
@@ -305,7 +305,7 @@
   "col_index": 1,
   "value": 0.918886,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 5.5,
   "summary": {
    "label": "Persistence (sum of lags)",
    "value": 0.9189
@@ -321,7 +321,7 @@
   "col_index": 1,
   "value": 0.345675,
   "rtol": 0.001,
-  "seconds": 0.3
+  "seconds": 2.2
  },
  "amg": {
   "nobs": 342,
@@ -349,7 +349,7 @@
   "col_index": 1,
   "value": 0.347794,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.2,
   "summary": {
    "label": "Group-mean FMOLS: lincomep",
    "value": 0.3478
@@ -365,7 +365,7 @@
   "col_index": 2,
   "value": 1.755252,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Largest eigenvalue modulus",
    "value": 0.9528
@@ -381,7 +381,7 @@
   "col_index": 1,
   "value": -0.76606,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 1.1,
   "summary": {
    "label": "PMG speed of adjustment",
    "value": -0.1927
@@ -409,7 +409,7 @@
   "col_index": 1,
   "value": -0.019222,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.4,
   "summary": {
    "label": "Peak response",
    "value": -0.0369
@@ -425,7 +425,7 @@
   "col_index": 1,
   "value": 31.496,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 1.0,
   "summary": {
    "label": "Threshold estimate",
    "value": -6.3825
@@ -1717,7 +1717,7 @@
   "col_index": 2,
   "value": 2.9127,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 19.9,
   "summary": {
    "label": "Hausman test p-value",
    "value": 0.1491
@@ -1733,7 +1733,7 @@
   "col_index": 1,
   "value": -16.352,
   "rtol": 0.001,
-  "seconds": 1.1,
+  "seconds": 7.6,
   "summary": {
    "label": "Share of units rejecting at 5%",
    "value": 0.676
@@ -1749,7 +1749,7 @@
   "col_index": 1,
   "value": 1.294,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 0.3,
   "summary": {
    "label": "W-bar (unem to gdp_growth)",
    "value": 1.294
@@ -1765,7 +1765,7 @@
   "col_index": 1,
   "value": -0.112,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 8.0,
   "summary": {
    "label": "Mundlak chi-squared",
    "value": 68.174
@@ -1781,7 +1781,7 @@
   "col_index": 1,
   "value": -0.4788,
   "rtol": 0.001,
-  "seconds": 0.1
+  "seconds": 0.9
  },
  "twfe": {
   "nobs": 1380,
@@ -1793,7 +1793,7 @@
   "col_index": 1,
   "value": 0.677,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.3,
   "summary": {
    "label": "Coefficient on log_price",
    "value": -1.0349
@@ -1809,7 +1809,7 @@
   "col_index": 1,
   "value": 0.476,
   "rtol": 0.001,
-  "seconds": 1.0,
+  "seconds": 6.9,
   "summary": {
    "label": "Threshold",
    "value": 2.79
@@ -1841,7 +1841,7 @@
   "col_index": 1,
   "value": 0.1,
   "rtol": 0.001,
-  "seconds": 14.6
+  "seconds": 54.0
  },
  "spatial": {
   "nobs": 816,
@@ -1853,7 +1853,7 @@
   "col_index": 1,
   "value": 0.2442,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.7,
   "summary": {
    "label": "SAR rho",
    "value": 0.196
