@@ -2438,5 +2438,101 @@
   "value": 3.0193,
   "rtol": 0.001,
   "seconds": 4.2
+ },
+ "dfm_nowcast": {
+  "nobs": 420,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ip_growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.7862,
+  "rtol": 0.001,
+  "seconds": 12.9,
+  "summary": {
+   "label": "Nowcast for 2019-12",
+   "value": 2.17
+  }
+ },
+ "midas": {
+  "nobs": 138,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Unit-root tests at each variable's own frequency",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 3,
+  "value": 0.0,
+  "rtol": 0.001,
+  "seconds": 0.5,
+  "summary": {
+   "label": "Total effect (beta)",
+   "value": 0.336
+  }
+ },
+ "hlw_rstar": {
+  "nobs": 235,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_gdp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 98.1473,
+  "rtol": 0.001,
+  "seconds": 2.9,
+  "summary": {
+   "label": "r* in 2019Q3 (two-sided)",
+   "value": -0.131
+  }
+ },
+ "ucsv": {
+  "nobs": 239,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "pce_inflation",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.1899,
+  "rtol": 0.001,
+  "seconds": 3.2,
+  "summary": {
+   "label": "gamma",
+   "value": 0.2
+  }
+ },
+ "bn_filter": {
+  "nobs": 239,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.7439,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "delta (used)",
+   "value": 0.2586
+  }
+ },
+ "ms_dfm": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.1032,
+  "rtol": 0.001,
+  "seconds": 8.1,
+  "summary": {
+   "label": "Low-regime mean of the factor",
+   "value": -1.835
+  }
  }
 }
