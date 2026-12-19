@@ -2350,5 +2350,93 @@
    "label": "Threshold",
    "value": 10.0
   }
+ },
+ "proxy_svar": {
+  "nobs": 347,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ffr",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 2.8896,
+  "rtol": 0.001,
+  "seconds": 27.3,
+  "summary": {
+   "label": "First-stage robust F",
+   "value": 17.44
+  }
+ },
+ "maxshare_svar": {
+  "nobs": 198,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.1032,
+  "rtol": 0.001,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Variance share of gdp_growth at h = 40 (%)",
+   "value": 83.95
+  }
+ },
+ "lp_iv": {
+  "nobs": 347,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_cpi",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 524.6908,
+  "rtol": 0.001,
+  "seconds": 78.0,
+  "summary": {
+   "label": "Smoothing lambda",
+   "value": 3.938937
+  }
+ },
+ "qvar": {
+  "nobs": 241,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "spread",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.9953,
+  "rtol": 0.001,
+  "seconds": 6.0,
+  "summary": {
+   "label": "Koenker-Bassett p-value",
+   "value": 0.343
+  }
+ },
+ "asym_causality": {
+  "nobs": 600,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "baa_yield",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 8.5437,
+  "rtol": 0.001,
+  "seconds": 118.0
+ },
+ "freq_causality": {
+  "nobs": 243,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.0193,
+  "rtol": 0.001,
+  "seconds": 4.2
  }
 }
