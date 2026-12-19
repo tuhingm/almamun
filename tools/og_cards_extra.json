@@ -568,5 +568,41 @@
   "kicker": "Tuhin Al Mamun, Ph.D.",
   "title": "Structural equation model (SEM): technical validation report",
   "sub": "Technical validation report with simulation, benchmark and real-data results."
+ },
+ {
+  "out": "assets/og/time-series-guide/proxy-svar.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Proxy SVAR (External Instrument) Workflow",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/max-share-svar.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Long-Run and Max-Share SVAR Workflow",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/lp-iv.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "LP-IV and Smooth Local Projections Workflow",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/quantile-var.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Quantile VAR and Quantile Local Projections Workflow",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/asymmetric-causality.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Asymmetric Causality Workflow (Hatemi-J)",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/frequency-causality.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Frequency-Domain and Time-Varying Causality Workflow",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
  }
 ]
