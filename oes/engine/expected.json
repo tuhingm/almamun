@@ -2534,5 +2534,85 @@
    "label": "Low-regime mean of the factor",
    "value": -1.835
   }
+ },
+ "kss_ur": {
+  "nobs": 720,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "real_rate",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.3753,
+  "rtol": 0.001,
+  "seconds": 1.1,
+  "summary": {
+   "label": "KSS t_NL",
+   "value": -2.49
+  }
+ },
+ "tar_coint": {
+  "nobs": 531,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "r120",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 6.1575,
+  "rtol": 0.001,
+  "seconds": 7.7,
+  "summary": {
+   "label": "Phi",
+   "value": 15.027
+  }
+ },
+ "ardl_boot": {
+  "nobs": 148,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_real_dividend",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 2.7861,
+  "rtol": 0.001,
+  "seconds": 4.9,
+  "summary": {
+   "label": "F (all lagged levels)",
+   "value": 25.827
+  }
+ },
+ "panel_nardl": {
+  "nobs": 342,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "lgaspcar",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.2962,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "theta+ (PMG)",
+   "value": -0.3768
+  }
+ },
+ "pstr": {
+  "nobs": 816,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_gsp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 10.5088,
+  "rtol": 0.001,
+  "seconds": 1.1,
+  "summary": {
+   "label": "Linearity LM_F p-value",
+   "value": 0.0
+  }
  }
 }
