@@ -57,6 +57,8 @@ HUBS = {
                                     ("amg.html", "Augmented Mean Group (AMG)"),
                                     ("panel-fmols.html", "Panel FMOLS and CCR"),
                                     ("gvar.html", "Global VAR (GVAR)"),
+                                    ("panel-nardl.html", "Panel NARDL Workflow (PMG)"),
+                                    ("pstr.html", "Panel Smooth Transition Regression (PSTR)"),
                                     ("lectures/macro-panel-econometrics.html", "Lecture: Macroeconomic Panel Econometrics")],
     "time-series-guide/index.html": [("time-varying-parameters.html", "Time-Varying-Parameter Regression (Kalman Filter)"),
                                      ("qardl.html", "Quantile ARDL (QARDL)"),
@@ -74,7 +76,10 @@ HUBS = {
                                      ("hlw-rstar.html", "Natural Rate of Interest Workflow (HLW)"),
                                      ("ucsv.html", "Trend Inflation Workflow (UC-SV)"),
                                      ("bn-filter.html", "Output Gap Workflow (BN Filter)"),
-                                     ("ms-dfm.html", "Business-Cycle Regimes Workflow (MS Factor Model)")],
+                                     ("ms-dfm.html", "Business-Cycle Regimes Workflow (MS Factor Model)"),
+                                     ("kss.html", "Nonlinear Unit-Root Workflow (KSS)"),
+                                     ("threshold-cointegration.html", "Threshold Cointegration Workflow"),
+                                     ("bootstrap-ardl.html", "Bootstrap ARDL Workflow")],
 }
 for path, items in HUBS.items():
     block = ('<div class="wrap" style="padding:8px 0 26px;font-size:14px"><strong>Also in this guide:</strong> ' +
