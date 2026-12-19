@@ -2598,5 +2598,37 @@
    "label": "Linearity LM_F p-value",
    "value": 0.0
   }
+ },
+ "tvp_connectedness": {
+  "nobs": 419,
+  "table_index": 0,
+  "table": "Average dynamic connectedness table (TVP-VAR(1), horizon 10, % of forecast-error variance)",
+  "row": "sp500_return",
+  "row_index": 0,
+  "col": "from sp500_return",
+  "col_index": 1,
+  "value": 85.1,
+  "rtol": 0.001,
+  "seconds": 0.8,
+  "summary": {
+   "label": "Average total connectedness (%)",
+   "value": 18.4
+  }
+ },
+ "cross_quantilogram": {
+  "nobs": 1859,
+  "table_index": 0,
+  "table": "Cross-quantilogram: r_dax in its tail, r_ftse in its tail k periods later",
+  "row": "0.05",
+  "row_index": 0,
+  "col": "rho",
+  "col_index": 2,
+  "value": 0.0492,
+  "rtol": 0.001,
+  "seconds": 14.9,
+  "summary": {
+   "label": "rho at lag 1, quantile 0.05",
+   "value": 0.0492
+  }
  }
 }
