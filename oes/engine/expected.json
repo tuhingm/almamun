@@ -2630,5 +2630,53 @@
    "label": "rho at lag 1, quantile 0.05",
    "value": 0.0492
   }
+ },
+ "bayes_iv": {
+  "nobs": 200,
+  "table_index": 0,
+  "table": "Effect of real_rate on cons_growth: Bayesian IV and frequentist benchmarks",
+  "row": "Bayesian IV, flat prior on instrument strength (Giannone-Lenza-Primiceri)",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 2.3532,
+  "rtol": 0.001,
+  "seconds": 3.7,
+  "summary": {
+   "label": "Posterior median of beta",
+   "value": 2.3532
+  }
+ },
+ "bayes_scm": {
+  "nobs": 1110,
+  "table_index": 0,
+  "table": "California: effect of the treatment on packs (Bayesian synthetic control)",
+  "row": "1989",
+  "row_index": 0,
+  "col": "Actual",
+  "col_index": 1,
+  "value": 82.4,
+  "rtol": 0.001,
+  "seconds": 14.0,
+  "summary": {
+   "label": "Average effect (posterior mean)",
+   "value": -7.7685
+  }
+ },
+ "tvar_copula": {
+  "nobs": 236,
+  "table_index": 0,
+  "table": "Threshold and regimes (output_gap, contemporaneous)",
+  "row": "Threshold (copula-corrected)",
+  "row_index": 0,
+  "col": "Value",
+  "col_index": 1,
+  "value": 0.1288,
+  "rtol": 0.001,
+  "seconds": 4.0,
+  "summary": {
+   "label": "Threshold",
+   "value": 0.1288
+  }
  }
 }
