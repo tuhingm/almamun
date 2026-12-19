@@ -604,5 +604,41 @@
   "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
   "title": "Frequency-Domain and Time-Varying Causality Workflow",
   "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/dfm-nowcast.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Dynamic Factor Nowcasting Workflow (News Decomposition)",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/midas.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "MIDAS Regression Workflow (Mixed-Frequency Nowcasting)",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/hlw-rstar.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Natural Rate of Interest Workflow (Holston-Laubach-Williams)",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/ucsv.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Trend Inflation Workflow (UC-SV, Stock-Watson)",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/bn-filter.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Output Gap Workflow (Beveridge-Nelson Filter)",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/ms-dfm.jpg",
+  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
+  "title": "Business-Cycle Regimes Workflow (Markov-Switching Factor Model)",
+  "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
  }
 ]
