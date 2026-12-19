@@ -9,7 +9,7 @@
   "col_index": 2,
   "value": 5.032,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 1.3,
   "summary": {
    "label": "F",
    "value": 4.8461
@@ -25,7 +25,7 @@
   "col_index": 1,
   "value": 205.35,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Residual std. error",
    "value": 3.6314
@@ -41,7 +41,7 @@
   "col_index": 2,
   "value": 256.651806,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.4,
   "summary": {
    "label": "F",
    "value": 18.7027
@@ -57,7 +57,7 @@
   "col_index": 1,
   "value": 766.272813,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.2,
   "summary": {
    "label": "Group F",
    "value": 7.8681
@@ -73,7 +73,7 @@
   "col_index": 1,
   "value": 0.02344,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Wilks' lambda",
    "value": 0.0234
@@ -89,7 +89,7 @@
   "col_index": 1,
   "value": 0.62324,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.2,
   "summary": {
    "label": "Wilks' lambda (group)",
    "value": 0.6232
@@ -105,7 +105,7 @@
   "col_index": 2,
   "value": 16.963333,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "U",
    "value": 324.5
@@ -137,7 +137,7 @@
   "col_index": 2,
   "value": 18.0,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "H",
    "value": 29.2666
@@ -153,7 +153,7 @@
   "col_index": 2,
   "value": 5.5,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Chi-square",
    "value": 11.1429
@@ -185,7 +185,7 @@
   "col_index": 1,
   "value": 2.48024,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "PC1 variance %",
    "value": 62.006
@@ -201,7 +201,7 @@
   "col_index": 1,
   "value": 0.8288,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.4,
   "summary": {
    "label": "Chi-square",
    "value": 586.989
@@ -217,7 +217,7 @@
   "col_index": 1,
   "value": 85.3055,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Chi-square",
    "value": 85.306
@@ -233,7 +233,7 @@
   "col_index": 1,
   "value": 32.19193,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Resubstitution accuracy",
    "value": 0.98
@@ -249,7 +249,7 @@
   "col_index": 1,
   "value": 0.79561,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "First canonical correlation",
    "value": 0.7956
@@ -281,7 +281,7 @@
   "col_index": 1,
   "value": 38.1252,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.2,
   "summary": {
    "label": "Chi-square",
    "value": 38.125
@@ -297,7 +297,7 @@
   "col_index": 4,
   "value": 103.0,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Log-rank chi-square",
    "value": 0.0082
@@ -313,7 +313,7 @@
   "col_index": 1,
   "value": -0.37942,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Concordance (Harrell C)",
    "value": 0.6438
@@ -329,7 +329,7 @@
   "col_index": 1,
   "value": 3.77377,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Log-likelihood",
    "value": -682.041
@@ -345,7 +345,7 @@
   "col_index": 1,
   "value": 0.00593,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Score-type LR chi-square",
    "value": 35.4135
@@ -361,7 +361,7 @@
   "col_index": 2,
   "value": -726.036,
   "rtol": 0.001,
-  "seconds": 0.0
+  "seconds": 0.1
  },
  "stat_lmm": {
   "nobs": 180,
@@ -373,7 +373,7 @@
   "col_index": 1,
   "value": 251.4051,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.3,
   "summary": {
    "label": "REML criterion",
    "value": 1743.628
@@ -389,7 +389,7 @@
   "col_index": 1,
   "value": -1.39923,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 1.4,
   "summary": {
    "label": "Log-likelihood",
    "value": -91.983
@@ -453,7 +453,7 @@
   "col_index": 1,
   "value": -3.7,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.2,
   "summary": {
    "label": "Observed statistic",
    "value": -3.7
@@ -469,7 +469,7 @@
   "col_index": 1,
   "value": 0.80146,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Achieved power",
    "value": 0.8015
@@ -501,7 +501,7 @@
   "col_index": 1,
   "value": -0.71453,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Pooled effect",
    "value": -0.7145
