@@ -62,7 +62,7 @@ oes.show(rt, "Fourier unit-root and stationarity tests")
 <div class="read" markdown="1">
 **How to read it**
 
-Adding a linear trend lets the deterministic part follow the long fall in yields directly. The conclusion does not change: the Fourier ADF statistic is -3.57 (p = 0.25), the F test of the Fourier terms has p = 0.20, and the Fourier KPSS rejects stationarity. A robust finding should hold with and without the trend; report the constant-only version and mention the other.
+Adding a linear trend lets the deterministic part follow the long fall in yields directly. The conclusion does not change: the Fourier ADF statistic is -3.57 (p = 0.25), the F test of the Fourier terms has p = 0.19, and the Fourier KPSS rejects stationarity. A robust finding should hold with and without the trend; report the constant-only version and mention the other.
 </div>
 
 ## Write the results
