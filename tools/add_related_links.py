@@ -68,7 +68,13 @@ HUBS = {
                                      ("lp-iv.html", "LP-IV and Smooth Local Projections Workflow"),
                                      ("quantile-var.html", "Quantile VAR and Quantile LP Workflow"),
                                      ("asymmetric-causality.html", "Asymmetric Causality Workflow"),
-                                     ("frequency-causality.html", "Frequency-Domain and Time-Varying Causality Workflow")],
+                                     ("frequency-causality.html", "Frequency-Domain and Time-Varying Causality Workflow"),
+                                     ("dfm-nowcast.html", "Dynamic Factor Nowcasting Workflow"),
+                                     ("midas.html", "MIDAS Regression Workflow"),
+                                     ("hlw-rstar.html", "Natural Rate of Interest Workflow (HLW)"),
+                                     ("ucsv.html", "Trend Inflation Workflow (UC-SV)"),
+                                     ("bn-filter.html", "Output Gap Workflow (BN Filter)"),
+                                     ("ms-dfm.html", "Business-Cycle Regimes Workflow (MS Factor Model)")],
 }
 for path, items in HUBS.items():
     block = ('<div class="wrap" style="padding:8px 0 26px;font-size:14px"><strong>Also in this guide:</strong> ' +
