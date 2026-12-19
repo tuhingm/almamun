@@ -80,7 +80,8 @@ HUBS = {
                                      ("threshold-cointegration.html", "Threshold Cointegration Workflow"),
                                      ("bootstrap-ardl.html", "Bootstrap ARDL Workflow"),
                                      ("tvp-connectedness.html", "TVP-VAR Connectedness (Dynamic Spillovers)"),
-                                     ("cross-quantilogram.html", "Cross-Quantilogram (Tail Predictability)")],
+                                     ("cross-quantilogram.html", "Cross-Quantilogram (Tail Predictability)"),
+                                     ("tvar-endogenous-threshold.html", "Threshold VAR with an Endogenous Threshold")],
 }
 for path, items in HUBS.items():
     block = ('<div class="wrap" style="padding:8px 0 26px;font-size:14px"><strong>Also in this guide:</strong> ' +
