@@ -68,7 +68,6 @@ h2{font:800 22px/1.25 Manrope;letter-spacing:-.4px;margin:0 0 6px}h3{font:800 15
 .error{color:var(--bad);background:#fff0f0;border:1px solid #f1cccc;padding:10px 12px;border-radius:8px;font-size:12.5px;margin-top:12px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0}.metric{background:#f5f7fc;border:1px solid #e1e7f1;border-radius:8px;padding:10px 12px}.metric small{display:block;font-size:9.5px;color:#77849a;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.metric strong{display:block;font:800 17px Manrope;color:var(--navy);margin-top:2px;word-break:break-word}
 .rx{margin:12px 0;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff}.rx summary{cursor:pointer;font:800 13px Manrope;color:var(--navy)}.setup{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px;margin-top:8px;font-size:12px}.setup div{display:flex;gap:8px;border-bottom:1px dotted #e3e8f1;padding:3px 0}.setup b{color:#5d6a82;font-weight:700;min-width:120px}.setup span{color:#1b2437;word-break:break-word}
-.rx-h{margin:22px 0 2px}.rx-h small{font-weight:600;color:#77849a;font-size:12px}.trep{border:1px solid var(--line);border-left:4px solid #9aa6bd;border-radius:8px;padding:10px 13px;margin:10px 0;background:#fff}.trep.warn{border-left-color:#c2410c}.trep.ok{border-left-color:#0f7a4f}.trep.info{border-left-color:var(--navy)}.trep h4{margin:0 0 4px;font:800 13px Manrope;color:#1b2437}.trep .hyp{font-size:12px;color:#41506a;margin:2px 0}.trep .dec{font-size:12.5px;font-weight:700;margin:6px 0 2px}.trep.warn .dec{color:#9a3412}.trep.ok .dec{color:#0f7a4f}.trep .ext{font-size:11.5px;color:#6b7891;margin:4px 0 0}.trep details{margin-top:6px}.trep details summary{cursor:pointer;font-size:12px;color:var(--navy);font-weight:700}.trep .table-wrap{max-height:none}
 pre.log{max-height:560px;overflow:auto;background:#0f1729;color:#dbe4f3;font:11.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px;border-radius:8px;white-space:pre}
 .tnote{font-size:11.5px;color:#6b7891;margin:2px 0 14px}.notes{margin:12px 0;padding:12px 15px;border-radius:9px;background:#fff7e8;border:1px solid #f1dfb8;border-left:4px solid var(--warn);font-size:12.5px;color:#674a1d}.notes p{margin:3px 0}
 .charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin:10px 0}.chart{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}.chart h4{margin:0 0 4px;font:700 12.5px "DM Sans";color:var(--ink)}.chart svg{width:100%;height:auto;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:middle}
@@ -149,7 +148,6 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div id="estout"></div>
 <div class="charts" id="charts"></div>
 <div id="tables"></div>
-<div id="treports-wrap" hidden><h3 class="rx-h">Test reports <small id="treports-n"></small></h3><p class="tnote">Each test in full: hypotheses, statistic, distribution, p-value, critical values at 10%, 5% and 1%, the decision and, where there is one, the test equation. Critical values are upper-tail for chi-squared and F, two-sided for t and N(0,1); unit-root, cointegration and break tests show their own tabulated or simulated values.</p><div id="treports"></div></div>
 <div class="notes" id="notes" hidden></div>
 <details class="rx" id="log-wrap" hidden><summary>Full output log</summary><div class="row" style="margin:8px 0"><button class="btn2" id="log-copy" type="button">Copy</button><button class="btn2" id="dl-log" type="button">Download log (.txt)</button></div><pre class="log" id="log"></pre></details>
 <div class="row" style="margin:10px 0 4px"><button class="btn2" id="dl-csv" type="button">Download tables (CSV)</button><button class="btn2" id="dl-json" type="button">Download results (JSON)</button><button class="btn2" id="dl-log2" type="button">Download full output (.txt)</button><a class="btn2" id="res-guide" href="#">Read the guide</a></div>
@@ -590,10 +588,6 @@ function renderResult() {
   const hdr = out.header || [];
   $("setup-wrap").hidden = !hdr.length;
   $("setup").innerHTML = hdr.map(h => `<div><b>${esc(h.label)}</b><span>${esc(NUM(h.value))}</span></div>`).join("");
-  const tr = out.test_reports || [];
-  $("treports-wrap").hidden = !tr.length;
-  $("treports-n").textContent = tr.length ? `(${tr.length})` : "";
-  $("treports").innerHTML = tr.map(testHTML).join("");
   $("log-wrap").hidden = !out.log;
   $("log").textContent = out.log || "";
   $("charts").innerHTML = (out.forest ? forestPlot(out.forest) : "") + out.charts.map(svgChart).join("");
@@ -610,19 +604,6 @@ function tableHTML(t) {
   return `<h3>${esc(t.title)}</h3><div class="table-wrap"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
     t.rows.map(r => "<tr>" + r.map((v, j) => `<td${pcol >= 0 && j === 1 && typeof r[pcol] === "number" && r[pcol] < 0.05 ? ' class="sig"' : ""}>${esc(NUM(v))}</td>`).join("") + "</tr>").join("") +
     `</tbody></table></div>${t.note ? `<p class="tnote">${esc(t.note)}</p>` : ""}`;
-}
-function testHTML(r, i) {
-  const P = v => v == null ? "." : (typeof v === "number" ? NUM(+v.toPrecision(6)) : esc(v));
-  const pv = v => v == null ? "." : (v < 0.0001 ? "&lt; 0.0001" : NUM(+v.toFixed(4)));
-  const rows = r.rows.map(x => `<tr><td>${esc(x.label)}</td><td>${P(x.stat)}</td><td>${esc(x.dist)}</td><td>${pv(x.p)}</td>` +
-    [0, 1, 2].map(k => `<td>${P((x.crit || [])[k])}</td>`).join("") + "</tr>").join("");
-  const ext = (r.extra || []).filter(e => e[0] !== "Reported in").map(e => `${esc(e[0])}: ${esc(NUM(e[1]))}`).join(" · ");
-  const src = (r.extra || []).find(e => e[0] === "Reported in");
-  return `<div class="trep ${esc(r.kind)}"><h4>[${i + 1}] ${esc(r.name)}</h4>` +
-    `<p class="hyp"><b>H0:</b> ${esc(r.h0 || "see note")} &nbsp;·&nbsp; <b>H1:</b> ${esc(r.h1 || "H0 does not hold")}</p>` +
-    `<div class="table-wrap"><table><thead><tr><th></th><th>Statistic</th><th>Distribution</th><th>Prob.</th><th>10% c.v.</th><th>5% c.v.</th><th>1% c.v.</th></tr></thead><tbody>${rows}</tbody></table></div>` +
-    `<p class="dec">${esc(r.decision)}</p>${ext ? `<p class="ext">${ext}</p>` : ""}${src ? `<p class="ext">Reported in: ${esc(src[1])}</p>` : ""}` +
-    (r.aux ? `<details><summary>Test equation</summary>${tableHTML(r.aux)}</details>` : "") + `</div>`;
 }
 function forestPlot(F) {
   const rows = F.labels.length, rowH = 20, L = 190, R = 150, T = 34, W = 640, plotW = W - L - R, H = T + (rows + 3) * rowH + 30;
