@@ -546,12 +546,6 @@
   "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
-  "out": "assets/og/time-series-guide/fourier-unit-root.jpg",
-  "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
-  "title": "Fourier Unit-Root Tests (Smooth Breaks)",
-  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
- },
- {
   "out": "assets/og/time-series-guide/fourier-cointegration.jpg",
   "kicker": "Time-Series Research Guide · Tuhin Al Mamun",
   "title": "Fourier Cointegration Test (Smooth Breaks)",

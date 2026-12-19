@@ -63,7 +63,6 @@ HUBS = {
     "time-series-guide/index.html": [("time-varying-parameters.html", "Time-Varying-Parameter Regression (Kalman Filter)"),
                                      ("qardl.html", "Quantile ARDL (QARDL)"),
                                      ("quantile-on-quantile.html", "Quantile-on-Quantile Regression"),
-                                     ("fourier-unit-root.html", "Fourier Unit-Root Tests"),
                                      ("fourier-cointegration.html", "Fourier Cointegration Test"),
                                      ("proxy-svar.html", "Proxy SVAR Workflow"),
                                      ("max-share-svar.html", "Long-Run and Max-Share SVAR Workflow"),
