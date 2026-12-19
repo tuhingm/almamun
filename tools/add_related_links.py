@@ -62,7 +62,13 @@ HUBS = {
                                      ("qardl.html", "Quantile ARDL (QARDL)"),
                                      ("quantile-on-quantile.html", "Quantile-on-Quantile Regression"),
                                      ("fourier-unit-root.html", "Fourier Unit-Root Tests"),
-                                     ("fourier-cointegration.html", "Fourier Cointegration Test")],
+                                     ("fourier-cointegration.html", "Fourier Cointegration Test"),
+                                     ("proxy-svar.html", "Proxy SVAR Workflow"),
+                                     ("max-share-svar.html", "Long-Run and Max-Share SVAR Workflow"),
+                                     ("lp-iv.html", "LP-IV and Smooth Local Projections Workflow"),
+                                     ("quantile-var.html", "Quantile VAR and Quantile LP Workflow"),
+                                     ("asymmetric-causality.html", "Asymmetric Causality Workflow"),
+                                     ("frequency-causality.html", "Frequency-Domain and Time-Varying Causality Workflow")],
 }
 for path, items in HUBS.items():
     block = ('<div class="wrap" style="padding:8px 0 26px;font-size:14px"><strong>Also in this guide:</strong> ' +
