@@ -1,0 +1,14 @@
+var pi x i m;
+varexo e;
+parameters beta kappa phipi phix rhoi rhom;
+beta = 0.99; kappa = 0.17; phipi = 1.5; phix = 0.125; rhoi = 0.7; rhom = 0.9;
+model;
+pi = beta*pi(+1) + kappa*x;
+x = x(+1) - (i - pi(+1));
+i = rhoi*i(-1) + (1-rhoi)*(phipi*pi + phix*x) + m;
+m = rhom*m(-1) + e;
+end;
+shocks; var e; stderr 0.25; end;
+steady;
+check;
+stoch_simul(order=1, irf=40, nograph, noprint);
