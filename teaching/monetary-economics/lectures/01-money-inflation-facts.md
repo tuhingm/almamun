@@ -194,7 +194,7 @@ That is the satiation region that underlies the Friedman rule (Lecture 2) and th
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ucsv.html">Trend inflation workflow (UC-SV, Stock-Watson)</a> (<a href="../../../oes/index.html#ucsv">run online</a>)</p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ucsv.html">Trend inflation workflow (UC-SV, Stock-Watson)</a> (<a href="../../../oes/index.html#ucsv">run online</a>)</p><p><strong>Further reading in the guides:</strong> <a href="../../../time-series-guide/seasonality.html">Seasonal decomposition and adjustment (STL)</a></p></div>
 
 <!--/course-links-->
 
