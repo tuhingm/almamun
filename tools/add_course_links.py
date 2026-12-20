@@ -113,6 +113,47 @@ MAP = {
         15: dict(oes="quantile ucsv hlw_rstar"),
     },
 }
+# Further reading: guides and OES models that go beyond what a lecture teaches (oes ids / stat-guide slugs).
+MORE = {
+    E_: {
+        3: ("kernreg pspline", ""),
+        5: ("ivprobit bartik bayes_iv", ""),
+        7: ("fd fedk pcse fgls ife pquant paneldiscrete spatial spatial_cs", ""),
+        8: ("pmg mg amg csardl dpthresh", ""),
+        9: ("seasonal spectral longmemory wavelet midas dfm_nowcast", ""),
+        10: ("tar str pstr pthresh changepoint bayes_ms bayes_mc punitroot", ""),
+        11: ("pvar gvar qvar plp granger_ty dh_causality tvar tvar_copula msvar mspvar", ""),
+        12: ("nardl qardl fourier_coint tar_coint pcoint pfmols panel_nardl asym_causality", ""),
+        13: ("its gsc sdid bayes_scm mediation leebounds qte hetero", ""),
+        14: ("rf xgb svr krls stacking interpret classify dml_plr dml_irm dml_iv causal_forest", ""),
+    },
+    S_: {
+        6: ("bma bayes_qr bayes_binary bayes_count changepoint", ""),
+        8: ("", "manova mancova"),
+        9: ("lasso ridge enet dsel ordered multinomial tobit heckman zero_count choice", "kaplan-meier cox-ph aft fine-gray parametric-survival"),
+        10: ("kde robreg", ""),
+        13: ("cluster classify", "correspondence-analysis sem"),
+        14: ("", "meta-fixed meta-random"),
+    },
+    A_: {
+        2: ("sfa dea", ""),
+        3: ("malmquist", ""),
+        4: ("ms_dfm", ""),
+        11: ("bvar favar mabvar mfbvar", ""),
+    },
+    F_: {
+        12: ("cross_quantilogram qvar", ""),
+        13: ("cross_quantilogram", ""),
+        15: ("longmemory wavelet qq freq_causality granger_ty", ""),
+    },
+    M_: {
+        1: ("seasonal", ""),
+        13: ("bvar", ""),
+        14: ("bvar favar blp tvpvar mabvar", ""),
+        15: ("mfbvar dfm_nowcast midas ms_tvtp", ""),
+    },
+}
+
 DG = {"rbc": "RBC model", "nk": "New Keynesian model", "optimal": "Optimal monetary policy",
       "soe": "Small open economy", "higher": "Higher-order solutions", "zlb": "Zero lower bound",
       "identification": "Identification", "estimation": "Bayesian estimation", "medium": "Medium-scale model"}
@@ -162,6 +203,11 @@ def block(c, n, d, lec_rel):
     st = [f'<a href="{up}stat-guide/{s}.html">{esc(STAT[s]["name"])}</a>' for s in d.get("stat", "").split()]
     if st:
         rows.append(("Statistics Division guides", " · ".join(st)))
+    mo, sm = MORE.get(c, {}).get(n, ("", ""))
+    more = [f'<a href="{up}{CATD[i]["guide"]}">{esc(CATD[i]["name"])}</a>' for i in mo.split()]
+    more += [f'<a href="{up}stat-guide/{x}.html">{esc(STAT[x]["name"])}</a>' for x in sm.split()]
+    if more:
+        rows.append(("Further reading in the guides", " · ".join(more)))
     dg = [f'<a href="{up}dsge-guide/{g}.html">{DG[g]}</a>' for g in d.get("dg", "").split()]
     if d.get("lab"):
         dg.append(f'<a href="{up}oes/dsge/index.html">DSGE Lab (solve a model online)</a>')
@@ -176,13 +222,14 @@ def block(c, n, d, lec_rel):
 
 
 changed = 0
+used_more = {}
 used = {}   # guide path -> list of (course, n)
 for c in COURSES:
-    keys = sorted(set(MAP.get(c, {})) | {n for (cc, n) in REL if cc == c})
+    keys = sorted(set(MAP.get(c, {})) | set(MORE.get(c, {})) | {n for (cc, n) in REL if cc == c})
     for n in keys:
         d = MAP.get(c, {}).get(n, {})
         rel = REL.get((c, n), set())
-        if not (d.get("oes") or d.get("stat") or d.get("dg") or d.get("lab") or rel):
+        if not (d.get("oes") or d.get("stat") or d.get("dg") or d.get("lab") or rel or MORE.get(c, {}).get(n)):
             continue
         L = LEC[(c, n)]
         blk = block(c, n, d, rel)
@@ -192,6 +239,11 @@ for c in COURSES:
             used.setdefault(f"stat-guide/{s}.html", []).append((c, n))
         for g in d.get("dg", "").split():
             used.setdefault(f"dsge-guide/{g}.html", []).append((c, n))
+        mo, sm = MORE.get(c, {}).get(n, ("", ""))
+        for i in mo.split():
+            used_more.setdefault(CATD[i]["guide"], []).append((c, n))
+        for x in sm.split():
+            used_more.setdefault(f"stat-guide/{x}.html", []).append((c, n))
         # markdown source
         md = OLD.sub("\n\n", L["md"].read_text())
         mm = READ_MD.search(md)
@@ -220,17 +272,20 @@ def put(path, blockhtml, anchors):
 
 
 order = list(COURSES)
-for page, lecs in sorted(used.items()):
+pages = sorted(set(used) | set(used_more))
+for page in pages:
     if page.startswith("dsge-guide/"):
         continue   # already links to the DSGE lectures
-    lecs = sorted(set(lecs), key=lambda x: (order.index(x[0]), x[1]))
     rel = "../"
+    parts = []
+    for label, src in (("Taught in the courses", used), ("Further reading in the courses", used_more)):
+        lecs = sorted(set(src.get(page, [])), key=lambda x: (order.index(x[0]), x[1]))
+        if lecs:
+            parts.append((label, [f'<a href="{rel}teaching/{c}/lectures/{LEC[(c, n)]["base"]}.html">{esc(COURSES[c])}, Lecture {n}: {esc(LEC[(c, n)]["title"])}</a>' for c, n in lecs]))
     if page.startswith("stat-guide/"):
-        items = "".join(f'<li><a href="{rel}teaching/{c}/lectures/{LEC[(c, n)]["base"]}.html">{esc(COURSES[c])}, Lecture {n}: {esc(LEC[(c, n)]["title"])}</a></li>' for c, n in lecs)
-        b = f'{S}<section><h2>Taught in the courses</h2><ul>{items}</ul></section>{E}'
+        b = S + "".join(f"<section><h2>{l}</h2><ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul></section>" for l, xs in parts) + E
         put(page, b, ["</div></main>"])
     else:
-        items = "".join(f'<a href="{rel}teaching/{c}/lectures/{LEC[(c, n)]["base"]}.html">{esc(COURSES[c])}, Lecture {n}: {esc(LEC[(c, n)]["title"])}</a>' for c, n in lecs)
-        b = f'{S}<div class="others"><span class="label">Taught in the courses</span><div>{items}</div></div>{E}\n'
+        b = S + "".join(f'<div class="others"><span class="label">{l}</span><div>' + "".join(xs) + "</div></div>" for l, xs in parts) + E + "\n"
         put(page, b, ["</article></div></main>"])
-print("lectures changed:", changed, "guide pages:", len([p for p in used if not p.startswith("dsge-guide/")]))
+print("lectures changed:", changed, "guide pages:", len([p for p in pages if not p.startswith("dsge-guide/")]))
