@@ -326,6 +326,16 @@ The lecture reports these results from Dynare 6 runs (shock: Home and Foreign te
 Impact responses to a 1% Home technology shock (complete / incomplete / union): Home output \(+0.72/+0.67/+0.44\)%; Foreign output \(-0.18/-0.12/+0.11\)%; Home consumption \(+0.36/+0.41/+0.30\)%; Foreign consumption \(+0.18/+0.14/+0.24\)%. If your run does not match, check the sign of the premium term in the incomplete-markets file first: it is the equation `i - ifr = ...` that keeps net foreign assets stationary.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 13, *Two Countries*, in *From Decision to Dynamics* (PDF, page 80)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=80) · [Part IV, The Open Economy](../../../dsge-book/index.html#part-IV)
+
+**Dynare models:** [`tc_complete_gen.mod`](../code/dynare/tc_complete_gen.mod) · [`tc_incomplete_gen.mod`](../code/dynare/tc_incomplete_gen.mod) · [`tc_union_gen.mod`](../code/dynare/tc_union_gen.mod) · [all models by lecture](../index.html#dynare-models)
+
+</div>
+
 ## Further reading
 - Backus, D. and G. Smith (1993), "Consumption and Real Exchange Rates in Dynamic Economies with Non-traded Goods," *Journal of International Economics*.
 - Cole, H. and M. Obstfeld (1991), "Commodity Trade and International Risk Sharing," *Journal of Monetary Economics*.

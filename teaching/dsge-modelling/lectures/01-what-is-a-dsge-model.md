@@ -190,6 +190,16 @@ rho = 0.9: OLS slope of pi on x = 1.5752  (theory kappa/(1-beta*rho) = 1.5752; s
 The structural parameter \(\kappa\) is identical in both runs, but the regression slope moves from 0.34 to 1.58 when the persistence of the driver moves from 0.5 to 0.9. A policy that changes persistence would change the "estimated relationship" without changing anything that people care about. This is the reason the course writes models in terms of preferences and technology.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 1, *What Is a DSGE Model*, in *From Decision to Dynamics* (PDF, page 14)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=14) · [Part I, Foundations](../../../dsge-book/index.html#part-I)
+
+**Lab files:** [`lab01_lucas.m`](../code/labs/lab01_lucas.m)
+
+</div>
+
 ## Further reading
 - Lucas, R. E. (1976), "Econometric Policy Evaluation: A Critique," *Carnegie-Rochester Conference Series on Public Policy*.
 - Kydland, F. and E. Prescott (1982), "Time to Build and Aggregate Fluctuations," *Econometrica*.

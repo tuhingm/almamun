@@ -275,6 +275,18 @@ marginal propensity to consume: quarter 1 0.139, first four quarters 0.294
 The lab covers the household block and the spending channel only. The equilibrium (the bond-market clearing system, the peg experiments and the nonlinear check) is in the book's `an_ch33.py`, which needs the Jacobians the book stored and which are not in this folder, so those tables are quoted from the lecture and not reproduced here. In an earlier attempt to check the lecture's "row of the Jacobian sums to the permanent response" statement, my own quick calculation gave a different number, so I do not repeat that check here.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 33, *Heterogeneous Households*, in *From Decision to Dynamics* (PDF, page 202)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=202) · [Part VIII, Beyond the Basic Model](../../../dsge-book/index.html#part-VIII)
+
+**Lab files:** [`lab33_hank.py`](../code/labs/lab33_hank.py) · [`hank.py`](../code/labs/hank.py)
+
+**Run scripts:** [`an_ch33.py`](../code/scripts/an_ch33.py) · [`run_ch33.m`](../code/scripts/run_ch33.m)
+
+</div>
+
 ## Further reading
 - Auclert, A., B. Bardóczy, M. Rognlie and L. Straub (2021), "Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models," *Econometrica*.
 - Kaplan, G., B. Moll and G. Violante (2018), "Monetary Policy According to HANK," *American Economic Review*.

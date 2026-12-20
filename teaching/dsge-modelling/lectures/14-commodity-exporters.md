@@ -291,6 +291,16 @@ Impact responses reported in Lecture 14 (Dynare 6):
 Unconditional volatility (both shocks): consumption 0.84 / 0.87 / 1.02; non-commodity output 0.98 / 0.93 / 0.77; domestic inflation (ann. pp) 0.61 / 0.58 / 1.01; CPI inflation (ann. pp) 1.40 / 0.97 / 0.61; real exchange rate 1.03 / 0.99 / 0.85; policy rate (ann. pp) 0.90 / 1.60 / 1.65 for float / managed / peg. A country worried about consumption volatility would pick floating; one worried about CPI inflation would pick the peg, at a cost in the other rows. These are results of an illustrative calibration, not of an estimated model.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 14, *Commodity Exporters*, in *From Decision to Dynamics* (PDF, page 86)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=86) · [Part IV, The Open Economy](../../../dsge-book/index.html#part-IV)
+
+**Dynare models:** [`cx_float.mod`](../code/dynare/cx_float.mod) · [`cx_managed.mod`](../code/dynare/cx_managed.mod) · [`cx_peg.mod`](../code/dynare/cx_peg.mod) · [all models by lecture](../index.html#dynare-models)
+
+</div>
+
 ## Further reading
 - Céspedes, L., R. Chang and A. Velasco (2004), "Balance Sheets and Exchange Rate Policy," *American Economic Review*.
 - Schmitt-Grohé, S. and M. Uribe (2016), "Downward Nominal Wage Rigidity, Currency Pegs, and Involuntary Unemployment," *Journal of Political Economy*.

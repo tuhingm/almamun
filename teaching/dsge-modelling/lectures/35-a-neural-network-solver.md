@@ -267,6 +267,20 @@ seed  final loss  max policy error  max residual in box  max |log k| on a simula
 Four seeds are right and six are not; the wrong ones are visible only on the simulated path. This model has a constant policy, the easiest possible test; the lab says nothing about whether the method works for policies that bend.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 35, *A Neural-Network Solver*, in *From Decision to Dynamics* (PDF, page 212)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=212) · [Part VIII, Beyond the Basic Model](../../../dsge-book/index.html#part-VIII)
+
+**Lab files:** [`lab35_nn.py`](../code/labs/lab35_nn.py) · [`ml.py`](../code/labs/ml.py)
+
+**Run scripts:** [`an_ch35.py`](../code/scripts/an_ch35.py) · [`run_ch35.m`](../code/scripts/run_ch35.m)
+
+**Try it in OES:** [Neural network regression (multilayer perceptron, early stopping, ensemble)](../../../oes/index.html#nnet)
+
+</div>
+
 ## Further reading
 - Maliar, L., S. Maliar and P. Winant (2021), "Deep Learning for Solving Dynamic Economic Models," *Journal of Monetary Economics*.
 - Azinovic, M., L. Gaegauf and S. Scheidegger (2022), "Deep Equilibrium Nets," *International Economic Review*.

@@ -318,6 +318,20 @@ Bank model, 5% fall in capital quality (troughs in %; gap = maximum difference f
 Order 3 crashed in the lecture's setup and no third-order number is reported.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 22, *Perturbation Beyond First Order*, in *From Decision to Dynamics* (PDF, page 147)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=147) · [Part VI, Solving the Model Well](../../../dsge-book/index.html#part-VI)
+
+**Dynare models:** [`gk_bank.mod`](../code/dynare/gk_bank.mod) · [`bm.mod`](../code/dynare/bm.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch22.py`](../code/scripts/an_ch22.py) · [`run_ch22.m`](../code/scripts/run_ch22.m) · [`run_ch22_octave.m`](../code/scripts/run_ch22_octave.m) · [`run_ch22b.m`](../code/scripts/run_ch22b.m) · [`run_ch22c.m`](../code/scripts/run_ch22c.m) · [`run_ch22d.m`](../code/scripts/run_ch22d.m)
+
+**DSGE Guide:** [Higher-Order Solutions and Welfare](../../../dsge-guide/higher.html), the same model as a step-by-step workflow
+
+</div>
+
 ## Further reading
 - Schmitt-Grohé, S. and M. Uribe (2004), "Solving Dynamic General Equilibrium Models Using a Second-Order Approximation to the Policy Function," *Journal of Economic Dynamics and Control*.
 - Kim, J., S. Kim, E. Schaumburg and C. Sims (2008), "Calculating and Using Second-Order Accurate Solutions of Discrete Time Dynamic Equilibrium Models," *Journal of Economic Dynamics and Control*.

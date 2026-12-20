@@ -278,6 +278,18 @@ end;
 The complete file is `code/dynare/rbc_adj.mod`. The impact responses to a 1% technology shock in the Dynare run reported in Lecture 6 are: output 1.12%, consumption 0.77%, investment 2.25%, hours 0.17%. The HP-filtered volatilities are sd(output) 1.46%, and relative to output: consumption 0.69, investment 2.02, hours 0.16, wage 0.84. With `kappa = 0` the economy is the baseline of Lecture 5, so the baseline numbers (output 1.31%, consumption 0.39%, investment 4.31%, hours 0.46%) must come back; if they do not, there is a mistake in the new equations.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 6, *Frictions in the Real Model*, in *From Decision to Dynamics* (PDF, page 38)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=38) · [Part II, Real Business Cycles](../../../dsge-book/index.html#part-II)
+
+**Dynare models:** [`rbc_adj.mod`](../code/dynare/rbc_adj.mod) · [`rbc_util.mod`](../code/dynare/rbc_util.mod) · [`rbc_indiv.mod`](../code/dynare/rbc_indiv.mod) · [`rbc.mod`](../code/dynare/rbc.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab06_indiv.m`](../code/labs/lab06_indiv.m) · [`rbc_model.m`](../code/labs/rbc_model.m) · [`lre_add.m`](../code/labs/lre_add.m) · [`solve_lre.m`](../code/labs/solve_lre.m)
+
+</div>
+
 ## Further reading
 - Hansen, G. (1985), "Indivisible Labor and the Business Cycle," *Journal of Monetary Economics*.
 - Rogerson, R. (1988), "Indivisible Labor, Lotteries and Equilibrium," *Journal of Monetary Economics*.
