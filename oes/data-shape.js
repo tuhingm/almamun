@@ -773,7 +773,203 @@ function suggestSpec(model, cols, numericCols, hints) {
   return spec;
 }
 
+// ------------------------------------------------------------------ 8. balance the panel
+function periodKeyFn(rows, time) {
+  const f = detectFrequency(rows, time);
+  if (f === "A" || f === "Q" || f === "M") return {freq: f, key: v => { const p = parsePeriod(v); return p ? p.index : null; }, parse: s => { const p = parsePeriod(String(s).trim()); return p && p.freq === f ? p.index : (f === "A" && num(s) !== null ? num(s) : null); }};
+  if (rows.every(r => isMissing(r[time]) || num(r[time]) !== null)) {
+    const u = [...new Set(rows.map(r => num(r[time])).filter(v => v !== null))].sort((a, b) => a - b), d = u.slice(1).map((v, i) => v - u[i]).filter(x => x > 0), step = d.length ? Math.min(...d) : 1;
+    return {freq: "N", step, key: v => num(v) === null ? null : Math.round(num(v) / step), parse: s => num(s) === null ? null : Math.round(num(s) / step)};
+  }
+  throw new Error("The time column " + time + " must hold years, quarters such as 2019Q1, months such as 2019-01 or numbers.");
+}
+function balancePanel(rows, o) {
+  const id = o.id, time = o.time, vars = o.vars || [];
+  if (!time) throw new Error("Choose the time column.");
+  const pk = periodKeyFn(rows, time);
+  const start = o.start === "" || o.start == null ? null : pk.parse(o.start), end = o.end === "" || o.end == null ? null : pk.parse(o.end);
+  if (o.start && start === null) throw new Error("The start \"" + o.start + "\" does not match the time column.");
+  if (o.end && end === null) throw new Error("The end \"" + o.end + "\" does not match the time column.");
+  let kept = rows.filter(r => { const k = pk.key(r[time]); return k !== null && (start === null || k >= start) && (end === null || k <= end); });
+  const windowDropped = rows.length - kept.length;
+  const droppedEntities = [];
+  if (o.dropIncomplete !== false && id) {
+    const ok = r => vars.every(v => !isMissing(r[v]));
+    const periods = new Set(kept.map(r => pk.key(r[time]))), have = new Map();
+    for (const r of kept) { const e = String(r[id] ?? ""); if (!have.has(e)) have.set(e, new Set()); if (ok(r)) have.get(e).add(pk.key(r[time])); }
+    const good = new Set([...have].filter(([, s]) => s.size === periods.size).map(([e]) => e));
+    for (const e of have.keys()) if (!good.has(e)) droppedEntities.push(e);
+    kept = kept.filter(r => good.has(String(r[id] ?? "")) && ok(r));
+  } else if (vars.length) kept = kept.filter(r => vars.every(v => !isMissing(r[v])));
+  if (!kept.length) throw new Error("No entity is complete over this window. Try a shorter window or fewer variables.");
+  const periods = [...new Set(kept.map(r => pk.key(r[time])))].sort((a, b) => a - b);
+  return {rows: kept, freq: pk.freq, startKey: start, endKey: end, report: {inputRows: rows.length, outputRows: kept.length, windowDropped, droppedEntities, entities: id ? new Set(kept.map(r => String(r[id]))).size : 1, periods: periods.length, first: kept.find(r => pk.key(r[time]) === periods[0])[time], last: kept.find(r => pk.key(r[time]) === periods[periods.length - 1])[time]}};
+}
+
+// ------------------------------------------------------------------ 9. dummy variables
+function makeDummies(rows, o) {
+  const cols = columnsOf(rows), used = new Set(cols), created = [], labels = {}, out = rows.map(r => ({...r})), meta = [];
+  const valuesOf = c => { const seen = new Map(); for (const r of rows) { if (isMissing(r[c])) continue; const k = normKey(r[c]); if (!seen.has(k)) seen.set(k, r[c]); } return [...seen]; };
+  const addDummy = (name, label, test, src) => { const nm = uniqueName(name, used); out.forEach((r, i) => { const t = test(rows[i]); r[nm] = t === null ? null : t ? 1 : 0; }); created.push(nm); labels[nm] = label; return nm; };
+  if (o.kind === "categorical" || o.kind === "time" || o.kind === "entity") {
+    const col = o.kind === "time" ? o.time : o.kind === "entity" ? o.id : o.col;
+    if (!col || !cols.includes(col)) throw new Error(o.kind === "time" ? "Choose the time column above." : o.kind === "entity" ? "Choose the entity column above." : "Choose the column with categories.");
+    let vals = valuesOf(col);
+    if (o.kind === "time") { const pk = (() => { try { return periodKeyFn(rows, col); } catch (e) { return null; } })(); if (pk) vals.sort((a, b) => pk.key(a[1]) - pk.key(b[1])); }
+    if (vals.length > 300) throw new Error(col + " has " + vals.length + " distinct values; that many dummies is not useful.");
+    if (o.dropFirst) vals = vals.slice(1);
+    const prefix = plainName(o.prefix || (o.kind === "time" ? "t" : col));
+    for (const [k, v] of vals) { const nm = addDummy(plainName(prefix + "_" + String(v).trim()), "1 if " + col + " = " + String(v).trim(), r => isMissing(r[col]) ? null : normKey(r[col]) === k); meta.push({name: nm, key: k, value: v}); }
+    return {rows: out, created, labels, meta, col, report: {created: created.length, reference: o.dropFirst ? String(valuesOf(col)[0][1]) : null}};
+  }
+  if (o.kind === "period") {
+    if (!o.time) throw new Error("Choose the time column above.");
+    const pk = periodKeyFn(rows, o.time), a = pk.parse(o.start), b = pk.parse(o.end === "" || o.end == null ? o.start : o.end);
+    if (a === null || b === null) throw new Error("Enter the first and last period in the same format as " + o.time + " (for example 2008 or 2008Q3).");
+    const nm = addDummy(plainName(o.name || "d_" + String(o.start).trim() + (o.end && o.end !== o.start ? "_" + String(o.end).trim() : "")), "1 from " + o.start + " to " + (o.end || o.start), r => { const k = pk.key(r[o.time]); return k === null ? null : k >= a && k <= b; });
+    return {rows: out, created, labels, meta: [{name: nm, a, b, freq: pk.freq}], report: {created: 1, ones: out.filter(r => r[nm] === 1).length}};
+  }
+  if (o.kind === "interaction") {
+    if (!o.a || !o.b || !cols.includes(o.a) || !cols.includes(o.b)) throw new Error("Choose the two variables to multiply.");
+    const nm = uniqueName(plainName(o.name || o.a + "_x_" + o.b), used);
+    out.forEach((r, i) => { const x = num(rows[i][o.a]), y = num(rows[i][o.b]); r[nm] = x === null || y === null ? null : x * y; });
+    created.push(nm); labels[nm] = o.a + " × " + o.b;
+    return {rows: out, created, labels, meta: [{name: nm}], report: {created: 1}};
+  }
+  throw new Error("Unknown dummy type.");
+}
+
+// ------------------------------------------------------------------ 10. filters and seasonal adjustment
+function bandedSolveHP(y, lambda) {
+  // (I + lambda D'D) tau = y with D the second-difference matrix; symmetric pentadiagonal, solved by banded Cholesky
+  const n = y.length; if (n < 3) return y.slice();
+  const d0 = new Array(n), d1 = new Array(n), d2 = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const c = i === 0 || i === n - 1 ? 1 : i === 1 || i === n - 2 ? 5 : 6;
+    d0[i] = 1 + lambda * (n === 3 && i === 1 ? 4 : c);
+    d1[i] = i < n - 1 ? lambda * (i === 0 || i === n - 2 ? -2 : -4) : 0;
+    d2[i] = i < n - 2 ? lambda : 0;
+  }
+  if (n === 3) { d1[0] = d1[1] = -2 * lambda; }
+  // Cholesky of a band matrix with bandwidth 2
+  const L0 = new Array(n), L1 = new Array(n).fill(0), L2 = new Array(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    const a2 = i >= 2 ? d2[i - 2] / L0[i - 2] : 0; if (i >= 2) L2[i - 2] = a2;
+    const a1 = i >= 1 ? (d1[i - 1] - (i >= 2 ? L2[i - 2] * L1[i - 2] * L0[i - 2] : 0)) / L0[i - 1] : 0; if (i >= 1) L1[i - 1] = a1;
+    L0[i] = d0[i] - (i >= 1 ? a1 * a1 * L0[i - 1] : 0) - (i >= 2 ? a2 * a2 * L0[i - 2] : 0);
+  }
+  // LDL': forward, diagonal, backward
+  const z = new Array(n);
+  for (let i = 0; i < n; i++) z[i] = y[i] - (i >= 1 ? L1[i - 1] * z[i - 1] : 0) - (i >= 2 ? L2[i - 2] * z[i - 2] : 0);
+  for (let i = 0; i < n; i++) z[i] /= L0[i];
+  const x = new Array(n);
+  for (let i = n - 1; i >= 0; i--) x[i] = z[i] - (i < n - 1 ? L1[i] * x[i + 1] : 0) - (i < n - 2 ? L2[i] * x[i + 2] : 0);
+  return x;
+}
+function olsFit(X, y) {
+  const k = X[0].length, XtX = Array.from({length: k}, () => new Array(k).fill(0)), Xty = new Array(k).fill(0);
+  for (let i = 0; i < y.length; i++) for (let a = 0; a < k; a++) { Xty[a] += X[i][a] * y[i]; for (let b = 0; b < k; b++) XtX[a][b] += X[i][a] * X[i][b]; }
+  // Gaussian elimination with partial pivoting
+  const M = XtX.map((r, i) => r.concat([Xty[i]]));
+  for (let c = 0; c < k; c++) { let p = c; for (let r = c + 1; r < k; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; if (Math.abs(M[p][c]) < 1e-12) return null; [M[c], M[p]] = [M[p], M[c]]; for (let r = 0; r < k; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let j = c; j <= k; j++) M[r][j] -= f * M[c][j]; } }
+  return M.map((r, i) => r[k] / r[i]);
+}
+const DEFAULT_LAMBDA = {A: 100, Q: 1600, M: 129600}, DEFAULT_HAM = {A: [2, 1], Q: [8, 4], M: [24, 12]};
+function filterSeries(rows, o) {
+  const id = o.id || "", time = o.time, vars = o.vars || [], method = o.method;
+  if (!time) throw new Error("Choose the time column above.");
+  if (!vars.length) throw new Error("Choose at least one variable.");
+  if (duplicateKeys(rows, id, time)) throw new Error("There are repeated " + (id ? id + "-" : "") + time + " keys. Remove duplicates first.");
+  const pk = periodKeyFn(rows, time), freq = pk.freq;
+  const per = freq === "Q" ? 4 : freq === "M" ? 12 : null;
+  if (method === "seasonal" && !per) throw new Error("Seasonal adjustment needs quarterly or monthly data.");
+  const lambda = method === "hp" ? (o.lambda === "" || o.lambda == null ? DEFAULT_LAMBDA[freq] || 1600 : Number(o.lambda)) : null;
+  const [h, p] = method === "hamilton" ? [parseInt(o.h, 10) || (DEFAULT_HAM[freq] || [2, 1])[0], parseInt(o.p, 10) || (DEFAULT_HAM[freq] || [2, 1])[1]] : [0, 0];
+  const out = rows.map(r => ({...r})), used = new Set(columnsOf(rows)), created = [], labels = {}, notes = [], names = {};
+  const groups = new Map(); rows.forEach((r, i) => { const e = id ? String(r[id] ?? "") : "__all__"; const k = pk.key(r[time]); if (k === null) return; if (!groups.has(e)) groups.set(e, []); groups.get(e).push({i, k}); });
+  for (const g of groups.values()) g.sort((a, b) => a.k - b.k);
+  for (const v of vars) {
+    const mk = (base, label) => { const nm = uniqueName(base, used); created.push(nm); labels[nm] = label; out.forEach(r => r[nm] = null); return nm; };
+    let n1, n2;
+    if (method === "hp") { n1 = mk("hp_trend_" + v, "Hodrick-Prescott trend of " + v + " (lambda " + lambda + ")"); n2 = mk("hp_cycle_" + v, "Hodrick-Prescott cycle of " + v + " (lambda " + lambda + ")"); }
+    else if (method === "hamilton") { n1 = mk("ham_trend_" + v, "Hamilton (2018) trend of " + v + " (h = " + h + ", p = " + p + ")"); n2 = mk("ham_cycle_" + v, "Hamilton (2018) cycle of " + v + " (h = " + h + ", p = " + p + ")"); }
+    else { n1 = mk("sa_" + v, "Seasonally adjusted " + v + " (classical " + (o.mode === "multiplicative" ? "multiplicative" : "additive") + " decomposition)"); n2 = mk("seas_" + v, "Seasonal component of " + v + (o.mode === "multiplicative" ? " (factor)" : "")); }
+    names[v] = [n1, n2];
+    const skipped = [];
+    for (const [e, g] of groups) {
+      // longest stretch is not guessed: the whole entity series must be consecutive and complete
+      const ys = g.map(x => num(rows[x.i][v]));
+      const consecutive = g.every((x, j) => j === 0 || x.k - g[j - 1].k === 1);
+      if (!consecutive || ys.some(y => y === null)) { skipped.push(e === "__all__" ? "the series" : e); continue; }
+      const n = ys.length;
+      if (method === "hp") {
+        if (n < 4) { skipped.push(e); continue; }
+        const tau = bandedSolveHP(ys, lambda); g.forEach((x, j) => { out[x.i][n1] = tau[j]; out[x.i][n2] = ys[j] - tau[j]; });
+      } else if (method === "hamilton") {
+        const X = [], Y = [], at = [];
+        for (let t = p - 1; t + h < n; t++) { const row = [1]; for (let j = 0; j < p; j++) row.push(ys[t - j]); X.push(row); Y.push(ys[t + h]); at.push(t + h); }
+        if (Y.length <= p + 1) { skipped.push(e); continue; }
+        const b = olsFit(X, Y); if (!b) { skipped.push(e); continue; }
+        at.forEach((t, j) => { const fit = X[j].reduce((s, x, q) => s + x * b[q], 0); out[g[t].i][n1] = fit; out[g[t].i][n2] = ys[t] - fit; });
+      } else {
+        if (n < 2 * per) { skipped.push(e); continue; }
+        const mult = o.mode === "multiplicative";
+        if (mult && ys.some(y => y <= 0)) { skipped.push(e); continue; }
+        const trend = new Array(n).fill(null), half = per / 2;
+        for (let t = half; t < n - half; t++) { let s = 0.5 * ys[t - half] + 0.5 * ys[t + half]; for (let j = -half + 1; j < half; j++) s += ys[t + j]; trend[t] = s / per; }
+        const det = ys.map((y, t) => trend[t] === null ? null : mult ? y / trend[t] : y - trend[t]);
+        const avg = new Array(per).fill(0).map((_, pos) => { const a = det.filter((x, t) => x !== null && t % per === pos); return a.reduce((s, x) => s + x, 0) / a.length; });
+        const m = avg.reduce((s, x) => s + x, 0) / per, seas = avg.map(x => mult ? x / m : x - m);
+        g.forEach((x, t) => { const s = seas[t % per]; out[x.i][n2] = s; out[x.i][n1] = mult ? ys[t] / s : ys[t] - s; });
+      }
+    }
+    if (skipped.length) notes.push(v + ": left missing for " + skipped.slice(0, 8).join(", ") + (skipped.length > 8 ? " and " + (skipped.length - 8) + " more" : "") + " because the series has gaps, missing values or too few periods.");
+  }
+  return {rows: out, created, labels, notes, names, freq, lambda, h, p};
+}
+
+// ------------------------------------------------------------------ 11. rebase and convert units
+function rebaseConvert(rows, o) {
+  const id = o.id || "", vars = o.vars || [], cols = columnsOf(rows), used = new Set(cols), out = rows.map(r => ({...r})), created = [], labels = {}, notes = [], made = [];
+  if (!vars.length) throw new Error("Choose at least one variable.");
+  if (o.op === "rebase") {
+    if (!o.time) throw new Error("Choose the time column above.");
+    const base = String(o.base ?? "").trim(); if (!base) throw new Error("Enter the base period, for example 2015 or 2015Q1.");
+    const pBase = parsePeriod(base), f = detectFrequency(rows, o.time);
+    const inBase = r => { const p = parsePeriod(r[o.time]); if (!p || !pBase) return String(r[o.time]).trim() === base; if (pBase.freq === "A") return p.y === pBase.y; return p.freq === pBase.freq && p.index === pBase.index; };
+    if (pBase && pBase.freq !== "A" && f !== pBase.freq) throw new Error("The base " + base + " does not match the frequency of " + o.time + ".");
+    const target = Number(o.target ?? 100) || 100;
+    for (const v of vars) {
+      const nm = uniqueName(plainName(v + "_base" + base.replace(/[^0-9A-Za-z]/g, "")), used), sums = new Map();
+      rows.forEach(r => { if (!inBase(r)) return; const x = num(r[v]); if (x === null) return; const e = id ? String(r[id] ?? "") : "__all__"; const s = sums.get(e) || [0, 0]; s[0] += x; s[1]++; sums.set(e, s); });
+      let missingBase = 0;
+      out.forEach((r, i) => { const e = id ? String(rows[i][id] ?? "") : "__all__", s = sums.get(e), x = num(rows[i][v]); const b = s ? s[0] / s[1] : null; if (!b) missingBase++; r[nm] = x === null || !b ? null : x / b * target; });
+      created.push(nm); made.push({name: nm, v}); labels[nm] = v + " rebased to " + base + " = " + target + (pBase && pBase.freq === "A" && f !== "A" ? " (average of " + base + ")" : "");
+      if (missingBase) notes.push(nm + ": " + missingBase + " rows have no value in " + base + " for their entity and were left missing.");
+    }
+    const span = {A: 1, Q: 4, M: 12}[f], range = !pBase || !span ? null : pBase.freq === "A" ? [pBase.y * span, pBase.y * span + span - 1] : [pBase.index, pBase.index];
+    return {rows: out, created, labels, notes, made, target, range};
+  }
+  if (o.op === "convert") {
+    if (!o.rate || !cols.includes(o.rate)) throw new Error("Choose the column with the exchange rate or conversion factor.");
+    const suffix = plainName(o.suffix || "conv");
+    for (const v of vars) {
+      const nm = uniqueName(v + "_" + suffix, used), rate = rows.map(r => num(r[o.rate]));
+      out.forEach((r, i) => { const x = num(rows[i][v]), k = rate[i]; r[nm] = x === null || k === null || (o.how === "divide" && k === 0) ? null : o.how === "divide" ? x / k : x * k; });
+      created.push(nm); made.push({name: nm, v}); labels[nm] = v + (o.how === "divide" ? " divided by " : " multiplied by ") + o.rate;
+    }
+    return {rows: out, created, labels, notes, made};
+  }
+  if (o.op === "scale") {
+    const factor = Number(o.factor); if (!Number.isFinite(factor) || factor === 0) throw new Error("Enter a non-zero number to multiply by, for example 0.001 for thousands to millions.");
+    const suffix = plainName(o.suffix || "scaled");
+    for (const v of vars) { const nm = uniqueName(v + "_" + suffix, used); out.forEach((r, i) => { const x = num(rows[i][v]); r[nm] = x === null ? null : x * factor; }); created.push(nm); made.push({name: nm, v}); labels[nm] = v + " × " + factor; }
+    return {rows: out, created, labels, notes, made};
+  }
+  throw new Error("Unknown operation.");
+}
+
 const api = {isMissing, num, columnsOf, plainName, parsePeriod, formatPeriod, timeIndex, transform, transformName, merge, reshapeLong, reshapeWide, parseWideName,
-  detectFrequency, convertFrequency, fillGaps, countryToISO3, addISO3, codebook, codebookCSV, suggestSpec, normCountry, ISO_COUNT: () => isoIndex().codes.size};
+  detectFrequency, convertFrequency, fillGaps, balancePanel, makeDummies, filterSeries, rebaseConvert, bandedSolveHP, normKey, countryToISO3, addISO3, codebook, codebookCSV, suggestSpec, normCountry, ISO_COUNT: () => isoIndex().codes.size};
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.OESShape = api;
 })(typeof self !== "undefined" ? self : this);
