@@ -62,6 +62,8 @@ HUBS = {
                                     ("early-warning.html", "Crisis Early-Warning System Workflow"),
                                     ("grouped-fixed-effects.html", "Grouped Fixed Effects Workflow"),
                                     ("dynamic-panel-bias.html", "Dynamic Panel Bias Correction Workflow"),
+                                    ("panel-vecm.html", "Panel VECM Workflow"),
+                                    ("climate-damage.html", "Climate Damage Function Workflow"),
                                     ("lectures/macro-panel-econometrics.html", "Lecture: Macroeconomic Panel Econometrics")],
     "time-series-guide/index.html": [("time-varying-parameters.html", "Time-Varying-Parameter Regression (Kalman Filter)"),
                                      ("qardl.html", "Quantile ARDL (QARDL)"),

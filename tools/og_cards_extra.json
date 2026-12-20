@@ -784,5 +784,29 @@
   "kicker": "Productivity and Spatial Research Guide · Tuhin Al Mamun",
   "title": "Growth and Development Accounting Workflow",
   "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/panel-data-guide/panel-vecm.jpg",
+  "kicker": "Panel Data Research Guide · Tuhin Al Mamun",
+  "title": "Panel VECM Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/panel-data-guide/climate-damage.jpg",
+  "kicker": "Panel Data Research Guide · Tuhin Al Mamun",
+  "title": "Climate Damage Function Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/productivity-guide/panel-frontier.jpg",
+  "kicker": "Productivity and Spatial Research Guide · Tuhin Al Mamun",
+  "title": "Panel Stochastic Frontier Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/productivity-guide/convergence-clubs.jpg",
+  "kicker": "Productivity and Spatial Research Guide · Tuhin Al Mamun",
+  "title": "Convergence Clubs Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
  }
 ]

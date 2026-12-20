@@ -2998,5 +2998,165 @@
    "label": "Average T",
    "value": 6.36
   }
+ },
+ "pvecm": {
+  "nobs": 1200,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Panel unit-root tests (ADF by unit with BIC lags, combined p-values)",
+  "row": "Maddala-Wu Fisher ADF, investment, level",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 107.3661,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Pooled beta saving",
+   "value": 0.114
+  }
+ },
+ "panel_sfa": {
+  "nobs": 344,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "LR test, Cobb-Douglas against translog",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 34.6633,
+  "rtol": 0.001,
+  "seconds": 8.0,
+  "summary": {
+   "label": "eta (BC92)",
+   "value": 0.0993
+  }
+ },
+ "clubs": {
+  "nobs": 5168,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Is there overall convergence?",
+  "row": "log t test, all units (H0: convergence)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": -162.5312,
+  "rtol": 0.001,
+  "seconds": 0.7,
+  "summary": {
+   "label": "log t (all)",
+   "value": -162.531
+  }
+ },
+ "climate_damage": {
+  "nobs": 9820,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Share of within-unit temp variance left after trends and year effects",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 0.5331,
+  "rtol": 0.001,
+  "seconds": 4.3,
+  "summary": {
+   "label": "b1 (temp)",
+   "value": 0.01113
+  }
+ },
+ "cdid": {
+  "nobs": 1140,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation diagnostics",
+  "row": "Sum of the negative weights",
+  "row_index": 1,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": -0.1812,
+  "rtol": 0.001,
+  "seconds": 1.9,
+  "summary": {
+   "label": "Two-way FE",
+   "value": -0.0158
+  }
+ },
+ "fuzzy_did": {
+  "nobs": 5626,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation checks",
+  "row": "First stage: DiD in log_benefit",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 0.4716,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "DiD",
+   "value": 0.1906
+  }
+ },
+ "diff_disc": {
+  "nobs": 29371,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation checks",
+  "row": "Density at the cutoff, before: counts just below / above (window 0.268)",
+  "row_index": 0,
+  "col": "p-value",
+  "col_index": 2,
+  "value": 0.0001,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Bandwidth",
+   "value": 2.678
+  }
+ },
+ "gmethods": {
+  "nobs": 1629,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation checks",
+  "row": "Largest standardised mean difference before weighting",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 0.3092,
+  "rtol": 0.001,
+  "seconds": 4.9,
+  "summary": {
+   "label": "Unadjusted",
+   "value": 2.541
+  }
+ },
+ "late_diag": {
+  "nobs": 30000,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "First stage: samesex on morekids (robust F)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 151.1054,
+  "rtol": 0.001,
+  "seconds": 3.1,
+  "summary": {
+   "label": "First stage",
+   "value": 0.0668
+  }
+ },
+ "many_iv": {
+  "nobs": 3010,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Instrument strength and validity",
+  "row": "First-stage F, base instrument(s) nearc4, nearc2 (robust)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 8.8223,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "OLS",
+   "value": 0.074
+  }
  }
 }
