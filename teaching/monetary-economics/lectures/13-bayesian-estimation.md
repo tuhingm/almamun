@@ -328,6 +328,12 @@ because random-number generators differ across MATLAB and Octave versions.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/time-varying-parameters.html">Time-varying-parameter regression (Kalman filter)</a> (<a href="../../../oes/index.html#tvp_regression">run online</a>)</p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/estimation.html">Bayesian estimation</a></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/11-dsge-estimation.html">Advanced Macroeconomics, Lecture 11: DSGE Estimation: Likelihood, Bayesian Inference, and Model Evaluation</a> · <a href="../../dsge-modelling/lectures/27-the-kalman-filter.html">DSGE Modelling, Lecture 27: The Kalman Filter</a> · <a href="../../dsge-modelling/lectures/28-bayesian-estimation.html">DSGE Modelling, Lecture 28: Bayesian Estimation</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - An, S. and F. Schorfheide (2007), "Bayesian Analysis of DSGE Models," *Econometric Reviews*.
 - Smets, F. and R. Wouters (2007), "Shocks and Frictions in US Business Cycles: A Bayesian DSGE Approach," *American Economic Review*.

@@ -160,5 +160,11 @@ quantile, because the empirical standardized residuals have a heavier left tail 
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/var-es.html">Value at risk and expected shortfall with backtests</a> (<a href="../../../oes/index.html#var_es">run online</a>) · <a href="../../../nonparametric-guide/extreme-values.html">Extreme value analysis: generalised Pareto tail, Hill estimator and return levels</a> (<a href="../../../oes/index.html#evt">run online</a>) · <a href="../../../time-series-guide/garch.html">GARCH, GJR and EGARCH volatility models</a> (<a href="../../../oes/index.html#garch">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Jorion, *Value at Risk*; McNeil, Frey and Embrechts, *Quantitative Risk Management*.

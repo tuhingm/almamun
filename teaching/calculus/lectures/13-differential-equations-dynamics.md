@@ -150,5 +150,11 @@ exponential cannot capture.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/03-solow-ramsey.html">Advanced Macroeconomics, Lecture 3: Solow and Ramsey Growth: Steady States and Transitional Dynamics</a> · <a href="../../dsge-modelling/lectures/04-the-ramsey-model.html">DSGE Modelling, Lecture 4: The Ramsey Model</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Boyce, DiPrima, and Meade, *Elementary Differential Equations*; Chiang and Wainwright, *Fundamental Methods of Mathematical Economics*; Strogatz, *Nonlinear Dynamics and Chaos*.

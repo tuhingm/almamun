@@ -475,6 +475,12 @@ On the grid \(\omega\in\{0,0.1,\dots,2\}\) the impact response of output changes
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/09-financial-frictions.html">Monetary Economics, Lecture 9: Financial Frictions and the Credit Channel</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Bernanke, B., M. Gertler and S. Gilchrist (1999), "The Financial Accelerator in a Quantitative Business Cycle Framework," *Handbook of Macroeconomics*.
 - Céspedes, L., R. Chang and A. Velasco (2004), "Balance Sheets and Exchange Rate Policy," *American Economic Review*.

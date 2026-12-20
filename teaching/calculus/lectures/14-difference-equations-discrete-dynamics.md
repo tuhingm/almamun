@@ -157,5 +157,11 @@ but the data favor damped, mostly monotone dynamics.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/06-three-equation-nk.html">Advanced Macroeconomics, Lecture 6: The Three-Equation New Keynesian Model</a> · <a href="../../dsge-modelling/lectures/09-taylor-rules-and-determinacy.html">DSGE Modelling, Lecture 9: Taylor Rules and Determinacy</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Chiang and Wainwright, *Fundamental Methods of Mathematical Economics*; Simon and Blume, *Mathematics for Economists*; Strogatz, *Nonlinear Dynamics and Chaos*.

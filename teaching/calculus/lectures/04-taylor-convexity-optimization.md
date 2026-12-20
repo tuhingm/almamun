@@ -144,5 +144,11 @@ optimal price is inside the range of prices the survey randomized, so we are not
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/10-dsge-solution-methods.html">Advanced Macroeconomics, Lecture 10: DSGE Solution Methods: Linearization, Perturbation, and QZ</a> · <a href="../../dsge-modelling/lectures/22-perturbation-beyond-first-order.html">DSGE Modelling, Lecture 22: Perturbation Beyond First Order</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Apostol, *Calculus*, Vol. 1; Chiang and Wainwright, *Fundamental Methods of Mathematical Economics*; Simon and Blume, *Mathematics for Economists*.

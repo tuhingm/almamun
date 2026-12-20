@@ -393,6 +393,12 @@ which is why it enters the HC2/HC3 corrections of Lecture 4.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/09-regression-glm.html">Statistics, Lecture 9: Linear Regression and Generalized Linear Models</a> · <a href="../../calculus/lectures/08-hessian-multivariate-optimization.html">Calculus, Lecture 8: Hessians and Unconstrained Multivariable Optimization</a> · <a href="../../finance/lectures/04-capm-factors.html">Finance, Lecture 4: CAPM, Beta, and Empirical Factor Models</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Hansen, *Econometrics* (2022), chapters 2–4; Hayashi, *Econometrics*, chapter 1.
 **Further:** Angrist and Pischke, *Mostly Harmless Econometrics*, chapter 3.1 (regression and the CEF); Davidson and MacKinnon, *Econometric Theory and Methods*, chapter 2 (geometry of least squares); Frisch and Waugh (1933), "Partial time regressions as compared with individual trends", *Econometrica* 1(4); Lovell (1963), "Seasonal adjustment of economic time series and multiple regression analysis", *JASA* 58(304).

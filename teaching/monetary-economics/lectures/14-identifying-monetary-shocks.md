@@ -179,6 +179,12 @@ trade-off (Li, Plagborg-Møller and Wolf, 2024).
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/var.html">Vector autoregression (VAR)</a> (<a href="../../../oes/index.html#var">run online</a>) · <a href="../../../time-series-guide/svar.html">Structural VAR (SVAR)</a> (<a href="../../../oes/index.html#svar">run online</a>) · <a href="../../../time-series-guide/proxy-svar.html">Proxy SVAR workflow (external instrument)</a> (<a href="../../../oes/index.html#proxy_svar">run online</a>) · <a href="../../../time-series-guide/lp.html">Local projections (impulse responses)</a> (<a href="../../../oes/index.html#lp">run online</a>) · <a href="../../../time-series-guide/lp-iv.html">LP-IV and smooth local projections workflow</a> (<a href="../../../oes/index.html#lp_iv">run online</a>) · <a href="../../../bayesian-guide/sign-bvar.html">Sign-restricted Bayesian VAR</a> (<a href="../../../oes/index.html#sign_bvar">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/11-var-svar.html">Econometrics, Lecture 11: VAR and Structural VAR: Dynamic Interactions and Shock Identification</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Christiano, L., M. Eichenbaum and C. Evans (1999), "Monetary Policy Shocks: What Have We Learned and to What End?" *Handbook of Macroeconomics*.
 - Romer, C. and D. Romer (2004), "A New Measure of Monetary Shocks: Derivation and Implications," *American Economic Review*.
