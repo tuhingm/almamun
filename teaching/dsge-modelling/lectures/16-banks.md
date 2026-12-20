@@ -486,6 +486,18 @@ Reported in Lecture 16 (Dynare 6, 5% fall in capital quality):
 These are first-order responses; the lecture compares them with Dynare's perfect-foresight paths and reports differences of up to 0.06 pp (output), 0.91 pp (investment), 0.22 pp (price of capital) and 2.67 pp (bank net worth) for this shock. The calibration (banker survival 0.972, leverage 4, spread 1% a year) is illustrative.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 16, *Banks*, in *From Decision to Dynamics* (PDF, page 103)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=103) · [Part V, Frictions and Sectors](../../../dsge-book/index.html#part-V)
+
+**Dynare models:** [`gk_bank.mod`](../code/dynare/gk_bank.mod) · [`gk_free.mod`](../code/dynare/gk_free.mod) · [`gk_alt.mod`](../code/dynare/gk_alt.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch16.py`](../code/scripts/an_ch16.py) · [`run_ch16.m`](../code/scripts/run_ch16.m)
+
+</div>
+
 ## Further reading
 - Gertler, M. and P. Karadi (2011), "A Model of Unconventional Monetary Policy," *Journal of Monetary Economics*.
 - Gertler, M. and N. Kiyotaki (2010), "Financial Intermediation and Credit Policy in Business Cycle Analysis," *Handbook of Monetary Economics*.

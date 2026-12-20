@@ -367,7 +367,12 @@ grid 100 61 it 20 time 3.4 conv 9.205140996240819e-11 (np.float64(8.710207901474
 </code></pre>
 <p>The Chebyshev solution in logs is exact to machine precision (the exact policy is linear in logs); in levels, the maximum policy error falls from 0.78% at degree 4 to 0.0013% at degree 12, with 25 iterations and under one second. A bilinear grid needs 6,100 unknowns and 3.3 seconds to reach 0.0087%. The numbers agree with the lecture's table (the lecture states the policy error in per cent). Time-iteration seconds are from the machine used for this run and will differ on yours.</p>
 </details>
-</section><section class="box reading"><h2 id="further-reading">Further reading</h2>
+</section><div class="remark">
+<p><strong>Connected resources</strong></p>
+<p><strong>Book:</strong> <a href="../../../dsge-book/From_Decision_to_Dynamics.pdf#page=165">Chapter 25, <em>Global Methods</em>, in <em>From Decision to Dynamics</em> (PDF, page 165)</a> · <a href="../../../dsge-book/index.html#part-VI">Part VI, Solving the Model Well</a></p>
+<p><strong>Run scripts:</strong> <a href="../code/scripts/an_ch25.py"><code>an_ch25.py</code></a></p>
+</div>
+<section class="box reading"><h2 id="further-reading">Further reading</h2>
 <ul>
 <li>Judd, K. (1998), <em>Numerical Methods in Economics</em>, MIT Press, ch. 11–12.</li>
 <li>Coeurdacier, N., H. Rey and P. Winant (2020), "Financial Integration and Growth in a Risky World," <em>Journal of Monetary Economics</em> (time iteration).</li>

@@ -213,6 +213,18 @@ different samples (first 20 dropped for one model only) shifts the log Bayes fac
 This lab does arithmetic on the lecture's table: the table itself comes from the book's Dynare and Python runs of the posterior mode, Hessian and sampler, which this lab does not repeat. The sampler code is in `code/scripts/` (`bayes.py`, `bayes2.py`, `mcmc.py`, `mcmc2.py`), and the Dynare files `est30_*.mod` are in `code/dynare/`.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 30, *Comparing Models*, in *From Decision to Dynamics* (PDF, page 187)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=187) · [Part VII, Estimating the Model](../../../dsge-book/index.html#part-VII)
+
+**Lab files:** [`lab30_bf.py`](../code/labs/lab30_bf.py)
+
+**Run scripts:** [`an_ch30.py`](../code/scripts/an_ch30.py) · [`run_ch30.m`](../code/scripts/run_ch30.m) · [`run_ch30b.m`](../code/scripts/run_ch30b.m)
+
+</div>
+
 ## Further reading
 - Kass, R. and A. Raftery (1995), "Bayes Factors," *Journal of the American Statistical Association*.
 - Geweke, J. (1999), "Using Simulation Methods for Bayesian Econometric Models," *Econometric Reviews*.
