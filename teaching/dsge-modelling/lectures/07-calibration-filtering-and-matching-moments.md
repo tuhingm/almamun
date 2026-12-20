@@ -359,6 +359,20 @@ rho-hat from 200 quarters: median 0.95, 5th-95th percentile 0.89 - 0.97 (true 0.
 The long-run column is the model's theoretical business-cycle profile (the lecture reports sd(output) 1.71% from Dynare's HP-filtered moments; a 20,000-quarter simulation gives 1.72%). The range columns show how much a single 200-quarter sample can differ: output volatility can be anywhere from about 1.4% to 2.0% even if the model is exactly right, while the ratios of volatilities are very tightly determined. The AR(1) estimate of the technology persistence from 200 quarters has a 5–95% range of 0.89–0.97 around a true value of 0.95. Calibrating the shock from one short sample is therefore uncertain, which is why the lecture asks you to report a range of values.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 7, *Calibration, Filtering and Matching Moments*, in *From Decision to Dynamics* (PDF, page 42)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=42) · [Part II, Real Business Cycles](../../../dsge-book/index.html#part-II)
+
+**Dynare models:** [`rbc.mod`](../code/dynare/rbc.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab07_moments.m`](../code/labs/lab07_moments.m) · [`rbc_model.m`](../code/labs/rbc_model.m) · [`hp_trend.m`](../code/labs/hp_trend.m) · [`solve_lre.m`](../code/labs/solve_lre.m) · [`lre_add.m`](../code/labs/lre_add.m)
+
+**Try it in OES:** [Unobserved components: trend-cycle decomposition (with HP and Hamilton filters)](../../../oes/index.html#unobserved) · [Output gap workflow (Beveridge-Nelson filter, Kamber-Morley-Wong)](../../../oes/index.html#bn_filter)
+
+</div>
+
 ## Further reading
 - Kydland, F. and E. Prescott (1982), "Time to Build and Aggregate Fluctuations," *Econometrica*.
 - Hodrick, R. and E. Prescott (1997), "Postwar U.S. Business Cycles: An Empirical Investigation," *Journal of Money, Credit and Banking*.

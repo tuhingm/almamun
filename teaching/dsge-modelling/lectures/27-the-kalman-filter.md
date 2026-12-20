@@ -203,6 +203,20 @@ mean of the innovations (pi, x, i): [ 0.003  0.053 -0.029]
 The first line equals \(-354.0935\), the value that agrees with Dynare. Dividing the data by 100 and adding 0.5 to inflation are two edits to `d`; run them and compare with the lecture (\(+322\) and \(-160.6\)).
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 27, *The Kalman Filter*, in *From Decision to Dynamics* (PDF, page 176)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=176) · [Part VII, Estimating the Model](../../../dsge-book/index.html#part-VII)
+
+**Lab files:** [`lab27_kalman.py`](../code/labs/lab27_kalman.py) · [`est.py`](../code/labs/est.py)
+
+**Run scripts:** [`an_ch27.py`](../code/scripts/an_ch27.py) · [`run_ch27a.m`](../code/scripts/run_ch27a.m) · [`run_ch27b.m`](../code/scripts/run_ch27b.m)
+
+**Try it in OES:** [Time-varying-parameter regression (Kalman filter)](../../../oes/index.html#tvp_regression) · [Bayesian structural time series (local level / trend, seasonal, forecasts)](../../../oes/index.html#bsts)
+
+</div>
+
 ## Further reading
 - Hamilton, J. (1994), *Time Series Analysis*, Princeton University Press, ch. 13.
 - Durbin, J. and S. J. Koopman (2012), *Time Series Analysis by State Space Methods*, Oxford University Press.

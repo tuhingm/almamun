@@ -424,6 +424,18 @@ Impact response to a 10% fall in housing demand (per cent), Lecture 17:
 The lecture's checks give a maximum difference of \(5.0\times10^{-12}\) against an independent solver, \(1.0\times10^{-14}\) for the nesting at \(m=0\), and \(1.0\times10^{-12}\) for the resource constraint. All values are from an illustrative calibration (\(\beta=0.99\), \(\beta^b=0.97\)), not estimates.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 17, *Houses*, in *From Decision to Dynamics* (PDF, page 112)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=112) · [Part V, Frictions and Sectors](../../../dsge-book/index.html#part-V)
+
+**Dynare models:** [`housing.mod`](../code/dynare/housing.mod) · [`housing_lin.mod`](../code/dynare/housing_lin.mod) · [`housing_nd.mod`](../code/dynare/housing_nd.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch17.py`](../code/scripts/an_ch17.py) · [`gen_ch17_lin.py`](../code/scripts/gen_ch17_lin.py) · [`run_ch17.m`](../code/scripts/run_ch17.m)
+
+</div>
+
 ## Further reading
 - Iacoviello, M. (2005), "House Prices, Borrowing Constraints, and Monetary Policy in the Business Cycle," *American Economic Review*.
 - Kiyotaki, N. and J. Moore (1997), "Credit Cycles," *Journal of Political Economy*.

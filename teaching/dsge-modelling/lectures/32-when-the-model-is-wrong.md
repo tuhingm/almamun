@@ -262,6 +262,18 @@ cost-push shock: sum over 20 quarters            0.551     0.553
 The estimates match the lecture's \(T=200\) column. The \(T=3000\) fit, the policy-loss comparison and the robust rule are in the book's scripts (`an_ch32.py`, `sens30.py`) and were not rerun here; the lab covers the estimation and impulse-response part only.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 32, *When the Model Is Wrong*, in *From Decision to Dynamics* (PDF, page 194)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=194) · [Part VII, Estimating the Model](../../../dsge-book/index.html#part-VII)
+
+**Lab files:** [`lab32_misspec.py`](../code/labs/lab32_misspec.py) · [`est.py`](../code/labs/est.py) · [`est2.py`](../code/labs/est2.py) · [`own_solver.py`](../code/labs/own_solver.py)
+
+**Run scripts:** [`an_ch32.py`](../code/scripts/an_ch32.py) · [`run_ch32.m`](../code/scripts/run_ch32.m) · [`run_ch32b.m`](../code/scripts/run_ch32b.m)
+
+</div>
+
 ## Further reading
 - White, H. (1982), "Maximum Likelihood Estimation of Misspecified Models," *Econometrica*.
 - Hansen, L. and T. Sargent (2008), *Robustness*, Princeton University Press.

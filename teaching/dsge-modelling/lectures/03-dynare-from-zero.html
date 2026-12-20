@@ -291,7 +291,13 @@ stoch_simul(order=1, irf=120, nograph) c k a;
 </code></pre>
 <p>There is one forward-looking variable (<span class="arithmatex">\(c\)</span>), so Dynare must report one eigenvalue outside the unit circle: the model has the saddle-path structure of Lecture 2. The steady state is <span class="arithmatex">\(k=28.35,\ c=2.307,\ y=3.015\)</span>, and the first-order response of consumption to a 1% technology shock is <span class="arithmatex">\(+0.32\%\)</span> on impact and <span class="arithmatex">\(+0.53\%\)</span> at the peak in quarter 17 (Lecture 4). These values come from the Dynare run reported in the book; Lab 4.1 reproduces them without Dynare.</p>
 </details>
-</section><section class="box reading"><h2 id="further-reading">Further reading</h2>
+</section><div class="remark">
+<p><strong>Connected resources</strong></p>
+<p><strong>Book:</strong> <a href="../../../dsge-book/From_Decision_to_Dynamics.pdf#page=21">Chapter 3, <em>Dynare from Zero</em>, in <em>From Decision to Dynamics</em> (PDF, page 21)</a> · <a href="../../../dsge-book/index.html#part-I">Part I, Foundations</a></p>
+<p><strong>Dynare models:</strong> <a href="../code/dynare/ramsey.mod"><code>ramsey.mod</code></a> · <a href="../index.html#dynare-models">all models by lecture</a></p>
+<p><strong>Try it in OES:</strong> <a href="../../../oes/dsge/index.html">DSGE Lab: run a Dynare model online</a></p>
+</div>
+<section class="box reading"><h2 id="further-reading">Further reading</h2>
 <ul>
 <li>Adjemian, S., H. Bastani, M. Juillard, F. Karamé, F. Mihoubi, W. Mutschler, J. Pfeifer, M. Ratto, N. Rion and S. Villemot, <em>Dynare: Reference Manual</em> (current version), <code>stoch_simul</code>, <code>steady_state_model</code>, <code>check</code>.</li>
 <li>Griffoli, T. M. (2007), <em>Dynare User Guide: An Introduction to the Solution and Estimation of DSGE Models</em>.</li>

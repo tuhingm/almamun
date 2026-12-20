@@ -257,6 +257,18 @@ rho_m   output gap   inflation (annualised)   policy rate (annualised)   sum of 
 The table equals the lecture's. For the scaled shock the lecture reports factors of 1.48 (\(\rho_m=0\)) and 3.09 (\(\rho_m=0.5\)) with output responses of \(-0.66\) and \(-2.30\); these follow by multiplying the output column by the ratio of one to the rate column (\(1/0.68\) and \(1/0.32\) for the rounded rates). The replication package described in the lecture is the folders `code/dynare`, `code/scripts`, `code/labs` and `code/data`; the lectures' numbers come from the book's runs on one machine.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 36, *Writing It Up*, in *From Decision to Dynamics* (PDF, page 216)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=216) · [Part VIII, Beyond the Basic Model](../../../dsge-book/index.html#part-VIII)
+
+**Lab files:** [`lab36_final.py`](../code/labs/lab36_final.py) · [`own_solver.py`](../code/labs/own_solver.py)
+
+**Run scripts:** [`an_ch36.py`](../code/scripts/an_ch36.py) · [`run_ch36.m`](../code/scripts/run_ch36.m)
+
+</div>
+
 ## Further reading
 - Kaplan, G., B. Moll and G. Violante (2018), "Monetary Policy According to HANK," *American Economic Review*.
 - Christiano, L., M. Eichenbaum and C. Evans (1999), "Monetary Policy Shocks: What Have We Learned and to What Effect?" *Handbook of Macroeconomics*.

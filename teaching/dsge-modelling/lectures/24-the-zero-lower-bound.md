@@ -444,6 +444,22 @@ These are the lecture's numbers for the Occbin solution of `zlb.mod` (for exampl
 
 Run `zlb.mod` with `occbin_setup` and `occbin_solver`. Compare with Lab 24.1, then run `nkw_zlb.mod` to find the two steady states (the target steady state and the deflationary steady state at \(\pi=\beta\)) and verify that output at the second one is 0.327% lower than at the first, as the lecture reports.
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 24, *The Zero Lower Bound*, in *From Decision to Dynamics* (PDF, page 158)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=158) · [Part VI, Solving the Model Well](../../../dsge-book/index.html#part-VI)
+
+**Dynare models:** [`zlb.mod`](../code/dynare/zlb.mod) · [`nkw_zlb.mod`](../code/dynare/nkw_zlb.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab24_zlb.m`](../code/labs/lab24_zlb.m)
+
+**Run scripts:** [`an_ch24.py`](../code/scripts/an_ch24.py) · [`run_ch24.m`](../code/scripts/run_ch24.m) · [`run_ch24a.m`](../code/scripts/run_ch24a.m) · [`run_ch24b.m`](../code/scripts/run_ch24b.m) · [`run_ch24c.m`](../code/scripts/run_ch24c.m) · [`run_ch24d.m`](../code/scripts/run_ch24d.m)
+
+**DSGE Guide:** [The Zero Lower Bound with OccBin](../../../dsge-guide/zlb.html), the same model as a step-by-step workflow
+
+</div>
+
 ## Further reading
 - Eggertsson, G. and M. Woodford (2003), "The Zero Bound on Interest Rates and Optimal Monetary Policy," *Brookings Papers on Economic Activity*.
 - Guerrieri, L. and M. Iacoviello (2015), "OccBin: A Toolkit for Solving Dynamic Models with Occasionally Binding Constraints Easily," *Journal of Monetary Economics*.

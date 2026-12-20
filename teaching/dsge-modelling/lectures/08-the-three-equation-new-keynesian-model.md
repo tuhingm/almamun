@@ -422,6 +422,22 @@ The responses agree with the Dynare output of `nk3.mod` in this lecture, and the
 
 Run `nk3.mod` with `dynare nk3 noclearall`. Check that `check;` reports the right number of eigenvalues outside the unit circle (two forward-looking variables), and that the impulse responses agree with Lab 8.1 to two decimals.
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 8, *The Three-Equation New Keynesian Model*, in *From Decision to Dynamics* (PDF, page 49)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=49) · [Part III, The New Keynesian Core](../../../dsge-book/index.html#part-III)
+
+**Dynare models:** [`nk3.mod`](../code/dynare/nk3.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab08_nk.m`](../code/labs/lab08_nk.m) · [`nk_model.m`](../code/labs/nk_model.m) · [`lre_add.m`](../code/labs/lre_add.m) · [`solve_lre.m`](../code/labs/solve_lre.m)
+
+**DSGE Guide:** [Three-Equation New Keynesian Model](../../../dsge-guide/nk.html), the same model as a step-by-step workflow
+
+**Try it in OES:** [DSGE Lab: run a Dynare model online](../../../oes/dsge/index.html)
+
+</div>
+
 ## Further reading
 - Galí, J. (2015), *Monetary Policy, Inflation, and the Business Cycle*, ch. 3.
 - Clarida, R., J. Galí and M. Gertler (1999), "The Science of Monetary Policy: A New Keynesian Perspective," *Journal of Economic Literature*.

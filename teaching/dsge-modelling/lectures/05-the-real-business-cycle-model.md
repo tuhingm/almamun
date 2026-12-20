@@ -481,6 +481,22 @@ The impact responses are the ones Dynare reports for `rbc.mod` (output \(+1.31\%
 
 Run `rbc.mod` (in `code/dynare/`) with `dynare rbc noclearall`. Dynare should report a steady state with \(\bar n=1/3\) and \(\chi=7.883\) (Lecture 5). Before you run it, count the forward-looking variables to predict how many eigenvalues `check;` must find outside the unit circle. Compare its impulse responses with Lab 5.1. These are the numbers in the lecture, which were produced by Dynare 6.
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 5, *The Real Business Cycle Model*, in *From Decision to Dynamics* (PDF, page 31)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=31) · [Part II, Real Business Cycles](../../../dsge-book/index.html#part-II)
+
+**Dynare models:** [`rbc.mod`](../code/dynare/rbc.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab05_rbc.m`](../code/labs/lab05_rbc.m) · [`lre_add.m`](../code/labs/lre_add.m) · [`solve_lre.m`](../code/labs/solve_lre.m)
+
+**DSGE Guide:** [Real Business Cycle Model](../../../dsge-guide/rbc.html), the same model as a step-by-step workflow
+
+**Try it in OES:** [DSGE Lab: run a Dynare model online](../../../oes/dsge/index.html)
+
+</div>
+
 ## Further reading
 - Kydland, F. and E. Prescott (1982), "Time to Build and Aggregate Fluctuations," *Econometrica*.
 - King, R., C. Plosser and S. Rebelo (1988), "Production, Growth and Business Cycles I," *Journal of Monetary Economics*.

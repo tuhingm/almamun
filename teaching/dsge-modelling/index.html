@@ -336,6 +336,268 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <li>The labs themselves: <a href="code/labs/lab26_ident.py">lab26_ident.py</a>, <a href="code/labs/lab27_kalman.py">lab27_kalman.py</a>, <a href="code/labs/lab28_mcmc.py">lab28_mcmc.py</a>, <a href="code/labs/lab29_habit.py">lab29_habit.py</a>, <a href="code/labs/lab30_bf.py">lab30_bf.py</a>, <a href="code/labs/lab31_shocks.py">lab31_shocks.py</a>, <a href="code/labs/lab32_misspec.py">lab32_misspec.py</a>, <a href="code/labs/lab33_hank.py">lab33_hank.py</a>, <a href="code/labs/lab34_regimes.py">lab34_regimes.py</a>, <a href="code/labs/lab35_nn.py">lab35_nn.py</a> and <a href="code/labs/lab36_final.py">lab36_final.py</a>.</li>
 </ul>
 <p><strong>Dynare model files</strong> are in the <code>code/dynare</code> folder of the course, one per model (for example <code>ramsey.mod</code>, <code>rbc.mod</code>, <code>nk3.mod</code>, <code>cx_float.mod</code>, <code>est_nk.mod</code>); the lectures name the file each lab uses.</p>
+<p><strong>The book, the guide and online tools</strong></p>
+<ul>
+<li>The whole course is also a book: <a href="../../dsge-book/index.html"><em>From Decision to Dynamics</em></a> (<a href="../../dsge-book/From_Decision_to_Dynamics.pdf">PDF</a>), with one chapter for each lecture.</li>
+<li>The <a href="../../dsge-guide/index.html">DSGE Research Guide</a> walks through the main models step by step, from raw data to a finished empirical paper.</li>
+<li>The <a href="../../oes/dsge/index.html">DSGE Lab</a> in Open Econometric Systems runs a Dynare model in your browser.</li>
+</ul>
+<h2 id="dynare-models">Dynare models</h2>
+<p>The Dynare files for every lecture are in the <code>code/dynare</code> folder. The table lists each model and the lectures that use it.</p>
+<table>
+<thead>
+<tr>
+<th>Model file</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="code/dynare/bm.mod"><code>bm.mod</code></a></td>
+<td><a href="lectures/22-perturbation-beyond-first-order.html">Lecture 22</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/bm35.mod"><code>bm35.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/climate.mod"><code>climate.mod</code></a></td>
+<td><a href="lectures/21-energy-and-climate.html">Lecture 21</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/cp_commit.mod"><code>cp_commit.mod</code></a></td>
+<td><a href="lectures/10-optimal-monetary-policy.html">Lecture 10</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/cp_disc.mod"><code>cp_disc.mod</code></a></td>
+<td><a href="lectures/10-optimal-monetary-policy.html">Lecture 10</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/cp_strict.mod"><code>cp_strict.mod</code></a></td>
+<td><a href="lectures/10-optimal-monetary-policy.html">Lecture 10</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/cp_taylor.mod"><code>cp_taylor.mod</code></a></td>
+<td><a href="lectures/10-optimal-monetary-policy.html">Lecture 10</a>, <a href="lectures/11-the-policy-frontier-and-forward-guidance.html">Lecture 11</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/cx_float.mod"><code>cx_float.mod</code></a></td>
+<td><a href="lectures/14-commodity-exporters.html">Lecture 14</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/cx_managed.mod"><code>cx_managed.mod</code></a></td>
+<td><a href="lectures/14-commodity-exporters.html">Lecture 14</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/cx_peg.mod"><code>cx_peg.mod</code></a></td>
+<td><a href="lectures/14-commodity-exporters.html">Lecture 14</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/dmp.mod"><code>dmp.mod</code></a></td>
+<td><a href="lectures/19-search-and-matching.html">Lecture 19</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/dmp_ur.mod"><code>dmp_ur.mod</code></a></td>
+<td><a href="lectures/19-search-and-matching.html">Lecture 19</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/est30_0A.mod"><code>est30_0A.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est30_0B.mod"><code>est30_0B.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est30_1A.mod"><code>est30_1A.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est30_1B.mod"><code>est30_1B.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est_bayes0.mod"><code>est_bayes0.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est_bayes4.mod"><code>est_bayes4.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est_eval.mod"><code>est_eval.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est_hab.mod"><code>est_hab.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est_hab_irf.mod"><code>est_hab_irf.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est_nk.mod"><code>est_nk.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/est_sm.mod"><code>est_sm.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/fa_base.mod"><code>fa_base.mod</code></a></td>
+<td><a href="lectures/15-the-financial-accelerator.html">Lecture 15</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/fa_bgg.mod"><code>fa_bgg.mod</code></a></td>
+<td><a href="lectures/15-the-financial-accelerator.html">Lecture 15</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/fg_base.mod"><code>fg_base.mod</code></a></td>
+<td><a href="lectures/11-the-policy-frontier-and-forward-guidance.html">Lecture 11</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/fiscal.mod"><code>fiscal.mod</code></a></td>
+<td><a href="lectures/18-fiscal-policy.html">Lecture 18</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/fiscal_static.mod"><code>fiscal_static.mod</code></a></td>
+<td><a href="lectures/18-fiscal-policy.html">Lecture 18</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/gk_alt.mod"><code>gk_alt.mod</code></a></td>
+<td><a href="lectures/16-banks.html">Lecture 16</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/gk_bank.mod"><code>gk_bank.mod</code></a></td>
+<td><a href="lectures/16-banks.html">Lecture 16</a>, <a href="lectures/22-perturbation-beyond-first-order.html">Lecture 22</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/gk_free.mod"><code>gk_free.mod</code></a></td>
+<td><a href="lectures/16-banks.html">Lecture 16</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/housing.mod"><code>housing.mod</code></a></td>
+<td><a href="lectures/17-houses.html">Lecture 17</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/housing_lin.mod"><code>housing_lin.mod</code></a></td>
+<td><a href="lectures/17-houses.html">Lecture 17</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/housing_nd.mod"><code>housing_nd.mod</code></a></td>
+<td><a href="lectures/17-houses.html">Lecture 17</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/nk3.mod"><code>nk3.mod</code></a></td>
+<td><a href="lectures/08-the-three-equation-new-keynesian-model.html">Lecture 8</a>, <a href="lectures/09-taylor-rules-and-determinacy.html">Lecture 9</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/nk_final.mod"><code>nk_final.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/nkw.mod"><code>nkw.mod</code></a></td>
+<td><a href="lectures/23-welfare-and-rules.html">Lecture 23</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/nkw_zlb.mod"><code>nkw_zlb.mod</code></a></td>
+<td><a href="lectures/24-the-zero-lower-bound.html">Lecture 24</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/peg_template.mod"><code>peg_template.mod</code></a></td>
+<td><a href="lectures/11-the-policy-frontier-and-forward-guidance.html">Lecture 11</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/ramsey.mod"><code>ramsey.mod</code></a></td>
+<td><a href="lectures/03-dynare-from-zero.html">Lecture 3</a>, <a href="lectures/04-the-ramsey-model.html">Lecture 4</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/ramsey_commit.mod"><code>ramsey_commit.mod</code></a></td>
+<td><a href="lectures/10-optimal-monetary-policy.html">Lecture 10</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/rank_fg.mod"><code>rank_fg.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/rank_pf.mod"><code>rank_pf.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/rbc.mod"><code>rbc.mod</code></a></td>
+<td><a href="lectures/05-the-real-business-cycle-model.html">Lecture 5</a>, <a href="lectures/06-frictions-in-the-real-model.html">Lecture 6</a>, <a href="lectures/07-calibration-filtering-and-matching-moments.html">Lecture 7</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/rbc_adj.mod"><code>rbc_adj.mod</code></a></td>
+<td><a href="lectures/06-frictions-in-the-real-model.html">Lecture 6</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/rbc_indiv.mod"><code>rbc_indiv.mod</code></a></td>
+<td><a href="lectures/06-frictions-in-the-real-model.html">Lecture 6</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/rbc_util.mod"><code>rbc_util.mod</code></a></td>
+<td><a href="lectures/06-frictions-in-the-real-model.html">Lecture 6</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/soe_cpi.mod"><code>soe_cpi.mod</code></a></td>
+<td><a href="lectures/12-the-small-open-economy.html">Lecture 12</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/soe_ditr.mod"><code>soe_ditr.mod</code></a></td>
+<td><a href="lectures/12-the-small-open-economy.html">Lecture 12</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/soe_ditr_sweep_example.mod"><code>soe_ditr_sweep_example.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/soe_peg.mod"><code>soe_peg.mod</code></a></td>
+<td><a href="lectures/12-the-small-open-economy.html">Lecture 12</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/soe_prim.mod"><code>soe_prim.mod</code></a></td>
+<td><a href="lectures/12-the-small-open-economy.html">Lecture 12</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/ss_demo.mod"><code>ss_demo.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/tank.mod"><code>tank.mod</code></a></td>
+<td><a href="lectures/20-two-kinds-of-households.html">Lecture 20</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/tank_lin.mod"><code>tank_lin.mod</code></a></td>
+<td><a href="lectures/20-two-kinds-of-households.html">Lecture 20</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/tc_complete_co.mod"><code>tc_complete_co.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/tc_complete_gen.mod"><code>tc_complete_gen.mod</code></a></td>
+<td><a href="lectures/13-two-countries.html">Lecture 13</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/tc_incomplete_co.mod"><code>tc_incomplete_co.mod</code></a></td>
+<td>supporting file</td>
+</tr>
+<tr>
+<td><a href="code/dynare/tc_incomplete_gen.mod"><code>tc_incomplete_gen.mod</code></a></td>
+<td><a href="lectures/13-two-countries.html">Lecture 13</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/tc_union_gen.mod"><code>tc_union_gen.mod</code></a></td>
+<td><a href="lectures/13-two-countries.html">Lecture 13</a></td>
+</tr>
+<tr>
+<td><a href="code/dynare/zlb.mod"><code>zlb.mod</code></a></td>
+<td><a href="lectures/24-the-zero-lower-bound.html">Lecture 24</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="assessment">Assessment</h2>
 <p>Problem sets 20%; computational labs 20%; midterm 20%; estimation project 20%; final examination 20%.</p>
 <h2 id="core-references">Core references</h2>

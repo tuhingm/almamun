@@ -232,6 +232,20 @@ likelihood-ratio statistic for two extra parameters: 53.0
 The output equals the lecture's numbers. The maximisation starts from the truth, an advantage a real study does not have.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 29, *Habit and Indexation*, in *From Decision to Dynamics* (PDF, page 183)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=183) · [Part VII, Estimating the Model](../../../dsge-book/index.html#part-VII)
+
+**Lab files:** [`lab29_habit.py`](../code/labs/lab29_habit.py) · [`est.py`](../code/labs/est.py) · [`est2.py`](../code/labs/est2.py) · [`own_solver.py`](../code/labs/own_solver.py)
+
+**Run scripts:** [`an_ch29.py`](../code/scripts/an_ch29.py) · [`run_ch29.m`](../code/scripts/run_ch29.m)
+
+**DSGE Guide:** [Medium-Scale New Keynesian Model](../../../dsge-guide/medium.html), the same model as a step-by-step workflow
+
+</div>
+
 ## Further reading
 - Fuhrer, J. (2000), "Habit Formation in Consumption and Its Implications for Monetary-Policy Models," *American Economic Review*.
 - Christiano, L., M. Eichenbaum and C. Evans (2005), "Nominal Rigidities and the Dynamic Effects of a Shock to Monetary Policy," *Journal of Political Economy*.
