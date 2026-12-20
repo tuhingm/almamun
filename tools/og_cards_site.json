@@ -838,5 +838,41 @@
   "kicker": "Panel Data Guide · Model guide",
   "title": "System GMM (Blundell-Bond)",
   "sub": "You estimate a dynamic panel with a persistent dependent variable, many units and few periods, such as firm employment over a…"
+ },
+ {
+  "out": "assets/og/causal-inference-guide/continuous-did.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "DiD with a Non-Binary Treatment Workflow (de Chaisemartin-D'Haultfoeuille DID(l), Two-Way FE Weights)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/fuzzy-did-cic.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Fuzzy DiD and Changes-in-Changes Workflow (Wald-DiD, Athey-Imbens CiC, Quantile Effects)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/diff-in-disc.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Difference-in-Discontinuities Workflow (Two Jumps, Density and Covariate Checks, Placebo Cutoffs)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/g-methods.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "G-Methods Workflow (IP-Weighted Marginal Structural Model, G-Formula, G-Estimation, AIPW)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/late-diagnostics.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "LATE Diagnostics Workflow (IV Validity Test, Strata, Compliers and Kappa Weights)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/many-instruments.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Many-Instrument IV Workflow (LIML, Fuller, JIVE, Split-Sample, Post-Lasso, Bekker Standard Errors)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  }
 ]

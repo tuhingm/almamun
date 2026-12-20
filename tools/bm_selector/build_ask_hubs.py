@@ -64,9 +64,11 @@ TREES = {
    ("How far is each unit from the best practice?", "a firm, farm, plant or state", "efficiency",
     Q("qe", "Assume a form?", "Are you willing to assume a production function, with noise in the data?",
       ("Yes: a frontier with noise and inefficiency", "one output; the estimate has standard errors", "yes", "stochastic-frontier"),
-      ("No: several inputs and outputs, no functional form", "linear programming; no noise", "no", "dea"))),
+      ("No: several inputs and outputs, no functional form", "linear programming; no noise", "no", "dea"),
+      ("Yes, and I follow the same producers over several years", "panel frontier: persistent or changing inefficiency and its causes", "panel", "panel-frontier"))),
    ("How did productivity change over time?", "a panel of units and periods", "over time", "malmquist"),
    ("Why do countries or regions grow at different rates?", "Solow, convergence", "growth", "growth-regressions"),
+   ("Do countries converge to one income path, or only within clubs?", "Phillips-Sul log t test and club clustering", "clubs", "convergence-clubs"),
    ("How much of growth or income gaps is capital, schooling or productivity?", "growth and development accounting", "accounting", "growth-accounting"),
    ("What is the technology: returns to scale, substitution, costs?", "output elasticities, cost structure", "technology", "production-cost-function"),
    ("Do neighbouring places affect each other?", "regions, countries, neighbourhoods", "space", "spatial-regression")),
@@ -105,7 +107,8 @@ TEXT = {
 
 LEAF = {"logit-probit": "Logit / probit", "ordered-logit-probit": "Ordered logit", "multinomial-logit": "Multinomial", "heckman": "Heckman",
         "zero-inflated-hurdle": "Zero-inflated", "glm-fractional": "GLM", "systems-sur-3sls": "SUR / 3SLS", "panel-logit-probit": "Panel logit",
-        "conditional-mixed-logit": "Mixed logit", "production-cost-function": "Production / cost", "volatility-forecasts": "Volatility forecasts"}
+        "conditional-mixed-logit": "Mixed logit", "production-cost-function": "Production / cost", "volatility-forecasts": "Volatility forecasts",
+        "panel-frontier": "Panel frontier", "convergence-clubs": "Convergence clubs"}
 
 
 def layout(tree, models):
