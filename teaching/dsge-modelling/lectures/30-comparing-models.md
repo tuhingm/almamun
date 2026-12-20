@@ -225,6 +225,12 @@ This lab does arithmetic on the lecture's table: the table itself comes from the
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/14-empirical-policy.html">Advanced Macroeconomics, Lecture 14: Quantitative Macro Policy Analysis, Validation, and Replication</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Kass, R. and A. Raftery (1995), "Bayes Factors," *Journal of the American Statistical Association*.
 - Geweke, J. (1999), "Using Simulation Methods for Bayesian Econometric Models," *Econometric Reviews*.

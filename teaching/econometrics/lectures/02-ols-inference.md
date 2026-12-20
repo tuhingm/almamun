@@ -334,6 +334,12 @@ specification (splines) would test that.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../nonparametric-guide/wild-cluster-bootstrap.html">Cluster-robust inference and the wild cluster bootstrap</a> (<a href="../../../oes/index.html#wildboot">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/03-sampling-asymptotics.html">Statistics, Lecture 3: Sampling Distributions and Asymptotic Theory</a> · <a href="../../statistics/lectures/05-interval-testing.html">Statistics, Lecture 5: Confidence Intervals and Hypothesis Testing</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Hansen, *Econometrics*, chapters 5–7 and 9; Hayashi, *Econometrics*, sections 1.4 and 2.1–2.6.
 **Further:** White (1980), "A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity", *Econometrica* 48(4); Engle (1984), "Wald, likelihood ratio, and Lagrange multiplier tests in econometrics", *Handbook of Econometrics* vol. 2; Wasserstein and Lazar (2016), "The ASA statement on p-values", *The American Statistician* 70(2).

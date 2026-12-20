@@ -159,5 +159,11 @@ standard error also rests on few clusters.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../productivity-guide/production-cost-function.html">Production and cost functions: elasticities and returns to scale</a> (<a href="../../../oes/index.html#prodfun">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../dsge-modelling/lectures/06-frictions-in-the-real-model.html">DSGE Modelling, Lecture 6: Frictions in the Real Model</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Hayashi (1982), “Tobin's Marginal q and Average q”; Ljungqvist and Sargent, *Recursive Macroeconomic Theory*.

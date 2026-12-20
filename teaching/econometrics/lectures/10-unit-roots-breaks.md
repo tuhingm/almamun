@@ -269,6 +269,12 @@ second ADF test needs adjusted critical values, as in Zivot–Andrews.)
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/unit-root.html">Unit-root and stationarity tests (ADF, DF-GLS, PP, KPSS, Zivot-Andrews)</a> (<a href="../../../oes/index.html#unitroot">run online</a>) · <a href="../../../time-series-guide/bp.html">Structural breaks (Bai-Perron)</a> (<a href="../../../oes/index.html#bp">run online</a>) · <a href="../../../time-series-guide/kss.html">Nonlinear unit-root workflow (KSS and Fourier KSS)</a> (<a href="../../../oes/index.html#kss_ur">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Hamilton, *Time Series Analysis*, chapters 15–17; Stock and Watson, *Introduction to Econometrics*, chapter 15.6–15.7.
 **Further:** Dickey and Fuller (1979), *JASA* 74(366); Nelson and Plosser (1982), "Trends and random walks in macroeconomic time series", *Journal of Monetary Economics* 10(2); Perron (1989), "The great crash, the oil price shock, and the unit root hypothesis", *Econometrica* 57(6); Elliott, Rothenberg and Stock (1996), *Econometrica* 64(4); Kwiatkowski, Phillips, Schmidt and Shin (1992), *Journal of Econometrics* 54(1–3); Andrews (1993), "Tests for parameter instability and structural change with unknown change point", *Econometrica* 61(4); Bai and Perron (2003), *Journal of Applied Econometrics* 18(1); Zivot and Andrews (1992), *JBES* 10(3).

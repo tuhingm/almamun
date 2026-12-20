@@ -144,5 +144,11 @@ slightly left-skewed, so the normal model is an approximation that fails in the 
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../calculus/lectures/12-multiple-integrals-jacobians.html">Calculus, Lecture 12: Multiple Integrals, Change of Variables, and Probability</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Casella and Berger, *Statistical Inference*; DeGroot and Schervish, *Probability and Statistics*; Anderson, *An Introduction to Multivariate Statistical Analysis*.

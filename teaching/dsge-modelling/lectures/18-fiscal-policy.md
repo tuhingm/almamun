@@ -395,6 +395,12 @@ The static benchmark gives 0.5556 in both Dynare and the formula. Balanced and d
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/08-fiscal-debt.html">Advanced Macroeconomics, Lecture 8: Fiscal Policy, Public Debt, and Monetary-Fiscal Interactions</a> · <a href="../../monetary-economics/lectures/11-monetary-fiscal-interactions.html">Monetary Economics, Lecture 11: Monetary–Fiscal Interactions</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Baxter, M. and R. King (1993), "Fiscal Policy in General Equilibrium," *American Economic Review*.
 - Galí, J., D. López-Salido and J. Vallés (2007), "Understanding the Effects of Government Spending on Consumption," *Journal of the European Economic Association*.

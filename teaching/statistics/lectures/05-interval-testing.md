@@ -154,5 +154,11 @@ Wald interval, which can extend outside \([0,1]\) and undercovers.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../nonparametric-guide/multiple-testing.html">Multiple testing: Bonferroni, Holm, Benjamini-Hochberg and q-values</a> (<a href="../../../oes/index.html#fdr">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/02-ols-inference.html">Econometrics, Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Casella and Berger, *Statistical Inference*; Lehmann and Romano, *Testing Statistical Hypotheses*; Wasserstein and Lazar, “The ASA Statement on p-Values.”

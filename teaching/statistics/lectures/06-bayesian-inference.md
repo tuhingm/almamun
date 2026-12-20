@@ -187,5 +187,11 @@ reflecting the right skew of a lognormal.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../bayesian-guide/bayes-reg.html">Bayesian linear regression</a> (<a href="../../../oes/index.html#bayes_reg">run online</a>) · <a href="../../../bayesian-guide/bayes-shrinkage.html">Bayesian shrinkage regression (horseshoe, lasso, ridge priors)</a> (<a href="../../../oes/index.html#bayes_shrink">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../dsge-modelling/lectures/28-bayesian-estimation.html">DSGE Modelling, Lecture 28: Bayesian Estimation</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Gelman et al., *Bayesian Data Analysis*; Robert, *The Bayesian Choice*; McElreath, *Statistical Rethinking*.

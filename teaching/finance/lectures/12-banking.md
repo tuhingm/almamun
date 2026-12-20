@@ -149,5 +149,11 @@ assigns correlations by asset class, and why underestimated default correlation 
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/spillovers.html">Connectedness and spillovers (Diebold-Yilmaz)</a> (<a href="../../../oes/index.html#connectedness">run online</a>) · <a href="../../../time-series-guide/tvp-connectedness.html">TVP-VAR connectedness (Antonakakis-Gabauer dynamic spillovers)</a> (<a href="../../../oes/index.html#tvp_connectedness">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Diamond and Dybvig (1983); Freixas and Rochet, *Microeconomics of Banking*; Basel Committee standards.

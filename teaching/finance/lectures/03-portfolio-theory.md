@@ -170,5 +170,11 @@ toward a model (Black–Litterman).
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/portfolio.html">Portfolio optimisation: minimum variance, maximum Sharpe, risk parity</a> (<a href="../../../oes/index.html#portfolio">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../calculus/lectures/09-lagrange-multipliers.html">Calculus, Lecture 9: Equality Constraints and Lagrange Multipliers</a> · <a href="../../calculus/lectures/10-kkt-inequality-constraints.html">Calculus, Lecture 10: Inequality Constraints and Karush–Kuhn–Tucker Conditions</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Markowitz (1952); Merton (1972); Bodie, Kane and Marcus, *Investments*.

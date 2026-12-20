@@ -140,5 +140,11 @@ Piazzesi's (2005) findings for longer bonds.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/yield-curve.html">Nelson-Siegel yield curve: level, slope and curvature factors</a> (<a href="../../../oes/index.html#nelson_siegel">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../calculus/lectures/02-sequences-series.html">Calculus, Lecture 2: Sequences, Convergence, and Infinite Series</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Tuckman and Serrat, *Fixed Income Securities*; Fabozzi, *Bond Markets, Analysis, and Strategies*.

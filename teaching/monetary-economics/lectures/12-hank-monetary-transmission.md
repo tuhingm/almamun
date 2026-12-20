@@ -259,6 +259,12 @@ dominate the direct intertemporal-substitution effect (Kaplan, Moll and Violante
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/12-heterogeneous-agents.html">Advanced Macroeconomics, Lecture 12: Heterogeneous-Agent Macroeconomics and Incomplete Markets</a> · <a href="../../advanced-macroeconomics/lectures/13-hank-distribution.html">Advanced Macroeconomics, Lecture 13: HANK Models: Distribution Dynamics and Aggregate Transmission</a> · <a href="../../dsge-modelling/lectures/20-two-kinds-of-households.html">DSGE Modelling, Lecture 20: Two Kinds of Households</a> · <a href="../../dsge-modelling/lectures/33-heterogeneous-households.html">DSGE Modelling, Lecture 33: Heterogeneous Households</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Kaplan, G., B. Moll and G. Violante (2018), "Monetary Policy According to HANK," *American Economic Review*.
 - Bilbiie, F. (2020), "The New Keynesian Cross," *Journal of Monetary Economics*.

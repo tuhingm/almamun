@@ -288,6 +288,12 @@ inflation. Because \(1-\beta\) is small, a very large output response is needed 
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/nk.html">New Keynesian model</a> · <a href="../../../oes/dsge/index.html">DSGE Lab (solve a model online)</a></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/06-three-equation-nk.html">Advanced Macroeconomics, Lecture 6: The Three-Equation New Keynesian Model</a> · <a href="../../dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html">DSGE Modelling, Lecture 8: The Three-Equation New Keynesian Model</a> · <a href="../../dsge-modelling/lectures/09-taylor-rules-and-determinacy.html">DSGE Modelling, Lecture 9: Taylor Rules and Determinacy</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Galí, J. (2015), *Monetary Policy, Inflation, and the Business Cycle*, ch. 3.
 - Clarida, R., J. Galí and M. Gertler (1999), "The Science of Monetary Policy: A New Keynesian Perspective," *Journal of Economic Literature*.

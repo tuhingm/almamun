@@ -309,6 +309,12 @@ The clustered standard errors rest on only 11 clusters, so even they should not 
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../panel-data-guide/gmm.html">Difference GMM (Arellano-Bond)</a> (<a href="../../../oes/index.html#diff_gmm">run online</a>) · <a href="../../../panel-data-guide/system-gmm.html">System GMM (Blundell-Bond)</a> (<a href="../../../oes/index.html#sys_gmm">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Arellano, *Panel Data Econometrics* (2003), chapters 6–8; Roodman (2009), "How to do xtabond2: an introduction to difference and system GMM in Stata", *Stata Journal* 9(1).
 **Further:** Nickell (1981), "Biases in dynamic models with fixed effects", *Econometrica* 49(6); Hansen (1982), "Large sample properties of generalized method of moments estimators", *Econometrica* 50(4); Anderson and Hsiao (1981), *JASA* 76(375); Arellano and Bond (1991), *Review of Economic Studies* 58(2); Blundell and Bond (1998), *Journal of Econometrics* 87(1); Windmeijer (2005), *Journal of Econometrics* 126(1); Roodman (2009), "A note on the theme of too many instruments", *Oxford Bulletin* 71(1); Bond, Hoeffler and Temple (2001), "GMM estimation of empirical growth models", CEPR DP 3048.

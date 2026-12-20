@@ -290,6 +290,12 @@ The complete file is `code/dynare/rbc_adj.mod`. The impact responses to a 1% tec
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/02-production-investment.html">Advanced Macroeconomics, Lecture 2: Firms, Capital Accumulation, and Investment</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Hansen, G. (1985), "Indivisible Labor and the Business Cycle," *Journal of Monetary Economics*.
 - Rogerson, R. (1988), "Indivisible Labor, Lotteries and Equilibrium," *Journal of Monetary Economics*.

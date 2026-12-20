@@ -285,6 +285,12 @@ exchange-rate series.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/soe.html">Small open economy</a></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/09-open-economy.html">Advanced Macroeconomics, Lecture 9: Open-Economy Macroeconomics and Exchange-Rate Dynamics</a> · <a href="../../dsge-modelling/lectures/12-the-small-open-economy.html">DSGE Modelling, Lecture 12: The Small Open Economy</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Galí, J. and T. Monacelli (2005), "Monetary Policy and Exchange Rate Volatility in a Small Open Economy," *Review of Economic Studies*.
 - Galí, J. (2015), *Monetary Policy, Inflation, and the Business Cycle*, ch. 8.

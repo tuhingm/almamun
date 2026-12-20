@@ -178,5 +178,11 @@ not simulation noise.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../nonparametric-guide/wild-cluster-bootstrap.html">Cluster-robust inference and the wild cluster bootstrap</a> (<a href="../../../oes/index.html#wildboot">run online</a>)</p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/bootstrap.html">Bootstrap confidence intervals</a> · <a href="../../../stat-guide/permutation.html">Permutation tests</a> · <a href="../../../stat-guide/power.html">Power and sample-size analysis</a></p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/14-research-replication.html">Econometrics, Lecture 14: Research Design, Monte Carlo, Replication, and Reporting</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Gentle, *Elements of Computational Statistics*; Boos and Stefanski, *Essential Statistical Inference*; Peng, “Reproducible Research in Computational Science”; National Academies, *Reproducibility and Replicability in Science*.

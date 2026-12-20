@@ -217,6 +217,12 @@ needs good measures of balance-sheet strength and risk premia, not just more pre
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../dsge-modelling/lectures/15-the-financial-accelerator.html">DSGE Modelling, Lecture 15: The Financial Accelerator</a> · <a href="../../dsge-modelling/lectures/16-banks.html">DSGE Modelling, Lecture 16: Banks</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Bernanke, B., M. Gertler and S. Gilchrist (1999), "The Financial Accelerator in a Quantitative Business Cycle Framework," *Handbook of Macroeconomics*.
 - Gertler, M. and P. Karadi (2011), "A Model of Unconventional Monetary Policy," *Journal of Monetary Economics*.

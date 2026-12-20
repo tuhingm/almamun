@@ -162,5 +162,11 @@ variance risk premium measured in Lecture 8.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/garch.html">GARCH, GJR and EGARCH volatility models</a> (<a href="../../../oes/index.html#garch">run online</a>) · <a href="../../../finance-guide/dcc.html">Dynamic conditional correlation (DCC-GARCH)</a> (<a href="../../../oes/index.html#dcc">run online</a>) · <a href="../../../finance-guide/volatility-forecasts.html">Volatility forecast evaluation (QLIKE, Mincer-Zarnowitz, Diebold-Mariano)</a> (<a href="../../../oes/index.html#vol_eval">run online</a>) · <a href="../../../finance-guide/bubbles.html">Explosive bubble tests (SADF, GSADF) and date-stamping</a> (<a href="../../../oes/index.html#bubble">run online</a>) · <a href="../../../time-series-guide/cointegration.html">Cointegration tests (Engle-Granger, Johansen, Gregory-Hansen)</a> (<a href="../../../oes/index.html#cointegration">run online</a>) · <a href="../../../time-series-guide/forecast-comparison.html">Forecast comparison (rolling forecasts, Diebold-Mariano tests)</a> (<a href="../../../oes/index.html#forecast_eval">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/09-time-series.html">Econometrics, Lecture 9: Time-Series Foundations: Stationarity, ARMA, and Forecasting</a> · <a href="../../econometrics/lectures/12-cointegration-ardl.html">Econometrics, Lecture 12: Cointegration, VECM, and ARDL Models</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Campbell, Lo and MacKinlay, *The Econometrics of Financial Markets*; Engle (1982); Bollerslev (1986); Tsay, *Analysis of Financial Time Series*.

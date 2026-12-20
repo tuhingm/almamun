@@ -361,6 +361,12 @@ Run `cp_taylor.mod`, `cp_strict.mod`, `cp_disc.mod`, `cp_commit.mod` and `ramsey
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/07-monetary-policy.html">Advanced Macroeconomics, Lecture 7: Monetary Policy: Rules, Commitment, and the Effective Lower Bound</a> · <a href="../../monetary-economics/lectures/06-optimal-monetary-policy.html">Monetary Economics, Lecture 6: Optimal Monetary Policy</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Rotemberg, J. and M. Woodford (1997), "An Optimization-Based Econometric Framework for the Evaluation of Monetary Policy," *NBER Macroeconomics Annual*.
 - Clarida, R., J. Galí and M. Gertler (1999), "The Science of Monetary Policy," *Journal of Economic Literature*.

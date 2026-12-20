@@ -295,6 +295,12 @@ women who work, so these regressions condition on participation (Heckman, 1979).
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/gmm.html">2SLS and GMM</a> (<a href="../../../oes/index.html#iv_gmm">run online</a>) · <a href="../../../causal-inference-guide/iv.html">Instrumental variables (2SLS)</a> (<a href="../../../oes/index.html#iv">run online</a>) · <a href="../../../causal-inference-guide/weak-iv.html">Weak-instrument-robust IV inference (AR, LM, CLR, LIML)</a> (<a href="../../../oes/index.html#weakiv">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Angrist and Pischke, *Mostly Harmless Econometrics*, chapter 4; Hansen, *Econometrics*, chapter 12.
 **Further:** Imbens and Angrist (1994), "Identification and estimation of local average treatment effects", *Econometrica* 62(2); Angrist (1990), "Lifetime earnings and the Vietnam era draft lottery", *AER* 80(3); Bound, Jaeger and Baker (1995), *JASA* 90(430); Staiger and Stock (1997), *Econometrica* 65(3); Stock and Yogo (2005), in *Identification and Inference for Econometric Models*; Montiel Olea and Pflueger (2013), *JBES* 31(3); Andrews, Stock and Sun (2019), "Weak instruments in IV regression: theory and practice", *Annual Review of Economics* 11; Lee, McCrary, Moreira and Porter (2022), "Valid t-ratio inference for IV", *AER* 112(10).
