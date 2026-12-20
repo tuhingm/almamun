@@ -2817,7 +2817,7 @@
   "col_index": 1,
   "value": 0.287,
   "rtol": 0.001,
-  "seconds": 0.7,
+  "seconds": 0.2,
   "summary": {
    "label": "Mean 120-month term premium (%)",
    "value": 0.991
