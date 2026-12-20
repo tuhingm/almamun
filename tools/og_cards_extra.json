@@ -664,5 +664,65 @@
   "kicker": "Panel Data Research Guide · Tuhin Al Mamun",
   "title": "Panel Smooth Transition Regression Workflow (PSTR)",
   "sub": "The full chain of tests a paper needs, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/time-series-guide/cointegration-breaks.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Cointegration with Multiple Structural Breaks Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/seasonal-unit-roots.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Seasonal Unit Roots and Seasonal Cointegration Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/density-forecasts.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Density Forecast Evaluation Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/real-time-revisions.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Real-Time Data and Revisions Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/exchange-rate-forecasting.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Exchange-Rate Forecasting Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/har-realized-volatility.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "Realized Volatility Forecasting Workflow (HAR)",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/jumps.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "Jump Detection Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/stochastic-volatility.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "Bayesian Stochastic Volatility with Leverage",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/garch-midas.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "GARCH-MIDAS Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/term-premium.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "Term Premium Workflow (ACM)",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
  }
 ]

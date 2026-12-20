@@ -56,6 +56,36 @@
     "data": [
      "oes/examples/irates.csv"
     ]
+   },
+   {
+    "slug": "har-realized-volatility",
+    "situation": "Which parts of past volatility (daily, weekly, monthly, leverage, jumps) forecast realized variance, and do richer models beat the HAR out of sample?",
+    "method": "HAR, HAR-L, HAR-CJ and HARQ realized volatility models",
+    "data": []
+   },
+   {
+    "slug": "jumps",
+    "situation": "Does the price jump, on which days, how much of variance do jumps explain, and are jump days predictable?",
+    "method": "Barndorff-Nielsen-Shephard and Lee-Mykland jump tests",
+    "data": []
+   },
+   {
+    "slug": "stochastic-volatility",
+    "situation": "How persistent is volatility, do falling prices raise it (leverage), and does a latent volatility model beat GARCH?",
+    "method": "Bayesian stochastic volatility with leverage",
+    "data": []
+   },
+   {
+    "slug": "garch-midas",
+    "situation": "Do monthly macroeconomic conditions move the long-run level of daily stock-market volatility?",
+    "method": "GARCH-MIDAS",
+    "data": []
+   },
+   {
+    "slug": "term-premium",
+    "situation": "How much of a long-term yield is expected short rates and how much is a term premium?",
+    "method": "Adrian-Crump-Moench affine term-structure model",
+    "data": []
    }
   ]
  },

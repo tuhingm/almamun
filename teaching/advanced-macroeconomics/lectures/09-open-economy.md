@@ -163,7 +163,7 @@ more volatile than the fundamentals that drive them.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/soe.html">Small open economy</a></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/08-small-open-economy.html">Monetary Economics, Lecture 8: Monetary Policy in Small Open Economies</a> · <a href="../../dsge-modelling/lectures/12-the-small-open-economy.html">DSGE Modelling, Lecture 12: The Small Open Economy</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Further reading in the guides:</strong> <a href="../../../time-series-guide/exchange-rate-forecasting.html">Exchange-rate forecasting against the random walk workflow (Meese-Rogoff, Clark-West)</a></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/soe.html">Small open economy</a></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/08-small-open-economy.html">Monetary Economics, Lecture 8: Monetary Policy in Small Open Economies</a> · <a href="../../dsge-modelling/lectures/12-the-small-open-economy.html">DSGE Modelling, Lecture 12: The Small Open Economy</a></p></div>
 
 <!--/course-links-->
 

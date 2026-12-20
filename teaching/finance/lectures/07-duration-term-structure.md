@@ -161,7 +161,7 @@ non-parallel shifts (slope and curvature), which a barbell is exposed to.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/yield-curve.html">Nelson-Siegel yield curve: level, slope and curvature factors</a> (<a href="../../../oes/index.html#nelson_siegel">run online</a>)</p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/yield-curve.html">Nelson-Siegel yield curve: level, slope and curvature factors</a> (<a href="../../../oes/index.html#nelson_siegel">run online</a>)</p><p><strong>Further reading in the guides:</strong> <a href="../../../finance-guide/term-premium.html">Term premium workflow (Adrian-Crump-Moench affine model)</a></p></div>
 
 <!--/course-links-->
 

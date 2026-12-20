@@ -142,5 +142,11 @@ arrives on the same days. Firm-level event studies, with the market as a benchma
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Further reading in the guides:</strong> <a href="../../../time-series-guide/exchange-rate-forecasting.html">Exchange-rate forecasting against the random walk workflow (Meese-Rogoff, Clark-West)</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Fama (1970); MacKinlay (1997); Shleifer and Vishny (1997).

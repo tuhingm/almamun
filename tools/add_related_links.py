@@ -81,7 +81,12 @@ HUBS = {
                                      ("bootstrap-ardl.html", "Bootstrap ARDL Workflow"),
                                      ("tvp-connectedness.html", "TVP-VAR Connectedness (Dynamic Spillovers)"),
                                      ("cross-quantilogram.html", "Cross-Quantilogram (Tail Predictability)"),
-                                     ("tvar-endogenous-threshold.html", "Threshold VAR with an Endogenous Threshold")],
+                                     ("tvar-endogenous-threshold.html", "Threshold VAR with an Endogenous Threshold"),
+                                     ("cointegration-breaks.html", "Cointegration with Multiple Breaks Workflow"),
+                                     ("seasonal-unit-roots.html", "Seasonal Unit Roots and Seasonal Cointegration Workflow"),
+                                     ("density-forecasts.html", "Density Forecast Evaluation Workflow"),
+                                     ("real-time-revisions.html", "Real-Time Data and Revisions Workflow"),
+                                     ("exchange-rate-forecasting.html", "Exchange-Rate Forecasting Workflow")],
 }
 for path, items in HUBS.items():
     block = ('<div class="wrap" style="padding:8px 0 26px;font-size:14px"><strong>Also in this guide:</strong> ' +

@@ -2678,5 +2678,165 @@
    "label": "Threshold",
    "value": 0.1288
   }
+ },
+ "coint_breaks": {
+  "nobs": 152,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Unit-root tests",
+  "row": "log_real_price",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.9446,
+  "rtol": 0.001,
+  "seconds": 0.7,
+  "summary": {
+   "label": "Engle-Granger p-value",
+   "value": 0.0264
+  }
+ },
+ "seasonal_coint": {
+  "nobs": 120,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "log_consumption",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 10.2107,
+  "rtol": 0.001,
+  "seconds": 1.5,
+  "summary": {
+   "label": "log_consumption: t(pi1)",
+   "value": -2.198
+  }
+ },
+ "har_rv": {
+  "nobs": 1495,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "RV x 10^4",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.4212,
+  "rtol": 0.001,
+  "seconds": 1.5,
+  "summary": {
+   "label": "GPH d of log RV",
+   "value": 0.572
+  }
+ },
+ "jumps": {
+  "nobs": 1495,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "RV x 10^4",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.4212,
+  "rtol": 0.001,
+  "seconds": 4.5,
+  "summary": {
+   "label": "Expected by chance",
+   "value": 1.5
+  }
+ },
+ "sv_leverage": {
+  "nobs": 1494,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "return (%)",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0378,
+  "rtol": 0.001,
+  "seconds": 31.4,
+  "summary": {
+   "label": "phi",
+   "value": 0.9267
+  }
+ },
+ "garch_midas": {
+  "nobs": 2507,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "daily return",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0658,
+  "rtol": 0.001,
+  "seconds": 11.0,
+  "summary": {
+   "label": "Variance ratio",
+   "value": 0.426
+  }
+ },
+ "density_fc": {
+  "nobs": 264,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "inflation",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.221,
+  "rtol": 0.001,
+  "seconds": 5.1,
+  "summary": {
+   "label": "Optimised pool log score",
+   "value": -1.4533
+  }
+ },
+ "realtime_rev": {
+  "nobs": 179,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Revision statistics by release",
+  "row": "Release 1",
+  "row_index": 0,
+  "col": "Mean revision",
+  "col_index": 2,
+  "value": -0.259,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Mean revision (release 1)",
+   "value": -0.259
+  }
+ },
+ "acm_tp": {
+  "nobs": 531,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Unit-root tests",
+  "row": "r1",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 1,
+  "value": 0.287,
+  "rtol": 0.001,
+  "seconds": 0.7,
+  "summary": {
+   "label": "Mean 120-month term premium (%)",
+   "value": 0.991
+  }
+ },
+ "fx_rw": {
+  "nobs": 276,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "change in log_usd_gbp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.1309,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Fama slope",
+   "value": -2.212
+  }
  }
 }
