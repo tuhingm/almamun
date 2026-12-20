@@ -162,7 +162,7 @@ Use weak-instrument-robust methods before drawing strong conclusions.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/nk.html">New Keynesian model</a></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/04-price-wage-setting.html">Monetary Economics, Lecture 4: Price and Wage Setting</a> · <a href="../../dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html">DSGE Modelling, Lecture 8: The Three-Equation New Keynesian Model</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Further reading in the guides:</strong> <a href="../../../time-series-guide/hybrid-nkpc.html">Hybrid New Keynesian Phillips curve workflow (GMM, weak identification, slope stability)</a></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/nk.html">New Keynesian model</a></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/04-price-wage-setting.html">Monetary Economics, Lecture 4: Price and Wage Setting</a> · <a href="../../dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html">DSGE Modelling, Lecture 8: The Three-Equation New Keynesian Model</a></p></div>
 
 <!--/course-links-->
 

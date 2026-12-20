@@ -138,6 +138,12 @@
     "data": [
      "oes/examples/columbus.csv"
     ]
+   },
+   {
+    "slug": "growth-accounting",
+    "situation": "You split output growth into capital, human capital and productivity, or compare income levels across countries",
+    "method": "Growth and development accounting workflow",
+    "data": []
    }
   ]
  },

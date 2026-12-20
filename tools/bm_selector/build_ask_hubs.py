@@ -67,6 +67,7 @@ TREES = {
       ("No: several inputs and outputs, no functional form", "linear programming; no noise", "no", "dea"))),
    ("How did productivity change over time?", "a panel of units and periods", "over time", "malmquist"),
    ("Why do countries or regions grow at different rates?", "Solow, convergence", "growth", "growth-regressions"),
+   ("How much of growth or income gaps is capital, schooling or productivity?", "growth and development accounting", "accounting", "growth-accounting"),
    ("What is the technology: returns to scale, substitution, costs?", "output elasticities, cost structure", "technology", "production-cost-function"),
    ("Do neighbouring places affect each other?", "regions, countries, neighbourhoods", "space", "spatial-regression")),
  "nonparam": Q("q1", "Problem", "What is the problem?",

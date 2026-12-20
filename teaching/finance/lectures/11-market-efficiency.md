@@ -144,7 +144,7 @@ arrives on the same days. Firm-level event studies, with the market as a benchma
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Further reading in the guides:</strong> <a href="../../../time-series-guide/exchange-rate-forecasting.html">Exchange-rate forecasting against the random walk workflow (Meese-Rogoff, Clark-West)</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Further reading in the guides:</strong> <a href="../../../time-series-guide/exchange-rate-forecasting.html">Exchange-rate forecasting against the random walk workflow (Meese-Rogoff, Clark-West)</a> · <a href="../../../time-series-guide/monetary-surprises.html">High-frequency monetary policy surprises workflow (policy factor, information effects, sign-restricted split)</a></p></div>
 
 <!--/course-links-->
 
