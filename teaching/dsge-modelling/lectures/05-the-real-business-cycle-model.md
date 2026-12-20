@@ -497,6 +497,12 @@ Run `rbc.mod` (in `code/dynare/`) with `dynare rbc noclearall`. Dynare should re
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/04-rbc.html">Advanced Macroeconomics, Lecture 4: Real Business Cycle Models and Competitive Equilibrium</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Kydland, F. and E. Prescott (1982), "Time to Build and Aggregate Fluctuations," *Econometrica*.
 - King, R., C. Plosser and S. Rebelo (1988), "Production, Growth and Business Cycles I," *Journal of Monetary Economics*.

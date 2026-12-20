@@ -279,6 +279,12 @@ The Chebyshev solution in logs is exact to machine precision (the exact policy i
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/10-dsge-solution-methods.html">Advanced Macroeconomics, Lecture 10: DSGE Solution Methods: Linearization, Perturbation, and QZ</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Judd, K. (1998), *Numerical Methods in Economics*, MIT Press, ch. 11–12.
 - Coeurdacier, N., H. Rey and P. Winant (2020), "Financial Integration and Growth in a Risky World," *Journal of Monetary Economics* (time iteration).

@@ -153,5 +153,11 @@ algorithm) to every printed digit.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/01-probability-regression.html">Econometrics, Lecture 1: From Probability to the Linear Regression Model</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Simon and Blume, *Mathematics for Economists*; Sundaram, *A First Course in Optimization Theory*; Apostol, *Calculus*, Vol. 2.

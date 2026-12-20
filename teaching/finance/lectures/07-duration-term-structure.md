@@ -159,5 +159,11 @@ non-parallel shifts (slope and curvature), which a barbell is exposed to.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/yield-curve.html">Nelson-Siegel yield curve: level, slope and curvature factors</a> (<a href="../../../oes/index.html#nelson_siegel">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Tuckman and Serrat, *Fixed Income Securities*; Diebold and Li (2006).

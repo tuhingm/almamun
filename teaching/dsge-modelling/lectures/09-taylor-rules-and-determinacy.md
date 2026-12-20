@@ -270,6 +270,12 @@ The solver and the inequality agree at every grid point, which includes the boun
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../calculus/lectures/14-difference-equations-discrete-dynamics.html">Calculus, Lecture 14: Difference Equations and Discrete-Time Dynamics</a> · <a href="../../advanced-macroeconomics/lectures/06-three-equation-nk.html">Advanced Macroeconomics, Lecture 6: The Three-Equation New Keynesian Model</a> · <a href="../../monetary-economics/lectures/05-basic-new-keynesian.html">Monetary Economics, Lecture 5: The Basic New Keynesian Model</a> · <a href="../../monetary-economics/lectures/07-policy-rules-frameworks.html">Monetary Economics, Lecture 7: Policy Rules and Frameworks</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Bullard, J. and K. Mitra (2002), "Learning about Monetary Policy Rules," *Journal of Monetary Economics*.
 - Woodford, M. (2003), *Interest and Prices*, ch. 4.

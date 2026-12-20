@@ -255,6 +255,12 @@ There is one forward-looking variable (\(c\)), so Dynare must report one eigenva
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/10-dsge-solution-methods.html">Advanced Macroeconomics, Lecture 10: DSGE Solution Methods: Linearization, Perturbation, and QZ</a> · <a href="../../monetary-economics/lectures/03-classical-monetary-model.html">Monetary Economics, Lecture 3: The Classical Monetary Model</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Adjemian, S., H. Bastani, M. Juillard, F. Karamé, F. Mihoubi, W. Mutschler, J. Pfeifer, M. Ratto, N. Rion and S. Villemot, *Dynare: Reference Manual* (current version), `stoch_simul`, `steady_state_model`, `check`.
 - Griffoli, T. M. (2007), *Dynare User Guide: An Introduction to the Solution and Estimation of DSGE Models*.

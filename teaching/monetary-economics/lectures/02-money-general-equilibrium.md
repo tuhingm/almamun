@@ -199,6 +199,12 @@ steady-state real variables would not depend on \(\mu\) (Sidrauski superneutrali
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/01-dynamic-household.html">Advanced Macroeconomics, Lecture 1: The Dynamic Household: Intertemporal Choice and Euler Equations</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Sidrauski, M. (1967), "Rational Choice and Patterns of Growth in a Monetary Economy," *American Economic Review*.
 - Lucas, R. E. and N. Stokey (1987), "Money and Interest in a Cash-in-Advance Economy," *Econometrica*.

@@ -192,6 +192,12 @@ That is the satiation region that underlies the Friedman rule (Lecture 2) and th
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ucsv.html">Trend inflation workflow (UC-SV, Stock-Watson)</a> (<a href="../../../oes/index.html#ucsv">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Lucas, R. E. (2000), "Inflation and Welfare," *Econometrica* 68(2).
 - McCandless, G. and W. Weber (1995), "Some Monetary Facts," Federal Reserve Bank of Minneapolis *Quarterly Review*.

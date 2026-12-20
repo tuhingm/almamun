@@ -408,6 +408,12 @@ Ratio of the second-order welfare cost to the quadratic loss: 1.028 (shock sd 0.
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/07-policy-rules-frameworks.html">Monetary Economics, Lecture 7: Policy Rules and Frameworks</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Schmitt-Grohé, S. and M. Uribe (2007), "Optimal Simple and Implementable Monetary and Fiscal Rules," *Journal of Monetary Economics*.
 - Kim, J. and S. Kim (2003), "Spurious Welfare Reversals in International Business Cycle Models," *Journal of International Economics*.

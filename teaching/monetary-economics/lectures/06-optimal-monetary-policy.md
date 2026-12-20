@@ -247,6 +247,12 @@ output gap. Responding to the gap helps only when the inflation response is weak
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/optimal.html">Optimal monetary policy</a></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/07-monetary-policy.html">Advanced Macroeconomics, Lecture 7: Monetary Policy: Rules, Commitment, and the Effective Lower Bound</a> · <a href="../../dsge-modelling/lectures/10-optimal-monetary-policy.html">DSGE Modelling, Lecture 10: Optimal Monetary Policy</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Galí, J. (2015), *Monetary Policy, Inflation, and the Business Cycle*, ch. 4–5.
 - Clarida, R., J. Galí and M. Gertler (1999), "The Science of Monetary Policy," *Journal of Economic Literature*.

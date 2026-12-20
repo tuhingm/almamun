@@ -144,5 +144,11 @@ series prices the 5% coupon bond at \$864, below par because the coupon is below
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../finance/lectures/06-fixed-income.html">Finance, Lecture 6: Fixed-Income Securities, Bond Pricing, and Yield Curves</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Apostol, *Calculus*, Vol. 1; Spivak, *Calculus*; Rudin, *Principles of Mathematical Analysis*.

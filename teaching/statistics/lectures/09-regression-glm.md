@@ -157,5 +157,11 @@ held fixed — a descriptive association that reflects policing as well as behav
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../microeconometrics-guide/logit-probit.html">Logit and probit (binary outcome)</a> (<a href="../../../oes/index.html#logit_probit">run online</a>) · <a href="../../../microeconometrics-guide/count-models.html">Poisson and negative-binomial regression (counts)</a> (<a href="../../../oes/index.html#count">run online</a>) · <a href="../../../microeconometrics-guide/glm-fractional.html">Generalized linear model (fractional, gamma, quasi-likelihood)</a> (<a href="../../../oes/index.html#glm">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/01-probability-regression.html">Econometrics, Lecture 1: From Probability to the Linear Regression Model</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 McCullagh and Nelder, *Generalized Linear Models*; Agresti, *Foundations of Linear and Generalized Linear Models*; Dobson and Barnett, *An Introduction to Generalized Linear Models*.
