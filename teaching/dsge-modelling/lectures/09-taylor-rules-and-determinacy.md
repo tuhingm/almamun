@@ -254,6 +254,22 @@ solver agrees with kappa*(phi_pi-1)+(1-beta)*phi_x>0 in 35 of 35 grid points
 The solver and the inequality agree at every grid point, which includes the boundary case \(\phi_\pi=1\), \(\phi_x=0\). The case \((1.2,-0.5)\) shows the inequality failing as a test when \(\phi_x<0\), as in Problem 4. These verdicts match Dynare's `check;` output reported in the lecture (for example, moduli 0.931 and 1.252 for \(\phi_\pi=0.9,\phi_x=0\): one root outside, indeterminate).
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 9, *Taylor Rules and Determinacy*, in *From Decision to Dynamics* (PDF, page 56)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=56) · [Part III, The New Keynesian Core](../../../dsge-book/index.html#part-III)
+
+**Dynare models:** [`nk3.mod`](../code/dynare/nk3.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab09_det.m`](../code/labs/lab09_det.m) · [`nk_model.m`](../code/labs/nk_model.m) · [`solve_lre.m`](../code/labs/solve_lre.m) · [`lre_add.m`](../code/labs/lre_add.m)
+
+**DSGE Guide:** [Three-Equation New Keynesian Model](../../../dsge-guide/nk.html), the same model as a step-by-step workflow
+
+**Try it in OES:** [DSGE Lab: run a Dynare model online](../../../oes/dsge/index.html)
+
+</div>
+
 ## Further reading
 - Bullard, J. and K. Mitra (2002), "Learning about Monetary Policy Rules," *Journal of Monetary Economics*.
 - Woodford, M. (2003), *Interest and Prices*, ch. 4.

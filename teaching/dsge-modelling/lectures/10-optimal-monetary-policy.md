@@ -345,6 +345,22 @@ The numbers agree with the lecture's table, which was produced with Dynare, to t
 
 Run `cp_taylor.mod`, `cp_strict.mod`, `cp_disc.mod`, `cp_commit.mod` and `ramsey_commit.mod`. The last one solves the commitment problem directly from the loss function; its impact responses (0.4649, \(-2.7896\), 0.2837) must match the targeting-rule version `cp_commit.mod`, as in the lecture.
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 10, *Optimal Monetary Policy*, in *From Decision to Dynamics* (PDF, page 60)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=60) · [Part III, The New Keynesian Core](../../../dsge-book/index.html#part-III)
+
+**Dynare models:** [`cp_taylor.mod`](../code/dynare/cp_taylor.mod) · [`cp_strict.mod`](../code/dynare/cp_strict.mod) · [`cp_disc.mod`](../code/dynare/cp_disc.mod) · [`cp_commit.mod`](../code/dynare/cp_commit.mod) · [`ramsey_commit.mod`](../code/dynare/ramsey_commit.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab10_policy.m`](../code/labs/lab10_policy.m) · [`cp_policy.m`](../code/labs/cp_policy.m) · [`solve_lre.m`](../code/labs/solve_lre.m) · [`lre_add.m`](../code/labs/lre_add.m)
+
+**DSGE Guide:** [Optimal Monetary Policy](../../../dsge-guide/optimal.html), the same model as a step-by-step workflow
+
+**Try it in OES:** [DSGE Lab: run a Dynare model online](../../../oes/dsge/index.html)
+
+</div>
+
 ## Further reading
 - Rotemberg, J. and M. Woodford (1997), "An Optimization-Based Econometric Framework for the Evaluation of Monetary Policy," *NBER Macroeconomics Annual*.
 - Clarida, R., J. Galí and M. Gertler (1999), "The Science of Monetary Policy," *Journal of Economic Literature*.

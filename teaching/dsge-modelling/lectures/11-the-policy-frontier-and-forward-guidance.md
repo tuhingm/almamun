@@ -364,6 +364,20 @@ Euler multiplier m = 0.50      0.25     0.42     0.75     2.00     5.28    13.89
 The \(m=1\) row is the lecture's "Standard Euler equation" row: the response grows by a factor of about five for every four extra quarters, the forward-guidance puzzle. Discounting tames it. The answer is a perfect-foresight result for a fully credible promise, which is the assumption the puzzle questions. The Dynare version of the same experiment is `peg_template.mod`.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 11, *The Policy Frontier and Forward Guidance*, in *From Decision to Dynamics* (PDF, page 65)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=65) · [Part III, The New Keynesian Core](../../../dsge-book/index.html#part-III)
+
+**Dynare models:** [`cp_taylor.mod`](../code/dynare/cp_taylor.mod) · [`fg_base.mod`](../code/dynare/fg_base.mod) · [`peg_template.mod`](../code/dynare/peg_template.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab11_frontier.m`](../code/labs/lab11_frontier.m) · [`lab11_peg.m`](../code/labs/lab11_peg.m) · [`cp_policy.m`](../code/labs/cp_policy.m) · [`solve_lre.m`](../code/labs/solve_lre.m) · [`lre_add.m`](../code/labs/lre_add.m)
+
+**DSGE Guide:** [Optimal Monetary Policy](../../../dsge-guide/optimal.html), the same model as a step-by-step workflow
+
+</div>
+
 ## Further reading
 - Del Negro, M., M. Giannoni and C. Patterson (2015), "The Forward Guidance Puzzle," Federal Reserve Bank of New York Staff Report 574.
 - McKay, A., E. Nakamura and J. Steinsson (2016), "The Power of Forward Guidance Revisited," *American Economic Review*.

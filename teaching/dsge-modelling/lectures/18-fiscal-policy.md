@@ -383,6 +383,18 @@ Reported in Lecture 18 (Dynare 6, \(G/Y=0.20\)):
 The static benchmark gives 0.5556 in both Dynare and the formula. Balanced and deficit rows are identical at \(\lambda=0\): Ricardian equivalence. The model is a real model with flexible prices and lump-sum taxes; the lecture says explicitly that this says nothing about the multiplier in a sticky-price model.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 18, *Fiscal Policy*, in *From Decision to Dynamics* (PDF, page 120)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=120) · [Part V, Frictions and Sectors](../../../dsge-book/index.html#part-V)
+
+**Dynare models:** [`fiscal.mod`](../code/dynare/fiscal.mod) · [`fiscal_static.mod`](../code/dynare/fiscal_static.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch18.py`](../code/scripts/an_ch18.py) · [`run_ch18.m`](../code/scripts/run_ch18.m)
+
+</div>
+
 ## Further reading
 - Baxter, M. and R. King (1993), "Fiscal Policy in General Equilibrium," *American Economic Review*.
 - Galí, J., D. López-Salido and J. Vallés (2007), "Understanding the Effects of Government Spending on Consumption," *Journal of the European Economic Association*.
