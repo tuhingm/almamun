@@ -285,6 +285,12 @@ strict exogeneity discussed in Lecture 7, and it calls for an instrument or a dy
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../panel-data-guide/pols.html">Pooled OLS</a> (<a href="../../../oes/index.html#pols">run online</a>) · <a href="../../../panel-data-guide/fe.html">Fixed effects</a> (<a href="../../../oes/index.html#fe">run online</a>) · <a href="../../../panel-data-guide/re.html">Random effects</a> (<a href="../../../oes/index.html#re">run online</a>) · <a href="../../../panel-data-guide/mundlak-cre.html">Correlated random effects (Mundlak) and robust Hausman test</a> (<a href="../../../oes/index.html#cre">run online</a>) · <a href="../../../panel-data-guide/twfe.html">Two-way fixed effects: clustering, wild bootstrap, placebo</a> (<a href="../../../oes/index.html#twfe">run online</a>) · <a href="../../../panel-data-guide/hausman-taylor.html">Hausman-Taylor estimator (endogenous and time-invariant regressors)</a> (<a href="../../../oes/index.html#hausman_taylor">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/12-mixed-models.html">Statistics, Lecture 12: Linear Mixed Models and Hierarchical Data</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Wooldridge, *Econometric Analysis of Cross Section and Panel Data*, chapter 10; Angrist and Pischke, *Mostly Harmless Econometrics*, chapter 5.1.
 **Further:** Mundlak (1978), "On the pooling of time series and cross section data", *Econometrica* 46(1); Hausman and Taylor (1981), *Econometrica* 49(6); Griliches and Hausman (1986), "Errors in variables in panel data", *Journal of Econometrics* 31(1); Arellano (1987), "Computing robust standard errors for within-groups estimators", *Oxford Bulletin* 49(4); Freeman (1984), "Longitudinal analyses of the effects of trade unions", *Journal of Labor Economics* 2(1).

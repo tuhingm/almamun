@@ -270,6 +270,12 @@ seigniorage needs, so the restriction is an assumption to be argued, not a fact.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../microeconometrics-guide/systems-sur-3sls.html">Systems of equations: SUR and three-stage least squares</a> (<a href="../../../oes/index.html#systems">run online</a>) · <a href="../../../time-series-guide/gmm.html">2SLS and GMM</a> (<a href="../../../oes/index.html#iv_gmm">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Wooldridge, *Econometric Analysis of Cross Section and Panel Data*, chapter 9; Hayashi, *Econometrics*, chapter 4.
 **Further:** Haavelmo (1943), "The statistical implications of a system of simultaneous equations", *Econometrica* 11(1); Graddy (1995), "Testing for imperfect competition at the Fulton fish market", *RAND Journal of Economics* 26(1); Angrist, Graddy and Imbens (2000), *Review of Economic Studies* 67(3); Rigobon (2003), "Identification through heteroskedasticity", *REStat* 85(4); Matzkin (2013), "Nonparametric identification in structural economic models", *Annual Review of Economics* 5.

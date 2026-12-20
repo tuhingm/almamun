@@ -157,5 +157,11 @@ exercise.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/factor-models.html">Factor model (principal components, Bai-Ng number of factors)</a> (<a href="../../../oes/index.html#factors">run online</a>)</p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/pca.html">Principal component analysis (PCA)</a> · <a href="../../../stat-guide/efa.html">Exploratory factor analysis (EFA)</a> · <a href="../../../stat-guide/cfa.html">Confirmatory factor analysis (CFA)</a> · <a href="../../../stat-guide/lda.html">Linear discriminant analysis (LDA)</a> · <a href="../../../stat-guide/cca.html">Canonical correlation analysis (CCA)</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Jolliffe and Cadima, “Principal Component Analysis: A Review and Recent Developments”; Johnson and Wichern, *Applied Multivariate Statistical Analysis*; Anderson, *An Introduction to Multivariate Statistical Analysis*.

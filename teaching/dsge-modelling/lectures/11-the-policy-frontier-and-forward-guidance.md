@@ -378,6 +378,12 @@ The \(m=1\) row is the lecture's "Standard Euler equation" row: the response gro
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/07-monetary-policy.html">Advanced Macroeconomics, Lecture 7: Monetary Policy: Rules, Commitment, and the Effective Lower Bound</a> · <a href="../../monetary-economics/lectures/10-zlb-unconventional-policy.html">Monetary Economics, Lecture 10: The Zero Lower Bound and Unconventional Policy</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Del Negro, M., M. Giannoni and C. Patterson (2015), "The Forward Guidance Puzzle," Federal Reserve Bank of New York Staff Report 574.
 - McKay, A., E. Nakamura and J. Steinsson (2016), "The Power of Forward Guidance Revisited," *American Economic Review*.

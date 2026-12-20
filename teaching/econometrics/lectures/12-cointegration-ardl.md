@@ -279,6 +279,12 @@ one-for-one to income growth — the consumption smoothing that permanent-income
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/cointegration.html">Cointegration tests (Engle-Granger, Johansen, Gregory-Hansen)</a> (<a href="../../../oes/index.html#cointegration">run online</a>) · <a href="../../../time-series-guide/vecm.html">Vector error correction (VECM)</a> (<a href="../../../oes/index.html#vecm">run online</a>) · <a href="../../../time-series-guide/ardl.html">ARDL bounds test</a> (<a href="../../../oes/index.html#ardl">run online</a>) · <a href="../../../time-series-guide/bootstrap-ardl.html">Bootstrap ARDL bounds test and dynamic simulation workflow</a> (<a href="../../../oes/index.html#ardl_boot">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../finance/lectures/15-financial-econometrics.html">Finance, Lecture 15: Empirical Finance and Financial Econometrics</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Hamilton, *Time Series Analysis*, chapters 19–20; Juselius, *The Cointegrated VAR Model* (2006), chapters 1–7.
 **Further:** Engle and Granger (1987), "Co-integration and error correction: representation, estimation, and testing", *Econometrica* 55(2); Johansen (1991), *Econometrica* 59(6); Stock and Watson (1993), "A simple estimator of cointegrating vectors in higher order integrated systems", *Econometrica* 61(4); Phillips and Hansen (1990), *Review of Economic Studies* 57(1); Pesaran, Shin and Smith (2001), "Bounds testing approaches to the analysis of level relationships", *Journal of Applied Econometrics* 16(3); Sims, Stock and Watson (1990), *Econometrica* 58(1); Toda and Yamamoto (1995), *Journal of Econometrics* 66(1–2).

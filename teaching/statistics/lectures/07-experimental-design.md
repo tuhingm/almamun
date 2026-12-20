@@ -166,5 +166,11 @@ outcome, for example from pilot data.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../causal-inference-guide/experiments.html">Randomised experiments: balance, adjustment, randomisation inference, power</a> (<a href="../../../oes/index.html#experiment">run online</a>)</p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/power.html">Power and sample-size analysis</a></p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/13-causal-inference.html">Econometrics, Lecture 13: Causal Inference: Potential Outcomes, DiD, and Regression Discontinuity</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Montgomery, *Design and Analysis of Experiments*; Fisher, *The Design of Experiments*; Imbens and Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences*.

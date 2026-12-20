@@ -175,5 +175,11 @@ Straub, 2024).
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a> · <a href="../../dsge-modelling/lectures/33-heterogeneous-households.html">DSGE Modelling, Lecture 33: Heterogeneous Households</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Kaplan, Moll and Violante (2018); Auclert et al. (2021); Achdou et al. (2022).

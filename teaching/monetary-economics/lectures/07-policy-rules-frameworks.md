@@ -229,6 +229,12 @@ to make up past misses.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/hlw-rstar.html">Natural rate of interest workflow (Holston-Laubach-Williams)</a> (<a href="../../../oes/index.html#hlw_rstar">run online</a>)</p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/optimal.html">Optimal monetary policy</a></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/07-monetary-policy.html">Advanced Macroeconomics, Lecture 7: Monetary Policy: Rules, Commitment, and the Effective Lower Bound</a> · <a href="../../dsge-modelling/lectures/09-taylor-rules-and-determinacy.html">DSGE Modelling, Lecture 9: Taylor Rules and Determinacy</a> · <a href="../../dsge-modelling/lectures/23-welfare-and-rules.html">DSGE Modelling, Lecture 23: Welfare and Rules</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Taylor, J. (1993), "Discretion versus Policy Rules in Practice," *Carnegie-Rochester Conference Series on Public Policy*.
 - Clarida, R., J. Galí and M. Gertler (2000), "Monetary Policy Rules and Macroeconomic Stability," *Quarterly Journal of Economics*.

@@ -460,6 +460,12 @@ Run `zlb.mod` with `occbin_setup` and `occbin_solver`. Compare with Lab 24.1, th
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/07-monetary-policy.html">Advanced Macroeconomics, Lecture 7: Monetary Policy: Rules, Commitment, and the Effective Lower Bound</a> · <a href="../../monetary-economics/lectures/10-zlb-unconventional-policy.html">Monetary Economics, Lecture 10: The Zero Lower Bound and Unconventional Policy</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Eggertsson, G. and M. Woodford (2003), "The Zero Bound on Interest Rates and Optimal Monetary Policy," *Brookings Papers on Economic Activity*.
 - Guerrieri, L. and M. Iacoviello (2015), "OccBin: A Toolkit for Solving Dynamic Models with Occasionally Binding Constraints Easily," *Journal of Monetary Economics*.

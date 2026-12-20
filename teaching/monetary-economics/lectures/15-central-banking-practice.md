@@ -197,6 +197,12 @@ income and central-bank independence as controls, or country fixed effects, is a
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/quantile.html">Quantile regression (growth at risk)</a> (<a href="../../../oes/index.html#quantile">run online</a>) · <a href="../../../time-series-guide/ucsv.html">Trend inflation workflow (UC-SV, Stock-Watson)</a> (<a href="../../../oes/index.html#ucsv">run online</a>) · <a href="../../../time-series-guide/hlw-rstar.html">Natural rate of interest workflow (Holston-Laubach-Williams)</a> (<a href="../../../oes/index.html#hlw_rstar">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Ball, L. and N. Sheridan (2005), "Does Inflation Targeting Matter?" in Bernanke and Woodford (eds.), *The Inflation-Targeting Debate*.
 - Bernanke, B. and O. Blanchard (2023), "What Caused the U.S. Pandemic-Era Inflation?" Brookings Hutchins Center Working Paper.

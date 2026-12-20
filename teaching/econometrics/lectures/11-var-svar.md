@@ -288,6 +288,12 @@ instruments (high-frequency surprises) are the modern response.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/var.html">Vector autoregression (VAR)</a> (<a href="../../../oes/index.html#var">run online</a>) · <a href="../../../time-series-guide/svar.html">Structural VAR (SVAR)</a> (<a href="../../../oes/index.html#svar">run online</a>) · <a href="../../../time-series-guide/lp.html">Local projections (impulse responses)</a> (<a href="../../../oes/index.html#lp">run online</a>) · <a href="../../../time-series-guide/proxy-svar.html">Proxy SVAR workflow (external instrument)</a> (<a href="../../../oes/index.html#proxy_svar">run online</a>) · <a href="../../../time-series-guide/max-share-svar.html">Long-run and max-share SVAR workflow (Blanchard-Quah, Uhlig, news shocks)</a> (<a href="../../../oes/index.html#maxshare_svar">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/14-identifying-monetary-shocks.html">Monetary Economics, Lecture 14: Identifying Monetary Policy Shocks</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Kilian and Lütkepohl, *Structural Vector Autoregressive Analysis* (2017), chapters 2, 8–9 and 12–13; Stock and Watson (2016), "Dynamic factor models, factor-augmented VARs, and SVARs in macroeconomics", *Handbook of Macroeconomics* vol. 2.
 **Further:** Sims (1980), "Macroeconomics and reality", *Econometrica* 48(1); Blanchard and Quah (1989), *AER* 79(4); Christiano, Eichenbaum and Evans (1999), *Handbook of Macroeconomics* vol. 1A; Uhlig (2005), *Journal of Monetary Economics* 52(2); Baumeister and Hamilton (2015), *Econometrica* 83(5); Mertens and Ravn (2013), *AER* 103(4); Gertler and Karadi (2015), *AEJ: Macro* 7(1); Jordà (2005), *AER* 95(1); Plagborg-Møller and Wolf (2021), "Local projections and VARs estimate the same impulse responses", *Econometrica* 89(2).

@@ -438,6 +438,12 @@ Run `nk3.mod` with `dynare nk3 noclearall`. Check that `check;` reports the righ
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/05-nominal-rigidities.html">Advanced Macroeconomics, Lecture 5: Nominal Rigidities, Calvo Pricing, and the New Keynesian Phillips Curve</a> · <a href="../../advanced-macroeconomics/lectures/06-three-equation-nk.html">Advanced Macroeconomics, Lecture 6: The Three-Equation New Keynesian Model</a> · <a href="../../monetary-economics/lectures/04-price-wage-setting.html">Monetary Economics, Lecture 4: Price and Wage Setting</a> · <a href="../../monetary-economics/lectures/05-basic-new-keynesian.html">Monetary Economics, Lecture 5: The Basic New Keynesian Model</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Galí, J. (2015), *Monetary Policy, Inflation, and the Business Cycle*, ch. 3.
 - Clarida, R., J. Galí and M. Gertler (1999), "The Science of Monetary Policy: A New Keynesian Perspective," *Journal of Economic Literature*.

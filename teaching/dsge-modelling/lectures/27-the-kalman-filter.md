@@ -217,6 +217,12 @@ The first line equals \(-354.0935\), the value that agrees with Dynare. Dividing
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/11-dsge-estimation.html">Advanced Macroeconomics, Lecture 11: DSGE Estimation: Likelihood, Bayesian Inference, and Model Evaluation</a> · <a href="../../monetary-economics/lectures/13-bayesian-estimation.html">Monetary Economics, Lecture 13: Bayesian Estimation of Monetary DSGE Models</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Hamilton, J. (1994), *Time Series Analysis*, Princeton University Press, ch. 13.
 - Durbin, J. and S. J. Koopman (2012), *Time Series Analysis by State Space Methods*, Oxford University Press.

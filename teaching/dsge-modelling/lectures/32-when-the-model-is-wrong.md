@@ -274,6 +274,12 @@ The estimates match the lecture's \(T=200\) column. The \(T=3000\) fit, the poli
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/14-empirical-policy.html">Advanced Macroeconomics, Lecture 14: Quantitative Macro Policy Analysis, Validation, and Replication</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - White, H. (1982), "Maximum Likelihood Estimation of Misspecified Models," *Econometrica*.
 - Hansen, L. and T. Sargent (2008), *Robustness*, Princeton University Press.

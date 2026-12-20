@@ -498,6 +498,12 @@ These are first-order responses; the lecture compares them with Dynare's perfect
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/09-financial-frictions.html">Monetary Economics, Lecture 9: Financial Frictions and the Credit Channel</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Gertler, M. and P. Karadi (2011), "A Model of Unconventional Monetary Policy," *Journal of Monetary Economics*.
 - Gertler, M. and N. Kiyotaki (2010), "Financial Intermediation and Credit Policy in Business Cycle Analysis," *Handbook of Monetary Economics*.

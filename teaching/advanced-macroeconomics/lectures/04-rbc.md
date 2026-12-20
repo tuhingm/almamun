@@ -163,5 +163,11 @@ not as a model of the cycle.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/rbc.html">RBC model</a> · <a href="../../../oes/dsge/index.html">DSGE Lab (solve a model online)</a></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/03-classical-monetary-model.html">Monetary Economics, Lecture 3: The Classical Monetary Model</a> · <a href="../../dsge-modelling/lectures/05-the-real-business-cycle-model.html">DSGE Modelling, Lecture 5: The Real Business Cycle Model</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 King, Plosser and Rebelo (1988); Heer and Maussner, *Dynamic General Equilibrium Modeling*.

@@ -146,5 +146,11 @@ repeated measurements of the same worker add much less information than new work
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../causal-inference-guide/experiments.html">Randomised experiments: balance, adjustment, randomisation inference, power</a> (<a href="../../../oes/index.html#experiment">run online</a>)</p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/power.html">Power and sample-size analysis</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Cohen, *Statistical Power Analysis for the Behavioral Sciences*; Chow et al., *Sample Size Calculations in Clinical Research*; Lakens, *Equivalence Tests*.
