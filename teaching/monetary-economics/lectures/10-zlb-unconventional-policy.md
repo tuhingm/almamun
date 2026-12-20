@@ -180,6 +180,12 @@ promises dies out. Heterogeneous-agent models (Lecture 12) give a microfoundatio
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/zlb.html">Zero lower bound</a></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/07-monetary-policy.html">Advanced Macroeconomics, Lecture 7: Monetary Policy: Rules, Commitment, and the Effective Lower Bound</a> · <a href="../../dsge-modelling/lectures/11-the-policy-frontier-and-forward-guidance.html">DSGE Modelling, Lecture 11: The Policy Frontier and Forward Guidance</a> · <a href="../../dsge-modelling/lectures/24-the-zero-lower-bound.html">DSGE Modelling, Lecture 24: The Zero Lower Bound</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Eggertsson, G. and M. Woodford (2003), "The Zero Bound on Interest Rates and Optimal Monetary Policy," *Brookings Papers on Economic Activity*.
 - Christiano, L., M. Eichenbaum and S. Rebelo (2011), "When Is the Government Spending Multiplier Large?" *Journal of Political Economy*.

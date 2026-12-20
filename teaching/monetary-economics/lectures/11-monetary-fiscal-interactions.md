@@ -255,6 +255,12 @@ fiscal-theory adjustment or a by-product of supply shocks is still debated.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/08-fiscal-debt.html">Advanced Macroeconomics, Lecture 8: Fiscal Policy, Public Debt, and Monetary-Fiscal Interactions</a> · <a href="../../dsge-modelling/lectures/18-fiscal-policy.html">DSGE Modelling, Lecture 18: Fiscal Policy</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Leeper, E. (1991), "Equilibria under 'Active' and 'Passive' Monetary and Fiscal Policies," *Journal of Monetary Economics*.
 - Sargent, T. and N. Wallace (1981), "Some Unpleasant Monetarist Arithmetic," Federal Reserve Bank of Minneapolis *Quarterly Review*.

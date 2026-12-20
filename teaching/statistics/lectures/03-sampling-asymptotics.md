@@ -152,5 +152,11 @@ answer different questions — "what share of eligible workers participate?" ver
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/bootstrap.html">Bootstrap confidence intervals</a></p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/02-ols-inference.html">Econometrics, Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals</a> · <a href="../../econometrics/lectures/14-research-replication.html">Econometrics, Lecture 14: Research Design, Monte Carlo, Replication, and Reporting</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 van der Vaart, *Asymptotic Statistics*; Casella and Berger, *Statistical Inference*; Efron and Tibshirani, *An Introduction to the Bootstrap*.

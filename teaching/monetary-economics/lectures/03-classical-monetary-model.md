@@ -280,6 +280,12 @@ movements in inflation. This "Taylor principle" carries over to the New Keynesia
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/04-rbc.html">Advanced Macroeconomics, Lecture 4: Real Business Cycle Models and Competitive Equilibrium</a> · <a href="../../dsge-modelling/lectures/03-dynare-from-zero.html">DSGE Modelling, Lecture 3: Dynare from Zero</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Galí, J. (2015), *Monetary Policy, Inflation, and the Business Cycle*, 2nd ed., ch. 2.
 - Sargent, T. and N. Wallace (1975), "'Rational' Expectations, the Optimal Monetary Instrument, and the Optimal Money Supply Rule," *Journal of Political Economy*.

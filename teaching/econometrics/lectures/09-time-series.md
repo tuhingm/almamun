@@ -284,6 +284,12 @@ anticipate a financial crisis.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/arima.html">ARIMA / SARIMA with forecast evaluation</a> (<a href="../../../oes/index.html#arima">run online</a>) · <a href="../../../time-series-guide/forecast-comparison.html">Forecast comparison (rolling forecasts, Diebold-Mariano tests)</a> (<a href="../../../oes/index.html#forecast_eval">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../finance/lectures/15-financial-econometrics.html">Finance, Lecture 15: Empirical Finance and Financial Econometrics</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Hamilton, *Time Series Analysis*, chapters 3–4; Stock and Watson, *Introduction to Econometrics*, chapter 15.
 **Further:** Box, Jenkins, Reinsel and Ljung, *Time Series Analysis: Forecasting and Control*; Diebold and Mariano (1995), "Comparing predictive accuracy", *JBES* 13(3); Clark and West (2007), *Journal of Econometrics* 138(1); Stock and Watson (2007), "Why has U.S. inflation become harder to forecast?", *Journal of Money, Credit and Banking* 39(s1).

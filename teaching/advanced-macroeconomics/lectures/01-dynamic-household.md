@@ -176,5 +176,11 @@ hand-to-mouth share — is what motivates TANK and HANK models.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../calculus/lectures/09-lagrange-multipliers.html">Calculus, Lecture 9: Equality Constraints and Lagrange Multipliers</a> · <a href="../../calculus/lectures/10-kkt-inequality-constraints.html">Calculus, Lecture 10: Inequality Constraints and Karush–Kuhn–Tucker Conditions</a> · <a href="../../monetary-economics/lectures/02-money-general-equilibrium.html">Monetary Economics, Lecture 2: Money in General Equilibrium</a> · <a href="../../dsge-modelling/lectures/04-the-ramsey-model.html">DSGE Modelling, Lecture 4: The Ramsey Model</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Ljungqvist and Sargent, *Recursive Macroeconomic Theory*; Deaton, *Understanding Consumption*.

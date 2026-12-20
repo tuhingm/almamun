@@ -431,6 +431,12 @@ Run `soe_ditr.mod`, `soe_cpi.mod` and `soe_peg.mod`, then `soe_prim.mod` (the pr
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/09-open-economy.html">Advanced Macroeconomics, Lecture 9: Open-Economy Macroeconomics and Exchange-Rate Dynamics</a> · <a href="../../monetary-economics/lectures/08-small-open-economy.html">Monetary Economics, Lecture 8: Monetary Policy in Small Open Economies</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Galí, J. and T. Monacelli (2005), "Monetary Policy and Exchange Rate Volatility in a Small Open Economy," *Review of Economic Studies*.
 - Clarida, R., J. Galí and M. Gertler (2001), "Optimal Monetary Policy in Open versus Closed Economies: An Integrated Approach," *American Economic Review*.

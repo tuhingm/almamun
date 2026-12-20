@@ -186,5 +186,11 @@ marriage premium partly reflects selection of higher earners into marriage.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../nonparametric-guide/multiple-testing.html">Multiple testing: Bonferroni, Holm, Benjamini-Hochberg and q-values</a> (<a href="../../../oes/index.html#fdr">run online</a>)</p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/anova-one-way.html">One-way ANOVA</a> · <a href="../../../stat-guide/anova-two-way.html">Two-way ANOVA</a> · <a href="../../../stat-guide/ancova.html">Analysis of covariance (ANCOVA)</a> · <a href="../../../stat-guide/anova-repeated-measures.html">Repeated-measures ANOVA</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Montgomery, *Design and Analysis of Experiments*; Hsu, *Multiple Comparisons*; Kutner et al., *Applied Linear Statistical Models*.
