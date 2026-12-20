@@ -423,7 +423,7 @@
       : key === "unctad" ? "No key needed. UNCTADstat does not let other websites fetch its data, so use the copy kept by DBnomics, or download a table from UNCTADstat and drop it here."
       : "No account or key needed" + (key === "comtrade" ? " for the free preview" : "") + ". Data are fetched by your browser straight from the provider.";
     const head = '<div class="ds-provider-head"><div><b>' + esc(P.name) + '</b><small>' + esc(how) + '</small></div></div>';
-    const dropBox = (label) => '<div class="field xs-drop"><label>' + label + '</label><input type="file" class="xs-file" accept=".csv,text/csv"></div>';
+    const dropBox = (label, cls) => '<div class="field xs-drop"><div class="xs-zone" role="button" tabindex="0" aria-label="' + esc(label) + '" style="border:2px dashed #94a3b8;border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s"><b>' + esc(label) + '</b><br><small class="sub">Drag the file here (for example straight from your browser\'s download bar), or click to choose it.</small></div><input type="file" class="' + (cls || "xs-file") + '" accept=".csv,text/csv" hidden></div>';
     let body = "";
     if (key === "dbnomics") body =
       '<p class="sub">One search across more than 80 statistical offices, central banks and international organisations (including the Bundesbank, INSEE, the IMF and Eurostat).</p>' +
@@ -452,9 +452,9 @@
       '<p class="sub">More than 800,000 US and international time series from the Federal Reserve Bank of St. Louis: output, prices, labour, interest rates, money and exchange rates.</p>' +
       '<div class="field"><label>1 · Series</label><div class="ds-catalog xs-picks" style="max-height:220px">' + P.picks.map((p, i) => '<label class="ds-ind"><input type="checkbox" value="' + esc(p[0]) + '"' + (i === 0 ? " checked" : "") + '><span><b>' + esc(p[1]) + '</b><small>' + esc(p[0]) + '</small></span></label>').join("") + '</div></div>' +
       '<div class="ds-controls"><div class="field"><label>Or paste FRED series IDs or series links (one per line)</label><textarea class="xs-ids" rows="2" placeholder="GDPC1&#10;https://fred.stlouisfed.org/series/UNRATE"></textarea><small class="sub">Find IDs with the search on fred.stlouisfed.org; the ID is the last part of a series link.</small></div></div>' + yearBox(1990) +
-      '<div class="xs-fallback hidden"><p class="ds-warning">FRED refused the direct request from this page. Download the file below (it opens on FRED and saves one CSV with all your series), then choose it here. Nothing else is needed.</p>' +
-      '<div class="row ds-actions"><a class="btn secondary xs-dl" target="_blank" rel="noopener noreferrer" href="#">Download the CSV from FRED</a></div>' + dropBox("Then choose the downloaded file (fredgraph.csv)") + '</div>' +
-      '<details class="sub"><summary>Already have a FRED CSV?</summary>' + dropBox("Choose a CSV downloaded from FRED").replace("xs-file", "xs-file2") + '</details>';
+      '<div class="xs-fallback hidden"><p class="ds-warning xs-fbtext">FRED does not let web pages fetch its data, so this takes one file. Press the button: FRED saves one CSV with all your series. Then drag that file onto the box below.</p>' +
+      '<div class="row ds-actions"><a class="btn xs-dl" target="_blank" rel="noopener noreferrer" href="#">1 · Download the CSV from FRED</a></div>' + dropBox("2 · Drop fredgraph.csv here") + '</div>' +
+      '<details class="sub"><summary>Already have a FRED CSV?</summary>' + dropBox("Drop a CSV downloaded from FRED", "xs-file2") + '</details>';
     if (key === "eia") body =
       '<p class="sub">International energy statistics for about 230 countries: production, consumption, imports, exports, reserves, capacity and CO₂ emissions by fuel, from the US Energy Information Administration.</p>' +
       '<div class="ds-controls"><div class="field"><label>EIA API key (free, kept only in this browser tab)</label><input class="xs-key" type="password" autocomplete="off" placeholder="Paste your key"><small class="sub">Register at <a href="https://www.eia.gov/opendata/register.php" target="_blank" rel="noopener noreferrer">eia.gov/opendata</a>; the key arrives by email.</small></div></div>' +
@@ -474,7 +474,7 @@
       '<h3>A · Fetch now from the copy kept by DBnomics</h3><p class="sub">Quick, but DBnomics may hold an older release than UNCTADstat. Check the last year before you rely on it.</p>' +
       '<div class="row ds-actions"><button type="button" class="btn secondary xs-load">Load the UNCTAD datasets</button></div><div class="ds-catalog xs-datasets" style="max-height:200px"></div>' +
       '<div class="xs-serieswrap hidden"><div class="ds-controls"><div class="field"><label>Find series in <span class="xs-dsname"></span></label><input type="search" class="xs-sq" placeholder="For example Korea or KOR" autocomplete="off"></div></div><div class="row ds-actions"><button type="button" class="btn secondary xs-ssearch">Show series</button><span class="sub xs-scount"></span></div><div class="ds-catalog xs-series" style="max-height:240px"></div></div>' + yearBox(1990) +
-      '<h3>B · Latest release from UNCTADstat</h3><p class="sub">Open the <a href="' + P.site + '" target="_blank" rel="noopener noreferrer">UNCTADstat Data Centre</a>, pick a table (for example: ' + esc(P.tables.slice(0, 4).join("; ")) + '), choose countries and years, export it as CSV, and choose the file here.</p>' + dropBox("Choose the CSV exported from UNCTADstat");
+      '<h3>B · Latest release from UNCTADstat</h3><p class="sub">Open the <a href="' + P.site + '" target="_blank" rel="noopener noreferrer">UNCTADstat Data Centre</a>, pick a table (for example: ' + esc(P.tables.slice(0, 4).join("; ")) + '), choose countries and years, export it as CSV, and choose the file here.</p>' + dropBox("Drop the CSV exported from UNCTADstat");
     if (key === "markets") body =
       '<p class="sub">Stock and index prices, exchange rates and commodity prices (oil, gas, metals and crops) through Alpha Vantage.</p>' +
       '<div class="ds-controls"><div class="field"><label>Alpha Vantage key (free, kept only in this browser tab)</label><input class="xs-key" type="password" autocomplete="off" placeholder="Paste your key"><small class="sub">Get one at <a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener noreferrer">alphavantage.co</a>. Free keys allow about 25 requests a day; each symbol is one request.</small></div>' +
@@ -577,14 +577,33 @@
         status("Done: " + r.records.length.toLocaleString() + " observations. Download them or send them to the Cleaning Lab.");
     };
     const years = () => { const s = +q(".xs-start").value, e = +q(".xs-end").value; if (!(s <= e)) { status("Start year must not be after end year.", true); return null; } return [s, e]; };
-    const onFile = input => input && (input.onchange = async () => {
-      const f = input.files && input.files[0]; if (!f) return; const ye = years(); if (!ye) return;
+    const takeFile = async f => {
+      if (!f) return; const ye = years(); if (!ye) return;
+      if (!/\.csv$|\.txt$/i.test(f.name || "") && !/csv|text/.test(f.type || "")) return status(f.name + " is not a CSV file. Choose the .csv file you downloaded.", true);
       q(".xs-result").classList.add("hidden"); status("Reading " + f.name + "…");
       try { const text = await readFile(f); const r = key === "fred" ? P.parseCsvText(text, ye[0], ye[1]) : P.parseTable(text, ye[0], ye[1], f.name); r.urls = ["file: " + f.name]; finish(r, ye[0], ye[1]); }
       catch (err) { status(err.message || "Could not read the file.", true); }
-      finally { input.value = ""; }
+    };
+    const glow = (z, on) => { if (!z) return; z.style.background = on ? "rgba(37,99,235,.08)" : ""; z.style.borderColor = on ? "#2563eb" : "#94a3b8"; };
+    pane.querySelectorAll(".xs-drop").forEach(box => {
+      const zone = box.querySelector(".xs-zone"), input = box.querySelector("input[type=file]");
+      input.onchange = async () => { const f = input.files && input.files[0]; await takeFile(f); input.value = ""; };
+      zone.onclick = () => input.click();
+      zone.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } };
     });
-    onFile(q(".xs-file")); onFile(q(".xs-file2"));
+    if (key === "fred" || key === "unctad") {
+      // the whole provider box takes a dropped file, so the target is hard to miss
+      const host = pane.querySelector(".ds-provider"), zoneFor = () => [...pane.querySelectorAll(".xs-zone")].find(z => z.offsetParent !== null) || pane.querySelector(".xs-zone");
+      host.addEventListener("dragover", e => { if (e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files")) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; glow(zoneFor(), true); } });
+      host.addEventListener("dragleave", e => { if (!host.contains(e.relatedTarget)) pane.querySelectorAll(".xs-zone").forEach(z => glow(z, false)); });
+      host.addEventListener("drop", e => { if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return; e.preventDefault(); pane.querySelectorAll(".xs-zone").forEach(z => glow(z, false)); takeFile(e.dataTransfer.files[0]); });
+    }
+    if (key === "fred") q(".xs-dl").addEventListener("click", e => {
+      if (q(".xs-dl").getAttribute("href") === "#") { e.preventDefault(); return status("Press Fetch data first, so the download includes your series.", true); }
+      q(".xs-fbtext").textContent = "FRED is saving fredgraph.csv. When it appears in your browser's download bar, drag it onto the box below (or click the box and pick it from Downloads).";
+      const z = q(".xs-fallback .xs-zone"); glow(z, true); setTimeout(() => glow(z, false), 4000);
+      if (z.scrollIntoView) z.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
     q(".xs-fetch").onclick = async () => {
       const ye = years(); if (!ye) return; const [s, e] = ye;
       q(".xs-fetch").disabled = true; q(".xs-result").classList.add("hidden");
