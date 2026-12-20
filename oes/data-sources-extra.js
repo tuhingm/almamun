@@ -406,7 +406,27 @@
   };
   const b_of = it => (String(it).split("/")[1] || "") + " per " + (String(it).split("/")[0] || "");
 
-  const PROVIDERS = { dbnomics, owid, unsdg, comtrade, fred, eia, climatewatch, unctad, markets };
+
+  /* ---------- US macro: nightly copy from BLS, New York Fed and Treasury, kept on this website ---------- */
+  const usmacro = {
+    name: "US macro (BLS, New York Fed, US Treasury)", site: "https://www.bls.gov/data/",
+    licence: "Copied nightly from the publishing agencies: US Bureau of Labor Statistics, Federal Reserve Bank of New York reference rates and US Treasury par yields. Daily rates and yields are monthly averages computed by OES. Cite the agency shown for each series.",
+    url: "data/us-macro.json",
+    load: () => getJSON(usmacro.url + "?d=" + new Date().toISOString().slice(0, 10)).then(j => { if (!j || !Array.isArray(j.series)) throw new Error("The US macro copy is not on the website yet. It is made by a nightly job, so try again after 07:45 Korea time."); return j; }),
+    fetch(doc, ids, start, end) {
+      if (!ids.length) throw new Error("Tick at least one series.");
+      const records = [], warnings = [], series = [];
+      for (const s of doc.series.filter(x => ids.includes(x.id))) {
+        let n = 0;
+        series.push({ id: s.id, title: s.title + " (" + s.source + ")", unit: s.unit, source: s.source, citation: s.citation });
+        for (const [p, v] of s.obs || []) { const y = yearOf(p); if (y < start || y > end) continue; records.push({ entity: "", entity_code: "", time: p, series_id: s.id, value: v }); n++; }
+        if (!n) warnings.push(s.id + ": no observations in " + start + "–" + end + ".");
+      }
+      if ((doc.failed_sources || []).length) warnings.push("Last night's update could not reach: " + doc.failed_sources.join(", ") + ". Those series show the previous copy.");
+      return { records, warnings, series, urls: [usmacro.url + " (copy of " + String(doc.generated || "").slice(0, 10) + ")"] };
+    }
+  };
+  const PROVIDERS = { dbnomics, owid, unsdg, comtrade, fred, eia, climatewatch, unctad, markets, usmacro };
 
   /* ---------- UI ---------- */
   function resultBlock() {
@@ -419,6 +439,7 @@
     let last = null;
     const q = s => pane.querySelector(s), status = (m, err) => { const el = q(".xs-status"); el.textContent = m; el.className = "xs-status status show" + (err ? " error" : ""); };
     const how = key === "eia" || key === "markets" ? "Needs a free API key, which stays only in this browser tab. Data are fetched by your browser straight from the provider."
+      : key === "usmacro" ? "No key needed and nothing to download: these series are copied to this website every night straight from the agencies that publish them."
       : key === "fred" ? "No key needed. FRED does not let web pages fetch its data directly, so if the direct request is refused you download one CSV from FRED and drop it here."
       : key === "unctad" ? "No key needed. UNCTADstat does not let other websites fetch its data, so use the copy kept by DBnomics, or download a table from UNCTADstat and drop it here."
       : "No account or key needed" + (key === "comtrade" ? " for the free preview" : "") + ". Data are fetched by your browser straight from the provider.";
@@ -450,11 +471,15 @@
       '<div class="field"><label>Subscription key (optional, kept only in this browser tab)</label><input class="xs-key" type="password" autocomplete="off" placeholder="Leave empty for the free preview"></div></div></div>' + yearBox(2015);
     if (key === "fred") body =
       '<p class="sub">More than 800,000 US and international time series from the Federal Reserve Bank of St. Louis: output, prices, labour, interest rates, money and exchange rates.</p>' +
+      '<p class="ds-warning">Need CPI, unemployment, payrolls, the federal funds rate or Treasury yields? The <b>US macro</b> tab has them ready instantly, with no download.</p>' +
       '<div class="field"><label>1 · Series</label><div class="ds-catalog xs-picks" style="max-height:220px">' + P.picks.map((p, i) => '<label class="ds-ind"><input type="checkbox" value="' + esc(p[0]) + '"' + (i === 0 ? " checked" : "") + '><span><b>' + esc(p[1]) + '</b><small>' + esc(p[0]) + '</small></span></label>').join("") + '</div></div>' +
       '<div class="ds-controls"><div class="field"><label>Or paste FRED series IDs or series links (one per line)</label><textarea class="xs-ids" rows="2" placeholder="GDPC1&#10;https://fred.stlouisfed.org/series/UNRATE"></textarea><small class="sub">Find IDs with the search on fred.stlouisfed.org; the ID is the last part of a series link.</small></div></div>' + yearBox(1990) +
       '<div class="xs-fallback hidden"><p class="ds-warning xs-fbtext">FRED does not let web pages fetch its data, so this takes one file. Press the button: FRED saves one CSV with all your series. Then drag that file onto the box below.</p>' +
       '<div class="row ds-actions"><a class="btn xs-dl" target="_blank" rel="noopener noreferrer" href="#">1 · Download the CSV from FRED</a></div>' + dropBox("2 · Drop fredgraph.csv here") + '</div>' +
       '<details class="sub"><summary>Already have a FRED CSV?</summary>' + dropBox("Drop a CSV downloaded from FRED", "xs-file2") + '</details>';
+    if (key === "usmacro") body =
+      '<p class="sub">About 30 core US series that load instantly: consumer and producer prices, unemployment, payrolls, earnings, job openings, productivity, the federal funds rate, SOFR and Treasury yields. They come from BLS, the New York Fed and the Treasury, not from FRED.</p>' +
+      '<p class="sub xs-asof"></p><input type="search" class="xs-sf" placeholder="Filter, for example CPI, payrolls, 10-year" style="width:100%;margin-bottom:6px"><div class="ds-catalog xs-sl" style="max-height:300px"><p class="sub">Loading the list…</p></div>' + yearBox(1990);
     if (key === "eia") body =
       '<p class="sub">International energy statistics for about 230 countries: production, consumption, imports, exports, reserves, capacity and CO₂ emissions by fuel, from the US Energy Information Administration.</p>' +
       '<div class="ds-controls"><div class="field"><label>EIA API key (free, kept only in this browser tab)</label><input class="xs-key" type="password" autocomplete="off" placeholder="Paste your key"><small class="sub">Register at <a href="https://www.eia.gov/opendata/register.php" target="_blank" rel="noopener noreferrer">eia.gov/opendata</a>; the key arrives by email.</small></div></div>' +
@@ -506,7 +531,15 @@
       q(".xs-datasets").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; dataset = q(".xs-datasets")._list[+b.dataset.i]; q(".xs-dsname").textContent = "UNCTAD/" + dataset.code; q(".xs-serieswrap").classList.remove("hidden"); showDbnSeries(); };
       q(".xs-ssearch").onclick = showDbnSeries; q(".xs-sq").onkeydown = e => { if (e.key === "Enter") showDbnSeries(); };
     }
-    let eiaLists = null, cwMeta = null;
+    let eiaLists = null, cwMeta = null, usDoc = null;
+    if (key === "usmacro") {
+      const fill = () => { if (!usDoc) return; const t = q(".xs-sf").value.trim().toLowerCase(), host = q(".xs-sl"), keep = new Set([...host.querySelectorAll("input:checked")].map(i => i.value)); let g = "";
+        host.innerHTML = usDoc.series.filter(x => keep.has(x.id) || !t || (x.id + " " + x.title + " " + x.source + " " + x.group).toLowerCase().includes(t)).map(x => (x.group !== g ? '<h3 style="margin:8px 0 4px">' + esc(g = x.group) + '</h3>' : '') +
+          '<label class="ds-ind"><input type="checkbox" value="' + esc(x.id) + '"' + (keep.has(x.id) ? " checked" : "") + '><span><b>' + esc(x.title) + '</b><small>' + esc(x.id) + ' · ' + esc(x.unit) + ' · ' + esc(x.frequency) + ', ' + esc(x.first || "?") + ' to ' + esc(x.last || "?") + ' · ' + esc(x.source) + '</small></span></label>').join("") || '<p class="sub">No series match.</p>'; };
+      P.load().then(j => { usDoc = j; q(".xs-asof").textContent = "Copy made " + String(j.generated || "").replace("T", " ").slice(0, 16) + " UTC · " + j.series.length + " series"; fill(); status("Tick the series you need, then fetch."); })
+        .catch(e => { q(".xs-sl").innerHTML = ""; status(e.message, true); });
+      q(".xs-sf").oninput = fill;
+    }
     if (key === "eia") {
       const refill = () => { if (!eiaLists) return; multiFill(q(".xs-pl"), eiaLists.products, q(".xs-pf").value); multiFill(q(".xs-cl"), eiaLists.countries, q(".xs-cf").value); };
       q(".xs-load").onclick = async () => { const k = readKey(); if (!k) return status("Enter your EIA API key first.", true); status("Loading the EIA lists…");
@@ -614,6 +647,7 @@
           if (fredIds.length) { q(".xs-dl").href = P.csvUrl(fredIds, s, e); }
           r = await P.fetch(fredIds, s, e, status); }
         if (key === "eia") r = await P.fetch(readKey(), [...q(".xs-pl").selectedOptions].map(o => o.value), [...q(".xs-al").selectedOptions].map(o => o.value), [...q(".xs-cl").selectedOptions].map(o => o.value), [...q(".xs-ul").selectedOptions].map(o => o.value), s, e, status);
+        if (key === "usmacro") { if (!usDoc) throw new Error("The list has not loaded yet."); r = P.fetch(usDoc, [...q(".xs-sl").querySelectorAll("input:checked")].map(i => i.value), s, e); }
         if (key === "climatewatch") r = await P.fetch(q(".xs-src").value, [...q(".xs-gas").selectedOptions].map(o => o.value), [...q(".xs-sec").selectedOptions].map(o => o.value), q(".xs-codes").value.split(/[\s,;]+/).map(x => x.trim().toUpperCase()).filter(Boolean), s, e, status);
         if (key === "unctad") { const ids = [...q(".xs-series").querySelectorAll("input:checked")].map(i => i.value); if (!ids.length) throw new Error("Load the UNCTAD datasets, pick one and tick series first, or use route B with a file from UNCTADstat."); r = await dbnomics.fetch(ids, s, e, status); }
         if (key === "markets") { const kind = q(".xs-kind").value;
