@@ -34,6 +34,12 @@
       struct: f => "https://api.imf.org/external/sdmx/2.1/dataflow/" + f.agency + "/" + f.id + "/" + f.version + "?references=descendants",
       data: (f, key, s) => "https://api.imf.org/external/sdmx/2.1/data/" + f.agency + "," + f.id + "," + f.version + "/" + key + "?startPeriod=" + s
     },
+    ilo: {
+      name: "ILOSTAT", site: "https://ilostat.ilo.org/",
+      list: "https://sdmx.ilo.org/rest/dataflow/ILO",
+      struct: f => "https://sdmx.ilo.org/rest/dataflow/ILO/" + f.id + "/latest?references=descendants",
+      data: (f, key, s) => "https://sdmx.ilo.org/rest/data/ILO," + f.id + "," + (f.version || "1.0") + "/" + key + "?startPeriod=" + s + "&format=csv"
+    },
     bis: {
       name: "BIS", site: "https://data.bis.org/",
       list: "https://stats.bis.org/api/v2/structure/dataflow/BIS/*/*?format=sdmx-2.1",
