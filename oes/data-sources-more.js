@@ -163,10 +163,13 @@
   const status = (m, err) => { const el = $("mpStatus"); if (el) { el.textContent = m; el.className = "status show" + (err ? " error" : ""); } };
 
   function render(key) {
-    if (key === "imf") {
+    if (window.OESExtraSources && window.OESExtraSources.has(key)) { current = key; last = null; window.OESExtraSources.mount(pane, key); return; }
+    if (key === "imf" || key === "ilo") {
       current = key; last = null;
-      pane.innerHTML = '<div class="ds-provider"><div id="mpBrowse"></div><p class="ds-more-note">IMF data come from the IMF SDMX service. Source: <a href="https://data.imf.org/" target="_blank" rel="noopener">data.imf.org</a>. Check the IMF terms of use before redistributing.</p></div>';
-      if (window.OESBrowse) window.OESBrowse.mount($("mpBrowse"), "imf");
+      pane.innerHTML = key === "imf"
+        ? '<div class="ds-provider"><div id="mpBrowse"></div><p class="ds-more-note">IMF data come from the IMF SDMX service. Source: <a href="https://data.imf.org/" target="_blank" rel="noopener">data.imf.org</a>. Check the IMF terms of use before redistributing.</p></div>'
+        : '<div class="ds-provider"><p class="sub">Labour statistics from the International Labour Organization: employment, unemployment, labour force participation, earnings, working hours and more. Load the dataset list, search it (for example unemployment rate), then pick countries, sex and age groups.</p><div id="mpBrowse"></div><p class="ds-more-note">ILOSTAT data come from the ILO SDMX service. Source: <a href="https://ilostat.ilo.org/" target="_blank" rel="noopener">ilostat.ilo.org</a>. ILOSTAT data are free to use with attribution to the ILO; check the ILO terms before redistributing.</p></div>';
+      if (window.OESBrowse) window.OESBrowse.mount($("mpBrowse"), key);
       return;
     }
     const p = P[key]; current = key; last = null;
