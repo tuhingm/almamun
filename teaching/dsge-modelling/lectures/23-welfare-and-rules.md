@@ -394,6 +394,20 @@ Reported in Lecture 23 (Dynare 6.0 on Octave, order 2, pruned; shock sd 1%; effi
 Ratio of the second-order welfare cost to the quadratic loss: 1.028 (shock sd 0.25%), 1.032 (1%), 1.068 (3%) for \((1.5,0.125)\); 1.009, 1.011, 1.026 for \((5,0)\); 1.003, 1.005, 1.020 for \((10,0)\). A simulation of 100,000 periods reproduces the theoretical mean of \(W\) (\(-50.846\), \(-50.371\), \(-50.373\) for the three rules checked).
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 23, *Welfare and Rules*, in *From Decision to Dynamics* (PDF, page 152)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=152) · [Part VI, Solving the Model Well](../../../dsge-book/index.html#part-VI)
+
+**Dynare models:** [`nkw.mod`](../code/dynare/nkw.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch23.py`](../code/scripts/an_ch23.py) · [`run_ch23.m`](../code/scripts/run_ch23.m) · [`run_ch23a.m`](../code/scripts/run_ch23a.m) · [`run_ch23b.m`](../code/scripts/run_ch23b.m) · [`run_ch23c.m`](../code/scripts/run_ch23c.m) · [`run_ch23d.m`](../code/scripts/run_ch23d.m) · [`run_ch23e.m`](../code/scripts/run_ch23e.m) · [`run_ch23f.m`](../code/scripts/run_ch23f.m)
+
+**DSGE Guide:** [Higher-Order Solutions and Welfare](../../../dsge-guide/higher.html), the same model as a step-by-step workflow
+
+</div>
+
 ## Further reading
 - Schmitt-Grohé, S. and M. Uribe (2007), "Optimal Simple and Implementable Monetary and Fiscal Rules," *Journal of Monetary Economics*.
 - Kim, J. and S. Kim (2003), "Spurious Welfare Reversals in International Business Cycle Models," *Journal of International Economics*.

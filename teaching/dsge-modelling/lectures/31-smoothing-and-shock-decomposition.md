@@ -230,6 +230,18 @@ mean error of the cost-push shock when 0.5 is left in inflation: +0.79 standard 
 The first quarters are excluded (three quarters here). The lab does not compute the smoother or the historical decomposition; the book's `smooth.py` does.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 31, *Smoothing and Shock Decomposition*, in *From Decision to Dynamics* (PDF, page 190)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=190) · [Part VII, Estimating the Model](../../../dsge-book/index.html#part-VII)
+
+**Lab files:** [`lab31_shocks.py`](../code/labs/lab31_shocks.py) · [`est.py`](../code/labs/est.py)
+
+**Run scripts:** [`an_ch31.py`](../code/scripts/an_ch31.py) · [`run_ch31.m`](../code/scripts/run_ch31.m) · [`run_ch31b.m`](../code/scripts/run_ch31b.m)
+
+</div>
+
 ## Further reading
 - Durbin, J. and S. J. Koopman (2012), *Time Series Analysis by State Space Methods*, Oxford University Press, ch. 4.
 - Rauch, H., F. Tung and C. Striebel (1965), "Maximum Likelihood Estimates of Linear Dynamic Systems," *AIAA Journal*.

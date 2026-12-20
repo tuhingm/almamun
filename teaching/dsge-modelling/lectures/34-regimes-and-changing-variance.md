@@ -244,6 +244,20 @@ turbulence lasting two quarters (stay prob 0.5): change -3.4
 The 30-sample Monte Carlo of the lecture (`mc34.py`, a long optimisation, not run here) was not rerun; its table is quoted from the lecture. Dynare has no regime-switching estimation for DSGE models in the setup the book used.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 34, *Regimes and Changing Variance*, in *From Decision to Dynamics* (PDF, page 207)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=207) · [Part VIII, Beyond the Basic Model](../../../dsge-book/index.html#part-VIII)
+
+**Lab files:** [`lab34_regimes.py`](../code/labs/lab34_regimes.py) · [`ms.py`](../code/labs/ms.py) · [`est.py`](../code/labs/est.py)
+
+**Run scripts:** [`an_ch34.py`](../code/scripts/an_ch34.py)
+
+**Try it in OES:** [Markov-switching autoregression (Hamilton)](../../../oes/index.html#ms_ar) · [Markov-switching regression](../../../oes/index.html#ms_reg) · [Stochastic-volatility VAR (SV-VAR)](../../../oes/index.html#svvar)
+
+</div>
+
 ## Further reading
 - Hamilton, J. (1989), "A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle," *Econometrica*.
 - Kim, C.-J. and C. Nelson (1999), *State-Space Models with Regime Switching*, MIT Press.

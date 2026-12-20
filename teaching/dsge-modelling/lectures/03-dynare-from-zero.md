@@ -243,6 +243,18 @@ stoch_simul(order=1, irf=120, nograph) c k a;
 There is one forward-looking variable (\(c\)), so Dynare must report one eigenvalue outside the unit circle: the model has the saddle-path structure of Lecture 2. The steady state is \(k=28.35,\ c=2.307,\ y=3.015\), and the first-order response of consumption to a 1% technology shock is \(+0.32\%\) on impact and \(+0.53\%\) at the peak in quarter 17 (Lecture 4). These values come from the Dynare run reported in the book; Lab 4.1 reproduces them without Dynare.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 3, *Dynare from Zero*, in *From Decision to Dynamics* (PDF, page 21)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=21) · [Part I, Foundations](../../../dsge-book/index.html#part-I)
+
+**Dynare models:** [`ramsey.mod`](../code/dynare/ramsey.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Try it in OES:** [DSGE Lab: run a Dynare model online](../../../oes/dsge/index.html)
+
+</div>
+
 ## Further reading
 - Adjemian, S., H. Bastani, M. Juillard, F. Karamé, F. Mihoubi, W. Mutschler, J. Pfeifer, M. Ratto, N. Rion and S. Villemot, *Dynare: Reference Manual* (current version), `stoch_simul`, `steady_state_model`, `check`.
 - Griffoli, T. M. (2007), *Dynare User Guide: An Introduction to the Solution and Estimation of DSGE Models*.

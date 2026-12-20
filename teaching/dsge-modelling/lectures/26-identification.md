@@ -284,6 +284,20 @@ pi, x, i with beta free      rank 10 of 10  smallest singular value 0.0296  cond
 These match the lecture's table. The rank is full in all three cases; the condition number is what distinguishes them. The lab reports ranks and conditioning, not standard errors; the standard errors in the lecture come from the Hessian of the log-likelihood and were computed with the book's scripts.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 26, *Identification*, in *From Decision to Dynamics* (PDF, page 172)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=172) · [Part VII, Estimating the Model](../../../dsge-book/index.html#part-VII)
+
+**Lab files:** [`lab26_ident.py`](../code/labs/lab26_ident.py) · [`est.py`](../code/labs/est.py)
+
+**Run scripts:** [`an_ch26.py`](../code/scripts/an_ch26.py) · [`run_ch26b.m`](../code/scripts/run_ch26b.m)
+
+**DSGE Guide:** [Identification Before Estimation](../../../dsge-guide/identification.html), the same model as a step-by-step workflow
+
+</div>
+
 ## Further reading
 - Iskrev, N. (2010), "Local Identification in DSGE Models," *Journal of Monetary Economics*.
 - Komunjer, I. and S. Ng (2011), "Dynamic Identification of Dynamic Stochastic General Equilibrium Models," *Econometrica*.

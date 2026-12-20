@@ -463,6 +463,18 @@ Impact responses to a 1 pp rise in the foreign premium, reported in Lecture 15 (
 On the grid \(\omega\in\{0,0.1,\dots,2\}\) the impact response of output changes sign between \(\omega=1.1\) and \(\omega=1.2\). This is an observation on a grid in an illustrative calibration, not a theorem. The nesting tests in the lecture give differences of order \(10^{-12}\); if yours are larger, look for a typo in the net-worth equation.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 15, *The Financial Accelerator*, in *From Decision to Dynamics* (PDF, page 94)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=94) · [Part V, Frictions and Sectors](../../../dsge-book/index.html#part-V)
+
+**Dynare models:** [`fa_bgg.mod`](../code/dynare/fa_bgg.mod) · [`fa_base.mod`](../code/dynare/fa_base.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch15.py`](../code/scripts/an_ch15.py) · [`run_ch15.m`](../code/scripts/run_ch15.m)
+
+</div>
+
 ## Further reading
 - Bernanke, B., M. Gertler and S. Gilchrist (1999), "The Financial Accelerator in a Quantitative Business Cycle Framework," *Handbook of Macroeconomics*.
 - Céspedes, L., R. Chang and A. Velasco (2004), "Balance Sheets and Exchange Rate Policy," *American Economic Review*.

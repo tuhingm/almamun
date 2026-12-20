@@ -277,7 +277,14 @@ sigm      0.250     0.273     0.015   [ 0.250,  0.300]    1.011
 </code></pre>
 <p>The step of 0.10 gives an acceptance near 25%, but <span class="arithmatex">\(\hat R\)</span> is above 1.01 for most parameters and the smallest effective sample size is 27: the chains are too short, and the intervals above are not trustworthy. This is the lesson: tuning the acceptance rate is not convergence. The lab's priors and chains are its own and differ from the book's Dynare run, so its numbers differ from the lecture's table.</p>
 </details>
-</section><section class="box reading"><h2 id="further-reading">Further reading</h2>
+</section><div class="remark">
+<p><strong>Connected resources</strong></p>
+<p><strong>Book:</strong> <a href="../../../dsge-book/From_Decision_to_Dynamics.pdf#page=179">Chapter 28, <em>Bayesian Estimation</em>, in <em>From Decision to Dynamics</em> (PDF, page 179)</a> · <a href="../../../dsge-book/index.html#part-VII">Part VII, Estimating the Model</a></p>
+<p><strong>Lab files:</strong> <a href="../code/labs/lab28_mcmc.py"><code>lab28_mcmc.py</code></a> · <a href="../code/labs/est.py"><code>est.py</code></a></p>
+<p><strong>Run scripts:</strong> <a href="../code/scripts/an_ch28.py"><code>an_ch28.py</code></a> · <a href="../code/scripts/run_ch28a.m"><code>run_ch28a.m</code></a> · <a href="../code/scripts/run_ch28b.m"><code>run_ch28b.m</code></a></p>
+<p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/estimation.html">Bayesian Estimation of a New Keynesian Model</a>, the same model as a step-by-step workflow</p>
+</div>
+<section class="box reading"><h2 id="further-reading">Further reading</h2>
 <ul>
 <li>An, S. and F. Schorfheide (2007), "Bayesian Analysis of DSGE Models," <em>Econometric Reviews</em>.</li>
 <li>Herbst, E. and F. Schorfheide (2015), <em>Bayesian Estimation of DSGE Models</em>, Princeton University Press.</li>

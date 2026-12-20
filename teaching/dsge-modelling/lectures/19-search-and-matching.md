@@ -373,6 +373,18 @@ Reported in Lecture 19 (Dynare 6, productivity shock \(\rho=0.95\)):
 Impact responses to a 1% productivity rise with Nash bargaining: at \(b=0.40\), tightness \(+1.81\%\), unemployment \(-0.90\%\) on impact (\(-1.40\%\) at its lowest, quarter 4), wage \(+0.97\%\); at \(b=0.955\), tightness \(+24.13\%\); with a rigid wage, \(+14.70\%\). The elasticity formula gives 1.97 and 26.23 at \(b=0.40\) and \(0.955\), the same numbers as the numerical steady-state solve and the near-permanent Dynare shock. The calibration is illustrative and the lecture does not compare any of this with real data.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 19, *Search and Matching*, in *From Decision to Dynamics* (PDF, page 126)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=126) · [Part V, Frictions and Sectors](../../../dsge-book/index.html#part-V)
+
+**Dynare models:** [`dmp.mod`](../code/dynare/dmp.mod) · [`dmp_ur.mod`](../code/dynare/dmp_ur.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch19.py`](../code/scripts/an_ch19.py) · [`run_ch19.m`](../code/scripts/run_ch19.m)
+
+</div>
+
 ## Further reading
 - Shimer, R. (2005), "The Cyclical Behavior of Equilibrium Unemployment and Vacancies," *American Economic Review*.
 - Hagedorn, M. and I. Manovskii (2008), "The Cyclical Behavior of Equilibrium Unemployment and Vacancies Revisited," *American Economic Review*.
