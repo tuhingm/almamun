@@ -724,5 +724,65 @@
   "kicker": "Finance Research Guide · Tuhin Al Mamun",
   "title": "Term Premium Workflow (ACM)",
   "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/hybrid-nkpc.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Hybrid New Keynesian Phillips Curve Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/taylor-rule.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Taylor Rule Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/fiscal-multipliers.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Fiscal Multipliers Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/fiscal-sustainability.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Fiscal Reaction and Debt Sustainability Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/monetary-surprises.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "High-Frequency Monetary Surprises Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/oil-market-svar.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Oil-Market SVAR Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/panel-data-guide/early-warning.jpg",
+  "kicker": "Panel Data Research Guide · Tuhin Al Mamun",
+  "title": "Crisis Early-Warning System Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/panel-data-guide/grouped-fixed-effects.jpg",
+  "kicker": "Panel Data Research Guide · Tuhin Al Mamun",
+  "title": "Grouped Fixed Effects Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/panel-data-guide/dynamic-panel-bias.jpg",
+  "kicker": "Panel Data Research Guide · Tuhin Al Mamun",
+  "title": "Dynamic Panel Bias Correction Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/productivity-guide/growth-accounting.jpg",
+  "kicker": "Productivity and Spatial Research Guide · Tuhin Al Mamun",
+  "title": "Growth and Development Accounting Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
  }
 ]

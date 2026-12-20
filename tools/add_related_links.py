@@ -59,6 +59,9 @@ HUBS = {
                                     ("gvar.html", "Global VAR (GVAR)"),
                                     ("panel-nardl.html", "Panel NARDL Workflow (PMG)"),
                                     ("pstr.html", "Panel Smooth Transition Regression (PSTR)"),
+                                    ("early-warning.html", "Crisis Early-Warning System Workflow"),
+                                    ("grouped-fixed-effects.html", "Grouped Fixed Effects Workflow"),
+                                    ("dynamic-panel-bias.html", "Dynamic Panel Bias Correction Workflow"),
                                     ("lectures/macro-panel-econometrics.html", "Lecture: Macroeconomic Panel Econometrics")],
     "time-series-guide/index.html": [("time-varying-parameters.html", "Time-Varying-Parameter Regression (Kalman Filter)"),
                                      ("qardl.html", "Quantile ARDL (QARDL)"),
@@ -86,7 +89,13 @@ HUBS = {
                                      ("seasonal-unit-roots.html", "Seasonal Unit Roots and Seasonal Cointegration Workflow"),
                                      ("density-forecasts.html", "Density Forecast Evaluation Workflow"),
                                      ("real-time-revisions.html", "Real-Time Data and Revisions Workflow"),
-                                     ("exchange-rate-forecasting.html", "Exchange-Rate Forecasting Workflow")],
+                                     ("exchange-rate-forecasting.html", "Exchange-Rate Forecasting Workflow"),
+                                     ("hybrid-nkpc.html", "Hybrid New Keynesian Phillips Curve Workflow"),
+                                     ("taylor-rule.html", "Taylor Rule Workflow"),
+                                     ("fiscal-multipliers.html", "Fiscal Multipliers Workflow"),
+                                     ("fiscal-sustainability.html", "Fiscal Reaction and Debt Sustainability Workflow"),
+                                     ("monetary-surprises.html", "High-Frequency Monetary Surprises Workflow"),
+                                     ("oil-market-svar.html", "Oil-Market SVAR Workflow")],
 }
 for path, items in HUBS.items():
     block = ('<div class="wrap" style="padding:8px 0 26px;font-size:14px"><strong>Also in this guide:</strong> ' +

@@ -2838,5 +2838,165 @@
    "label": "Fama slope",
    "value": -2.212
   }
+ },
+ "nkpc": {
+  "nobs": 259,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "inflation",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.221,
+  "rtol": 0.001,
+  "seconds": 3.9,
+  "summary": {
+   "label": "gamma_f",
+   "value": 0.854
+  }
+ },
+ "taylor": {
+  "nobs": 221,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "ffr",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.7976,
+  "rtol": 0.001,
+  "seconds": 0.5,
+  "summary": {
+   "label": "beta (GMM)",
+   "value": 1.237
+  }
+ },
+ "fiscal_mult": {
+  "nobs": 248,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "log_gov / potential",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.1778,
+  "rtol": 0.001,
+  "seconds": 0.9,
+  "summary": {
+   "label": "Multiplier at 8q (BP, LP-IV)",
+   "value": 0.436
+  }
+ },
+ "fiscal_react": {
+  "nobs": 31,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "primary_balance",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -1.9439,
+  "rtol": 0.001,
+  "seconds": 0.5,
+  "summary": {
+   "label": "rho (debt response)",
+   "value": -0.0872
+  }
+ },
+ "hf_surprises": {
+  "nobs": 304,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Rate-surprise loadings on the first two principal components",
+  "row": "MP1",
+  "row_index": 0,
+  "col": "Loading, PC1",
+  "col_index": 1,
+  "value": 0.389,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "PC1 variance share",
+   "value": 0.814
+  }
+ },
+ "oil_svar": {
+  "nobs": 308,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Descriptive statistics",
+  "row": "us_crude_kbd growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.2274,
+  "rtol": 0.001,
+  "seconds": 2.8,
+  "summary": {
+   "label": "Acceptance rate",
+   "value": 0.0003
+  }
+ },
+ "ews": {
+  "nobs": 7227,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Univariate signals: discrimination and the loss-minimising threshold",
+  "row": "gdp_growth_3y",
+  "row_index": 0,
+  "col": "Mean, pre-crisis",
+  "col_index": 2,
+  "value": 1.754,
+  "rtol": 0.001,
+  "seconds": 2.8,
+  "summary": {
+   "label": "AUROC (logit, in sample)",
+   "value": 0.651
+  }
+ },
+ "growth_acc": {
+  "nobs": 5701,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-tests: factor shares, balanced-growth facts and data coverage",
+  "row": "Labour share has a significant trend (HAC t on a time trend), share of units",
+  "row_index": 1,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 0.7476,
+  "rtol": 0.001,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Median growth of output per worker",
+   "value": 1.64
+  }
+ },
+ "gfe": {
+  "nobs": 644,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-tests: are time paths heterogeneous?",
+  "row": "Pesaran CD on two-way fixed-effects residuals",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 4.3836,
+  "rtol": 0.001,
+  "seconds": 8.8,
+  "summary": {
+   "label": "CD (two-way FE)",
+   "value": 4.384
+  }
+ },
+ "dyn_bias": {
+  "nobs": 891,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-tests: panel length, persistence, instrument strength, errors",
+  "row": "Average time dimension T",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 6.3643,
+  "rtol": 0.001,
+  "seconds": 0.9,
+  "summary": {
+   "label": "Average T",
+   "value": 6.36
+  }
  }
 }

@@ -158,7 +158,7 @@ announced in advance), and that narrative shocks give multipliers between 0.6 an
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/11-monetary-fiscal-interactions.html">Monetary Economics, Lecture 11: Monetary–Fiscal Interactions</a> · <a href="../../dsge-modelling/lectures/18-fiscal-policy.html">DSGE Modelling, Lecture 18: Fiscal Policy</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Further reading in the guides:</strong> <a href="../../../time-series-guide/fiscal-multipliers.html">Fiscal multipliers workflow (Blanchard-Perotti, anticipated shocks, state dependence)</a> · <a href="../../../time-series-guide/fiscal-sustainability.html">Fiscal reaction function and debt sustainability workflow (Bohn test, fiscal fatigue, fiscal space)</a></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/11-monetary-fiscal-interactions.html">Monetary Economics, Lecture 11: Monetary–Fiscal Interactions</a> · <a href="../../dsge-modelling/lectures/18-fiscal-policy.html">DSGE Modelling, Lecture 18: Fiscal Policy</a></p></div>
 
 <!--/course-links-->
 
