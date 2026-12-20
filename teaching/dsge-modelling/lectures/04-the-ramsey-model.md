@@ -368,6 +368,18 @@ capital:     impact 0.08%, peak 0.69% in quarter 22
 These agree with the Dynare first-order responses in this lecture (consumption \(+0.32\%\) on impact, peak \(+0.53\%\) in quarter 17; capital \(+0.08\%\) on impact, peak \(+0.69\%\) in quarter 22). A solver that uses the full nonlinear equations and one that uses the tangent give the same answer to two decimals for a 1% shock; Lecture 22 asks when this stops being true. The code only reports the first 60 quarters because a shooting path peels off the saddle path numerically at long horizons.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 4, *The Ramsey Model*, in *From Decision to Dynamics* (PDF, page 24)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=24) · [Part I, Foundations](../../../dsge-book/index.html#part-I)
+
+**Dynare models:** [`ramsey.mod`](../code/dynare/ramsey.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab04_shoot.m`](../code/labs/lab04_shoot.m)
+
+</div>
+
 ## Further reading
 - Ramsey, F. (1928), "A Mathematical Theory of Saving," *Economic Journal*.
 - Cass, D. (1965), "Optimum Growth in an Aggregative Model of Capital Accumulation," *Review of Economic Studies*.

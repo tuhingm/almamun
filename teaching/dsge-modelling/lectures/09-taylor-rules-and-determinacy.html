@@ -294,7 +294,15 @@ solver agrees with kappa*(phi_pi-1)+(1-beta)*phi_x&gt;0 in 35 of 35 grid points
 </code></pre>
 <p>The solver and the inequality agree at every grid point, which includes the boundary case <span class="arithmatex">\(\phi_\pi=1\)</span>, <span class="arithmatex">\(\phi_x=0\)</span>. The case <span class="arithmatex">\((1.2,-0.5)\)</span> shows the inequality failing as a test when <span class="arithmatex">\(\phi_x&lt;0\)</span>, as in Problem 4. These verdicts match Dynare's <code>check;</code> output reported in the lecture (for example, moduli 0.931 and 1.252 for <span class="arithmatex">\(\phi_\pi=0.9,\phi_x=0\)</span>: one root outside, indeterminate).</p>
 </details>
-</section><section class="box reading"><h2 id="further-reading">Further reading</h2>
+</section><div class="remark">
+<p><strong>Connected resources</strong></p>
+<p><strong>Book:</strong> <a href="../../../dsge-book/From_Decision_to_Dynamics.pdf#page=56">Chapter 9, <em>Taylor Rules and Determinacy</em>, in <em>From Decision to Dynamics</em> (PDF, page 56)</a> · <a href="../../../dsge-book/index.html#part-III">Part III, The New Keynesian Core</a></p>
+<p><strong>Dynare models:</strong> <a href="../code/dynare/nk3.mod"><code>nk3.mod</code></a> · <a href="../index.html#dynare-models">all models by lecture</a></p>
+<p><strong>Lab files:</strong> <a href="../code/labs/lab09_det.m"><code>lab09_det.m</code></a> · <a href="../code/labs/nk_model.m"><code>nk_model.m</code></a> · <a href="../code/labs/solve_lre.m"><code>solve_lre.m</code></a> · <a href="../code/labs/lre_add.m"><code>lre_add.m</code></a></p>
+<p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/nk.html">Three-Equation New Keynesian Model</a>, the same model as a step-by-step workflow</p>
+<p><strong>Try it in OES:</strong> <a href="../../../oes/dsge/index.html">DSGE Lab: run a Dynare model online</a></p>
+</div>
+<section class="box reading"><h2 id="further-reading">Further reading</h2>
 <ul>
 <li>Bullard, J. and K. Mitra (2002), "Learning about Monetary Policy Rules," <em>Journal of Monetary Economics</em>.</li>
 <li>Woodford, M. (2003), <em>Interest and Prices</em>, ch. 4.</li>

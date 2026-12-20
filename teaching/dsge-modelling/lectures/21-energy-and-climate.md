@@ -387,6 +387,18 @@ Permanent doubling of the tax, steady-state change (per cent):
 The steady state computed in Python and in Dynare agree to \(5\times10^{-13}\) (relative gap). The nonlinear path differs from first order by 0.028 pp for a 7% tax rise and 2.82 pp for a doubling. The calibration (energy share 0.04, baseline tax 0.20) is illustrative; the lecture says the figures are properties of this model and not predictions.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 21, *Energy and Climate*, in *From Decision to Dynamics* (PDF, page 138)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=138) · [Part V, Frictions and Sectors](../../../dsge-book/index.html#part-V)
+
+**Dynare models:** [`climate.mod`](../code/dynare/climate.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch21.py`](../code/scripts/an_ch21.py) · [`run_ch21.m`](../code/scripts/run_ch21.m)
+
+</div>
+
 ## Further reading
 - Golosov, M., J. Hassler, P. Krusell and A. Tsyvinski (2014), "Optimal Taxes on Fossil Fuel in General Equilibrium," *Econometrica*.
 - Nordhaus, W. (2017), "Revisiting the Social Cost of Carbon," *Proceedings of the National Academy of Sciences*.

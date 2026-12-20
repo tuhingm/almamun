@@ -369,6 +369,18 @@ Reported in Lecture 20 (Dynare 6): smallest \(\phi_\pi\) giving a unique equilib
 With \(\phi_\pi=1.5\), Dynare finds the equilibrium unique at \(\lambda=0.66\) and not unique at 0.67 and 0.68. For a 1 pp annualised shock to the rule, output falls on impact by 0.259% (\(\lambda=0\)), 0.397% (\(\lambda=0.3\)) and 0.615% (\(\lambda=0.5\)). The two classifications (Dynare on the nonlinear model; an independent solver on the hand-linearised model) agree in 112 of 112 grid cells, and the closed-form boundary for \(\lambda=0\) agrees with bisection (0.99272 against 0.99272). The model is illustrative.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 20, *Two Kinds of Households*, in *From Decision to Dynamics* (PDF, page 132)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=132) · [Part V, Frictions and Sectors](../../../dsge-book/index.html#part-V)
+
+**Dynare models:** [`tank.mod`](../code/dynare/tank.mod) · [`tank_lin.mod`](../code/dynare/tank_lin.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Run scripts:** [`an_ch20.py`](../code/scripts/an_ch20.py) · [`gen_ch20_lin.py`](../code/scripts/gen_ch20_lin.py) · [`run_ch20.m`](../code/scripts/run_ch20.m) · [`run_ch20b.m`](../code/scripts/run_ch20b.m) · [`run_ch20c.m`](../code/scripts/run_ch20c.m)
+
+</div>
+
 ## Further reading
 - Galí, J., D. López-Salido and J. Vallés (2004), "Rule-of-Thumb Consumers and the Design of Interest Rate Rules," *Journal of Money, Credit and Banking*.
 - Bilbiie, F. (2008), "Limited Asset Markets Participation, Monetary Policy and (Inverted) Aggregate Demand Logic," *Journal of Economic Theory*.

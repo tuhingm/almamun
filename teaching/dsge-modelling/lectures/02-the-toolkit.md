@@ -243,6 +243,16 @@ phi_pi = 1.5: |eigenvalues| = 1.127, 1.127 -> 2 of 2 outside the unit circle
 These are the same moduli that Dynare reports in Lecture 9 for these two rules. Matching a number you computed by hand against Dynare's `check;` output is the cheapest test that a model is typed correctly.
 </details>
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 2, *The Toolkit*, in *From Decision to Dynamics* (PDF, page 17)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=17) · [Part I, Foundations](../../../dsge-book/index.html#part-I)
+
+**Lab files:** [`lab02_bk.m`](../code/labs/lab02_bk.m)
+
+</div>
+
 ## Further reading
 - Blanchard, O. and C. Kahn (1980), "The Solution of Linear Difference Models under Rational Expectations," *Econometrica*.
 - Uhlig, H. (1999), "A Toolkit for Analysing Nonlinear Dynamic Stochastic Models Easily," in Marimon and Scott (eds.), *Computational Methods for the Study of Dynamic Economies*.

@@ -415,6 +415,22 @@ The domestic block does not move after a Mainland shock under DITR (loss 0.0000)
 
 Run `soe_ditr.mod`, `soe_cpi.mod` and `soe_peg.mod`, then `soe_prim.mod` (the primitive version of the model, in which the terms of trade are derived from the equations of the two economies instead of risk sharing). Compare their impulse responses with Lab 12.1 and with the lecture's tables.
 
+<div class="remark" markdown="1">
+
+**Connected resources**
+
+**Book:** [Chapter 12, *The Small Open Economy*, in *From Decision to Dynamics* (PDF, page 73)](../../../dsge-book/From_Decision_to_Dynamics.pdf#page=73) · [Part IV, The Open Economy](../../../dsge-book/index.html#part-IV)
+
+**Dynare models:** [`soe_ditr.mod`](../code/dynare/soe_ditr.mod) · [`soe_cpi.mod`](../code/dynare/soe_cpi.mod) · [`soe_peg.mod`](../code/dynare/soe_peg.mod) · [`soe_prim.mod`](../code/dynare/soe_prim.mod) · [all models by lecture](../index.html#dynare-models)
+
+**Lab files:** [`lab12_soe.m`](../code/labs/lab12_soe.m) · [`soe_model.m`](../code/labs/soe_model.m) · [`solve_lre.m`](../code/labs/solve_lre.m) · [`lre_add.m`](../code/labs/lre_add.m)
+
+**Run scripts:** [`run_ch12_loss.m`](../code/scripts/run_ch12_loss.m)
+
+**DSGE Guide:** [Small Open-Economy New Keynesian Model](../../../dsge-guide/soe.html), the same model as a step-by-step workflow
+
+</div>
+
 ## Further reading
 - Galí, J. and T. Monacelli (2005), "Monetary Policy and Exchange Rate Volatility in a Small Open Economy," *Review of Economic Studies*.
 - Clarida, R., J. Galí and M. Gertler (2001), "Optimal Monetary Policy in Open versus Closed Economies: An Integrated Approach," *American Economic Review*.
