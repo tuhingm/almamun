@@ -1,0 +1,7 @@
+name = "oes-fred-relay"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Websites allowed to use this relay (comma-separated). Requests from any other site are refused.
+ALLOWED_ORIGINS = "https://tuhingm.github.io"
