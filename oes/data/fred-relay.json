@@ -1,0 +1,4 @@
+{
+  "about": "Address of the OES FRED relay (a Cloudflare Worker, see oes/fred-relay/README.md). Leave url empty to use the download route.",
+  "url": ""
+}

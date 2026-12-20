@@ -225,6 +225,33 @@
     picks: [["GDPC1", "US real GDP (quarterly)"], ["CPIAUCSL", "US consumer price index (monthly)"], ["PCEPI", "US PCE price index (monthly)"], ["UNRATE", "US unemployment rate (monthly)"], ["PAYEMS", "US nonfarm payroll employment (monthly)"],
       ["INDPRO", "US industrial production index (monthly)"], ["FEDFUNDS", "Effective federal funds rate (monthly)"], ["DGS10", "10-year Treasury yield (daily)"], ["M2SL", "US M2 money stock (monthly)"], ["DEXKOUS", "Korean won per US dollar (daily)"], ["DCOILWTICO", "WTI crude oil price (daily)"]],
     parseIds: text => [...new Set(String(text || "").split(/[\s,;]+/).map(s => { const m = s.match(/fred\.stlouisfed\.org\/(?:series|graph\/\?id=)\/?([A-Za-z0-9_.]+)/i); return (m ? m[1] : s).trim().toUpperCase(); }).filter(s => /^[A-Z0-9_.]{2,40}$/.test(s)))],
+    notice: "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    termsUrl: "https://fred.stlouisfed.org/docs/api/terms_of_use.html",
+    relayUrl: () => getJSON("data/fred-relay.json?d=" + new Date().toISOString().slice(0, 10)).then(j => { const u = j && String(j.url || "").trim().replace(/\/+$/, ""); return /^https:\/\/[a-z0-9.-]+(\/[\w./-]*)?$/i.test(u || "") ? u : ""; }).catch(() => ""),
+    async searchRelay(relay, text) {
+      const j = await getJSON(relay + "/search?q=" + encodeURIComponent(text) + "&limit=30", { ms: 30000 });
+      if (j && j.error) throw new Error("FRED relay: " + j.error);
+      return (j && j.results) || [];
+    },
+    async fetchRelay(relay, ids, start, end, onStatus) {
+      if (!ids.length) throw new Error("Choose at least one series, search for one, or paste FRED series IDs.");
+      if (ids.length > 20) throw new Error("Choose at most 20 series at a time.");
+      onStatus("Fetching " + ids.length + " series from FRED…");
+      const url = relay + "/series?ids=" + ids.map(encodeURIComponent).join(",") + "&start=" + start + "&end=" + end;
+      let j;
+      try { j = await getJSON(url, { ms: 60000 }); }
+      catch (e) { if (/HTTP 404/.test(e.message)) j = { series: [], errors: ["None of these IDs were found on FRED."] }; else throw e; }
+      if (j && j.error) throw new Error("FRED relay: " + j.error);
+      const records = [], warnings = [...((j && j.errors) || [])], series = [];
+      for (const s of (j && j.series) || []) {
+        const obs = (s.obs || []).filter(o => o[1] !== null), lab = timeLabeller(obs.map(o => o[0])); let n = 0;
+        series.push({ id: s.id, title: s.title + (s.seasonal_adjustment ? " (" + s.seasonal_adjustment + ")" : ""), unit: s.units, frequency: s.frequency, last_updated: s.last_updated, copyright: !!s.copyright });
+        for (const [d, v] of obs) { const y = yearOf(d); if (y < start || y > end) continue; records.push({ entity: "", entity_code: "", time: lab(d), series_id: s.id, value: v }); n++; }
+        if (!n) warnings.push(s.id + ": no observations in " + start + "–" + end + ".");
+        if (s.copyright) warnings.push(s.id + " is copyrighted by its original source. FRED allows personal and educational use; other uses need the owner's permission.");
+      }
+      return { records, warnings, series, urls: [url] };
+    },
     csvUrl: (ids, start, end) => FRED + "/graph/fredgraph.csv?id=" + ids.map(encodeURIComponent).join(",") + "&cosd=" + start + "-01-01&coed=" + end + "-12-31",
     // FRED's own CSV: first column the date (observation_date or DATE), then one column per series; "." or empty = missing
     parseCsvText(text, start, end) {
@@ -473,6 +500,7 @@
       '<p class="sub">More than 800,000 US and international time series from the Federal Reserve Bank of St. Louis: output, prices, labour, interest rates, money and exchange rates.</p>' +
       '<p class="ds-warning">Need CPI, unemployment, payrolls, the federal funds rate or Treasury yields? The <b>US macro</b> tab has them ready instantly, with no download.</p>' +
       '<div class="field"><label>1 · Series</label><div class="ds-catalog xs-picks" style="max-height:220px">' + P.picks.map((p, i) => '<label class="ds-ind"><input type="checkbox" value="' + esc(p[0]) + '"' + (i === 0 ? " checked" : "") + '><span><b>' + esc(p[1]) + '</b><small>' + esc(p[0]) + '</small></span></label>').join("") + '</div></div>' +
+      '<div class="xs-relaybox hidden"><div class="ds-controls"><div class="field"><label>Search all of FRED</label><input type="search" class="xs-sq" placeholder="For example Korea exchange rate, housing starts, industrial production" autocomplete="off"></div></div><div class="row ds-actions"><button type="button" class="btn secondary xs-ssearch">Search</button><span class="sub xs-scount"></span></div><div class="ds-catalog xs-series" style="max-height:240px"></div></div>' +
       '<div class="ds-controls"><div class="field"><label>Or paste FRED series IDs or series links (one per line)</label><textarea class="xs-ids" rows="2" placeholder="GDPC1&#10;https://fred.stlouisfed.org/series/UNRATE"></textarea><small class="sub">Find IDs with the search on fred.stlouisfed.org; the ID is the last part of a series link.</small></div></div>' + yearBox(1990) +
       '<div class="xs-fallback hidden"><p class="ds-warning xs-fbtext">FRED does not let web pages fetch its data, so this takes one file. Press the button: FRED saves one CSV with all your series. Then drag that file onto the box below.</p>' +
       '<div class="row ds-actions"><a class="btn xs-dl" target="_blank" rel="noopener noreferrer" href="#">1 · Download the CSV from FRED</a></div>' + dropBox("2 · Drop fredgraph.csv here") + '</div>' +
@@ -526,6 +554,21 @@
         q(".xs-scount").textContent = r.total > r.items.length ? "Showing " + r.items.length + " of " + r.total.toLocaleString() + "; type to narrow." : r.items.length + " series"; status("Tick the series you need, then fetch."); }
       catch (e) { status(e.message, true); }
     };
+    let relay = "";
+    if (key === "fred") {
+      P.relayUrl().then(u => { relay = u; if (!u) return;
+        q(".xs-relaybox").classList.remove("hidden");
+        q(".ds-provider-head small").textContent = "No key or download needed: series come straight from FRED through the OES relay. Nothing is stored.";
+        q(".xs-licence").textContent = "Source: FRED, Federal Reserve Bank of St. Louis (" + P.site + "). " + P.notice + " FRED API terms of use: " + P.termsUrl + ". " + P.licence;
+        status("Search FRED or tick series, then fetch.");
+      });
+      const find = async () => { const t = q(".xs-sq").value.trim(); if (!t || !relay) return; status("Searching FRED…");
+        try { const list = await P.searchRelay(relay, t), host = q(".xs-series"), keep = new Set([...host.querySelectorAll("input:checked")].map(i => i.value));
+          host.innerHTML = list.map(x => '<label class="ds-ind"><input type="checkbox" value="' + esc(x.id) + '"' + (keep.has(x.id) ? " checked" : "") + '><span><b>' + esc(x.title) + '</b><small>' + esc(x.id) + ' · ' + esc([x.frequency, x.units, x.seasonal_adjustment].filter(Boolean).join(" · ")) + ' · ' + esc(String(x.start || "").slice(0, 4)) + ' to ' + esc(String(x.end || "").slice(0, 4)) + '</small></span></label>').join("") || '<p class="sub">No series found.</p>';
+          q(".xs-scount").textContent = list.length + " most popular matches"; status("Tick the series you need, then fetch."); }
+        catch (e) { status(e.message, true); } };
+      q(".xs-ssearch").onclick = find; q(".xs-sq").onkeydown = e => { if (e.key === "Enter") find(); };
+    }
     if (key === "unctad") {
       q(".xs-load").onclick = async () => { status("Loading the UNCTAD datasets kept by DBnomics…"); try { const list = await P.listDatasets(); q(".xs-datasets")._list = list; q(".xs-datasets").innerHTML = list.length ? list.map((d, i) => '<button type="button" class="ds-ind" data-i="' + i + '" style="width:100%;text-align:left;border:0;background:none"><span><b>' + esc(d.name) + '</b><small>UNCTAD/' + esc(d.code) + ' · ' + (d.n || 0).toLocaleString() + ' series</small></span></button>').join("") : '<p class="sub">DBnomics lists no UNCTAD datasets right now. Use route B.</p>'; status(list.length + " datasets. Pick one."); } catch (e) { status(e.message, true); } };
       q(".xs-datasets").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; dataset = q(".xs-datasets")._list[+b.dataset.i]; q(".xs-dsname").textContent = "UNCTAD/" + dataset.code; q(".xs-serieswrap").classList.remove("hidden"); showDbnSeries(); };
@@ -643,9 +686,10 @@
       let fredIds = null;
       try {
         let r;
-        if (key === "fred") { fredIds = [...new Set([...[...q(".xs-picks").querySelectorAll("input:checked")].map(i => i.value), ...P.parseIds(q(".xs-ids").value)])];
+        if (key === "fred") { fredIds = [...new Set([...[...q(".xs-picks").querySelectorAll("input:checked")].map(i => i.value), ...[...q(".xs-series").querySelectorAll("input:checked")].map(i => i.value), ...P.parseIds(q(".xs-ids").value)])];
           if (fredIds.length) { q(".xs-dl").href = P.csvUrl(fredIds, s, e); }
-          r = await P.fetch(fredIds, s, e, status); }
+          if (relay) { try { r = await P.fetchRelay(relay, fredIds, s, e, status); } catch (err) { if (!/did not complete/.test(err.message || "")) throw err; r = null; } }
+          if (!r) r = await P.fetch(fredIds, s, e, status); }
         if (key === "eia") r = await P.fetch(readKey(), [...q(".xs-pl").selectedOptions].map(o => o.value), [...q(".xs-al").selectedOptions].map(o => o.value), [...q(".xs-cl").selectedOptions].map(o => o.value), [...q(".xs-ul").selectedOptions].map(o => o.value), s, e, status);
         if (key === "usmacro") { if (!usDoc) throw new Error("The list has not loaded yet."); r = P.fetch(usDoc, [...q(".xs-sl").querySelectorAll("input:checked")].map(i => i.value), s, e); }
         if (key === "climatewatch") r = await P.fetch(q(".xs-src").value, [...q(".xs-gas").selectedOptions].map(o => o.value), [...q(".xs-sec").selectedOptions].map(o => o.value), q(".xs-codes").value.split(/[\s,;]+/).map(x => x.trim().toUpperCase()).filter(Boolean), s, e, status);
