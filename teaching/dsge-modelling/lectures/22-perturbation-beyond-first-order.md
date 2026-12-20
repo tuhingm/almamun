@@ -332,6 +332,12 @@ Order 3 crashed in the lecture's setup and no third-order number is reported.
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../calculus/lectures/04-taylor-convexity-optimization.html">Calculus, Lecture 4: Taylor Approximation, Convexity, and Single-Variable Optimization</a> · <a href="../../advanced-macroeconomics/lectures/10-dsge-solution-methods.html">Advanced Macroeconomics, Lecture 10: DSGE Solution Methods: Linearization, Perturbation, and QZ</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Schmitt-Grohé, S. and M. Uribe (2004), "Solving Dynamic General Equilibrium Models Using a Second-Order Approximation to the Policy Function," *Journal of Economic Dynamics and Control*.
 - Kim, J., S. Kim, E. Schaumburg and C. Sims (2008), "Calculating and Using Second-Order Accurate Solutions of Discrete Time Dynamic Equilibrium Models," *Journal of Economic Dynamics and Control*.

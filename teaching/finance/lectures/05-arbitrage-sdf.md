@@ -154,5 +154,11 @@ about risk premia.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/capm.html">Factor-pricing regressions (CAPM, multi-factor) and the GRS test</a> (<a href="../../../oes/index.html#capm">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Ross (1976); Cochrane, *Asset Pricing*.

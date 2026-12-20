@@ -242,6 +242,12 @@ monetary policy with only moderate price stickiness.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/05-nominal-rigidities.html">Advanced Macroeconomics, Lecture 5: Nominal Rigidities, Calvo Pricing, and the New Keynesian Phillips Curve</a> · <a href="../../dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html">DSGE Modelling, Lecture 8: The Three-Equation New Keynesian Model</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Galí, J. (2015), *Monetary Policy, Inflation, and the Business Cycle*, ch. 3 and 6.
 - Calvo, G. (1983), "Staggered Prices in a Utility-Maximizing Framework," *Journal of Monetary Economics*.

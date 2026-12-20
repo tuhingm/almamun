@@ -305,6 +305,12 @@ be checked — a key limitation (Kiel and McClain, 1995; Wooldridge, Example 13.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../causal-inference-guide/did.html">Difference-in-differences</a> (<a href="../../../oes/index.html#did">run online</a>) · <a href="../../../causal-inference-guide/staggered.html">Staggered DiD (Callaway-Sant&#x27;Anna)</a> (<a href="../../../oes/index.html#staggered">run online</a>) · <a href="../../../causal-inference-guide/eventstudy.html">Event study (Sun-Abraham) with pre-trend sensitivity</a> (<a href="../../../oes/index.html#eventstudy">run online</a>) · <a href="../../../causal-inference-guide/scm.html">Synthetic control</a> (<a href="../../../oes/index.html#scm">run online</a>) · <a href="../../../causal-inference-guide/rdd.html">Regression discontinuity</a> (<a href="../../../oes/index.html#rdd">run online</a>) · <a href="../../../causal-inference-guide/matching.html">Matching, IPW and doubly robust estimation</a> (<a href="../../../oes/index.html#matching">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/07-experimental-design.html">Statistics, Lecture 7: Experimental Design, Randomization, and Blocking</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Angrist and Pischke, *Mostly Harmless Econometrics*, chapters 2, 3.2–3.3, 5 and 6; Cunningham, *Causal Inference: The Mixtape* (2021), chapters 4–6 and 9–10.
 **Further:** Imbens and Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences* (2015); Card and Krueger (1994), *AER* 84(4); Goodman-Bacon (2021), *Journal of Econometrics* 225(2); Callaway and Sant'Anna (2021), *Journal of Econometrics* 225(2); de Chaisemartin and D'Haultfœuille (2020), *AER* 110(9); Roth, Sant'Anna, Bilinski and Poe (2023), "What's trending in difference-in-differences?", *Journal of Econometrics* 235(2); Abadie, Diamond and Hainmueller (2010), *JASA* 105(490); Calonico, Cattaneo and Titiunik (2014), *Econometrica* 82(6); Lee and Lemieux (2010), "Regression discontinuity designs in economics", *Journal of Economic Literature* 48(2); Chernozhukov et al. (2018), "Double/debiased machine learning", *Econometrics Journal* 21(1).

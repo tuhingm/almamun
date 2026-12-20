@@ -286,6 +286,12 @@ and on the remaining issue that pooled OLS ignores the unobserved worker effect,
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../nonparametric-guide/wild-cluster-bootstrap.html">Cluster-robust inference and the wild cluster bootstrap</a> (<a href="../../../oes/index.html#wildboot">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Cameron and Miller (2015), "A practitioner's guide to cluster-robust inference", *Journal of Human Resources* 50(2); Hansen, *Econometrics*, chapters 4.14–4.23 and 7.
 **Further:** White (1980), *Econometrica* 48(4); Long and Ervin (2000), "Using heteroscedasticity consistent standard errors in the linear regression model", *The American Statistician* 54(3); Moulton (1990), "An illustration of a pitfall in estimating the effects of aggregate variables on micro units", *REStat* 72(2); Bertrand, Duflo and Mullainathan (2004), "How much should we trust differences-in-differences estimates?", *QJE* 119(1); Newey and West (1987), *Econometrica* 55(3); Lazarus, Lewis, Stock and Watson (2018), "HAR inference: recommendations for practice", *JBES* 36(4); Abadie, Athey, Imbens and Wooldridge (2023), "When should you adjust standard errors for clustering?", *QJE* 138(1).

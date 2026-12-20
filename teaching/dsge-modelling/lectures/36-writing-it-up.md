@@ -269,6 +269,12 @@ The table equals the lecture's. For the scaled shock the lecture reports factors
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/14-empirical-policy.html">Advanced Macroeconomics, Lecture 14: Quantitative Macro Policy Analysis, Validation, and Replication</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Kaplan, G., B. Moll and G. Violante (2018), "Monetary Policy According to HANK," *American Economic Review*.
 - Christiano, L., M. Eichenbaum and C. Evans (1999), "Monetary Policy Shocks: What Have We Learned and to What Effect?" *Handbook of Macroeconomics*.

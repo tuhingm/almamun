@@ -289,6 +289,12 @@ experience with education. RESET signals that the conditional mean is misspecifi
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../nonparametric-guide/partially-linear.html">Partially linear model (Robinson): parametric effects with a flexible control</a> (<a href="../../../oes/index.html#plm">run online</a>)</p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Wooldridge, *Introductory Econometrics*, chapters 3.3, 6 and 7; Angrist and Pischke, *Mostly Harmless Econometrics*, chapter 3.2.
 **Further:** Card (1999), "The causal effect of education on earnings", *Handbook of Labor Economics* vol. 3A; Santos Silva and Tenreyro (2006), "The log of gravity", *Review of Economics and Statistics* 88(4); Oster (2019), "Unobservable selection and coefficient stability", *Journal of Business & Economic Statistics* 37(2); Ramsey (1969), "Tests for specification errors in classical linear least-squares regression analysis", *JRSS-B* 31(2).

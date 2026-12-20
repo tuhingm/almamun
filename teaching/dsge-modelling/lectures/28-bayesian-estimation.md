@@ -286,6 +286,12 @@ The step of 0.10 gives an acceptance near 25%, but \(\hat R\) is above 1.01 for 
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../statistics/lectures/06-bayesian-inference.html">Statistics, Lecture 6: Bayesian Inference, Conjugacy, and Posterior Computation</a> · <a href="../../advanced-macroeconomics/lectures/11-dsge-estimation.html">Advanced Macroeconomics, Lecture 11: DSGE Estimation: Likelihood, Bayesian Inference, and Model Evaluation</a> · <a href="../../monetary-economics/lectures/13-bayesian-estimation.html">Monetary Economics, Lecture 13: Bayesian Estimation of Monetary DSGE Models</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - An, S. and F. Schorfheide (2007), "Bayesian Analysis of DSGE Models," *Econometric Reviews*.
 - Herbst, E. and F. Schorfheide (2015), *Bayesian Estimation of DSGE Models*, Princeton University Press.

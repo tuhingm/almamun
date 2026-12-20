@@ -143,5 +143,11 @@ totals (for example, the aggregate wage bill). Report both and say which questio
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/mann-whitney.html">Mann-Whitney U test</a> · <a href="../../../stat-guide/wilcoxon.html">Wilcoxon signed-rank test</a> · <a href="../../../stat-guide/kruskal-wallis.html">Kruskal-Wallis test</a> · <a href="../../../stat-guide/friedman.html">Friedman test</a> · <a href="../../../stat-guide/kendall-tau.html">Kendall&#x27;s tau correlation</a> · <a href="../../../stat-guide/permutation.html">Permutation tests</a> · <a href="../../../stat-guide/bootstrap.html">Bootstrap confidence intervals</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Hollander, Wolfe, and Chicken, *Nonparametric Statistical Methods*; Wasserman, *All of Nonparametric Statistics*; Efron and Tibshirani, *An Introduction to the Bootstrap*.

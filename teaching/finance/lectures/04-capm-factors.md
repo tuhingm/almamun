@@ -162,5 +162,11 @@ Twelve years of negative returns are still consistent with a positive long-run p
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/capm.html">Factor-pricing regressions (CAPM, multi-factor) and the GRS test</a> (<a href="../../../oes/index.html#capm">run online</a>) · <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/01-probability-regression.html">Econometrics, Lecture 1: From Probability to the Linear Regression Model</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Sharpe (1964); Lintner (1965); Fama and French (1993, 2015); Campbell, Lo and MacKinlay.

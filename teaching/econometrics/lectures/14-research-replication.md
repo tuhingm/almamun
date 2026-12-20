@@ -280,6 +280,12 @@ Pre-specify which family of outcomes will be adjusted and which index will be pr
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../nonparametric-guide/wild-cluster-bootstrap.html">Cluster-robust inference and the wild cluster bootstrap</a> (<a href="../../../oes/index.html#wildboot">run online</a>) · <a href="../../../nonparametric-guide/multiple-testing.html">Multiple testing: Bonferroni, Holm, Benjamini-Hochberg and q-values</a> (<a href="../../../oes/index.html#fdr">run online</a>) · <a href="../../../causal-inference-guide/experiments.html">Randomised experiments: balance, adjustment, randomisation inference, power</a> (<a href="../../../oes/index.html#experiment">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/03-sampling-asymptotics.html">Statistics, Lecture 3: Sampling Distributions and Asymptotic Theory</a> · <a href="../../statistics/lectures/14-reproducible-statistics.html">Statistics, Lecture 14: Statistical Modeling Workflow, Simulation, and Reproducibility</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 **Required:** Christensen, Freese and Miguel, *Transparent and Reproducible Social Science Research* (2019), chapters 4–7 and 11; the Social Science Data Editors' template README and the AEA Data and Code Availability Policy.
 **Further:** Cameron and Trivedi, *Microeconometrics* (2005), chapter 11 (bootstrap); Horowitz (2001), "The bootstrap", *Handbook of Econometrics* vol. 5; MacKinnon (2009), "Bootstrap hypothesis testing", in *Handbook of Computational Econometrics*; Romano and Wolf (2005), *Econometrica* 73(4); Benjamini and Hochberg (1995), *JRSS-B* 57(1); Anderson (2008), *JASA* 103(484); Olken (2015), "Promises and perils of pre-analysis plans", *Journal of Economic Perspectives* 29(3); Brodeur, Cook and Heyes (2020), "Methods matter: p-hacking and publication bias in causal analysis in economics", *AER* 110(11).

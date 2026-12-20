@@ -171,5 +171,11 @@ logic behind value-added models for teachers and schools.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../bayesian-guide/hier-panel.html">Hierarchical panel regression</a> (<a href="../../../oes/index.html#hier_panel">run online</a>)</p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/lmm.html">Linear mixed-effects model (LMM)</a> · <a href="../../../stat-guide/glmm.html">Generalised linear mixed model (GLMM)</a> · <a href="../../../stat-guide/gee.html">Generalised estimating equations (GEE)</a> · <a href="../../../stat-guide/icc.html">Intraclass correlation (ICC) and reliability</a></p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/07-panel-data.html">Econometrics, Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Pinheiro and Bates, *Mixed-Effects Models in S and S-PLUS*; Gelman and Hill, *Data Analysis Using Regression and Multilevel/Hierarchical Models*; McCulloch et al., *Generalized, Linear, and Mixed Models*.

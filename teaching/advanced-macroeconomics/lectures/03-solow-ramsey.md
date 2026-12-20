@@ -180,5 +180,11 @@ which includes structures with low depreciation. A larger \(K/Y\) lowers the net
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../productivity-guide/growth-regressions.html">Growth regressions: augmented Solow model and convergence</a> (<a href="../../../oes/index.html#growth">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../calculus/lectures/13-differential-equations-dynamics.html">Calculus, Lecture 13: Differential Equations and Continuous-Time Dynamics</a> · <a href="../../dsge-modelling/lectures/04-the-ramsey-model.html">DSGE Modelling, Lecture 4: The Ramsey Model</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Acemoglu, *Introduction to Modern Economic Growth*; Barro and Sala-i-Martin, *Economic Growth*.

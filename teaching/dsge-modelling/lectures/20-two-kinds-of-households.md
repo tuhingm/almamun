@@ -381,6 +381,12 @@ With \(\phi_\pi=1.5\), Dynare finds the equilibrium unique at \(\lambda=0.66\) a
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Galí, J., D. López-Salido and J. Vallés (2004), "Rule-of-Thumb Consumers and the Design of Interest Rate Rules," *Journal of Money, Credit and Banking*.
 - Bilbiie, F. (2008), "Limited Asset Markets Participation, Monetary Policy and (Inverted) Aggregate Demand Logic," *Journal of Economic Theory*.

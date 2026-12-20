@@ -146,5 +146,11 @@ actual wages. The change of variables is exact; the model's fit is the empirical
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/01-probability-models.html">Statistics, Lecture 1: Probability Models, Random Variables, and Expectation</a> · <a href="../../statistics/lectures/02-distributions-multivariate.html">Statistics, Lecture 2: Probability Distributions and Multivariate Models</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 Apostol, *Calculus*, Vol. 2; Casella and Berger, *Statistical Inference*; Simon and Blume, *Mathematics for Economists*.

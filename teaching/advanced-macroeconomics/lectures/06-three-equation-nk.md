@@ -164,5 +164,11 @@ out, because the real rate falls when inflation rises.
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/nk.html">New Keynesian model</a> · <a href="../../../oes/dsge/index.html">DSGE Lab (solve a model online)</a></p><p><strong>Related lectures:</strong> <a href="../../calculus/lectures/14-difference-equations-discrete-dynamics.html">Calculus, Lecture 14: Difference Equations and Discrete-Time Dynamics</a> · <a href="../../monetary-economics/lectures/05-basic-new-keynesian.html">Monetary Economics, Lecture 5: The Basic New Keynesian Model</a> · <a href="../../dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html">DSGE Modelling, Lecture 8: The Three-Equation New Keynesian Model</a> · <a href="../../dsge-modelling/lectures/09-taylor-rules-and-determinacy.html">DSGE Modelling, Lecture 9: Taylor Rules and Determinacy</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Galí, *Monetary Policy, Inflation, and the Business Cycle*; Clarida, Galí and Gertler (1999).
