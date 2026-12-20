@@ -35,6 +35,7 @@ NAV = [("Home", "index.html", ""), ("Teaching Courses", "teaching/index.html", "
        ("Microeconometrics", "microeconometrics-guide/index.html", "microeconometrics-guide"),
        ("Finance", "finance-guide/index.html", "finance-guide"), ("Productivity", "productivity-guide/index.html", "productivity-guide"),
        ("Nonparametric", "nonparametric-guide/index.html", "nonparametric-guide"),
+       ("DSGE Book", "dsge-book/index.html", "dsge-book"), ("Handbook", "handbook/index.html", "handbook"),
        ("Open Econometric Systems", "oes/index.html", "oes")]
 SECTION = {"teaching": "Teaching Courses", "working-papers": "Working Papers",
            "time-series-guide": "Time-Series Research Guide", "panel-data-guide": "Panel Data Research Guide",
@@ -98,7 +99,7 @@ def set_meta(s, key, value, attr="property"):
 
 
 GROUP_LABEL = "More Guides"
-GROUPED = {"bayesian-guide", "markov-guide", "microeconometrics-guide", "finance-guide", "productivity-guide", "nonparametric-guide"}
+GROUPED = {"bayesian-guide", "markov-guide", "microeconometrics-guide", "finance-guide", "productivity-guide", "nonparametric-guide", "dsge-book", "handbook"}
 
 
 def header(root, section):
