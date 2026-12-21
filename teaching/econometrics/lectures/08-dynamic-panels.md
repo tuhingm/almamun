@@ -173,7 +173,7 @@ rho_ah = (Z * dY).sum() / (Z * dL).sum()
 print(f"OLS {rho_ols:.3f}  FE {rho_fe:.3f} (Nickell approx {rho - (1 + rho) / (T - 1):.3f})  AH-IV {rho_ah:.3f}")
 ```
 
-Tasks: (i) increase \(T\) and confirm that the FE bias shrinks at rate \(1/T\); (ii) set \(\rho=0.95\) and observe the instability of Anderson–Hsiao (weak instruments); (iii) estimate difference and system GMM with `pydynpd` (Python), `plm::pgmm` (R) or `xtabond2` (Stata) with `collapse` and lag limits, and report the instrument count, AR(2) and Hansen tests.
+Tasks: (i) increase \(T\) and confirm that the FE bias shrinks at rate \(1/T\); (ii) set \(\rho=0.95\) and observe the instability of Anderson–Hsiao (weak instruments); (iii) estimate difference and system GMM with `pydynpd` with `collapse` and lag limits, and report the instrument count, AR(2) and Hansen tests.
 
 ## Coding exercises
 
@@ -308,6 +308,62 @@ estimator here; difference-GMM methods are designed for **large \(N\), small \(T
 The clustered standard errors rest on only 11 clusters, so even they should not be trusted (Lecture 4). Choosing the estimator to fit the dimensions of the data is part of the econometrics.
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 8.A — Advanced Panel Data Models
+
+**Files:** [dataset (CSV)](../data/lec08-advanced-panel-data-models.csv){: download } · [Python script](../code/lec08-advanced-panel-data-models.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+df["ly"] = df.groupby("id")["y"].shift(1)
+df["ly2"] = df.groupby("id")["y"].shift(2)
+d = df.dropna(subset=["ly"]).copy()
+
+def twoway(z):
+    return z - z.groupby(d["id"]).transform("mean") - z.groupby(d["t"]).transform("mean") + z.mean()
+
+w = twoway(d[["y", "ly", "x"]])
+pooled = smf.ols("y ~ ly + x", d).fit()
+fe = smf.ols("y ~ ly + x - 1", w).fit(cov_type="cluster", cov_kwds={"groups": d["id"]})
+
+diff = df.groupby("id")[["y", "ly", "x"]].diff()
+ah = df[["id", "t", "ly2"]].join(diff).dropna()
+X = np.column_stack([ah["ly"], ah["x"]])
+Z = np.column_stack([ah["ly2"], ah["x"]])
+b = np.linalg.solve(Z.T @ X, Z.T @ ah["y"].to_numpy())
+print(pd.DataFrame({"pooled": pooled.params[["ly", "x"]], "two-way FE": fe.params,
+                    "Anderson-Hsiao": b}, index=["ly", "x"]).round(3))
+print("truth: rho = 0.5, beta = 1.0")
+```
+
+**Output**
+
+```text
+    pooled  two-way FE  Anderson-Hsiao
+ly   0.747       0.365           0.524
+x    1.113       0.966           1.015
+truth: rho = 0.5, beta = 1.0
+```
+
+**Reading the output.** Pooled OLS overstates persistence and the within estimator understates it. The instrumented difference is close to the truth.
+
+**Exercises**
+
+1. Derive the sign of the Nickell bias.
+2. List the Arellano–Bond instruments available at \(t=5\).
+3. Vary \(T\) from 4 to 30 and plot the FE estimate of \(\rho\).
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. The demeaned lag contains future shocks with a negative sign, so the bias is negative for positive \(\rho\).
+2. \(y_{i1},y_{i2},y_{i3}\), if time starts at 1.
+3. The bias shrinks roughly in proportion to \(1/T\).
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

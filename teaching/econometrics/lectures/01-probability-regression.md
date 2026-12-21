@@ -266,7 +266,7 @@ H = X @ np.linalg.solve(X.T @ X, X.T)                # projection matrix (small 
 print(np.trace(H), np.allclose(H @ H, H))            # k = 3, idempotent
 ```
 
-Tasks: (i) confirm that the residuals from the long regression and the FWL regression coincide; (ii) note that the true CEF is quadratic in experience, so the regression above estimates a projection — compare \(\widehat\beta\) with the BLP coefficients computed from a very large simulated sample; (iii) repeat in R with `lm()` and verify with `model.matrix()` and `hatvalues()`.
+Tasks: (i) confirm that the residuals from the long regression and the FWL regression coincide; (ii) note that the true CEF is quadratic in experience, so the regression above estimates a projection — compare \(\widehat\beta\) with the BLP coefficients computed from a very large simulated sample; (iii) verify the estimates with `statsmodels` OLS and obtain leverage values from `get_influence().hat_matrix_diag`.
 
 ## Coding exercises
 
@@ -392,6 +392,179 @@ which is logically impossible: leverage diagnostics are a quick way to find data
 which is why it enters the HC2/HC3 corrections of Lecture 4.
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 1.A — Econometrics and Economic Data
+
+#### From question to parameter
+Econometrics joins an economic question, a model and data. Start with the **estimand**: the number you would report if you observed the whole population. A descriptive estimand is \(E[\log w \mid educ]\). A causal estimand is the change in \(\log w\) when education is changed and everything else that determines wages is held fixed. The two agree only under assumptions about how education was chosen.
+
+#### Data structures
+| Structure | Unit of observation | Typical dependence |
+|---|---|---|
+| Cross-section | unit \(i\) at one date | clusters, spatial |
+| Time series | date \(t\) | serial correlation, trends |
+| Pooled cross-sections | new units each date | period effects |
+| Panel | the same unit \(i\) over \(t\) | within-unit correlation |
+
+The structure decides which standard errors and estimators are admissible.
+
+#### Audit before you estimate
+Check the unit of observation, the identifiers, the units of measurement, the range of each variable and the pattern of missingness. Missing values that depend on the outcome change the population your sample represents.
+
+
+**Files:** [dataset (CSV)](../data/lec01-econometrics-and-economic-data.csv){: download } · [Python script](../code/lec01-econometrics-and-economic-data.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+print(df.dtypes, "\n")
+print("duplicate ids:", df["id"].duplicated().sum())
+print("missing:", df.isna().sum()[lambda s: s > 0].to_dict())
+print(df[["age", "educ", "wage"]].describe().round(2), "\n")
+
+# 99 is a missing-value code, not 99 years of schooling
+clean = df.assign(educ=df["educ"].where(df["educ"] != 99)).dropna()
+print("rows kept:", len(clean), "of", len(df))
+print("corr(educ, wage) raw:  ", round(df["educ"].corr(df["wage"]), 3))
+print("corr(educ, wage) clean:", round(clean["educ"].corr(clean["wage"]), 3))
+```
+
+**Output**
+
+```text
+id          int64
+region        str
+age         int64
+educ        int64
+wage      float64
+dtype: object 
+
+duplicate ids: 0
+missing: {'wage': 30}
+          age    educ    wage
+count  600.00  600.00  570.00
+mean    39.78   13.56   20.46
+std     11.34    8.44   10.40
+min     21.00    8.00    4.15
+25%     30.00   10.00   13.08
+50%     40.00   13.00   18.51
+75%     49.25   16.00   25.47
+max     59.00   99.00   81.37 
+
+rows kept: 565 of 600
+corr(educ, wage) raw:   0.128
+corr(educ, wage) clean: 0.472
+```
+
+**Reading the output.** Five coded values of 99 are enough to distort the correlation badly. A data audit is part of identification, not an afterthought.
+
+**Exercises**
+
+1. Write a descriptive and a causal estimand for the effect of a job-training programme.
+2. Give one economic example of each of the four data structures.
+3. In the lab, make the chance that `wage` is missing rise with the wage. What happens to the mean wage?
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Descriptive: \(E[Y\mid D=1]-E[Y\mid D=0]\). Causal (ATT): \(E[Y(1)-Y(0)\mid D=1]\).
+2. A household survey; monthly CPI; annual labour-force surveys with new samples; a firm register followed over years.
+3. High wages drop out more often, so the complete-case mean falls below the population mean.
+
+</details>
+
+### Lab 1.B — The Simple Regression Model
+
+**Files:** [dataset (CSV)](../data/lec01-simple-regression-model.csv){: download } · [Python script](../code/lec01-simple-regression-model.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+x, y = df["ads"].to_numpy(), df["sales"].to_numpy()
+b1 = ((x - x.mean()) * (y - y.mean())).sum() / ((x - x.mean()) ** 2).sum()
+b0 = y.mean() - b1 * x.mean()
+u = y - b0 - b1 * x
+print(f"by formula:  b0 = {b0:.3f}  b1 = {b1:.3f}")
+print(f"sum u = {u.sum():.1e}   sum x*u = {(x * u).sum():.1e}")
+
+fit = smf.ols("sales ~ ads", df).fit()
+print(fit.params.round(3).to_dict(), " R2 =", round(fit.rsquared, 3))
+print("95% CI for slope:", fit.conf_int().loc["ads"].round(3).tolist(), "(truth: 3.0)")
+```
+
+**Output**
+
+```text
+by formula:  b0 = 49.865  b1 = 3.100
+sum u = -4.0e-12   sum x*u = -3.6e-11
+{'Intercept': 49.865, 'ads': 3.1}  R2 = 0.679
+95% CI for slope: [2.89, 3.31] (truth: 3.0)
+```
+
+**Reading the output.** One more unit of advertising goes with about three more units of sales. Because `ads` was drawn independently of the error, the slope is causal here by construction.
+
+**Exercises**
+
+1. Show that the fitted line passes through \((\bar x,\bar y)\).
+2. What happens to \(\hat\beta_1\) if `ads` is measured in thousandths of its current unit?
+3. Make `ads` depend on an unobserved demand shock that also raises sales. Re-run and compare.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Substitute \(x=\bar x\): \(\hat\beta_0+\hat\beta_1\bar x=\bar y\).
+2. The regressor is multiplied by 1000, so the slope is divided by 1000. Fit is unchanged.
+3. \(\operatorname{Cov}(x,u)>0\), so the slope is biased upward.
+
+</details>
+
+### Lab 1.C — The Multiple Regression Model
+
+**Files:** [dataset (CSV)](../data/lec01-multiple-regression-model.csv){: download } · [Python script](../code/lec01-multiple-regression-model.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+from statsmodels.stats.outliers_influence import variance_inflation_factor as vif
+
+short = smf.ols("lwage ~ educ + exper", df).fit()
+long = smf.ols("lwage ~ educ + exper + ability", df).fit()
+print(f"educ, ability omitted:  {short.params['educ']:.4f}")
+print(f"educ, ability included: {long.params['educ']:.4f}   (truth 0.07)")
+
+resid = smf.ols("educ ~ exper + ability", df).fit().resid
+print(f"FWL slope:              {(resid @ df['lwage']) / (resid @ resid):.4f}")
+
+aux = smf.ols("ability ~ educ + exper", df).fit()
+implied = long.params["educ"] + long.params["ability"] * aux.params["educ"]
+print(f"long + bias formula:    {implied:.4f}")
+
+X = sm.add_constant(df[["educ", "exper", "ability"]])
+print({c: round(float(vif(X.to_numpy(), i)), 2) for i, c in enumerate(X.columns) if c != "const"})
+```
+
+**Output**
+
+```text
+educ, ability omitted:  0.1115
+educ, ability included: 0.0714   (truth 0.07)
+FWL slope:              0.0714
+long + bias formula:    0.1115
+{'educ': 1.96, 'exper': 1.0, 'ability': 1.96}
+```
+
+**Reading the output.** Leaving out ability raises the return to education. The bias formula reproduces the short regression exactly, and FWL reproduces the long one.
+
+**Exercises**
+
+1. Prove the FWL theorem using the residual-maker matrix \(M_2=I-X_2(X_2'X_2)^{-1}X_2'\).
+2. Sign the bias when \(\beta_2<0\) and \(\operatorname{Cov}(x_1,x_2)>0\).
+3. Set the ability loading in `educ` to zero and explain the new results.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Pre-multiply \(y=X_1\hat\beta_1+X_2\hat\beta_2+\hat u\) by \(M_2\), then by \(X_1'\); \(M_2X_2=0\) and \(X_1'\hat u=0\).
+2. Negative.
+3. Education and ability become uncorrelated, so omitting ability no longer biases the slope. It only raises the error variance.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

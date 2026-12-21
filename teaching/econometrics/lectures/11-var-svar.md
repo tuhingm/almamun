@@ -152,7 +152,7 @@ print("LP response of output to policy shock:", np.round(lp, 3))
 print("VAR response:                         ", irf.orth_irfs[:9, 0, 2].round(3))
 ```
 
-Tasks: (i) compare the estimated impact matrix with `B0inv`; (ii) reorder the variables and show how the impact responses change; (iii) plot VAR responses with bootstrap bands (`irf.plot(orth=True)`) alongside LP responses with HAC bands. In R, use `vars::VAR`, `vars::irf` and `lpirfs`. Real-data extension: FRED-QD variables GDPC1, GDPDEF, PPIACO and FEDFUNDS for the worked example.
+Tasks: (i) compare the estimated impact matrix with `B0inv`; (ii) reorder the variables and show how the impact responses change; (iii) plot VAR responses with bootstrap bands (`irf.plot(orth=True)`) alongside LP responses with HAC bands. Real-data extension: FRED-QD variables GDPC1, GDPDEF, PPIACO and FEDFUNDS for the worked example.
 
 ## Coding exercises
 

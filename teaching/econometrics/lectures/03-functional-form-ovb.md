@@ -171,7 +171,7 @@ lam = S.var() / S_obs.var()
 print(ols(logw, S_obs, A)[1], "reliability ratio", round(lam, 3))
 ```
 
-Tasks: (i) verify the identity to machine precision; (ii) compute the theoretical attenuation factor with ability controlled, using the residual variance of \(S\) after projecting on \(A\), and compare with the simulation; (iii) add a "bad control", such as occupation generated from \(S\) and \(A\), and document how \(\widehat\beta_S\) moves. In R, `lm()` with `margins` or `marginaleffects` computes APEs and delta-method standard errors.
+Tasks: (i) verify the identity to machine precision; (ii) compute the theoretical attenuation factor with ability controlled, using the residual variance of \(S\) after projecting on \(A\), and compare with the simulation; (iii) add a "bad control", such as occupation generated from \(S\) and \(A\), and document how \(\widehat\beta_S\) moves. In Python, `get_margeff()` on a fitted `statsmodels` discrete-choice model computes average partial effects and delta-method standard errors.
 
 ## Coding exercises
 
@@ -288,6 +288,168 @@ alone in the interaction model would be the gap at **zero** years of education �
 experience with education. RESET signals that the conditional mean is misspecified; it does not say how.
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 3.A — Variable Transformations
+
+**Files:** [dataset (CSV)](../data/lec03-regression-variable-transformations.csv){: download } · [Python script](../code/lec03-regression-variable-transformations.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+m = smf.ols("np.log(q) ~ np.log(price) + np.log(income) + age + I(age**2)", df).fit()
+print(m.params.round(4).to_string())
+b1, b2 = m.params["age"], m.params["I(age ** 2)"]
+print(f"\nturning point in age: {-b1 / (2 * b2):.1f}  (truth {0.06 / 0.0014:.1f})")
+
+naive = np.exp(m.fittedvalues)
+smear = np.exp(m.resid).mean()
+print(f"smearing factor {smear:.3f}")
+print(f"mean q {df['q'].mean():.3f} | naive {naive.mean():.3f} | smeared {(naive * smear).mean():.3f}")
+
+z = df.apply(lambda s: (s - s.mean()) / s.std())
+print("\nbeta coefficients:", smf.ols("q ~ price + income + age", z).fit().params.drop("Intercept").round(3).to_dict())
+```
+
+**Output**
+
+```text
+Intercept         2.1386
+np.log(price)    -1.2427
+np.log(income)    0.7449
+age               0.0662
+I(age ** 2)      -0.0008
+
+turning point in age: 44.0  (truth 42.9)
+smearing factor 1.123
+mean q 26.452 | naive 23.335 | smeared 26.195
+
+beta coefficients: {'price': -0.4, 'income': 0.413, 'age': 0.032}
+```
+
+**Reading the output.** The log-price coefficient is the price elasticity. The naive back-transformation under-predicts mean demand; smearing corrects most of the gap.
+
+**Exercises**
+
+1. What is the exact percentage effect of a dummy with coefficient \(\beta\) in a log model?
+2. Add `np.log(price):np.log(income)` and interpret it.
+3. Why is \(R^2\) of a log model not comparable with that of a level model?
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. \(100(e^{\beta}-1)\)%.
+2. It lets the price elasticity vary with income. The true value here is zero.
+3. The dependent variables differ, so the total sums of squares differ.
+
+</details>
+
+### Lab 3.B — Regression with Indicator Variables
+
+**Files:** [dataset (CSV)](../data/lec03-regression-with-indicator-variables.csv){: download } · [Python script](../code/lec03-regression-with-indicator-variables.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+m = smf.ols("lwage ~ C(sector) + union * exper", df).fit()
+print(m.params.round(4).to_string())
+for x in (0, 10, 25):
+    print(f"union gap at exper={x:2d}: {m.params['union'] + x * m.params['union:exper']:.3f}")
+
+pooled = smf.ols("lwage ~ C(sector) + exper", df).fit()
+F, p, q = m.compare_f_test(pooled)
+print(f"\nChow test (union intercept and slope): F = {F:.2f}, p = {p:.2g}")
+
+lpm = smf.ols("train ~ union + exper", df).fit(cov_type="HC1")
+print("\nLPM:", lpm.params.round(4).to_dict())
+print("fitted range:", round(lpm.fittedvalues.min(), 3), "to", round(lpm.fittedvalues.max(), 3))
+```
+
+**Output**
+
+```text
+Intercept                1.9859
+C(sector)[T.industry]    0.1921
+C(sector)[T.services]    0.1301
+union                    0.1672
+exper                    0.0311
+union:exper             -0.0096
+union gap at exper= 0: 0.167
+union gap at exper=10: 0.072
+union gap at exper=25: -0.072
+
+Chow test (union intercept and slope): F = 43.42, p = 2.2e-19
+
+LPM: {'Intercept': 0.2144, 'union': 0.1848, 'exper': 0.007}
+fitted range: 0.214 to 0.608
+```
+
+**Reading the output.** The union premium is largest for new workers and narrows with experience, so one average "union effect" would hide the pattern.
+
+**Exercises**
+
+1. What happens if all three sector dummies and an intercept are included?
+2. Change the base category to `services`. Which numbers change?
+3. Compare the LPM slopes with logit marginal effects.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. The columns are linearly dependent, so \(X'X\) is singular.
+2. The intercept and sector coefficients change; fitted values do not.
+3. With probabilities away from 0 and 1 they are very close.
+
+</details>
+
+### Lab 3.C — Specification and Data Problems
+
+**Files:** [dataset (CSV)](../data/lec03-regression-specification.csv){: download } · [Python script](../code/lec03-regression-specification.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+from statsmodels.stats.diagnostic import linear_reset
+
+lin = smf.ols("y ~ x", df).fit()
+quad = smf.ols("y ~ x + I(x**2)", df).fit()
+for name, m in (("linear", lin), ("quadratic", quad)):
+    p = linear_reset(m, power=3, use_f=True).pvalue
+    print(f"{name:9s} RESET p = {float(p):.3g}  AIC = {m.aic:.1f}  BIC = {m.bic:.1f}")
+
+folds = np.random.default_rng(0).integers(0, 5, len(df))
+for f in ("y ~ x", "y ~ x + I(x**2)"):
+    e = [((df[folds == k]["y"] - smf.ols(f, df[folds != k]).fit().predict(df[folds == k]))**2).mean()
+         for k in range(5)]
+    print(f"5-fold MSE  {f:18s} {np.mean(e):.3f}")
+
+print("largest Cook's distance:", round(quad.get_influence().cooks_distance[0].max(), 3))
+a = smf.ols("y ~ x", df).fit().params["x"]
+b = smf.ols("y ~ x_noisy", df).fit().params["x_noisy"]
+print(f"slope with true x {a:.3f}, with noisy x {b:.3f}, predicted ratio {(100/12) / (100/12 + 4):.2f}")
+```
+
+**Output**
+
+```text
+linear    RESET p = 6.68e-39  AIC = 2382.1  BIC = 2390.9
+quadratic RESET p = 0.919  AIC = 2207.1  BIC = 2220.3
+5-fold MSE  y ~ x              3.134
+5-fold MSE  y ~ x + I(x**2)    2.321
+largest Cook's distance: 0.046
+slope with true x 0.793, with noisy x 0.528, predicted ratio 0.68
+```
+
+**Reading the output.** RESET, the information criteria and cross-validation all favour the quadratic. Noise in the regressor shrinks the slope by roughly the reliability ratio.
+
+**Exercises**
+
+1. Why can RESET not detect an omitted variable that is independent of \(x\)?
+2. Derive the attenuation formula.
+3. Add one extreme point and recompute Cook's distance.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Such a variable enters the error without creating nonlinearity in \(E[y\mid x]\).
+2. \(\operatorname{Cov}(x^*+e,y)=\beta_1\sigma_{x^*}^2\) and \(\operatorname{Var}(x^*+e)=\sigma_{x^*}^2+\sigma_e^2\).
+3. A high-leverage point with a large residual dominates the statistic.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 
