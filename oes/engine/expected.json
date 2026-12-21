@@ -3318,5 +3318,165 @@
    "label": "ATE (biprobit)",
    "value": -0.1036
   }
+ },
+ "fmm": {
+  "nobs": 4406,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Overdispersion (Cameron-Trivedi auxiliary regression, NB2 form)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 11.8864,
+  "rtol": 0.001,
+  "seconds": 17.8,
+  "summary": {
+   "label": "Overdispersion t",
+   "value": 11.886
+  }
+ },
+ "etilt": {
+  "nobs": 404,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests (initial estimation sample)",
+  "row": "ADF unit-root test on the target (to 1989-12)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": -1.9658,
+  "rtol": 0.001,
+  "seconds": 8.3,
+  "summary": {
+   "label": "Log score, base",
+   "value": -2.6671
+  }
+ },
+ "bart": {
+  "nobs": 614,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Largest standardised mean difference of a covariate",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 1.6677,
+  "rtol": 0.05,
+  "seconds": 56.3,
+  "summary": {
+   "label": "ATT, ps-BART",
+   "value": 814.05
+  }
+ },
+ "policy": {
+  "nobs": 445,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Balance: treatment regressed on the covariates (joint Wald)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 17.992,
+  "rtol": 0.05,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Treat-all gain",
+   "value": 1523.45
+  }
+ },
+ "conformal": {
+  "nobs": 506,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests (fitting sample)",
+  "row": "Breusch-Pagan test for heteroskedasticity",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 45.2437,
+  "rtol": 0.05,
+  "seconds": 0.5,
+  "summary": {
+   "label": "Target coverage",
+   "value": 0.9
+  }
+ },
+ "predret": {
+  "nobs": 697,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Persistence of tbill: AR(1) coefficient (ADF p-value)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 0.9915,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Joint IVX Wald",
+   "value": 9.889
+  }
+ },
+ "textdata": {
+  "nobs": 60,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation checks",
+  "row": "Zipf slope of word frequencies (log frequency on log rank)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": -0.8732,
+  "rtol": 0.05,
+  "seconds": 7.9,
+  "summary": {
+   "label": "Mean net tone",
+   "value": 0.35
+  }
+ },
+ "fmb": {
+  "nobs": 698,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Betas on MktRF equal across the 30 assets (Wald)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 561.9012,
+  "rtol": 0.001,
+  "seconds": 3.0,
+  "summary": {
+   "label": "Cross-sectional R2",
+   "value": 0.7
+  }
+ },
+ "sysrisk": {
+  "nobs": 697,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Jarque-Bera test of normality, MktRF",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 135.6597,
+  "rtol": 0.001,
+  "seconds": 4.8,
+  "summary": {
+   "label": "Tail level",
+   "value": 0.05
+  }
+ },
+ "ccapm": {
+  "nobs": 698,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "First-order autocorrelation of consumption growth",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": -0.1628,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "GMM gamma",
+   "value": 12.407
+  }
  }
 }

@@ -37,7 +37,8 @@ TREES = {
    ("A count", "visits, patents, accidents, arrests", "count",
     Q("qn", "Many zeros?", "Does the count have more zeros than a Poisson model predicts?",
       ("No, the usual count model is enough", "Poisson or negative binomial", "no", "count-models"),
-      ("Yes, many more zeros", "two processes: whether and how many", "yes", "zero-inflated-hurdle"))),
+      ("Yes, many more zeros", "two processes: whether and how many", "yes", "zero-inflated-hurdle"),
+      ("The sample seems to mix groups of light and heavy users", "latent classes of users", "latent classes", "latent-class-counts"))),
    ("An amount that piles up at a limit, or is seen only for some people", "hours, spending, wages of workers", "limited",
     Q("ql", "Why limited?", "Why is the outcome limited?",
       ("It piles up at zero or another limit", "hours worked, spending", "piles up", "tobit"),
@@ -48,8 +49,16 @@ TREES = {
    ("A gap between two groups", "wages of two groups: how much is characteristics, how much returns", "gap", "wage-decomposition"),
    ("The distribution of income itself", "inequality, poverty, who is poor", "distribution", "inequality-poverty")),
  "finance": Q("q1", "Goal", "What do you want to learn from the financial data?",
-   ("Do risk factors explain average returns?", "alpha, beta, the GRS test", "pricing", "capm"),
-   ("How much can a portfolio lose?", "value at risk, expected shortfall", "losses", "var-es"),
+   ("Do risk factors explain average returns?", "alpha, beta, premia, consumption risk", "pricing",
+    Q("qp", "Which pricing question?", "What do you want to know about risk and return?",
+      ("Do factors leave any alpha in a set of portfolios?", "time-series regressions and the GRS test", "alpha", "capm"),
+      ("How large are the risk premia across assets?", "two-pass cross-sectional regressions", "premia", "fama-macbeth"),
+      ("Does consumption risk explain returns?", "Euler equations and the equity premium puzzle", "consumption", "consumption-capm"))),
+   ("Can future returns be predicted?", "interest rates, spreads, valuation ratios", "predictability", "return-predictability"),
+   ("How much can a portfolio lose?", "value at risk, expected shortfall, systemic risk", "losses",
+    Q("ql2", "Whose losses?", "Whose tail risk do you want to measure?",
+      ("One portfolio's", "value at risk and expected shortfall with backtests", "own", "var-es"),
+      ("Each institution's contribution to the system's", "CoVaR and marginal expected shortfall", "systemic", "systemic-risk"))),
    ("How do correlations between assets move?", "contagion, hedging, diversification", "correlation", "dcc"),
    ("How should I split money across assets?", "weights, efficient frontier, out of sample", "allocation", "portfolio"),
    ("How does volatility behave, and what forecasts it?", "GARCH, realized volatility, jumps, macro drivers", "volatility",
@@ -115,7 +124,8 @@ LEAF = {"logit-probit": "Logit / probit", "ordered-logit-probit": "Ordered logit
         "conditional-mixed-logit": "Mixed logit", "production-cost-function": "Production / cost", "volatility-forecasts": "Volatility forecasts",
         "panel-frontier": "Panel frontier", "convergence-clubs": "Convergence clubs",
         "bivariate-probit": "Bivariate probit", "double-hurdle": "Double hurdle", "wage-decomposition": "Gap decomposition", "inequality-poverty": "Inequality / poverty",
-        "structural-gravity": "Gravity (PPML)"}
+        "structural-gravity": "Gravity (PPML)", "latent-class-counts": "Latent classes", "fama-macbeth": "Fama-MacBeth", "consumption-capm": "Consumption CAPM",
+        "return-predictability": "Predictability", "systemic-risk": "Systemic risk"}
 
 
 def layout(tree, models):

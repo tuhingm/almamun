@@ -904,5 +904,29 @@
   "kicker": "Causal Inference Guide · Model guide",
   "title": "IV Quantile Regression Workflow (Chernozhukov-Hansen Inverse Quantile Regression and Complier Quantile Effects)",
   "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/ml-guide/bart.jpg",
+  "kicker": "Machine Learning Guide · Model guide",
+  "title": "BART Workflow (Bayesian Additive Regression Trees and Causal BART)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/ml-guide/policy-learning.jpg",
+  "kicker": "Machine Learning Guide · Model guide",
+  "title": "Policy Learning Workflow (Doubly Robust Scores and Shallow Treatment Rules)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/ml-guide/conformal-prediction.jpg",
+  "kicker": "Machine Learning Guide · Model guide",
+  "title": "Conformal Prediction Workflow (Split Conformal, Conformalized Quantile Regression, Jackknife+ and CV+)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/ml-guide/text-as-data.jpg",
+  "kicker": "Machine Learning Guide · Model guide",
+  "title": "Text as Data Workflow (Latent Dirichlet Allocation and Dictionary Sentiment)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  }
 ]

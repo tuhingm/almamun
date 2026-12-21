@@ -838,5 +838,41 @@
   "kicker": "Productivity and Spatial Research Guide · Tuhin Al Mamun",
   "title": "Structural Gravity Workflow",
   "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/microeconometrics-guide/latent-class-counts.jpg",
+  "kicker": "Microeconometrics Research Guide · Tuhin Al Mamun",
+  "title": "Latent Class Count Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/time-series-guide/entropic-tilting.jpg",
+  "kicker": "Empirical Research Guide (Time Series) · Tuhin Al Mamun",
+  "title": "Entropic Tilting Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/return-predictability.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "Return Predictability Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/fama-macbeth.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "Fama-MacBeth Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/systemic-risk.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "Systemic Risk Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/finance-guide/consumption-capm.jpg",
+  "kicker": "Finance Research Guide · Tuhin Al Mamun",
+  "title": "Consumption CAPM Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
  }
 ]

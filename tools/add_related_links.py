@@ -97,7 +97,8 @@ HUBS = {
                                      ("fiscal-multipliers.html", "Fiscal Multipliers Workflow"),
                                      ("fiscal-sustainability.html", "Fiscal Reaction and Debt Sustainability Workflow"),
                                      ("monetary-surprises.html", "High-Frequency Monetary Surprises Workflow"),
-                                     ("oil-market-svar.html", "Oil-Market SVAR Workflow")],
+                                     ("oil-market-svar.html", "Oil-Market SVAR Workflow"),
+                                     ("entropic-tilting.html", "Entropic Tilting of Density Forecasts Workflow")],
 }
 for path, items in HUBS.items():
     block = ('<div class="wrap" style="padding:8px 0 26px;font-size:14px"><strong>Also in this guide:</strong> ' +
