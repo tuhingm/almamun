@@ -14,7 +14,7 @@ Students completing the course should be able to:
 
 ## How the course is organized
 
-Each lecture session has a full set of written notes: learning objectives, formal development with derivations, worked examples, a problem set, a computational lab and readings. Problem sets with solution guidance and examination specifications are under Assignments and Exams.
+Each lecture session has a full set of written notes: learning objectives, formal development with derivations, worked examples, a problem set, a computational lab and readings. Problem sets with solution guidance and examination specifications are under Assignments and Exams; Lectures 15–21 carry their problem sets and solutions on the lecture page. All computing is in Python, with downloadable datasets and scripts.
 
 <!-- units -->
 

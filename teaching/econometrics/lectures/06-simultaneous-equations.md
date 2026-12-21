@@ -152,7 +152,7 @@ print("demand slope  OLS:", ols_d[1].round(3), " 2SLS:", iv_d[1].round(3))
 print("supply slope 2SLS:", iv_s[1].round(3))
 ```
 
-Tasks: (i) compute the theoretical OLS limit for the demand slope (exogenous shifters included) and compare; (ii) set the weather coefficient to zero and observe what happens to the demand estimate (rank failure); (iii) estimate both equations jointly by 3SLS with `linearmodels.system.IV3SLS` (Python) or `systemfit` (R) and compare standard errors.
+Tasks: (i) compute the theoretical OLS limit for the demand slope (exogenous shifters included) and compare; (ii) set the weather coefficient to zero and observe what happens to the demand estimate (rank failure); (iii) estimate both equations jointly by 3SLS with `linearmodels.system.IV3SLS` and compare standard errors.
 
 ## Coding exercises
 
@@ -269,6 +269,124 @@ affects inflation only through openness. Size could also matter through the poli
 seigniorage needs, so the restriction is an assumption to be argued, not a fact.
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 6.A — Simultaneous Equations
+
+**Files:** [dataset (CSV)](../data/lec06-simultaneous-equations.csv){: download } · [Python script](../code/lec06-simultaneous-equations.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+def tsls(y, X, Z):
+    Xh = Z @ np.linalg.lstsq(Z, X, rcond=None)[0]
+    return np.linalg.solve(Xh.T @ X, Xh.T @ df[y].to_numpy())
+
+c = np.ones(len(df))
+Z = np.column_stack([c, df["inc"], df["cost"]])
+demand = tsls("q", np.column_stack([c, df["p"], df["inc"]]), Z)
+supply = tsls("q", np.column_stack([c, df["p"], df["cost"]]), Z)
+print("OLS demand:", smf.ols("q ~ p + inc", df).fit().params.round(3).to_dict())
+print("OLS supply:", smf.ols("q ~ p + cost", df).fit().params.round(3).to_dict())
+print(f"2SLS demand [const, p, inc]:  {demand.round(3)}   truth [20, -1.5, 0.8]")
+print(f"2SLS supply [const, p, cost]: {supply.round(3)}   truth [2, 1.0, -1.2]")
+```
+
+**Output**
+
+```text
+OLS demand: {'Intercept': 12.702, 'p': -0.75, 'inc': 0.568}
+OLS supply: {'Intercept': 7.473, 'p': 0.467, 'cost': -0.935}
+2SLS demand [const, p, inc]:  [19.108 -1.427  0.792]   truth [20, -1.5, 0.8]
+2SLS supply [const, p, cost]: [ 1.968  1.007 -1.214]   truth [2, 1.0, -1.2]
+```
+
+**Reading the output.** OLS mixes the two curves. Each 2SLS regression recovers its own curve using the other curve's shifter.
+
+**Exercises**
+
+1. Solve for both reduced forms.
+2. What happens to identification of demand if \(\gamma_2=0\)?
+3. Recover the price slopes by indirect least squares.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Equate supply and demand and solve for \(p\), then substitute.
+2. Cost no longer shifts supply, the rank condition fails and demand is not identified.
+3. The demand slope is the ratio of the cost coefficients in the \(q\) and \(p\) reduced forms; the supply slope uses income.
+
+</details>
+
+### Lab 6.B — Seemingly Unrelated Regressions
+
+#### System
+\(y_j=X_j\beta_j+u_j\) with \(E[u_{ij}u_{ik}]=\sigma_{jk}\). Stacked, \(\operatorname{Var}(u)=\Sigma\otimes I_n\), and
+\[
+\hat\beta=[X'(\hat\Sigma^{-1}\otimes I)X]^{-1}X'(\hat\Sigma^{-1}\otimes I)y .
+\]
+
+#### Gains
+SUR equals OLS if all equations share the same regressors or \(\Sigma\) is diagonal. Gains rise with error correlation and with differences between regressors.
+
+#### Risk
+Misspecification in one equation can contaminate the others.
+
+
+**Files:** [dataset (CSV)](../data/lec06-seemingly-unrelated-regressions.csv){: download } · [Python script](../code/lec06-seemingly-unrelated-regressions.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+from scipy import linalg, stats
+
+n = len(df)
+Xs = [sm.add_constant(df[v]).to_numpy() for v in ("q_a", "q_b")]
+ys = [df[v].to_numpy() for v in ("inv_a", "inv_b")]
+ols = [sm.OLS(y, X).fit() for y, X in zip(ys, Xs)]
+E = np.column_stack([m.resid for m in ols])
+S = E.T @ E / n
+X, y = linalg.block_diag(*Xs), np.concatenate(ys)
+Om = np.kron(np.linalg.inv(S), np.eye(n))
+V = np.linalg.inv(X.T @ Om @ X)
+b = V @ X.T @ Om @ y
+
+print(f"residual correlation {S[0,1] / np.sqrt(S[0,0] * S[1,1]):.3f}")
+print(pd.DataFrame({"OLS": np.r_[ols[0].params, ols[1].params], "se OLS": np.r_[ols[0].bse, ols[1].bse],
+                    "SUR": b, "se SUR": np.sqrt(np.diag(V))},
+                   index=["a: const", "a: q", "b: const", "b: q"]).round(3))
+R = np.array([0, 1, 0, -1.0])
+W = (R @ b)**2 / (R @ V @ R)
+print(f"\nH0: equal q slopes  Wald = {W:.3f}, p = {stats.chi2.sf(W, 1):.3f}")
+```
+
+**Output**
+
+```text
+residual correlation 0.886
+            OLS  se OLS    SUR  se SUR
+a: const  1.035   0.101  1.037   0.100
+a: q      0.583   0.102  0.547   0.049
+b: const  2.088   0.101  2.087   0.100
+b: q      0.438   0.106  0.475   0.051
+
+H0: equal q slopes  Wald = 1.459, p = 0.227
+```
+
+**Reading the output.** With strongly correlated errors and different regressors, SUR gives visibly smaller standard errors than equation-by-equation OLS.
+
+**Exercises**
+
+1. Prove SUR equals OLS with identical regressors.
+2. Set the error correlation to zero and compare.
+3. Iterate FGLS to convergence.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. The Kronecker product factors out of both matrices and cancels.
+2. The two sets of estimates become almost identical.
+3. Under normality the limit is maximum likelihood.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

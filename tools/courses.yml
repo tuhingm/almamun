@@ -12,15 +12,17 @@ courses:
     level: Graduate
     format: problem sets, computational labs, replication project
     prerequisites: Calculus, linear algebra, probability and statistics, introductory regression
-    software: R, Python, Stata
-    summary: Graduate econometrics course notes covering OLS, inference, IV, panel data, time series, cointegration and causal inference.
-    topics: [Least squares, Asymptotic theory, Instrumental variables, GMM, Panel data, Time series, VAR / SVAR, Cointegration, Causal inference]
+    software: Python
+    summary: Graduate econometrics course notes covering OLS, inference, IV, panel data, time series, cointegration, causal inference, discrete and limited dependent variables, survival, spatial, quantile and factor methods.
+    topics: [Least squares, Asymptotic theory, Instrumental variables, GMM, Panel data, Time series, VAR / SVAR, Cointegration, Causal inference, Discrete choice, Count and survival data, Spatial econometrics, Quantile regression, Principal components]
     units:
       - [1, 4, "Part I · Linear regression and inference"]
       - [5, 6, "Part II · Endogeneity and identification"]
       - [7, 8, "Part III · Panel data"]
       - [9, 12, "Part IV · Time-series econometrics"]
       - [13, 14, "Part V · Causal inference and research practice"]
+      - [15, 18, "Part VI · Discrete, limited and duration outcomes"]
+      - [19, 21, "Part VII · Spatial, distributional and factor methods"]
 
   statistics:
     code: Course 02
