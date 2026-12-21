@@ -174,7 +174,7 @@ tau_hat = (Y - a[:, None] - l[None, :])[D == 1].mean()
 print("imputation estimator:", round(tau_hat, 3))
 ```
 
-Tasks: (i) explain why the static TWFE estimate is well below the true ATT; (ii) make the effects constant over time and show that TWFE becomes approximately unbiased; (iii) estimate group-time ATTs with the `csdid` package (Python), `did` (R) or `csdid` (Stata), and plot the event study; (iv) simulate a sharp RD and estimate it with `rdrobust`, comparing conventional and robust bias-corrected intervals.
+Tasks: (i) explain why the static TWFE estimate is well below the true ATT; (ii) make the effects constant over time and show that TWFE becomes approximately unbiased; (iii) estimate group-time ATTs with the `csdid` package, and plot the event study; (iv) simulate a sharp RD and estimate it with `rdrobust`, comparing conventional and robust bias-corrected intervals.
 
 ## Coding exercises
 
@@ -304,6 +304,76 @@ because it allows near and far houses to share common *percentage* appreciation.
 be checked — a key limitation (Kiel and McClain, 1995; Wooldridge, Example 13.3).
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 13.A — Propensity Score Methods
+
+#### Assumptions
+\((Y_0,Y_1)\perp D\mid X\) and \(0<p(X)<1\). Neither matching nor weighting addresses unobserved confounders.
+
+#### Estimators
+ATT by nearest neighbour on \(p(X)\); IPW with weights \(p/(1-p)\) for controls; AIPW, which adds an outcome model and is consistent if either model is right.
+
+#### Balance
+Use standardised mean differences before and after. Values below 0.1 are a common benchmark.
+
+
+**Files:** [dataset (CSV)](../data/lec13-propensity-score-matching.csv){: download } · [Python script](../code/lec13-propensity-score-matching.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+ps = smf.logit("train ~ x1 + x2", df).fit(disp=0).predict(df).to_numpy()
+d, y = df["train"].to_numpy(), df["y"].to_numpy()
+t, c = np.where(d == 1)[0], np.where(d == 0)[0]
+order = c[np.argsort(ps[c])]
+pos = np.clip(np.searchsorted(ps[order], ps[t]), 1, len(order) - 1)
+left, right = order[pos - 1], order[pos]
+match = np.where(ps[t] - ps[left] <= ps[right] - ps[t], left, right)   # with replacement
+
+for v in ("x1", "x2"):
+    x = df[v].to_numpy()
+    s = np.sqrt((x[t].var() + x[c].var()) / 2)
+    print(f"std. diff {v}: before {(x[t].mean() - x[c].mean()) / s:.3f}, after {(x[t].mean() - x[match].mean()) / s:.3f}")
+
+w = ps[c] / (1 - ps[c])
+mu0 = smf.ols("y ~ x1 + x2", df[df["train"] == 0]).fit().predict(df).to_numpy()
+aipw = (y[t] - mu0[t]).mean() - np.average(y[c] - mu0[c], weights=w)
+print(f"\nraw difference {y[t].mean() - y[c].mean():.3f}")
+print(f"matching ATT   {(y[t] - y[match]).mean():.3f}")
+print(f"IPW ATT        {y[t].mean() - np.average(y[c], weights=w):.3f}")
+print(f"AIPW ATT       {aipw:.3f}      truth 1.5")
+```
+
+**Output**
+
+```text
+std. diff x1: before 0.719, after 0.008
+std. diff x2: before 0.415, after -0.013
+
+raw difference 3.201
+matching ATT   1.436
+IPW ATT        1.390
+AIPW ATT       1.392      truth 1.5
+```
+
+**Reading the output.** The raw gap is mostly selection. All three adjusted estimators come close to the true effect and balance improves sharply. Standard bootstrap is not valid for nearest-neighbour matching; use the Abadie–Imbens variance.
+
+**Exercises**
+
+1. Why match on \(p(X)\) rather than on all of \(X\)?
+2. Omit `x2` from every model and measure the bias.
+3. Trim observations with extreme scores and discuss the change of estimand.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. The score is a balancing score of one dimension.
+2. The estimate is biased upward, since `x2` raises both treatment and outcome.
+3. The estimate then refers to the overlap population.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

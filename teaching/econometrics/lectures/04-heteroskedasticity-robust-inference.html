@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 4: Heteroskedasticity, Dependence, and Robust Inference</title>
+<title>Lecture 4: Heteroskedasticity, Dependence, and Robust Inference | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 4 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html","name":"Lecture 4: Heteroskedasticity, Dependence, and Robust Inference","description":"Lecture 4 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/04-heteroskedasticity-robust-inference.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 4: Heteroskedasticity, Dependence, and Robust Inference","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html","name":"Lecture 4: Heteroskedasticity, Dependence, and Robust Inference | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 4 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/04-heteroskedasticity-robust-inference.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 4: Heteroskedasticity, Dependence, and Robust Inference","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/04-heteroskedasticity-robust-inference.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 4</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 4 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 4 of 21</div>
       <h1 class="lec-title">Heteroskedasticity, Dependence, and Robust Inference</h1>
       <p class="subtitle">Part I · Linear regression and inference</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="05-endogeneity-iv.html">Next: Lecture 5 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 4</h3>
       <div class="profile-item"><strong>Part</strong><span>Part I · Linear regression and inference</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 19 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 23 min read</span></div>
       <div class="profile-item"><strong>Previous</strong><span><a href="03-functional-form-ovb.html">Lecture 3: Functional Form, Partial Effects, and Omitted-Variable Bias</a></span></div>
       
     </aside>
@@ -114,7 +114,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <tr>
 <td>HC1</td>
 <td><span class="arithmatex">\(n/(n-k)\)</span></td>
-<td>degrees-of-freedom scaling; Stata's <code>robust</code></td>
+<td>degrees-of-freedom scaling; a common software default</td>
 </tr>
 <tr>
 <td>HC2</td>
@@ -271,7 +271,7 @@ def sim(G=40, m=50, rho_u=0.1):
 rej = np.array([sim() for _ in range(2000)]).mean(axis=0)
 print(&quot;rejection rate under H0: HC =&quot;, rej[0], &quot; cluster =&quot;, rej[1])
 </code></pre>
-<p>Tasks: (i) compare the HC rejection rate with the Moulton prediction <span class="arithmatex">\(1+(m-1)\rho_u\)</span>; (ii) reduce <span class="arithmatex">\(G\)</span> to 10 and observe the cluster-robust size; (iii) implement a wild cluster bootstrap with Rademacher weights and the null imposed. In R, use <code>fixest::feols(y ~ d, cluster = ~g)</code> and <code>fwildclusterboot::boottest()</code>. In Stata, use <code>reg y d, vce(cluster g)</code> and <code>boottest</code>.</p>
+<p>Tasks: (i) compare the HC rejection rate with the Moulton prediction <span class="arithmatex">\(1+(m-1)\rho_u\)</span>; (ii) reduce <span class="arithmatex">\(G\)</span> to 10 and observe the cluster-robust size; (iii) implement a wild cluster bootstrap with Rademacher weights and the null imposed. In Python, <code>statsmodels</code> gives cluster-robust covariance through <code>cov_type="cluster"</code>; Lab 4.B below codes the wild cluster bootstrap.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -379,6 +379,89 @@ Moulton formula, 2.7, approximates the ratio well. The HC1 standard error treats
 correlated observations as independent. Inference here rests on 545 worker clusters — the level of the sampling design —
 and on the remaining issue that pooled OLS ignores the unobserved worker effect, which Exercise 7.1 addresses.</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-4a-heteroscedasticity">Lab 4.A — Heteroscedasticity</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec04-heteroscedasticity.csv">dataset (CSV)</a> · <a download="download" href="../code/lec04-heteroscedasticity.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">from statsmodels.stats.diagnostic import het_breuschpagan, het_white
+
+ols = smf.ols(&quot;food ~ income + size&quot;, df).fit()
+X = ols.model.exog
+print(f&quot;Breusch-Pagan p = {het_breuschpagan(ols.resid, X)[1]:.2g}&quot;)
+print(f&quot;White p         = {het_white(ols.resid, X)[1]:.2g}&quot;)
+
+h = np.exp(smf.ols(&quot;np.log(r2) ~ income + size&quot;, df.assign(r2=ols.resid**2)).fit().fittedvalues)
+fgls = smf.wls(&quot;food ~ income + size&quot;, df, weights=1 / h).fit()
+hc3 = ols.get_robustcov_results(&quot;HC3&quot;)
+print(pd.DataFrame({&quot;OLS&quot;: ols.params, &quot;se usual&quot;: ols.bse, &quot;se HC3&quot;: hc3.bse,
+                    &quot;FGLS&quot;: fgls.params, &quot;se FGLS&quot;: fgls.bse}).round(4))
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">Breusch-Pagan p = 3.5e-36
+White p         = 3.3e-40
+              OLS  se usual  se HC3    FGLS  se FGLS
+Intercept  2.0541    0.1858  0.1756  2.0879   0.0986
+income     0.5955    0.0224  0.0265  0.5822   0.0176
+size       0.3888    0.0341  0.0347  0.3942   0.0198
+</code></pre>
+<p><strong>Reading the output.</strong> Both tests reject constant variance. OLS and FGLS agree on the coefficients within sampling error, while FGLS is more precise because it down-weights noisy high-income households.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Show that OLS remains unbiased under heteroscedasticity.</li>
+<li>When is WLS with the wrong weights still consistent?</li>
+<li>Simulate the coverage of the usual and HC3 95% intervals.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li><span class="arithmatex">\(E[\hat\beta\mid X]=\beta+(X'X)^{-1}X'E[u\mid X]=\beta\)</span>.</li>
+<li>Whenever weights depend only on <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(E[u\mid x]=0\)</span>; use robust standard errors.</li>
+<li>The usual interval under-covers for the income slope; HC3 is close to 95%.</li>
+</ol>
+</details>
+<h3 id="lab-4b-linear-regression-advanced-treatment">Lab 4.B — Linear Regression: Advanced Treatment</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec04-linear-regression.csv">dataset (CSV)</a> · <a download="download" href="../code/lec04-linear-regression.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">f = &quot;y ~ policy + x&quot;
+kw = dict(cov_type=&quot;cluster&quot;, cov_kwds={&quot;groups&quot;: df[&quot;school&quot;]})
+iid = smf.ols(f, df).fit()
+cl = smf.ols(f, df).fit(**kw)
+print(f&quot;policy estimate {iid.params['policy']:.3f} (truth 0)&quot;)
+print(f&quot;se iid {iid.bse['policy']:.3f}   se cluster {cl.bse['policy']:.3f}&quot;)
+
+rng = np.random.default_rng(7)
+r = smf.ols(&quot;y ~ x&quot;, df).fit()
+gid = df[&quot;school&quot;].to_numpy()
+t = []
+for _ in range(999):
+    s = rng.choice([-1.0, 1.0], gid.max() + 1)[gid]
+    b = smf.ols(f, df.assign(y=r.fittedvalues + s * r.resid)).fit(**kw)
+    t.append(b.tvalues[&quot;policy&quot;])
+p = np.mean(np.abs(t) &gt;= abs(cl.tvalues[&quot;policy&quot;]))
+print(f&quot;p-values: iid {iid.pvalues['policy']:.3g}  cluster {cl.pvalues['policy']:.3g}  wild bootstrap {p:.3g}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">policy estimate -0.017 (truth 0)
+se iid 0.062   se cluster 0.148
+p-values: iid 0.779  cluster 0.907  wild bootstrap 0.918
+</code></pre>
+<p><strong>Reading the output.</strong> The true policy effect is zero. The i.i.d. standard error ignores the school shock and is far too small for a school-level regressor.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Show <span class="arithmatex">\(P\)</span> is symmetric and idempotent.</li>
+<li>Derive the Moulton factor for equicorrelated errors.</li>
+<li>Estimate the size of the three tests with <span class="arithmatex">\(G=10\)</span>.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Multiply out <span class="arithmatex">\(P'\)</span> and <span class="arithmatex">\(PP\)</span>.</li>
+<li><span class="arithmatex">\(\operatorname{Var}(\bar u_g)=\sigma^2[1+(m-1)\rho]/m\)</span>.</li>
+<li>The i.i.d. test over-rejects heavily; the wild bootstrap is closest to nominal size.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../nonparametric-guide/wild-cluster-bootstrap.html">Cluster-robust inference and the wild cluster bootstrap</a> (<a href="../../../oes/index.html#wildboot">run online</a>)</p></div>
@@ -401,8 +484,8 @@ and on the remaining issue that pooled OLS ignores the unobserved worker effect,
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>
