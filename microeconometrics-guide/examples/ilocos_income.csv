@@ -1,0 +1,633 @@
+income,sex,family_size,urbanity,province
+133582.0,male,5.5,urban,Ilocos Norte
+312800.0,male,1.0,urban,Ilocos Norte
+395434.0,male,6.0,urban,Ilocos Norte
+519235.0,female,10.0,urban,Ilocos Norte
+321952.0,male,5.0,urban,Ilocos Norte
+663557.0,male,4.0,urban,Ilocos Norte
+84412.0,male,2.0,urban,Ilocos Norte
+724614.0,male,9.0,urban,Ilocos Norte
+69895.0,male,7.0,urban,Ilocos Norte
+124910.0,male,7.0,urban,Ilocos Norte
+168141.0,female,2.5,urban,Ilocos Norte
+46968.0,male,5.5,urban,Ilocos Norte
+103500.0,male,3.5,urban,Ilocos Norte
+60430.0,female,3.0,urban,Ilocos Norte
+110821.0,male,6.0,urban,Ilocos Norte
+124456.0,male,10.0,urban,Ilocos Norte
+80349.0,male,4.5,urban,Ilocos Norte
+42298.0,male,2.5,urban,Ilocos Norte
+118025.0,female,4.0,rural,Ilocos Norte
+111718.0,male,6.0,rural,Ilocos Norte
+74957.0,male,6.0,rural,Ilocos Norte
+224714.0,male,4.0,rural,Ilocos Norte
+100754.0,male,3.0,rural,Ilocos Norte
+57334.0,male,5.0,rural,Ilocos Norte
+49142.0,male,3.0,rural,Ilocos Norte
+74903.0,male,7.0,rural,Ilocos Norte
+149488.0,male,4.5,rural,Ilocos Norte
+60935.0,male,5.0,rural,Ilocos Norte
+145781.0,male,7.0,rural,Ilocos Norte
+71789.0,male,5.5,rural,Ilocos Norte
+80750.0,male,5.0,rural,Ilocos Norte
+67792.0,male,4.0,rural,Ilocos Norte
+22896.0,female,1.0,rural,Ilocos Norte
+84435.0,male,3.0,rural,Ilocos Norte
+103747.0,male,7.0,rural,Ilocos Norte
+91449.0,male,4.5,rural,Ilocos Norte
+76797.0,male,2.0,rural,Ilocos Norte
+38810.0,male,5.0,rural,Ilocos Norte
+188885.0,male,4.0,rural,Ilocos Norte
+38162.0,male,5.0,rural,Ilocos Norte
+48813.0,male,4.0,rural,Ilocos Norte
+60409.0,male,5.0,rural,Ilocos Norte
+58306.0,male,4.0,rural,Ilocos Norte
+87679.0,male,10.0,rural,Ilocos Norte
+51468.0,male,5.5,rural,Ilocos Norte
+50898.0,male,6.0,rural,Ilocos Norte
+172284.0,male,5.0,rural,Ilocos Norte
+50597.0,male,4.0,rural,Ilocos Norte
+71161.0,male,6.0,rural,Ilocos Norte
+60414.0,female,4.5,rural,Ilocos Norte
+37167.0,male,5.0,rural,Ilocos Norte
+35490.0,male,6.0,rural,Ilocos Norte
+42269.0,male,5.5,rural,Ilocos Norte
+116266.0,male,5.0,rural,Ilocos Norte
+36809.0,male,6.0,rural,Ilocos Norte
+64872.0,female,4.0,rural,Ilocos Norte
+34487.0,male,5.0,rural,Ilocos Norte
+107866.0,male,6.5,rural,Ilocos Norte
+68654.0,male,2.0,rural,Ilocos Norte
+53394.0,male,11.0,rural,Ilocos Norte
+33017.0,male,4.0,rural,Ilocos Norte
+146867.0,male,5.5,rural,Ilocos Norte
+135039.0,male,9.0,rural,Ilocos Norte
+31733.0,female,1.5,rural,Ilocos Norte
+208322.0,male,6.0,rural,Ilocos Norte
+394650.0,male,4.5,urban,Ilocos Sur
+116423.0,male,4.0,urban,Ilocos Sur
+26990.0,female,3.0,urban,Ilocos Sur
+85954.0,female,2.5,urban,Ilocos Sur
+378117.0,female,4.0,urban,Ilocos Sur
+74167.0,female,4.0,urban,Ilocos Sur
+349685.0,female,4.0,urban,Ilocos Sur
+143324.0,male,2.5,urban,Ilocos Sur
+395089.0,male,8.5,urban,Ilocos Sur
+83053.0,female,2.0,urban,Ilocos Sur
+348268.0,male,6.5,urban,Ilocos Sur
+31670.0,male,8.0,urban,Ilocos Sur
+78279.0,female,5.0,urban,Ilocos Sur
+58247.0,male,5.0,urban,Ilocos Sur
+156226.0,female,3.5,urban,Ilocos Sur
+52897.0,female,1.0,urban,Ilocos Sur
+77116.0,male,7.0,urban,Ilocos Sur
+71870.0,male,5.0,urban,Ilocos Sur
+169347.0,male,5.0,urban,Ilocos Sur
+44647.0,male,1.5,urban,Ilocos Sur
+88414.0,male,4.0,urban,Ilocos Sur
+242550.0,male,7.5,urban,Ilocos Sur
+144523.0,male,6.0,urban,Ilocos Sur
+76505.0,male,6.0,rural,Ilocos Sur
+62136.0,female,3.0,rural,Ilocos Sur
+125247.0,male,5.0,rural,Ilocos Sur
+88349.0,male,4.0,rural,Ilocos Sur
+78666.0,male,4.0,rural,Ilocos Sur
+31749.0,male,5.0,rural,Ilocos Sur
+56820.0,male,7.0,rural,Ilocos Sur
+156867.0,male,9.0,rural,Ilocos Sur
+68852.0,male,5.5,rural,Ilocos Sur
+146120.0,male,5.0,rural,Ilocos Sur
+389678.0,male,8.0,rural,Ilocos Sur
+65604.0,female,3.0,rural,Ilocos Sur
+106913.0,male,5.0,rural,Ilocos Sur
+128390.0,female,5.0,rural,Ilocos Sur
+95960.0,male,7.0,rural,Ilocos Sur
+362662.0,male,7.0,rural,Ilocos Sur
+37600.0,male,5.5,rural,Ilocos Sur
+175966.0,male,3.0,rural,Ilocos Sur
+683574.0,male,4.0,rural,Ilocos Sur
+89285.0,male,5.0,rural,Ilocos Sur
+76022.0,male,4.5,rural,Ilocos Sur
+52259.0,male,6.0,rural,Ilocos Sur
+26262.0,female,3.0,rural,Ilocos Sur
+46371.0,male,4.0,rural,Ilocos Sur
+23921.0,female,2.0,rural,Ilocos Sur
+45043.0,male,6.0,rural,Ilocos Sur
+19863.0,female,1.0,rural,Ilocos Sur
+39762.0,male,3.0,rural,Ilocos Sur
+152545.0,male,8.5,rural,Ilocos Sur
+125690.0,female,8.5,rural,Ilocos Sur
+61260.0,male,5.0,rural,Ilocos Sur
+35377.0,male,2.5,rural,Ilocos Sur
+55856.0,male,4.0,rural,Ilocos Sur
+109846.0,male,2.0,rural,Ilocos Sur
+41641.0,male,4.5,rural,Ilocos Sur
+103402.0,male,2.0,rural,Ilocos Sur
+41754.0,female,3.0,rural,Ilocos Sur
+31289.0,male,4.0,rural,Ilocos Sur
+66235.0,male,4.0,rural,Ilocos Sur
+43387.0,male,6.0,rural,Ilocos Sur
+136487.0,male,5.0,rural,Ilocos Sur
+33508.0,female,5.0,rural,Ilocos Sur
+49287.0,male,3.0,rural,Ilocos Sur
+47136.0,male,6.5,rural,Ilocos Sur
+22826.0,male,5.5,rural,Ilocos Sur
+447364.0,male,8.0,urban,La Union
+312915.0,male,6.0,urban,La Union
+119625.0,male,7.0,urban,La Union
+253837.0,female,12.0,urban,La Union
+51151.0,male,3.0,urban,La Union
+69147.0,female,1.0,urban,La Union
+157024.0,female,5.0,urban,La Union
+153784.0,male,4.0,urban,La Union
+198699.0,male,2.0,urban,La Union
+85264.0,female,7.0,urban,La Union
+465263.0,male,4.0,urban,La Union
+87412.0,male,5.5,urban,La Union
+51470.0,male,3.5,urban,La Union
+59495.0,male,2.0,urban,La Union
+51520.0,male,5.0,urban,La Union
+70378.0,male,4.0,urban,La Union
+63187.0,male,6.5,urban,La Union
+451365.0,male,7.5,urban,La Union
+137887.0,male,3.0,urban,La Union
+203240.0,male,3.0,urban,La Union
+205097.0,male,5.0,urban,La Union
+33320.0,male,3.0,urban,La Union
+37578.0,male,5.0,urban,La Union
+163665.0,male,7.0,urban,La Union
+25050.0,male,3.0,urban,La Union
+132080.0,female,4.0,urban,La Union
+60578.0,male,4.0,urban,La Union
+94522.0,female,4.5,urban,La Union
+46123.0,female,3.5,urban,La Union
+45497.0,male,6.0,urban,La Union
+55884.0,male,6.0,urban,La Union
+42915.0,male,2.0,urban,La Union
+70058.0,male,5.0,urban,La Union
+48906.0,male,2.0,urban,La Union
+128434.0,female,7.0,urban,La Union
+116147.0,male,6.0,urban,La Union
+122287.0,male,2.5,urban,La Union
+85613.0,male,5.0,urban,La Union
+44810.0,female,1.0,urban,La Union
+258058.0,male,4.0,urban,La Union
+59650.0,male,5.0,urban,La Union
+169039.0,male,4.0,urban,La Union
+31909.0,male,6.0,urban,La Union
+78197.0,male,7.0,urban,La Union
+55425.0,male,4.0,urban,La Union
+45082.0,male,3.5,rural,La Union
+42202.0,male,4.0,rural,La Union
+32896.0,male,4.0,rural,La Union
+36877.0,male,3.0,rural,La Union
+22534.0,male,4.0,rural,La Union
+42070.0,male,5.0,rural,La Union
+38000.0,male,7.5,rural,La Union
+80142.0,male,3.0,rural,La Union
+41896.0,male,4.5,rural,La Union
+28082.0,male,4.5,rural,La Union
+63570.0,male,5.0,rural,La Union
+30163.0,male,3.0,rural,La Union
+193764.0,male,6.0,rural,La Union
+55953.0,male,4.5,rural,La Union
+392699.0,male,4.0,rural,La Union
+134432.0,male,9.5,rural,La Union
+81309.0,male,3.0,rural,La Union
+73285.0,male,3.5,rural,La Union
+276079.0,male,5.5,rural,La Union
+206004.0,male,7.5,rural,La Union
+19451.0,male,4.0,rural,La Union
+31341.0,male,3.0,rural,La Union
+44040.0,male,5.0,rural,La Union
+86104.0,female,2.0,rural,La Union
+59180.0,male,6.0,rural,La Union
+41971.0,male,2.0,rural,La Union
+32631.0,male,2.0,rural,La Union
+31599.0,female,4.0,rural,La Union
+31573.0,male,4.0,rural,La Union
+39567.0,male,7.0,rural,La Union
+20217.0,male,2.0,rural,La Union
+63276.0,male,5.0,rural,La Union
+26713.0,female,5.0,rural,La Union
+17525.0,male,3.0,rural,La Union
+55814.0,male,7.0,rural,La Union
+30876.0,female,8.0,rural,La Union
+39628.0,male,4.0,rural,La Union
+33368.0,male,7.0,rural,La Union
+276881.0,male,6.0,rural,La Union
+76372.0,male,4.0,rural,La Union
+13999.0,male,2.0,rural,La Union
+33260.0,female,1.0,rural,La Union
+43785.0,female,4.0,rural,La Union
+43656.0,male,4.0,rural,La Union
+49738.0,male,2.0,rural,La Union
+41393.0,male,2.0,rural,La Union
+29738.0,male,3.0,rural,La Union
+61664.0,male,7.0,rural,La Union
+386678.0,male,7.0,rural,La Union
+328215.0,male,4.0,rural,La Union
+82406.0,male,2.0,rural,La Union
+65514.0,male,5.0,rural,La Union
+255400.0,male,3.0,rural,La Union
+116258.0,male,5.0,rural,La Union
+24512.0,female,2.0,rural,La Union
+76741.0,male,5.0,rural,La Union
+212846.0,male,4.0,rural,La Union
+164093.0,male,3.5,rural,La Union
+117206.0,male,4.0,rural,La Union
+32562.0,male,4.5,rural,La Union
+101932.0,female,9.0,rural,La Union
+230685.0,male,6.0,rural,La Union
+44304.0,female,3.0,rural,La Union
+157930.0,male,4.5,rural,La Union
+66588.0,male,5.5,rural,La Union
+38416.0,male,8.0,rural,La Union
+58230.0,male,4.0,rural,La Union
+297090.0,male,12.0,rural,La Union
+36669.0,male,5.5,rural,La Union
+48156.0,male,3.0,rural,La Union
+240042.0,male,5.0,rural,La Union
+78252.0,male,5.0,urban,Pangasinan
+169533.0,female,3.0,urban,Pangasinan
+120286.0,female,1.5,urban,Pangasinan
+91300.0,male,5.5,urban,Pangasinan
+53088.0,female,2.0,urban,Pangasinan
+75829.0,female,8.0,urban,Pangasinan
+72556.0,female,5.0,urban,Pangasinan
+120516.0,female,7.0,urban,Pangasinan
+212132.0,male,4.0,urban,Pangasinan
+29644.0,male,3.0,urban,Pangasinan
+49844.0,male,7.0,urban,Pangasinan
+65053.0,male,7.0,urban,Pangasinan
+47535.0,male,5.0,urban,Pangasinan
+104390.0,male,7.0,urban,Pangasinan
+107993.0,male,7.0,urban,Pangasinan
+50531.0,male,7.0,urban,Pangasinan
+40177.0,male,5.0,urban,Pangasinan
+60313.0,male,5.0,urban,Pangasinan
+45687.0,male,6.5,urban,Pangasinan
+244880.0,female,6.0,urban,Pangasinan
+138409.0,female,3.5,urban,Pangasinan
+76247.0,male,6.0,urban,Pangasinan
+101411.0,male,3.0,urban,Pangasinan
+57626.0,male,4.0,urban,Pangasinan
+96889.0,male,7.0,urban,Pangasinan
+37971.0,male,5.0,urban,Pangasinan
+36028.0,male,2.0,urban,Pangasinan
+57391.0,male,3.0,urban,Pangasinan
+87571.0,male,11.5,urban,Pangasinan
+30191.0,male,3.0,urban,Pangasinan
+67362.0,male,9.0,urban,Pangasinan
+68930.0,female,6.0,urban,Pangasinan
+28618.0,male,8.0,urban,Pangasinan
+109836.0,male,6.0,urban,Pangasinan
+189281.0,male,10.0,urban,Pangasinan
+58759.0,male,7.0,urban,Pangasinan
+56540.0,female,5.0,urban,Pangasinan
+178426.0,male,3.0,urban,Pangasinan
+140748.0,male,9.0,urban,Pangasinan
+110300.0,male,5.0,urban,Pangasinan
+112460.0,male,3.5,urban,Pangasinan
+125181.0,male,5.0,urban,Pangasinan
+137196.0,male,7.0,urban,Pangasinan
+108858.0,male,4.0,urban,Pangasinan
+89814.0,male,10.0,urban,Pangasinan
+130220.0,female,2.5,urban,Pangasinan
+138547.0,female,4.5,urban,Pangasinan
+244354.0,male,4.0,urban,Pangasinan
+196067.0,male,4.0,urban,Pangasinan
+82399.0,male,5.0,urban,Pangasinan
+43366.0,male,5.5,urban,Pangasinan
+104523.0,male,6.0,urban,Pangasinan
+113912.0,male,5.0,urban,Pangasinan
+195607.0,male,2.5,urban,Pangasinan
+137025.0,female,8.0,urban,Pangasinan
+216190.0,male,7.0,urban,Pangasinan
+123109.0,male,6.0,urban,Pangasinan
+300071.0,male,6.0,urban,Pangasinan
+63231.0,male,4.0,urban,Pangasinan
+226425.0,female,4.0,urban,Pangasinan
+145700.0,male,6.0,urban,Pangasinan
+294880.0,male,3.0,urban,Pangasinan
+226866.0,male,5.0,urban,Pangasinan
+64665.0,male,5.0,urban,Pangasinan
+257290.0,male,4.5,urban,Pangasinan
+171281.0,male,9.0,urban,Pangasinan
+369106.0,female,4.0,urban,Pangasinan
+54742.0,male,5.0,urban,Pangasinan
+172510.0,female,12.5,urban,Pangasinan
+47068.0,male,4.0,urban,Pangasinan
+39442.0,female,3.5,urban,Pangasinan
+114419.0,male,3.0,urban,Pangasinan
+70133.0,male,5.0,urban,Pangasinan
+22374.0,female,2.0,urban,Pangasinan
+196977.0,male,10.0,urban,Pangasinan
+303714.0,female,2.0,urban,Pangasinan
+36221.0,male,2.0,urban,Pangasinan
+50368.0,male,6.0,urban,Pangasinan
+46343.0,male,3.5,urban,Pangasinan
+114766.0,female,2.0,urban,Pangasinan
+77918.0,male,5.0,urban,Pangasinan
+78461.0,male,7.0,urban,Pangasinan
+202086.0,male,3.0,urban,Pangasinan
+116418.0,male,4.5,urban,Pangasinan
+312056.0,male,6.0,urban,Pangasinan
+66106.0,male,4.0,urban,Pangasinan
+241190.0,male,4.0,urban,Pangasinan
+53771.0,male,6.0,urban,Pangasinan
+84529.0,male,5.0,urban,Pangasinan
+32221.0,female,4.0,urban,Pangasinan
+95442.0,male,8.0,urban,Pangasinan
+71712.0,male,9.0,urban,Pangasinan
+45850.0,male,6.0,urban,Pangasinan
+49815.0,male,3.0,urban,Pangasinan
+33755.0,male,2.0,urban,Pangasinan
+58403.0,male,8.5,urban,Pangasinan
+212968.0,female,6.0,urban,Pangasinan
+62677.0,male,2.5,urban,Pangasinan
+57244.0,male,5.0,urban,Pangasinan
+50169.0,male,10.0,urban,Pangasinan
+60382.0,male,9.0,urban,Pangasinan
+46451.0,male,9.5,urban,Pangasinan
+163754.0,male,6.5,urban,Pangasinan
+111061.0,female,10.5,urban,Pangasinan
+56582.0,male,6.0,urban,Pangasinan
+167486.0,male,6.0,urban,Pangasinan
+179184.0,female,4.0,urban,Pangasinan
+48987.0,male,5.0,urban,Pangasinan
+39271.0,female,3.5,urban,Pangasinan
+69231.0,female,5.5,urban,Pangasinan
+47379.0,female,3.0,urban,Pangasinan
+71572.0,female,4.5,urban,Pangasinan
+36362.0,male,7.5,urban,Pangasinan
+121156.0,male,10.0,urban,Pangasinan
+61321.0,male,6.0,urban,Pangasinan
+91600.0,male,9.0,urban,Pangasinan
+73835.0,male,7.0,urban,Pangasinan
+19781.0,male,2.0,urban,Pangasinan
+129060.0,female,3.0,urban,Pangasinan
+116067.0,female,7.5,urban,Pangasinan
+121780.0,female,8.0,urban,Pangasinan
+172110.0,male,8.0,urban,Pangasinan
+197290.0,male,10.0,urban,Pangasinan
+57462.0,male,4.0,urban,Pangasinan
+55295.0,male,8.0,urban,Pangasinan
+150028.0,male,5.0,urban,Pangasinan
+134431.0,male,2.0,urban,Pangasinan
+111501.0,male,9.0,urban,Pangasinan
+167073.0,male,7.0,urban,Pangasinan
+121883.0,male,8.0,urban,Pangasinan
+190837.0,female,4.0,urban,Pangasinan
+131992.0,male,9.0,urban,Pangasinan
+162960.0,male,6.0,urban,Pangasinan
+200274.0,male,6.0,urban,Pangasinan
+121884.0,male,6.0,urban,Pangasinan
+198450.0,male,7.0,urban,Pangasinan
+125175.0,male,4.0,urban,Pangasinan
+55812.0,male,2.0,urban,Pangasinan
+51053.0,male,6.5,urban,Pangasinan
+40620.0,male,4.5,urban,Pangasinan
+399506.0,male,6.0,urban,Pangasinan
+235600.0,male,7.0,urban,Pangasinan
+43110.0,female,2.0,urban,Pangasinan
+51467.0,male,4.0,urban,Pangasinan
+215102.0,male,13.0,urban,Pangasinan
+36696.0,male,9.0,urban,Pangasinan
+60892.0,male,5.0,urban,Pangasinan
+142738.0,male,4.5,urban,Pangasinan
+70653.0,male,8.0,urban,Pangasinan
+361900.0,male,6.0,urban,Pangasinan
+74850.0,male,7.0,urban,Pangasinan
+582000.0,female,11.0,urban,Pangasinan
+389000.0,male,4.0,urban,Pangasinan
+25638.0,male,1.0,urban,Pangasinan
+46200.0,female,3.0,urban,Pangasinan
+87940.0,male,9.0,urban,Pangasinan
+64860.0,female,5.0,urban,Pangasinan
+639416.0,male,6.0,urban,Pangasinan
+56690.0,male,9.0,urban,Pangasinan
+835742.0,male,5.0,urban,Pangasinan
+38776.0,male,3.5,urban,Pangasinan
+46818.0,male,3.0,urban,Pangasinan
+41275.0,male,6.0,urban,Pangasinan
+100640.0,male,4.0,urban,Pangasinan
+144846.0,male,4.0,urban,Pangasinan
+42925.0,male,6.5,urban,Pangasinan
+118060.0,male,4.0,urban,Pangasinan
+148820.0,female,3.0,urban,Pangasinan
+308807.0,male,6.0,urban,Pangasinan
+169732.0,female,8.0,urban,Pangasinan
+72730.0,male,9.0,urban,Pangasinan
+72377.0,male,9.0,urban,Pangasinan
+108686.0,male,5.0,urban,Pangasinan
+127125.0,male,10.0,urban,Pangasinan
+42576.0,male,5.0,urban,Pangasinan
+78018.0,male,8.5,urban,Pangasinan
+50485.0,male,5.5,urban,Pangasinan
+151200.0,male,6.5,urban,Pangasinan
+133040.0,male,7.5,urban,Pangasinan
+89554.0,male,6.0,urban,Pangasinan
+69276.0,female,3.0,urban,Pangasinan
+77691.0,male,5.0,urban,Pangasinan
+76870.0,male,3.0,urban,Pangasinan
+126471.0,male,6.0,urban,Pangasinan
+59624.0,male,4.5,urban,Pangasinan
+86347.0,male,5.5,urban,Pangasinan
+140272.0,male,5.0,urban,Pangasinan
+40240.0,male,3.0,urban,Pangasinan
+24561.0,male,6.0,urban,Pangasinan
+83892.0,male,5.0,urban,Pangasinan
+132245.0,male,5.5,urban,Pangasinan
+113629.0,male,8.0,urban,Pangasinan
+59738.0,female,2.0,urban,Pangasinan
+176020.0,male,5.5,urban,Pangasinan
+85416.0,female,9.0,urban,Pangasinan
+148130.0,female,3.5,urban,Pangasinan
+324101.0,male,3.0,urban,Pangasinan
+60382.0,male,7.0,urban,Pangasinan
+172770.0,male,8.0,urban,Pangasinan
+329505.0,male,4.0,urban,Pangasinan
+266825.0,female,1.0,urban,Pangasinan
+121574.0,male,5.5,urban,Pangasinan
+60277.0,male,7.0,urban,Pangasinan
+36032.0,male,3.0,urban,Pangasinan
+77729.0,male,4.0,urban,Pangasinan
+167892.0,male,2.5,urban,Pangasinan
+116431.0,female,5.5,urban,Pangasinan
+74748.0,male,3.5,urban,Pangasinan
+36426.0,male,1.0,urban,Pangasinan
+158347.0,male,4.0,urban,Pangasinan
+262608.0,male,4.0,urban,Pangasinan
+205263.0,female,5.0,urban,Pangasinan
+135445.0,male,6.0,urban,Pangasinan
+150798.0,female,7.5,urban,Pangasinan
+282864.0,male,6.5,urban,Pangasinan
+118588.0,male,3.0,urban,Pangasinan
+51650.0,male,4.0,urban,Pangasinan
+719016.0,male,6.5,urban,Pangasinan
+79634.0,male,5.5,urban,Pangasinan
+147926.0,male,5.0,urban,Pangasinan
+116355.0,female,5.0,urban,Pangasinan
+41667.0,male,8.0,urban,Pangasinan
+109297.0,male,6.0,urban,Pangasinan
+54197.0,male,6.0,urban,Pangasinan
+357795.0,female,8.0,urban,Pangasinan
+124346.0,male,6.5,urban,Pangasinan
+175276.0,female,6.0,urban,Pangasinan
+166367.0,male,7.0,urban,Pangasinan
+145224.0,male,8.0,urban,Pangasinan
+49081.0,male,6.0,urban,Pangasinan
+101768.0,male,4.0,urban,Pangasinan
+140748.0,male,3.0,urban,Pangasinan
+93074.0,male,5.5,urban,Pangasinan
+63984.0,male,3.0,urban,Pangasinan
+71335.0,male,3.0,urban,Pangasinan
+30049.0,male,12.0,urban,Pangasinan
+120341.0,male,8.5,urban,Pangasinan
+187684.0,female,3.0,urban,Pangasinan
+233426.0,female,7.0,urban,Pangasinan
+45435.0,male,3.0,urban,Pangasinan
+274964.0,male,3.0,urban,Pangasinan
+136233.0,male,4.0,urban,Pangasinan
+34115.0,male,3.0,urban,Pangasinan
+180047.0,female,5.5,urban,Pangasinan
+267634.0,male,5.0,urban,Pangasinan
+23776.0,female,2.0,rural,Pangasinan
+137668.0,female,4.0,rural,Pangasinan
+47382.0,male,4.0,rural,Pangasinan
+90946.0,female,4.5,rural,Pangasinan
+149879.0,male,7.5,rural,Pangasinan
+57313.0,male,4.0,rural,Pangasinan
+36643.0,male,7.0,rural,Pangasinan
+123276.0,male,9.0,rural,Pangasinan
+70469.0,female,5.0,rural,Pangasinan
+51754.0,male,3.0,rural,Pangasinan
+34866.0,male,5.5,rural,Pangasinan
+126840.0,male,6.0,rural,Pangasinan
+115462.0,male,3.5,rural,Pangasinan
+50628.0,male,5.0,rural,Pangasinan
+96744.0,male,6.0,rural,Pangasinan
+31354.0,male,7.0,rural,Pangasinan
+30979.0,male,5.0,rural,Pangasinan
+32586.0,male,3.0,rural,Pangasinan
+64356.0,male,6.0,rural,Pangasinan
+20775.0,male,5.0,rural,Pangasinan
+27419.0,male,3.0,rural,Pangasinan
+77963.0,male,7.0,rural,Pangasinan
+61724.0,male,5.0,rural,Pangasinan
+31053.0,male,7.0,rural,Pangasinan
+32640.0,male,3.0,rural,Pangasinan
+149227.0,male,6.0,rural,Pangasinan
+39012.0,male,6.5,rural,Pangasinan
+48595.0,male,4.0,rural,Pangasinan
+61175.0,male,7.5,rural,Pangasinan
+66212.0,male,7.5,rural,Pangasinan
+255910.0,male,5.0,rural,Pangasinan
+37950.0,male,4.0,rural,Pangasinan
+84530.0,male,7.0,rural,Pangasinan
+375800.0,male,4.0,rural,Pangasinan
+78120.0,male,2.0,rural,Pangasinan
+37702.0,male,3.0,rural,Pangasinan
+20908.0,female,5.0,rural,Pangasinan
+151140.0,male,9.0,rural,Pangasinan
+54750.0,male,10.0,rural,Pangasinan
+45230.0,male,10.0,rural,Pangasinan
+38982.0,male,1.0,rural,Pangasinan
+42138.0,male,8.0,rural,Pangasinan
+27795.0,male,3.0,rural,Pangasinan
+72995.0,female,9.0,rural,Pangasinan
+78134.0,male,8.0,rural,Pangasinan
+65053.0,male,8.0,rural,Pangasinan
+27128.0,male,6.0,rural,Pangasinan
+128940.0,male,8.5,rural,Pangasinan
+47337.0,male,4.5,rural,Pangasinan
+37697.0,male,3.5,rural,Pangasinan
+69162.0,male,3.5,rural,Pangasinan
+59140.0,male,7.0,rural,Pangasinan
+148033.0,male,6.0,rural,Pangasinan
+37322.0,male,2.0,rural,Pangasinan
+23375.0,male,7.0,rural,Pangasinan
+38199.0,male,6.0,rural,Pangasinan
+23445.0,male,2.0,rural,Pangasinan
+30151.0,female,5.0,rural,Pangasinan
+6067.0,male,1.0,rural,Pangasinan
+264496.0,female,4.0,rural,Pangasinan
+82775.0,male,5.0,rural,Pangasinan
+66642.0,male,5.0,rural,Pangasinan
+98713.0,male,10.5,rural,Pangasinan
+66344.0,male,6.0,rural,Pangasinan
+136834.0,male,3.0,rural,Pangasinan
+54694.0,male,9.0,rural,Pangasinan
+79089.0,male,7.5,rural,Pangasinan
+47310.0,male,3.5,rural,Pangasinan
+99777.0,male,6.5,rural,Pangasinan
+109651.0,male,4.0,rural,Pangasinan
+648558.0,male,8.0,rural,Pangasinan
+110600.0,male,5.0,rural,Pangasinan
+35980.0,male,8.0,rural,Pangasinan
+92420.0,male,8.0,rural,Pangasinan
+22710.0,female,1.0,rural,Pangasinan
+138887.0,male,5.0,rural,Pangasinan
+137403.0,female,4.0,rural,Pangasinan
+141090.0,male,4.5,rural,Pangasinan
+64126.0,male,5.0,rural,Pangasinan
+64500.0,male,3.0,rural,Pangasinan
+85820.0,female,4.0,rural,Pangasinan
+278927.0,male,8.0,rural,Pangasinan
+66880.0,male,7.0,rural,Pangasinan
+81226.0,male,7.0,rural,Pangasinan
+149140.0,male,4.0,rural,Pangasinan
+54400.0,male,11.0,rural,Pangasinan
+25445.0,male,2.0,rural,Pangasinan
+46228.0,male,7.0,rural,Pangasinan
+48352.0,male,5.0,rural,Pangasinan
+196172.0,male,12.0,rural,Pangasinan
+35629.0,female,3.0,rural,Pangasinan
+90222.0,male,11.0,rural,Pangasinan
+52305.0,male,5.0,rural,Pangasinan
+40038.0,male,5.0,rural,Pangasinan
+124720.0,female,6.0,rural,Pangasinan
+51742.0,male,2.0,rural,Pangasinan
+192734.0,male,10.0,rural,Pangasinan
+212345.0,male,5.0,rural,Pangasinan
+225400.0,male,5.0,rural,Pangasinan
+101920.0,male,6.0,rural,Pangasinan
+65400.0,female,3.0,rural,Pangasinan
+73230.0,male,10.0,rural,Pangasinan
+279563.0,male,5.0,rural,Pangasinan
+84237.0,male,6.0,rural,Pangasinan
+45520.0,male,1.0,rural,Pangasinan
+70553.0,male,5.0,rural,Pangasinan
+159242.0,male,2.0,rural,Pangasinan
+131663.0,male,5.0,rural,Pangasinan
+56863.0,male,3.0,rural,Pangasinan
+51617.0,female,6.0,rural,Pangasinan
+89235.0,male,8.0,rural,Pangasinan
+142969.0,male,7.0,rural,Pangasinan
+54283.0,male,2.5,rural,Pangasinan
+70504.0,male,3.0,rural,Pangasinan
+133905.0,male,5.5,rural,Pangasinan
+101679.0,male,5.5,rural,Pangasinan
+58312.0,male,6.0,rural,Pangasinan
+33570.0,male,4.0,rural,Pangasinan
+78238.0,male,6.0,rural,Pangasinan
+50466.0,female,3.0,rural,Pangasinan
+67383.0,female,4.0,rural,Pangasinan
+39866.0,male,3.0,rural,Pangasinan
+24670.0,male,3.0,rural,Pangasinan
+29089.0,female,3.5,rural,Pangasinan
+38889.0,male,5.0,rural,Pangasinan
+67828.0,male,4.0,rural,Pangasinan
+39920.0,male,1.0,rural,Pangasinan
+122504.0,male,6.0,rural,Pangasinan
+61653.0,male,7.0,rural,Pangasinan
+63844.0,male,4.0,rural,Pangasinan
+49422.0,male,8.0,rural,Pangasinan
+39785.0,male,6.0,rural,Pangasinan
+36362.0,male,4.0,rural,Pangasinan
+65484.0,male,6.0,rural,Pangasinan
+52634.0,male,7.0,rural,Pangasinan
+51458.0,male,9.0,rural,Pangasinan
+64313.0,male,5.0,rural,Pangasinan
+61487.0,male,4.0,rural,Pangasinan

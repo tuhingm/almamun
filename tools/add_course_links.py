@@ -116,22 +116,22 @@ MAP = {
 # Further reading: guides and OES models that go beyond what a lecture teaches (oes ids / stat-guide slugs).
 MORE = {
     E_: {
-        3: ("kernreg pspline", ""),
-        5: ("ivprobit bartik bayes_iv nkpc late_diag many_iv", ""),
+        3: ("kernreg pspline pexo_iv decomp", ""),
+        5: ("ivprobit bartik bayes_iv nkpc late_diag many_iv pexo_iv mte ivqr biprobit", ""),
         7: ("fd fedk pcse fgls ife pquant paneldiscrete spatial spatial_cs gfe panel_sfa climate_damage", ""),
         8: ("pmg mg amg csardl dpthresh dyn_bias", ""),
         9: ("seasonal spectral longmemory wavelet midas dfm_nowcast density_fc", ""),
         10: ("tar str pstr pthresh changepoint bayes_ms bayes_mc punitroot seasonal_coint", ""),
         11: ("pvar gvar qvar plp granger_ty dh_causality tvar tvar_copula msvar mspvar fiscal_mult oil_svar", ""),
         12: ("nardl qardl fourier_coint tar_coint pcoint pfmols panel_nardl asym_causality coint_breaks pvecm", ""),
-        13: ("its gsc sdid bayes_scm mediation leebounds qte hetero cdid fuzzy_did diff_disc gmethods late_diag", ""),
+        13: ("its gsc sdid bayes_scm mediation leebounds qte hetero cdid fuzzy_did diff_disc gmethods late_diag mte ascm dose_gps ivqr", ""),
         14: ("rf xgb svr krls stacking interpret classify dml_plr dml_irm dml_iv causal_forest realtime_rev", ""),
     },
     S_: {
         6: ("bma bayes_qr bayes_binary bayes_count changepoint sv_leverage", ""),
         8: ("", "manova mancova"),
-        9: ("lasso ridge enet dsel ordered multinomial tobit heckman zero_count choice ews", "kaplan-meier cox-ph aft fine-gray parametric-survival"),
-        10: ("kde robreg fuzzy_did", ""),
+        9: ("lasso ridge enet dsel ordered multinomial tobit heckman zero_count choice ews biprobit dhurdle", "kaplan-meier cox-ph aft fine-gray parametric-survival"),
+        10: ("kde robreg fuzzy_did inequality", ""),
         13: ("cluster classify", "correspondence-analysis sem"),
         14: ("", "meta-fixed meta-random"),
     },
@@ -142,7 +142,8 @@ MORE = {
         7: ("taylor", ""),
         8: ("fiscal_mult fiscal_react", ""),
         4: ("ms_dfm", ""),
-        9: ("fx_rw pvecm", ""),
+        9: ("fx_rw pvecm gravity", ""),
+        12: ("inequality", ""),
         11: ("bvar favar mabvar mfbvar", ""),
     },
     F_: {

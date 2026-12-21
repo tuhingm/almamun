@@ -3158,5 +3158,165 @@
    "label": "OLS",
    "value": 0.074
   }
+ },
+ "pexo_iv": {
+  "nobs": 9915,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "First stage: e401 on p401 (robust F)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 7550.5199,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "2SLS",
+   "value": 8.5023
+  }
+ },
+ "mte": {
+  "nobs": 2948,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Instruments in the choice probit: nearc4, nearc2 (LR)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 14.4745,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "ATE",
+   "value": 0.5205
+  }
+ },
+ "dose_gps": {
+  "nobs": 8263,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Normality of the treatment given X (Jarque-Bera on residuals of log packyears)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 4678.4492,
+  "rtol": 0.001,
+  "seconds": 1.5,
+  "summary": {
+   "label": "Effect 25th to 75th (GPS)",
+   "value": 0.4986
+  }
+ },
+ "decomp": {
+  "nobs": 28155,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Raw gap in log_wage (A minus B, Welch t)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 20.6401,
+  "rtol": 0.001,
+  "seconds": 1.1,
+  "summary": {
+   "label": "Gap",
+   "value": 0.3118
+  }
+ },
+ "dhurdle": {
+  "nobs": 1000,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Share of zeros in alcohol",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 0.617,
+  "rtol": 0.001,
+  "seconds": 4.5,
+  "summary": {
+   "label": "Zero share",
+   "value": 0.617
+  }
+ },
+ "inequality": {
+  "nobs": 632,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation checks",
+  "row": "Skewness of income per person",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 4.5108,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Gini",
+   "value": 0.4372
+  }
+ },
+ "ascm": {
+  "nobs": 1617,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation checks",
+  "row": "Event-study pre-trends: four leads jointly zero (TWFE, clustered)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 3.4448,
+  "rtol": 0.001,
+  "seconds": 13.7,
+  "summary": {
+   "label": "Average effect",
+   "value": -0.0721
+  }
+ },
+ "gravity": {
+  "nobs": 28566,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Share of zero international flows",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 0.0876,
+  "rtol": 0.001,
+  "seconds": 13.5,
+  "summary": {
+   "label": "rta (pair FE)",
+   "value": 0.5671
+  }
+ },
+ "ivqr": {
+  "nobs": 9915,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "First stage: e401 on p401 (robust F)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 7550.5199,
+  "rtol": 0.001,
+  "seconds": 10.9,
+  "summary": {
+   "label": "2SLS mean",
+   "value": 8.5023
+  }
+ },
+ "biprobit": {
+  "nobs": 30000,
+  "table_index": 1,
+  "table": "Stage 2, pre-estimation tests: Pre-estimation tests",
+  "row": "Instruments in the morekids probit: samesex (LR)",
+  "row_index": 0,
+  "col": "Statistic",
+  "col_index": 1,
+  "value": 150.2439,
+  "rtol": 0.001,
+  "seconds": 9.3,
+  "summary": {
+   "label": "ATE (biprobit)",
+   "value": -0.1036
+  }
  }
 }
