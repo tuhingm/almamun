@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 8: Dynamic Panels, Difference GMM, and System GMM</title>
+<title>Lecture 8: Dynamic Panels, Difference GMM, and System GMM | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 8 of Econometrics (Part III · Panel data): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html","name":"Lecture 8: Dynamic Panels, Difference GMM, and System GMM","description":"Lecture 8 of Econometrics (Part III · Panel data): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/08-dynamic-panels.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 8: Dynamic Panels, Difference GMM, and System GMM","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html","name":"Lecture 8: Dynamic Panels, Difference GMM, and System GMM | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 8 of Econometrics (Part III · Panel data): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/08-dynamic-panels.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 8: Dynamic Panels, Difference GMM, and System GMM","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/08-dynamic-panels.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 8</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 8 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 8 of 21</div>
       <h1 class="lec-title">Dynamic Panels, Difference GMM, and System GMM</h1>
       <p class="subtitle">Part III · Panel data</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="09-time-series.html">Next: Lecture 9 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 8</h3>
       <div class="profile-item"><strong>Part</strong><span>Part III · Panel data</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 20 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 23 min read</span></div>
       <div class="profile-item"><strong>Previous</strong><span><a href="07-panel-data.html">Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects</a></span></div>
       
     </aside>
@@ -263,7 +263,7 @@ Z = y[:, :-2]                                                        # y_{t-2}
 rho_ah = (Z * dY).sum() / (Z * dL).sum()
 print(f&quot;OLS {rho_ols:.3f}  FE {rho_fe:.3f} (Nickell approx {rho - (1 + rho) / (T - 1):.3f})  AH-IV {rho_ah:.3f}&quot;)
 </code></pre>
-<p>Tasks: (i) increase <span class="arithmatex">\(T\)</span> and confirm that the FE bias shrinks at rate <span class="arithmatex">\(1/T\)</span>; (ii) set <span class="arithmatex">\(\rho=0.95\)</span> and observe the instability of Anderson–Hsiao (weak instruments); (iii) estimate difference and system GMM with <code>pydynpd</code> (Python), <code>plm::pgmm</code> (R) or <code>xtabond2</code> (Stata) with <code>collapse</code> and lag limits, and report the instrument count, AR(2) and Hansen tests.</p>
+<p>Tasks: (i) increase <span class="arithmatex">\(T\)</span> and confirm that the FE bias shrinks at rate <span class="arithmatex">\(1/T\)</span>; (ii) set <span class="arithmatex">\(\rho=0.95\)</span> and observe the instability of Anderson–Hsiao (weak instruments); (iii) estimate difference and system GMM with <code>pydynpd</code> with <code>collapse</code> and lag limits, and report the instrument count, AR(2) and Hansen tests.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -374,6 +374,54 @@ standard errors above 0.2: the instruments carry little reliable information. Wi
 estimator here; difference-GMM methods are designed for <strong>large <span class="arithmatex">\(N\)</span>, small <span class="arithmatex">\(T\)</span></strong>, the opposite of this dataset.
 The clustered standard errors rest on only 11 clusters, so even they should not be trusted (Lecture 4). Choosing the estimator to fit the dimensions of the data is part of the econometrics.</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-8a-advanced-panel-data-models">Lab 8.A — Advanced Panel Data Models</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec08-advanced-panel-data-models.csv">dataset (CSV)</a> · <a download="download" href="../code/lec08-advanced-panel-data-models.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">df[&quot;ly&quot;] = df.groupby(&quot;id&quot;)[&quot;y&quot;].shift(1)
+df[&quot;ly2&quot;] = df.groupby(&quot;id&quot;)[&quot;y&quot;].shift(2)
+d = df.dropna(subset=[&quot;ly&quot;]).copy()
+
+def twoway(z):
+    return z - z.groupby(d[&quot;id&quot;]).transform(&quot;mean&quot;) - z.groupby(d[&quot;t&quot;]).transform(&quot;mean&quot;) + z.mean()
+
+w = twoway(d[[&quot;y&quot;, &quot;ly&quot;, &quot;x&quot;]])
+pooled = smf.ols(&quot;y ~ ly + x&quot;, d).fit()
+fe = smf.ols(&quot;y ~ ly + x - 1&quot;, w).fit(cov_type=&quot;cluster&quot;, cov_kwds={&quot;groups&quot;: d[&quot;id&quot;]})
+
+diff = df.groupby(&quot;id&quot;)[[&quot;y&quot;, &quot;ly&quot;, &quot;x&quot;]].diff()
+ah = df[[&quot;id&quot;, &quot;t&quot;, &quot;ly2&quot;]].join(diff).dropna()
+X = np.column_stack([ah[&quot;ly&quot;], ah[&quot;x&quot;]])
+Z = np.column_stack([ah[&quot;ly2&quot;], ah[&quot;x&quot;]])
+b = np.linalg.solve(Z.T @ X, Z.T @ ah[&quot;y&quot;].to_numpy())
+print(pd.DataFrame({&quot;pooled&quot;: pooled.params[[&quot;ly&quot;, &quot;x&quot;]], &quot;two-way FE&quot;: fe.params,
+                    &quot;Anderson-Hsiao&quot;: b}, index=[&quot;ly&quot;, &quot;x&quot;]).round(3))
+print(&quot;truth: rho = 0.5, beta = 1.0&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">    pooled  two-way FE  Anderson-Hsiao
+ly   0.747       0.365           0.524
+x    1.113       0.966           1.015
+truth: rho = 0.5, beta = 1.0
+</code></pre>
+<p><strong>Reading the output.</strong> Pooled OLS overstates persistence and the within estimator understates it. The instrumented difference is close to the truth.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Derive the sign of the Nickell bias.</li>
+<li>List the Arellano–Bond instruments available at <span class="arithmatex">\(t=5\)</span>.</li>
+<li>Vary <span class="arithmatex">\(T\)</span> from 4 to 30 and plot the FE estimate of <span class="arithmatex">\(\rho\)</span>.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>The demeaned lag contains future shocks with a negative sign, so the bias is negative for positive <span class="arithmatex">\(\rho\)</span>.</li>
+<li><span class="arithmatex">\(y_{i1},y_{i2},y_{i3}\)</span>, if time starts at 1.</li>
+<li>The bias shrinks roughly in proportion to <span class="arithmatex">\(1/T\)</span>.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../panel-data-guide/gmm.html">Difference GMM (Arellano-Bond)</a> (<a href="../../../oes/index.html#diff_gmm">run online</a>) · <a href="../../../panel-data-guide/system-gmm.html">System GMM (Blundell-Bond)</a> (<a href="../../../oes/index.html#sys_gmm">run online</a>)</p><p><strong>Further reading in the guides:</strong> <a href="../../../panel-data-guide/pmg.html">Panel ARDL: PMG, MG and DFE</a> · <a href="../../../panel-data-guide/mg.html">Mean group and CCE mean group</a> · <a href="../../../panel-data-guide/amg.html">Augmented mean group (AMG)</a> · <a href="../../../panel-data-guide/csardl.html">Cross-sectionally augmented ARDL (CS-ARDL)</a> · <a href="../../../panel-data-guide/dpthresh.html">Dynamic panel threshold regression</a></p></div>
@@ -396,8 +444,8 @@ The clustered standard errors rest on only 11 clusters, so even they should not 
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>

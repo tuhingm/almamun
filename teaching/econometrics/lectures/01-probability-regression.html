@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 1: From Probability to the Linear Regression Model</title>
+<title>Lecture 1: From Probability to the Linear Regression Model | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 1 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html","name":"Lecture 1: From Probability to the Linear Regression Model","description":"Lecture 1 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/01-probability-regression.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 1: From Probability to the Linear Regression Model","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html","name":"Lecture 1: From Probability to the Linear Regression Model | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 1 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/01-probability-regression.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 1: From Probability to the Linear Regression Model","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/01-probability-regression.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 1</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 1 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 1 of 21</div>
       <h1 class="lec-title">From Probability to the Linear Regression Model</h1>
       <p class="subtitle">Part I · Linear regression and inference</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="02-ols-inference.html">Next: Lecture 2 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 1</h3>
       <div class="profile-item"><strong>Part</strong><span>Part I · Linear regression and inference</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 23 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 30 min read</span></div>
       
       
     </aside>
@@ -333,7 +333,7 @@ print(b[1], b_fwl)                                   # identical to machine prec
 H = X @ np.linalg.solve(X.T @ X, X.T)                # projection matrix (small n only)
 print(np.trace(H), np.allclose(H @ H, H))            # k = 3, idempotent
 </code></pre>
-<p>Tasks: (i) confirm that the residuals from the long regression and the FWL regression coincide; (ii) note that the true CEF is quadratic in experience, so the regression above estimates a projection — compare <span class="arithmatex">\(\widehat\beta\)</span> with the BLP coefficients computed from a very large simulated sample; (iii) repeat in R with <code>lm()</code> and verify with <code>model.matrix()</code> and <code>hatvalues()</code>.</p>
+<p>Tasks: (i) confirm that the residuals from the long regression and the FWL regression coincide; (ii) note that the true CEF is quadratic in experience, so the regression above estimates a projection — compare <span class="arithmatex">\(\widehat\beta\)</span> with the BLP coefficients computed from a very large simulated sample; (iii) verify the estimates with <code>statsmodels</code> OLS and obtain leverage values from <code>get_influence().hat_matrix_diag</code>.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -437,6 +437,175 @@ Two of the three report <strong>tenure longer than total experience</strong> (16
 which is logically impossible: leverage diagnostics are a quick way to find data errors. Leverage depends on <span class="arithmatex">\(X\)</span> only,
 which is why it enters the HC2/HC3 corrections of Lecture 4.</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-1a-econometrics-and-economic-data">Lab 1.A — Econometrics and Economic Data</h3>
+<h4 id="from-question-to-parameter">From question to parameter</h4>
+<p>Econometrics joins an economic question, a model and data. Start with the <strong>estimand</strong>: the number you would report if you observed the whole population. A descriptive estimand is <span class="arithmatex">\(E[\log w \mid educ]\)</span>. A causal estimand is the change in <span class="arithmatex">\(\log w\)</span> when education is changed and everything else that determines wages is held fixed. The two agree only under assumptions about how education was chosen.</p>
+<h4 id="data-structures">Data structures</h4>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Unit of observation</th>
+<th>Typical dependence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross-section</td>
+<td>unit <span class="arithmatex">\(i\)</span> at one date</td>
+<td>clusters, spatial</td>
+</tr>
+<tr>
+<td>Time series</td>
+<td>date <span class="arithmatex">\(t\)</span></td>
+<td>serial correlation, trends</td>
+</tr>
+<tr>
+<td>Pooled cross-sections</td>
+<td>new units each date</td>
+<td>period effects</td>
+</tr>
+<tr>
+<td>Panel</td>
+<td>the same unit <span class="arithmatex">\(i\)</span> over <span class="arithmatex">\(t\)</span></td>
+<td>within-unit correlation</td>
+</tr>
+</tbody>
+</table>
+<p>The structure decides which standard errors and estimators are admissible.</p>
+<h4 id="audit-before-you-estimate">Audit before you estimate</h4>
+<p>Check the unit of observation, the identifiers, the units of measurement, the range of each variable and the pattern of missingness. Missing values that depend on the outcome change the population your sample represents.</p>
+<p><strong>Files:</strong> <a download="download" href="../data/lec01-econometrics-and-economic-data.csv">dataset (CSV)</a> · <a download="download" href="../code/lec01-econometrics-and-economic-data.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">print(df.dtypes, &quot;\n&quot;)
+print(&quot;duplicate ids:&quot;, df[&quot;id&quot;].duplicated().sum())
+print(&quot;missing:&quot;, df.isna().sum()[lambda s: s &gt; 0].to_dict())
+print(df[[&quot;age&quot;, &quot;educ&quot;, &quot;wage&quot;]].describe().round(2), &quot;\n&quot;)
+
+# 99 is a missing-value code, not 99 years of schooling
+clean = df.assign(educ=df[&quot;educ&quot;].where(df[&quot;educ&quot;] != 99)).dropna()
+print(&quot;rows kept:&quot;, len(clean), &quot;of&quot;, len(df))
+print(&quot;corr(educ, wage) raw:  &quot;, round(df[&quot;educ&quot;].corr(df[&quot;wage&quot;]), 3))
+print(&quot;corr(educ, wage) clean:&quot;, round(clean[&quot;educ&quot;].corr(clean[&quot;wage&quot;]), 3))
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">id          int64
+region        str
+age         int64
+educ        int64
+wage      float64
+dtype: object 
+
+duplicate ids: 0
+missing: {'wage': 30}
+          age    educ    wage
+count  600.00  600.00  570.00
+mean    39.78   13.56   20.46
+std     11.34    8.44   10.40
+min     21.00    8.00    4.15
+25%     30.00   10.00   13.08
+50%     40.00   13.00   18.51
+75%     49.25   16.00   25.47
+max     59.00   99.00   81.37 
+
+rows kept: 565 of 600
+corr(educ, wage) raw:   0.128
+corr(educ, wage) clean: 0.472
+</code></pre>
+<p><strong>Reading the output.</strong> Five coded values of 99 are enough to distort the correlation badly. A data audit is part of identification, not an afterthought.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Write a descriptive and a causal estimand for the effect of a job-training programme.</li>
+<li>Give one economic example of each of the four data structures.</li>
+<li>In the lab, make the chance that <code>wage</code> is missing rise with the wage. What happens to the mean wage?</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Descriptive: <span class="arithmatex">\(E[Y\mid D=1]-E[Y\mid D=0]\)</span>. Causal (ATT): <span class="arithmatex">\(E[Y(1)-Y(0)\mid D=1]\)</span>.</li>
+<li>A household survey; monthly CPI; annual labour-force surveys with new samples; a firm register followed over years.</li>
+<li>High wages drop out more often, so the complete-case mean falls below the population mean.</li>
+</ol>
+</details>
+<h3 id="lab-1b-the-simple-regression-model">Lab 1.B — The Simple Regression Model</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec01-simple-regression-model.csv">dataset (CSV)</a> · <a download="download" href="../code/lec01-simple-regression-model.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">x, y = df[&quot;ads&quot;].to_numpy(), df[&quot;sales&quot;].to_numpy()
+b1 = ((x - x.mean()) * (y - y.mean())).sum() / ((x - x.mean()) ** 2).sum()
+b0 = y.mean() - b1 * x.mean()
+u = y - b0 - b1 * x
+print(f&quot;by formula:  b0 = {b0:.3f}  b1 = {b1:.3f}&quot;)
+print(f&quot;sum u = {u.sum():.1e}   sum x*u = {(x * u).sum():.1e}&quot;)
+
+fit = smf.ols(&quot;sales ~ ads&quot;, df).fit()
+print(fit.params.round(3).to_dict(), &quot; R2 =&quot;, round(fit.rsquared, 3))
+print(&quot;95% CI for slope:&quot;, fit.conf_int().loc[&quot;ads&quot;].round(3).tolist(), &quot;(truth: 3.0)&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">by formula:  b0 = 49.865  b1 = 3.100
+sum u = -4.0e-12   sum x*u = -3.6e-11
+{'Intercept': 49.865, 'ads': 3.1}  R2 = 0.679
+95% CI for slope: [2.89, 3.31] (truth: 3.0)
+</code></pre>
+<p><strong>Reading the output.</strong> One more unit of advertising goes with about three more units of sales. Because <code>ads</code> was drawn independently of the error, the slope is causal here by construction.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Show that the fitted line passes through <span class="arithmatex">\((\bar x,\bar y)\)</span>.</li>
+<li>What happens to <span class="arithmatex">\(\hat\beta_1\)</span> if <code>ads</code> is measured in thousandths of its current unit?</li>
+<li>Make <code>ads</code> depend on an unobserved demand shock that also raises sales. Re-run and compare.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Substitute <span class="arithmatex">\(x=\bar x\)</span>: <span class="arithmatex">\(\hat\beta_0+\hat\beta_1\bar x=\bar y\)</span>.</li>
+<li>The regressor is multiplied by 1000, so the slope is divided by 1000. Fit is unchanged.</li>
+<li><span class="arithmatex">\(\operatorname{Cov}(x,u)&gt;0\)</span>, so the slope is biased upward.</li>
+</ol>
+</details>
+<h3 id="lab-1c-the-multiple-regression-model">Lab 1.C — The Multiple Regression Model</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec01-multiple-regression-model.csv">dataset (CSV)</a> · <a download="download" href="../code/lec01-multiple-regression-model.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">from statsmodels.stats.outliers_influence import variance_inflation_factor as vif
+
+short = smf.ols(&quot;lwage ~ educ + exper&quot;, df).fit()
+long = smf.ols(&quot;lwage ~ educ + exper + ability&quot;, df).fit()
+print(f&quot;educ, ability omitted:  {short.params['educ']:.4f}&quot;)
+print(f&quot;educ, ability included: {long.params['educ']:.4f}   (truth 0.07)&quot;)
+
+resid = smf.ols(&quot;educ ~ exper + ability&quot;, df).fit().resid
+print(f&quot;FWL slope:              {(resid @ df['lwage']) / (resid @ resid):.4f}&quot;)
+
+aux = smf.ols(&quot;ability ~ educ + exper&quot;, df).fit()
+implied = long.params[&quot;educ&quot;] + long.params[&quot;ability&quot;] * aux.params[&quot;educ&quot;]
+print(f&quot;long + bias formula:    {implied:.4f}&quot;)
+
+X = sm.add_constant(df[[&quot;educ&quot;, &quot;exper&quot;, &quot;ability&quot;]])
+print({c: round(float(vif(X.to_numpy(), i)), 2) for i, c in enumerate(X.columns) if c != &quot;const&quot;})
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">educ, ability omitted:  0.1115
+educ, ability included: 0.0714   (truth 0.07)
+FWL slope:              0.0714
+long + bias formula:    0.1115
+{'educ': 1.96, 'exper': 1.0, 'ability': 1.96}
+</code></pre>
+<p><strong>Reading the output.</strong> Leaving out ability raises the return to education. The bias formula reproduces the short regression exactly, and FWL reproduces the long one.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Prove the FWL theorem using the residual-maker matrix <span class="arithmatex">\(M_2=I-X_2(X_2'X_2)^{-1}X_2'\)</span>.</li>
+<li>Sign the bias when <span class="arithmatex">\(\beta_2&lt;0\)</span> and <span class="arithmatex">\(\operatorname{Cov}(x_1,x_2)&gt;0\)</span>.</li>
+<li>Set the ability loading in <code>educ</code> to zero and explain the new results.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Pre-multiply <span class="arithmatex">\(y=X_1\hat\beta_1+X_2\hat\beta_2+\hat u\)</span> by <span class="arithmatex">\(M_2\)</span>, then by <span class="arithmatex">\(X_1'\)</span>; <span class="arithmatex">\(M_2X_2=0\)</span> and <span class="arithmatex">\(X_1'\hat u=0\)</span>.</li>
+<li>Negative.</li>
+<li>Education and ability become uncorrelated, so omitting ability no longer biases the slope. It only raises the error variance.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/09-regression-glm.html">Statistics, Lecture 9: Linear Regression and Generalized Linear Models</a> · <a href="../../calculus/lectures/08-hessian-multivariate-optimization.html">Calculus, Lecture 8: Hessians and Unconstrained Multivariable Optimization</a> · <a href="../../finance/lectures/04-capm-factors.html">Finance, Lecture 4: CAPM, Beta, and Empirical Factor Models</a></p></div>
@@ -459,8 +628,8 @@ which is why it enters the HC2/HC3 corrections of Lecture 4.</p>
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>

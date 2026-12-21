@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals</title>
+<title>Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 2 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html","name":"Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals","description":"Lecture 2 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/02-ols-inference.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html","name":"Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 2 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/02-ols-inference.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/02-ols-inference.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 2</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 2 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 2 of 21</div>
       <h1 class="lec-title">OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals</h1>
       <p class="subtitle">Part I · Linear regression and inference</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="03-functional-form-ovb.html">Next: Lecture 3 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 2</h3>
       <div class="profile-item"><strong>Part</strong><span>Part I · Linear regression and inference</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 20 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 25 min read</span></div>
       <div class="profile-item"><strong>Previous</strong><span><a href="01-probability-regression.html">Lecture 1: From Probability to the Linear Regression Model</a></span></div>
       
     </aside>
@@ -259,7 +259,7 @@ for n in (50, 200, 1000):
     rej = np.array([one_draw(n) for _ in range(5000)]).mean(axis=0)
     print(f&quot;n={n:5d}  size classical={rej[0]:.3f}  size HC1={rej[1]:.3f}&quot;)
 </code></pre>
-<p>Tasks: (i) explain why the classical test over-rejects under heteroskedasticity; (ii) set <code>hetero=False</code> and confirm that both tests have size close to 5%; (iii) plot a histogram of the robust <span class="arithmatex">\(t\)</span> statistic for <span class="arithmatex">\(n=50\)</span> and compare its tails with <span class="arithmatex">\(N(0,1)\)</span>. In R, use <code>lm()</code> with <code>sandwich::vcovHC(type = "HC1")</code> and <code>lmtest::coeftest()</code>. In Stata, use <code>regress y x, vce(robust)</code>.</p>
+<p>Tasks: (i) explain why the classical test over-rejects under heteroskedasticity; (ii) set <code>hetero=False</code> and confirm that both tests have size close to 5%; (iii) plot a histogram of the robust <span class="arithmatex">\(t\)</span> statistic for <span class="arithmatex">\(n=50\)</span> and compare its tails with <span class="arithmatex">\(N(0,1)\)</span>. In Python, use <code>smf.ols(...).fit(cov_type="HC1")</code>.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -359,6 +359,96 @@ Problem 3). About a quarter of the sample lies beyond the estimated peak, so the
 supported by data rather than pure extrapolation — but a quadratic forces the profile to turn down; a more flexible
 specification (splines) would test that.</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-2a-inference-in-the-regression-model">Lab 2.A — Inference in the Regression Model</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec02-regression-inference.csv">dataset (CSV)</a> · <a download="download" href="../code/lec02-regression-inference.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">ur = smf.ols(&quot;ly ~ lk + ll + x1 + x2&quot;, df).fit()
+print(ur.summary().tables[1])
+
+r = smf.ols(&quot;ly ~ lk + ll&quot;, df).fit()
+F = ((r.ssr - ur.ssr) / 2) / (ur.ssr / ur.df_resid)
+print(f&quot;\nH0: x1 = x2 = 0      F = {F:.3f}  p = {ur.compare_f_test(r)[1]:.3f}&quot;)
+crs = ur.t_test(&quot;lk + ll = 1&quot;)
+print(f&quot;H0: lk + ll = 1      estimate = {crs.effect.item():.3f}  p = {crs.pvalue.item():.3f}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">==============================================================================
+                 coef    std err          t      P&gt;|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      0.9663      0.127      7.582      0.000       0.715       1.217
+lk             0.3499      0.031     11.379      0.000       0.289       0.411
+ll             0.6556      0.030     21.641      0.000       0.596       0.715
+x1            -0.0200      0.020     -1.022      0.308      -0.059       0.019
+x2             0.0029      0.019      0.158      0.874      -0.034       0.040
+==============================================================================
+
+H0: x1 = x2 = 0      F = 0.527  p = 0.591
+H0: lk + ll = 1      estimate = 1.006  p = 0.841
+</code></pre>
+<p><strong>Reading the output.</strong> The data were generated with constant returns to scale and irrelevant <code>x1</code>, <code>x2</code>. Compare each test with that truth, and remember that a 5% test rejects a true null one time in twenty.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Rewrite the regression so that one coefficient equals <span class="arithmatex">\(\beta_K+\beta_L-1\)</span>.</li>
+<li>Show <span class="arithmatex">\(F=t^2\)</span> when <span class="arithmatex">\(q=1\)</span>.</li>
+<li>Repeat the data generation 1000 times and record how often the F test rejects at 5%.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Regress <span class="arithmatex">\(\ln y-\ln L\)</span> on <span class="arithmatex">\(\ln K-\ln L\)</span> and <span class="arithmatex">\(\ln L\)</span>; the coefficient on <span class="arithmatex">\(\ln L\)</span> is <span class="arithmatex">\(\beta_K+\beta_L-1\)</span>.</li>
+<li>For one restriction the F statistic is the squared standardized estimate.</li>
+<li>The rejection rate should be close to 0.05.</li>
+</ol>
+</details>
+<h3 id="lab-2b-ols-asymptotics">Lab 2.B — OLS Asymptotics</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec02-ols-asymptotics.csv">dataset (CSV)</a> · <a download="download" href="../code/lec02-ols-asymptotics.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">from scipy import stats
+
+rng = np.random.default_rng(1)
+for n in (10, 50, 500, 5000):
+    b = []
+    for _ in range(3000):
+        x = rng.exponential(1, n)
+        u = rng.chisquare(2, n) - 2          # skewed, mean zero
+        y = 2 + 0.5 * x + u
+        xd = x - x.mean()
+        b.append(xd @ y / (xd @ xd))
+    z = np.sqrt(n) * (np.array(b) - 0.5)
+    print(f&quot;n={n:5d}  mean={np.mean(b):.3f}  sd={np.std(b):.3f}  &quot;
+          f&quot;sd*sqrt(n)={z.std():.2f}  skew={stats.skew(z):.2f}&quot;)
+
+r = smf.ols(&quot;y ~ x&quot;, df).fit()
+aux = smf.ols(&quot;resid ~ x + z&quot;, df.assign(resid=r.resid)).fit()
+LM = len(df) * aux.rsquared
+print(f&quot;\nLM test for z: {LM:.3f}  p = {stats.chi2.sf(LM, 1):.3f}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">n=   10  mean=0.499  sd=0.932  sd*sqrt(n)=2.95  skew=0.77
+n=   50  mean=0.506  sd=0.302  sd*sqrt(n)=2.13  skew=0.44
+n=  500  mean=0.499  sd=0.092  sd*sqrt(n)=2.05  skew=0.24
+n= 5000  mean=0.500  sd=0.028  sd*sqrt(n)=1.98  skew=0.00
+
+LM test for z: 0.012  p = 0.913
+</code></pre>
+<p><strong>Reading the output.</strong> The spread of <span class="arithmatex">\(\hat\beta\)</span> shrinks at rate <span class="arithmatex">\(1/\sqrt n\)</span> and its skewness fades although the errors are strongly skewed.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Which assumption gives consistency but not unbiasedness?</li>
+<li>What limit does <span class="arithmatex">\(\sqrt n\cdot se(\hat\beta_1)\)</span> approach here?</li>
+<li>Replace the errors by Cauchy draws and explain the result.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li><span class="arithmatex">\(E[x_iu_i]=0\)</span> alone; unbiasedness needs <span class="arithmatex">\(E[u_i\mid X]=0\)</span>.</li>
+<li><span class="arithmatex">\(\sigma_u/\sigma_x=2/1=2\)</span>.</li>
+<li>The Cauchy distribution has no mean or variance, so neither the law of large numbers nor the central limit theorem applies.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../nonparametric-guide/wild-cluster-bootstrap.html">Cluster-robust inference and the wild cluster bootstrap</a> (<a href="../../../oes/index.html#wildboot">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/03-sampling-asymptotics.html">Statistics, Lecture 3: Sampling Distributions and Asymptotic Theory</a> · <a href="../../statistics/lectures/05-interval-testing.html">Statistics, Lecture 5: Confidence Intervals and Hypothesis Testing</a></p></div>
@@ -381,8 +471,8 @@ specification (splines) would test that.</p>
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>

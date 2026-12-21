@@ -4,7 +4,7 @@
 A graduate course in econometric theory and applied methods. The sequence develops probability and asymptotic foundations, linear estimation and inference, identification, cross-sectional and panel methods, time-series models, cointegration, and causal research design.
 
 ## Prerequisites
-Calculus, linear algebra, probability/statistics, and introductory regression. Students should be able to use at least one of R, Python, or Stata.
+Calculus, linear algebra, probability/statistics, and introductory regression. Students should be able to use Python.
 
 ## Learning outcomes
 Students completing the course should be able to:
@@ -15,7 +15,7 @@ Students completing the course should be able to:
 5. evaluate cointegration, dynamic systems, and causal designs;
 6. conduct Monte Carlo experiments and produce reproducible empirical research.
 
-## 14-week teaching plan
+## 21-week teaching plan
 
 | Week | Lecture | Main deliverable |
 |---|---|---|
@@ -33,6 +33,13 @@ Students completing the course should be able to:
 | 12 | Cointegration and ARDL | VECM/ARDL comparison |
 | 13 | Causal inference | DiD/RD design memo |
 | 14 | Research replication | Reproducible empirical presentation |
+| 15 | Binary choice | Logit, probit and bivariate probit lab |
+| 16 | Multinomial and ordered choice | Marginal-effects report |
+| 17 | Censoring, selection and count data | Tobit, Heckman and count lab |
+| 18 | Survival analysis | Hazard-model report |
+| 19 | Spatial econometrics | Spillover-effects memo |
+| 20 | Quantile regression | Distributional-effects analysis |
+| 21 | Principal component analysis | Factor extraction lab |
 
 ## Assessment
 

@@ -211,7 +211,7 @@ for n in (50, 200, 1000):
     print(f"n={n:5d}  size classical={rej[0]:.3f}  size HC1={rej[1]:.3f}")
 ```
 
-Tasks: (i) explain why the classical test over-rejects under heteroskedasticity; (ii) set `hetero=False` and confirm that both tests have size close to 5%; (iii) plot a histogram of the robust \(t\) statistic for \(n=50\) and compare its tails with \(N(0,1)\). In R, use `lm()` with `sandwich::vcovHC(type = "HC1")` and `lmtest::coeftest()`. In Stata, use `regress y x, vce(robust)`.
+Tasks: (i) explain why the classical test over-rejects under heteroskedasticity; (ii) set `hetero=False` and confirm that both tests have size close to 5%; (iii) plot a histogram of the robust \(t\) statistic for \(n=50\) and compare its tails with \(N(0,1)\). In Python, use `smf.ols(...).fit(cov_type="HC1")`.
 
 ## Coding exercises
 
@@ -333,6 +333,112 @@ supported by data rather than pure extrapolation — but a quadratic forces the 
 specification (splines) would test that.
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 2.A — Inference in the Regression Model
+
+**Files:** [dataset (CSV)](../data/lec02-regression-inference.csv){: download } · [Python script](../code/lec02-regression-inference.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+ur = smf.ols("ly ~ lk + ll + x1 + x2", df).fit()
+print(ur.summary().tables[1])
+
+r = smf.ols("ly ~ lk + ll", df).fit()
+F = ((r.ssr - ur.ssr) / 2) / (ur.ssr / ur.df_resid)
+print(f"\nH0: x1 = x2 = 0      F = {F:.3f}  p = {ur.compare_f_test(r)[1]:.3f}")
+crs = ur.t_test("lk + ll = 1")
+print(f"H0: lk + ll = 1      estimate = {crs.effect.item():.3f}  p = {crs.pvalue.item():.3f}")
+```
+
+**Output**
+
+```text
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      0.9663      0.127      7.582      0.000       0.715       1.217
+lk             0.3499      0.031     11.379      0.000       0.289       0.411
+ll             0.6556      0.030     21.641      0.000       0.596       0.715
+x1            -0.0200      0.020     -1.022      0.308      -0.059       0.019
+x2             0.0029      0.019      0.158      0.874      -0.034       0.040
+==============================================================================
+
+H0: x1 = x2 = 0      F = 0.527  p = 0.591
+H0: lk + ll = 1      estimate = 1.006  p = 0.841
+```
+
+**Reading the output.** The data were generated with constant returns to scale and irrelevant `x1`, `x2`. Compare each test with that truth, and remember that a 5% test rejects a true null one time in twenty.
+
+**Exercises**
+
+1. Rewrite the regression so that one coefficient equals \(\beta_K+\beta_L-1\).
+2. Show \(F=t^2\) when \(q=1\).
+3. Repeat the data generation 1000 times and record how often the F test rejects at 5%.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Regress \(\ln y-\ln L\) on \(\ln K-\ln L\) and \(\ln L\); the coefficient on \(\ln L\) is \(\beta_K+\beta_L-1\).
+2. For one restriction the F statistic is the squared standardized estimate.
+3. The rejection rate should be close to 0.05.
+
+</details>
+
+### Lab 2.B — OLS Asymptotics
+
+**Files:** [dataset (CSV)](../data/lec02-ols-asymptotics.csv){: download } · [Python script](../code/lec02-ols-asymptotics.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+from scipy import stats
+
+rng = np.random.default_rng(1)
+for n in (10, 50, 500, 5000):
+    b = []
+    for _ in range(3000):
+        x = rng.exponential(1, n)
+        u = rng.chisquare(2, n) - 2          # skewed, mean zero
+        y = 2 + 0.5 * x + u
+        xd = x - x.mean()
+        b.append(xd @ y / (xd @ xd))
+    z = np.sqrt(n) * (np.array(b) - 0.5)
+    print(f"n={n:5d}  mean={np.mean(b):.3f}  sd={np.std(b):.3f}  "
+          f"sd*sqrt(n)={z.std():.2f}  skew={stats.skew(z):.2f}")
+
+r = smf.ols("y ~ x", df).fit()
+aux = smf.ols("resid ~ x + z", df.assign(resid=r.resid)).fit()
+LM = len(df) * aux.rsquared
+print(f"\nLM test for z: {LM:.3f}  p = {stats.chi2.sf(LM, 1):.3f}")
+```
+
+**Output**
+
+```text
+n=   10  mean=0.499  sd=0.932  sd*sqrt(n)=2.95  skew=0.77
+n=   50  mean=0.506  sd=0.302  sd*sqrt(n)=2.13  skew=0.44
+n=  500  mean=0.499  sd=0.092  sd*sqrt(n)=2.05  skew=0.24
+n= 5000  mean=0.500  sd=0.028  sd*sqrt(n)=1.98  skew=0.00
+
+LM test for z: 0.012  p = 0.913
+```
+
+**Reading the output.** The spread of \(\hat\beta\) shrinks at rate \(1/\sqrt n\) and its skewness fades although the errors are strongly skewed.
+
+**Exercises**
+
+1. Which assumption gives consistency but not unbiasedness?
+2. What limit does \(\sqrt n\cdot se(\hat\beta_1)\) approach here?
+3. Replace the errors by Cauchy draws and explain the result.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. \(E[x_iu_i]=0\) alone; unbiasedness needs \(E[u_i\mid X]=0\).
+2. \(\sigma_u/\sigma_x=2/1=2\).
+3. The Cauchy distribution has no mean or variance, so neither the law of large numbers nor the central limit theorem applies.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

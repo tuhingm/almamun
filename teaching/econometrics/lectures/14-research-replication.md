@@ -73,7 +73,7 @@ Modern journals require a replication package that reproduces every table and fi
 1. a **README** with data sources, access conditions (including for confidential data), the software and versions used, expected run time, and a table mapping every table and figure to the program that produces it;
 2. **raw data** (or instructions to obtain them) kept separate from **derived data**, with the cleaning code;
 3. a **master script** that runs everything in order with a single command;
-4. a **fixed environment**: `requirements.txt` or `environment.yml` (Python), `renv.lock` (R), the Stata version plus ado-files;
+4. a **fixed environment**: `requirements.txt` or `environment.yml` (Python);
 5. **fixed seeds** for anything random (bootstrap, simulation, sample splits);
 6. **relative paths only**, and no manual steps.
 

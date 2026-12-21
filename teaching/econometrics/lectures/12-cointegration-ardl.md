@@ -146,7 +146,7 @@ m = VECM(np.column_stack([y, x]), k_ar_diff=1, coint_rank=1, deterministic="ci")
 print("alpha (loadings):", m.alpha.ravel().round(3))
 ```
 
-Tasks: (i) explain why the estimated \(\beta\) differs from \(-1.5\) (measurement noise in \(x\) relative to the trend); (ii) estimate DOLS with 2 leads and lags and HAC errors, and compare with static OLS; (iii) re-run with other seeds and note how often the \(r\le1\) hypothesis is (wrongly) rejected: the trace test over-rejects in small samples and is sensitive to the deterministic specification; (iv) simulate two *independent* random walks and confirm that EG and Johansen rarely find cointegration; (v) implement the ARDL bounds test with `statsmodels.tsa.ardl.UECM` and its `bounds_test` method. In R, use `urca::ca.jo`, `cointReg` (DOLS/FMOLS) and `ARDL::bounds_f_test`.
+Tasks: (i) explain why the estimated \(\beta\) differs from \(-1.5\) (measurement noise in \(x\) relative to the trend); (ii) estimate DOLS with 2 leads and lags and HAC errors, and compare with static OLS; (iii) re-run with other seeds and note how often the \(r\le1\) hypothesis is (wrongly) rejected: the trace test over-rejects in small samples and is sensitive to the deterministic specification; (iv) simulate two *independent* random walks and confirm that EG and Johansen rarely find cointegration; (v) implement the ARDL bounds test with `statsmodels.tsa.ardl.UECM` and its `bounds_test` method.
 
 ## Coding exercises
 

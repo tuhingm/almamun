@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 3: Functional Form, Partial Effects, and Omitted-Variable Bias</title>
+<title>Lecture 3: Functional Form, Partial Effects, and Omitted-Variable Bias | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 3 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html","name":"Lecture 3: Functional Form, Partial Effects, and Omitted-Variable Bias","description":"Lecture 3 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/03-functional-form-ovb.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 3: Functional Form, Partial Effects, and Omitted-Variable Bias","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html","name":"Lecture 3: Functional Form, Partial Effects, and Omitted-Variable Bias | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 3 of Econometrics (Part I · Linear regression and inference): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/03-functional-form-ovb.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 3: Functional Form, Partial Effects, and Omitted-Variable Bias","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/03-functional-form-ovb.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 3</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 3 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 3 of 21</div>
       <h1 class="lec-title">Functional Form, Partial Effects, and Omitted-Variable Bias</h1>
       <p class="subtitle">Part I · Linear regression and inference</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="04-heteroskedasticity-robust-inference.html">Next: Lecture 4 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 3</h3>
       <div class="profile-item"><strong>Part</strong><span>Part I · Linear regression and inference</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 19 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 25 min read</span></div>
       <div class="profile-item"><strong>Previous</strong><span><a href="02-ols-inference.html">Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals</a></span></div>
       
     </aside>
@@ -262,7 +262,7 @@ S_obs = S + rng.normal(0, 1, n)                     # add classical measurement 
 lam = S.var() / S_obs.var()
 print(ols(logw, S_obs, A)[1], &quot;reliability ratio&quot;, round(lam, 3))
 </code></pre>
-<p>Tasks: (i) verify the identity to machine precision; (ii) compute the theoretical attenuation factor with ability controlled, using the residual variance of <span class="arithmatex">\(S\)</span> after projecting on <span class="arithmatex">\(A\)</span>, and compare with the simulation; (iii) add a "bad control", such as occupation generated from <span class="arithmatex">\(S\)</span> and <span class="arithmatex">\(A\)</span>, and document how <span class="arithmatex">\(\widehat\beta_S\)</span> moves. In R, <code>lm()</code> with <code>margins</code> or <code>marginaleffects</code> computes APEs and delta-method standard errors.</p>
+<p>Tasks: (i) verify the identity to machine precision; (ii) compute the theoretical attenuation factor with ability controlled, using the residual variance of <span class="arithmatex">\(S\)</span> after projecting on <span class="arithmatex">\(A\)</span>, and compare with the simulation; (iii) add a "bad control", such as occupation generated from <span class="arithmatex">\(S\)</span> and <span class="arithmatex">\(A\)</span>, and document how <span class="arithmatex">\(\widehat\beta_S\)</span> moves. In Python, <code>get_margeff()</code> on a fitted <code>statsmodels</code> discrete-choice model computes average partial effects and delta-method standard errors.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -357,6 +357,144 @@ alone in the interaction model would be the gap at <strong>zero</strong> years o
 (p &lt; 0.001): the specification misses some nonlinearity — candidates include a quadratic in tenure or interactions of
 experience with education. RESET signals that the conditional mean is misspecified; it does not say how.</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-3a-variable-transformations">Lab 3.A — Variable Transformations</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec03-regression-variable-transformations.csv">dataset (CSV)</a> · <a download="download" href="../code/lec03-regression-variable-transformations.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">m = smf.ols(&quot;np.log(q) ~ np.log(price) + np.log(income) + age + I(age**2)&quot;, df).fit()
+print(m.params.round(4).to_string())
+b1, b2 = m.params[&quot;age&quot;], m.params[&quot;I(age ** 2)&quot;]
+print(f&quot;\nturning point in age: {-b1 / (2 * b2):.1f}  (truth {0.06 / 0.0014:.1f})&quot;)
+
+naive = np.exp(m.fittedvalues)
+smear = np.exp(m.resid).mean()
+print(f&quot;smearing factor {smear:.3f}&quot;)
+print(f&quot;mean q {df['q'].mean():.3f} | naive {naive.mean():.3f} | smeared {(naive * smear).mean():.3f}&quot;)
+
+z = df.apply(lambda s: (s - s.mean()) / s.std())
+print(&quot;\nbeta coefficients:&quot;, smf.ols(&quot;q ~ price + income + age&quot;, z).fit().params.drop(&quot;Intercept&quot;).round(3).to_dict())
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">Intercept         2.1386
+np.log(price)    -1.2427
+np.log(income)    0.7449
+age               0.0662
+I(age ** 2)      -0.0008
+
+turning point in age: 44.0  (truth 42.9)
+smearing factor 1.123
+mean q 26.452 | naive 23.335 | smeared 26.195
+
+beta coefficients: {'price': -0.4, 'income': 0.413, 'age': 0.032}
+</code></pre>
+<p><strong>Reading the output.</strong> The log-price coefficient is the price elasticity. The naive back-transformation under-predicts mean demand; smearing corrects most of the gap.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>What is the exact percentage effect of a dummy with coefficient <span class="arithmatex">\(\beta\)</span> in a log model?</li>
+<li>Add <code>np.log(price):np.log(income)</code> and interpret it.</li>
+<li>Why is <span class="arithmatex">\(R^2\)</span> of a log model not comparable with that of a level model?</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li><span class="arithmatex">\(100(e^{\beta}-1)\)</span>%.</li>
+<li>It lets the price elasticity vary with income. The true value here is zero.</li>
+<li>The dependent variables differ, so the total sums of squares differ.</li>
+</ol>
+</details>
+<h3 id="lab-3b-regression-with-indicator-variables">Lab 3.B — Regression with Indicator Variables</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec03-regression-with-indicator-variables.csv">dataset (CSV)</a> · <a download="download" href="../code/lec03-regression-with-indicator-variables.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">m = smf.ols(&quot;lwage ~ C(sector) + union * exper&quot;, df).fit()
+print(m.params.round(4).to_string())
+for x in (0, 10, 25):
+    print(f&quot;union gap at exper={x:2d}: {m.params['union'] + x * m.params['union:exper']:.3f}&quot;)
+
+pooled = smf.ols(&quot;lwage ~ C(sector) + exper&quot;, df).fit()
+F, p, q = m.compare_f_test(pooled)
+print(f&quot;\nChow test (union intercept and slope): F = {F:.2f}, p = {p:.2g}&quot;)
+
+lpm = smf.ols(&quot;train ~ union + exper&quot;, df).fit(cov_type=&quot;HC1&quot;)
+print(&quot;\nLPM:&quot;, lpm.params.round(4).to_dict())
+print(&quot;fitted range:&quot;, round(lpm.fittedvalues.min(), 3), &quot;to&quot;, round(lpm.fittedvalues.max(), 3))
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">Intercept                1.9859
+C(sector)[T.industry]    0.1921
+C(sector)[T.services]    0.1301
+union                    0.1672
+exper                    0.0311
+union:exper             -0.0096
+union gap at exper= 0: 0.167
+union gap at exper=10: 0.072
+union gap at exper=25: -0.072
+
+Chow test (union intercept and slope): F = 43.42, p = 2.2e-19
+
+LPM: {'Intercept': 0.2144, 'union': 0.1848, 'exper': 0.007}
+fitted range: 0.214 to 0.608
+</code></pre>
+<p><strong>Reading the output.</strong> The union premium is largest for new workers and narrows with experience, so one average "union effect" would hide the pattern.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>What happens if all three sector dummies and an intercept are included?</li>
+<li>Change the base category to <code>services</code>. Which numbers change?</li>
+<li>Compare the LPM slopes with logit marginal effects.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>The columns are linearly dependent, so <span class="arithmatex">\(X'X\)</span> is singular.</li>
+<li>The intercept and sector coefficients change; fitted values do not.</li>
+<li>With probabilities away from 0 and 1 they are very close.</li>
+</ol>
+</details>
+<h3 id="lab-3c-specification-and-data-problems">Lab 3.C — Specification and Data Problems</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec03-regression-specification.csv">dataset (CSV)</a> · <a download="download" href="../code/lec03-regression-specification.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">from statsmodels.stats.diagnostic import linear_reset
+
+lin = smf.ols(&quot;y ~ x&quot;, df).fit()
+quad = smf.ols(&quot;y ~ x + I(x**2)&quot;, df).fit()
+for name, m in ((&quot;linear&quot;, lin), (&quot;quadratic&quot;, quad)):
+    p = linear_reset(m, power=3, use_f=True).pvalue
+    print(f&quot;{name:9s} RESET p = {float(p):.3g}  AIC = {m.aic:.1f}  BIC = {m.bic:.1f}&quot;)
+
+folds = np.random.default_rng(0).integers(0, 5, len(df))
+for f in (&quot;y ~ x&quot;, &quot;y ~ x + I(x**2)&quot;):
+    e = [((df[folds == k][&quot;y&quot;] - smf.ols(f, df[folds != k]).fit().predict(df[folds == k]))**2).mean()
+         for k in range(5)]
+    print(f&quot;5-fold MSE  {f:18s} {np.mean(e):.3f}&quot;)
+
+print(&quot;largest Cook's distance:&quot;, round(quad.get_influence().cooks_distance[0].max(), 3))
+a = smf.ols(&quot;y ~ x&quot;, df).fit().params[&quot;x&quot;]
+b = smf.ols(&quot;y ~ x_noisy&quot;, df).fit().params[&quot;x_noisy&quot;]
+print(f&quot;slope with true x {a:.3f}, with noisy x {b:.3f}, predicted ratio {(100/12) / (100/12 + 4):.2f}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">linear    RESET p = 6.68e-39  AIC = 2382.1  BIC = 2390.9
+quadratic RESET p = 0.919  AIC = 2207.1  BIC = 2220.3
+5-fold MSE  y ~ x              3.134
+5-fold MSE  y ~ x + I(x**2)    2.321
+largest Cook's distance: 0.046
+slope with true x 0.793, with noisy x 0.528, predicted ratio 0.68
+</code></pre>
+<p><strong>Reading the output.</strong> RESET, the information criteria and cross-validation all favour the quadratic. Noise in the regressor shrinks the slope by roughly the reliability ratio.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Why can RESET not detect an omitted variable that is independent of <span class="arithmatex">\(x\)</span>?</li>
+<li>Derive the attenuation formula.</li>
+<li>Add one extreme point and recompute Cook's distance.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Such a variable enters the error without creating nonlinearity in <span class="arithmatex">\(E[y\mid x]\)</span>.</li>
+<li><span class="arithmatex">\(\operatorname{Cov}(x^*+e,y)=\beta_1\sigma_{x^*}^2\)</span> and <span class="arithmatex">\(\operatorname{Var}(x^*+e)=\sigma_{x^*}^2+\sigma_e^2\)</span>.</li>
+<li>A high-leverage point with a large residual dominates the statistic.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../nonparametric-guide/partially-linear.html">Partially linear model (Robinson): parametric effects with a flexible control</a> (<a href="../../../oes/index.html#plm">run online</a>)</p><p><strong>Further reading in the guides:</strong> <a href="../../../nonparametric-guide/kernel-regression.html">Kernel and local linear regression: bandwidth by cross-validation</a> · <a href="../../../nonparametric-guide/splines.html">Penalised splines and additive models (P-splines, GCV)</a></p></div>
@@ -379,8 +517,8 @@ experience with education. RESET signals that the conditional mean is misspecifi
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>

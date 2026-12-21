@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 9: Time-Series Foundations: Stationarity, ARMA, and Forecasting</title>
+<title>Lecture 9: Time-Series Foundations: Stationarity, ARMA, and Forecasting | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 9 of Econometrics (Part IV · Time-series econometrics): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html","name":"Lecture 9: Time-Series Foundations: Stationarity, ARMA, and Forecasting","description":"Lecture 9 of Econometrics (Part IV · Time-series econometrics): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/09-time-series.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 9: Time-Series Foundations: Stationarity, ARMA, and Forecasting","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html","name":"Lecture 9: Time-Series Foundations: Stationarity, ARMA, and Forecasting | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 9 of Econometrics (Part IV · Time-series econometrics): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/09-time-series.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 9: Time-Series Foundations: Stationarity, ARMA, and Forecasting","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/09-time-series.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 9</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 9 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 9 of 21</div>
       <h1 class="lec-title">Time-Series Foundations: Stationarity, ARMA, and Forecasting</h1>
       <p class="subtitle">Part IV · Time-series econometrics</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="10-unit-roots-breaks.html">Next: Lecture 10 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 9</h3>
       <div class="profile-item"><strong>Part</strong><span>Part IV · Time-series econometrics</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 19 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 23 min read</span></div>
       <div class="profile-item"><strong>Previous</strong><span><a href="08-dynamic-panels.html">Lecture 8: Dynamic Panels, Difference GMM, and System GMM</a></span></div>
       
     </aside>
@@ -227,7 +227,7 @@ for t in range(300, 399):                               # expanding-window 1-ste
     errs.append(y[t] - fc)
 print(&quot;pseudo out-of-sample RMSFE:&quot;, np.sqrt(np.mean(np.square(errs))).round(3))
 </code></pre>
-<p>Tasks: (i) relate the sample ACF/PACF to the theoretical patterns; (ii) simulate <span class="arithmatex">\(y_t=0.5y_{t-1}+u_t\)</span>, <span class="arithmatex">\(u_t=0.5u_{t-1}+e_t\)</span>, and confirm the OLS limit from problem 3; (iii) compare the AR forecast with a random-walk forecast using a Diebold–Mariano test. In R, use <code>arima()</code>, <code>forecast::auto.arima()</code> and <code>forecast::dm.test()</code>.</p>
+<p>Tasks: (i) relate the sample ACF/PACF to the theoretical patterns; (ii) simulate <span class="arithmatex">\(y_t=0.5y_{t-1}+u_t\)</span>, <span class="arithmatex">\(u_t=0.5u_{t-1}+e_t\)</span>, and confirm the OLS limit from problem 3; (iii) compare the AR forecast with a random-walk forecast using a Diebold–Mariano test. In Python, use <code>statsmodels.tsa.arima.model.ARIMA</code> and code the Diebold–Mariano statistic with a HAC variance.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -334,6 +334,70 @@ AR(2) is worth trying. The intervals widen quickly toward the unconditional vari
 was 5.5, 5.1, 4.6, 4.6 and 5.8% — all inside the intervals. But 2009's 9.3% would have been far above them: an AR(1) cannot
 anticipate a financial crisis.</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-9a-arima-models-and-forecasting">Lab 9.A — ARIMA Models and Forecasting</h3>
+<h4 id="model">Model</h4>
+<p><span class="arithmatex">\(\phi(L)(1-L)^dy_t=c+\theta(L)e_t\)</span>. Stationarity needs the roots of <span class="arithmatex">\(\phi\)</span> outside the unit circle; invertibility needs the same for <span class="arithmatex">\(\theta\)</span>.</p>
+<h4 id="workflow">Workflow</h4>
+<p>Test for a unit root (ADF has a unit-root null, KPSS a stationary null), difference if needed, compare information criteria, check residuals, then forecast.</p>
+<h4 id="forecast-evaluation">Forecast evaluation</h4>
+<p>Hold out the end of the sample. Never choose the model on the hold-out period.</p>
+<p><strong>Files:</strong> <a download="download" href="../data/lec09-time-series-arima-models.csv">dataset (CSV)</a> · <a download="download" href="../code/lec09-time-series-arima-models.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">from statsmodels.tsa.stattools import adfuller, kpss
+from statsmodels.tsa.arima.model import ARIMA
+from statsmodels.stats.diagnostic import acorr_ljungbox
+
+y = df[&quot;y&quot;].to_numpy()
+train, test = y[:-24], y[-24:]
+print(f&quot;ADF p: level {adfuller(train, regression='ct')[1]:.3f}, difference {adfuller(np.diff(train))[1]:.4f}&quot;)
+print(f&quot;KPSS p: difference {kpss(np.diff(train), nlags='auto')[1]:.3f}&quot;)
+
+fits = {(p, q): ARIMA(np.diff(train), order=(p, 0, q), trend=&quot;c&quot;).fit()
+        for p in range(4) for q in range(4)}
+p, q = min(fits, key=lambda k: fits[k].bic)
+m = fits[p, q]
+print(f&quot;\nBIC choice: ARIMA({p},1,{q})&quot;)
+print({k: round(float(v), 3) for k, v in zip(m.model.param_names, m.params)})
+print(f&quot;Ljung-Box p (lag 12): {acorr_ljungbox(m.resid, lags=[12], model_df=p + q)['lb_pvalue'].iloc[0]:.3f}&quot;)
+
+f = train[-1] + np.cumsum(m.forecast(24))
+drift = train[-1] + np.diff(train).mean() * np.arange(1, 25)
+for name, fc in ((&quot;ARIMA&quot;, f), (&quot;random walk with drift&quot;, drift)):
+    print(f&quot;24-step RMSE {name:23s} {np.sqrt(np.mean((test - fc)**2)):.3f}&quot;)
+one = m.append(np.diff(y)[len(train) - 1:], refit=False).predict(start=len(train) - 1, end=len(y) - 2)
+print(f&quot;1-step RMSE: ARIMA {np.sqrt(np.mean((test - (y[-25:-1] + one))**2)):.3f}, &quot;
+      f&quot;random walk {np.sqrt(np.mean(np.diff(y)[-24:]**2)):.3f}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">ADF p: level 0.047, difference 0.0000
+KPSS p: difference 0.100
+
+BIC choice: ARIMA(1,1,1)
+{'const': 0.517, 'ar.L1': 0.558, 'ma.L1': 0.35, 'sigma2': 1.111}
+Ljung-Box p (lag 12): 0.062
+24-step RMSE ARIMA                   11.400
+24-step RMSE random walk with drift  14.213
+1-step RMSE: ARIMA 0.994, random walk 1.322
+</code></pre>
+<p><strong>Reading the output.</strong> The data came from an ARIMA(1,1,1), and BIC finds it. The ADF test on the level rejects a unit root only marginally, at about 5%, although the series has one by construction: do not rest the choice of <span class="arithmatex">\(d\)</span> on one p-value. A KPSS p-value of 0.1 means "0.1 or larger", the edge of its table. One-step forecasts beat the random walk clearly; over long horizons both forecasts converge towards the drift and the gain disappears.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Write the MA(∞) form of an ARMA(1,1).</li>
+<li>Why difference a unit-root series rather than detrend it?</li>
+<li>Run a rolling-origin evaluation and a Diebold–Mariano test.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li><span class="arithmatex">\(\psi_0=1\)</span>, <span class="arithmatex">\(\psi_j=\phi^{j-1}(\phi+\theta)\)</span> for <span class="arithmatex">\(j\ge1\)</span>.</li>
+<li>Detrending leaves the stochastic trend, so the residual stays nonstationary.</li>
+<li>Re-estimate at each origin and test the mean difference of squared errors with a HAC variance.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/arima.html">ARIMA / SARIMA with forecast evaluation</a> (<a href="../../../oes/index.html#arima">run online</a>) · <a href="../../../time-series-guide/forecast-comparison.html">Forecast comparison (rolling forecasts, Diebold-Mariano tests)</a> (<a href="../../../oes/index.html#forecast_eval">run online</a>)</p><p><strong>Further reading in the guides:</strong> <a href="../../../time-series-guide/seasonality.html">Seasonal decomposition and adjustment (STL)</a> · <a href="../../../time-series-guide/spectral-analysis.html">Spectral analysis (cycles, coherence)</a> · <a href="../../../time-series-guide/long-memory.html">Long memory (GPH and local Whittle fractional integration)</a> · <a href="../../../time-series-guide/wavelet.html">Wavelet coherence</a> · <a href="../../../time-series-guide/midas.html">MIDAS regression workflow (mixed-frequency nowcasting)</a> · <a href="../../../time-series-guide/dfm-nowcast.html">Dynamic factor nowcasting workflow (mixed frequency, news decomposition)</a></p><p><strong>Related lectures:</strong> <a href="../../finance/lectures/15-financial-econometrics.html">Finance, Lecture 15: Empirical Finance and Financial Econometrics</a></p></div>
@@ -356,8 +420,8 @@ anticipate a financial crisis.</p>
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>
