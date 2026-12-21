@@ -175,7 +175,7 @@ households.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a> · <a href="../../dsge-modelling/lectures/33-heterogeneous-households.html">DSGE Modelling, Lecture 33: Heterogeneous Households</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Further reading in the guides:</strong> <a href="../../../microeconometrics-guide/inequality-poverty.html">Inequality and poverty workflow (Gini, GE and Atkinson indices, FGT, decompositions, dominance)</a></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a> · <a href="../../dsge-modelling/lectures/33-heterogeneous-households.html">DSGE Modelling, Lecture 33: Heterogeneous Households</a></p></div>
 
 <!--/course-links-->
 

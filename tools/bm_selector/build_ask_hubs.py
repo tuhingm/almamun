@@ -27,7 +27,8 @@ TREES = {
     Q("qb", "Complication?", "Is there a complication with your yes/no outcome?",
       ("No: one cross-section", "a plain binary regression", "plain", "logit-probit"),
       ("The same units are observed in several periods", "a panel with unit effects", "panel", "panel-logit-probit"),
-      ("A regressor is endogenous", "you have an instrument", "endogenous", "iv-probit"))),
+      ("A regressor is endogenous", "you have an instrument", "endogenous", "iv-probit"),
+      ("The endogenous regressor is itself yes or no", "having a third child, joining a programme", "binary endogenous", "bivariate-probit"))),
    ("Ordered categories", "a rating from 1 to 5, low / medium / high", "ordered", "ordered-logit-probit"),
    ("A choice among options with no order", "party, transport mode, occupation", "choice",
     Q("qc", "What varies?", "What explains the choice?",
@@ -40,9 +41,12 @@ TREES = {
    ("An amount that piles up at a limit, or is seen only for some people", "hours, spending, wages of workers", "limited",
     Q("ql", "Why limited?", "Why is the outcome limited?",
       ("It piles up at zero or another limit", "hours worked, spending", "piles up", "tobit"),
-      ("It is observed only for a self-selected part of the sample", "wages of workers", "selected", "heckman"))),
+      ("It is observed only for a self-selected part of the sample", "wages of workers", "selected", "heckman"),
+      ("Whether to spend and how much are separate decisions", "spending on alcohol, donations", "two decisions", "double-hurdle"))),
    ("A proportion or a positive skewed amount", "a share between 0 and 1, costs", "share", "glm-fractional"),
-   ("Several related outcomes", "labor supply and wages, expenditure shares", "system", "systems-sur-3sls")),
+   ("Several related outcomes", "labor supply and wages, expenditure shares", "system", "systems-sur-3sls"),
+   ("A gap between two groups", "wages of two groups: how much is characteristics, how much returns", "gap", "wage-decomposition"),
+   ("The distribution of income itself", "inequality, poverty, who is poor", "distribution", "inequality-poverty")),
  "finance": Q("q1", "Goal", "What do you want to learn from the financial data?",
    ("Do risk factors explain average returns?", "alpha, beta, the GRS test", "pricing", "capm"),
    ("How much can a portfolio lose?", "value at risk, expected shortfall", "losses", "var-es"),
@@ -71,7 +75,8 @@ TREES = {
    ("Do countries converge to one income path, or only within clubs?", "Phillips-Sul log t test and club clustering", "clubs", "convergence-clubs"),
    ("How much of growth or income gaps is capital, schooling or productivity?", "growth and development accounting", "accounting", "growth-accounting"),
    ("What is the technology: returns to scale, substitution, costs?", "output elasticities, cost structure", "technology", "production-cost-function"),
-   ("Do neighbouring places affect each other?", "regions, countries, neighbourhoods", "space", "spatial-regression")),
+   ("Do neighbouring places affect each other?", "regions, countries, neighbourhoods", "space", "spatial-regression"),
+   ("Do agreements, borders or distance change trade between countries?", "bilateral trade flows over several years", "trade", "structural-gravity")),
  "nonparam": Q("q1", "Problem", "What is the problem?",
    ("I want the shape of a relation without assuming one", "the regression function", "shape",
     Q("qs", "How much form?", "How much do you want to assume about the other regressors?",
@@ -108,7 +113,9 @@ TEXT = {
 LEAF = {"logit-probit": "Logit / probit", "ordered-logit-probit": "Ordered logit", "multinomial-logit": "Multinomial", "heckman": "Heckman",
         "zero-inflated-hurdle": "Zero-inflated", "glm-fractional": "GLM", "systems-sur-3sls": "SUR / 3SLS", "panel-logit-probit": "Panel logit",
         "conditional-mixed-logit": "Mixed logit", "production-cost-function": "Production / cost", "volatility-forecasts": "Volatility forecasts",
-        "panel-frontier": "Panel frontier", "convergence-clubs": "Convergence clubs"}
+        "panel-frontier": "Panel frontier", "convergence-clubs": "Convergence clubs",
+        "bivariate-probit": "Bivariate probit", "double-hurdle": "Double hurdle", "wage-decomposition": "Gap decomposition", "inequality-poverty": "Inequality / poverty",
+        "structural-gravity": "Gravity (PPML)"}
 
 
 def layout(tree, models):

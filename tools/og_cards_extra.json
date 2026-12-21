@@ -808,5 +808,35 @@
   "kicker": "Productivity and Spatial Research Guide · Tuhin Al Mamun",
   "title": "Convergence Clubs Workflow",
   "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/microeconometrics-guide/wage-decomposition.jpg",
+  "kicker": "Microeconometrics Research Guide · Tuhin Al Mamun",
+  "title": "Gap Decomposition Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/microeconometrics-guide/bivariate-probit.jpg",
+  "kicker": "Microeconometrics Research Guide · Tuhin Al Mamun",
+  "title": "Recursive Bivariate Probit Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/microeconometrics-guide/double-hurdle.jpg",
+  "kicker": "Microeconometrics Research Guide · Tuhin Al Mamun",
+  "title": "Double-Hurdle Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/microeconometrics-guide/inequality-poverty.jpg",
+  "kicker": "Microeconometrics Research Guide · Tuhin Al Mamun",
+  "title": "Inequality and Poverty Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
+ },
+ {
+  "out": "assets/og/productivity-guide/structural-gravity.jpg",
+  "kicker": "Productivity and Spatial Research Guide · Tuhin Al Mamun",
+  "title": "Structural Gravity Workflow",
+  "sub": "Nine stages from the research question to a reproducible results section, with Python code and real output."
  }
 ]

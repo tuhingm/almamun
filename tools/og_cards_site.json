@@ -874,5 +874,35 @@
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Many-Instrument IV Workflow (LIML, Fuller, JIVE, Split-Sample, Post-Lasso, Bekker Standard Errors)",
   "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/plausibly-exogenous.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Plausibly Exogenous IV and Omitted-Variable Sensitivity Workflow (Conley-Hansen-Rossi, Oster, Cinelli-Hazlett)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/marginal-treatment-effects.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Marginal Treatment Effects Workflow (Local IV, ATE, ATT, ATU and Policy-Relevant Effects)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/augmented-synthetic-control.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Augmented Synthetic Control with Staggered Adoption Workflow (Partial Pooling, Ridge Augmentation, Jackknife)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/dose-response.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Dose-Response with the Generalized Propensity Score Workflow (Hirano-Imbens, Stabilised IPW, Subclassification)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/iv-quantile.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "IV Quantile Regression Workflow (Chernozhukov-Hansen Inverse Quantile Regression and Complier Quantile Effects)",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  }
 ]

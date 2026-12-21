@@ -156,6 +156,12 @@
     "situation": "You ask whether countries or regions converge to one income path, and which groups converge among themselves",
     "method": "Convergence clubs workflow",
     "data": []
+   },
+   {
+    "slug": "structural-gravity",
+    "situation": "You ask how much a trade agreement, a border or distance changes trade between countries, with flows observed over several years",
+    "method": "Structural gravity workflow",
+    "data": []
    }
   ]
  },
