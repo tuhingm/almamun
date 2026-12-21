@@ -86,6 +86,30 @@
     "situation": "How much of a long-term yield is expected short rates and how much is a term premium?",
     "method": "Adrian-Crump-Moench affine term-structure model",
     "data": []
+   },
+   {
+    "slug": "return-predictability",
+    "situation": "Do interest rates, spreads or other persistent variables predict stock returns, in and out of sample?",
+    "method": "Predictive regressions with Stambaugh bias corrections and IVX",
+    "data": []
+   },
+   {
+    "slug": "fama-macbeth",
+    "situation": "Which factors are priced in the cross-section of returns, how large are their premia, and does the model leave pricing errors?",
+    "method": "Fama-MacBeth two-pass regressions with Shanken standard errors",
+    "data": []
+   },
+   {
+    "slug": "systemic-risk",
+    "situation": "Which institutions or sectors add most to the tail risk of the system, and is the ranking robust?",
+    "method": "CoVaR, Delta-CoVaR and marginal expected shortfall",
+    "data": []
+   },
+   {
+    "slug": "consumption-capm",
+    "situation": "Does consumption risk explain asset returns, and what risk aversion would it take?",
+    "method": "Consumption CAPM: Euler-equation GMM and Hansen-Jagannathan bound",
+    "data": []
    }
   ]
  },
