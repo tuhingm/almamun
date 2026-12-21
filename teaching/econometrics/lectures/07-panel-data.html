@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects</title>
+<title>Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 7 of Econometrics (Part III · Panel data): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html","name":"Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects","description":"Lecture 7 of Econometrics (Part III · Panel data): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/07-panel-data.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html","name":"Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 7 of Econometrics (Part III · Panel data): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/07-panel-data.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/07-panel-data.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 7</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 7 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 7 of 21</div>
       <h1 class="lec-title">Panel Data: Fixed Effects, Random Effects, and Correlated Effects</h1>
       <p class="subtitle">Part III · Panel data</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="08-dynamic-panels.html">Next: Lecture 8 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 7</h3>
       <div class="profile-item"><strong>Part</strong><span>Part III · Panel data</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 19 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 24 min read</span></div>
       <div class="profile-item"><strong>Previous</strong><span><a href="06-simultaneous-equations.html">Lecture 6: Simultaneous Equations and Structural Identification</a></span></div>
       
     </aside>
@@ -217,7 +217,7 @@ Xm = np.column_stack([np.ones(N * T), x.ravel(), np.repeat(x.mean(1), T)])
 b_mundlak = np.linalg.lstsq(Xm, y.ravel(), rcond=None)[0][1]
 print(f&quot;pooled {b_pool:.3f}  FE {b_fe:.3f}  FD {b_fd:.3f}  Mundlak {b_mundlak:.3f}&quot;)
 </code></pre>
-<p>Tasks: (i) explain the pooled-OLS bias using the OVB formula; (ii) add classical measurement error to <span class="arithmatex">\(x\)</span> and compare the attenuation of pooled OLS and FE; (iii) estimate RE with <code>linearmodels.panel.RandomEffects</code> and test <span class="arithmatex">\(\xi=0\)</span> in the Mundlak regression with standard errors clustered by unit. In R, use <code>fixest::feols(y ~ x | id, cluster = ~id)</code> and <code>plm(model = "random")</code>. In Stata, use <code>xtreg, fe vce(cluster id)</code> and <code>xtreg, re</code> followed by the Mundlak regression.</p>
+<p>Tasks: (i) explain the pooled-OLS bias using the OVB formula; (ii) add classical measurement error to <span class="arithmatex">\(x\)</span> and compare the attenuation of pooled OLS and FE; (iii) estimate RE with <code>linearmodels.panel.RandomEffects</code> and test <span class="arithmatex">\(\xi=0\)</span> in the Mundlak regression with standard errors clustered by unit.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -318,6 +318,92 @@ coefficient is <strong>positive</strong> in both models. That is the classic sig
 crime rises — which county fixed effects cannot fix because the feedback is time-varying. This is exactly the failure of
 strict exogeneity discussed in Lecture 7, and it calls for an instrument or a dynamic model.</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-7a-simple-panel-data-methods">Lab 7.A — Simple Panel Data Methods</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec07-simple-panel-data-models.csv">dataset (CSV)</a> · <a download="download" href="../code/lec07-simple-panel-data-models.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">cells = df.groupby([&quot;treated&quot;, &quot;post&quot;])[&quot;y&quot;].mean().unstack()
+print(cells.round(3), &quot;\n&quot;)
+print(f&quot;DiD from means: {(cells.loc[1,1] - cells.loc[1,0]) - (cells.loc[0,1] - cells.loc[0,0]):.3f}&quot;)
+
+did = smf.ols(&quot;y ~ treated * post&quot;, df).fit(cov_type=&quot;cluster&quot;, cov_kwds={&quot;groups&quot;: df[&quot;id&quot;]})
+print(f&quot;DiD regression: {did.params['treated:post']:.3f}  se {did.bse['treated:post']:.3f}  (truth 2.5)&quot;)
+
+diff = df.sort_values([&quot;id&quot;, &quot;post&quot;]).groupby(&quot;id&quot;)[[&quot;y&quot;, &quot;d&quot;]].diff().dropna()
+fd = smf.ols(&quot;y ~ d&quot;, diff).fit()
+print(f&quot;first difference: {fd.params['d']:.3f}&quot;)
+print(f&quot;naive post-period gap: {cells.loc[1,1] - cells.loc[0,1]:.3f}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">post          0       1
+treated                
+0         8.808   9.866
+1        11.079  14.763 
+
+DiD from means: 2.626
+DiD regression: 2.626  se 0.128  (truth 2.5)
+first difference: 2.626
+naive post-period gap: 4.897
+</code></pre>
+<p><strong>Reading the output.</strong> Treated units already had higher outcomes before treatment, so the post-period gap overstates the effect. DiD and first differences remove the permanent gap.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Prove that FD and DiD coincide in a balanced two-period panel.</li>
+<li>What breaks if treated units were on a steeper trend?</li>
+<li>Add that trend to the data and measure the bias.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>The FD slope on a binary <span class="arithmatex">\(\Delta d\)</span> is the difference in mean changes between groups.</li>
+<li>Parallel trends fails and the estimate absorbs the trend difference.</li>
+<li>The bias equals the extra trend per period.</li>
+</ol>
+</details>
+<h3 id="lab-7b-fixed-and-random-effects">Lab 7.B — Fixed and Random Effects</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec07-panel-data-models.csv">dataset (CSV)</a> · <a download="download" href="../code/lec07-panel-data-models.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">g = df.groupby(&quot;id&quot;)
+cl = dict(cov_type=&quot;cluster&quot;, cov_kwds={&quot;groups&quot;: df[&quot;id&quot;]})
+pooled = smf.ols(&quot;y ~ x&quot;, df).fit(**cl)
+w = df[[&quot;x&quot;, &quot;y&quot;]] - g[[&quot;x&quot;, &quot;y&quot;]].transform(&quot;mean&quot;)
+fe = smf.ols(&quot;y ~ x - 1&quot;, w).fit(**cl)
+
+T = 8
+su2 = (fe.resid**2).sum() / (len(df) - df[&quot;id&quot;].nunique() - 1)
+means = g[[&quot;x&quot;, &quot;y&quot;]].mean()
+between = smf.ols(&quot;y ~ x&quot;, means).fit()
+sa2 = max(between.mse_resid - su2 / T, 0)
+theta = 1 - np.sqrt(su2 / (su2 + T * sa2))
+q = df[[&quot;x&quot;, &quot;y&quot;]] - theta * g[[&quot;x&quot;, &quot;y&quot;]].transform(&quot;mean&quot;)
+re = sm.OLS(q[&quot;y&quot;], sm.add_constant(q[&quot;x&quot;]) * [1 - theta, 1]).fit()
+
+mund = smf.ols(&quot;y ~ x + xbar&quot;, df.assign(xbar=g[&quot;x&quot;].transform(&quot;mean&quot;))).fit(**cl)
+print(f&quot;pooled {pooled.params['x']:.3f}   FE {fe.params['x']:.3f} (se {fe.bse['x']:.3f})   &quot;
+      f&quot;RE {re.params['x']:.3f}   theta {theta:.2f}   (truth 0.5)&quot;)
+print(f&quot;Mundlak: coef on x {mund.params['x']:.3f}, on xbar {mund.params['xbar']:.3f}, p = {mund.pvalues['xbar']:.2g}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">pooled 0.987   FE 0.538 (se 0.020)   RE 0.793   theta 0.35   (truth 0.5)
+Mundlak: coef on x 0.538, on xbar 0.983, p = 7e-122
+</code></pre>
+<p><strong>Reading the output.</strong> Pooled OLS is badly biased upward. RE is biased less but still biased, and the Mundlak term rejects its assumption.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Show that <span class="arithmatex">\(\theta=0\)</span> gives pooled OLS and <span class="arithmatex">\(\theta=1\)</span> gives FE.</li>
+<li>Why can FE not estimate the effect of a time-invariant regressor?</li>
+<li>Set the 0.8 loading to zero and compare the standard errors of FE and RE.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Substitute into the quasi-demeaned equation.</li>
+<li>Demeaning turns it into a column of zeros.</li>
+<li>Both become consistent and RE is more precise.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../panel-data-guide/pols.html">Pooled OLS</a> (<a href="../../../oes/index.html#pols">run online</a>) · <a href="../../../panel-data-guide/fe.html">Fixed effects</a> (<a href="../../../oes/index.html#fe">run online</a>) · <a href="../../../panel-data-guide/re.html">Random effects</a> (<a href="../../../oes/index.html#re">run online</a>) · <a href="../../../panel-data-guide/mundlak-cre.html">Correlated random effects (Mundlak) and robust Hausman test</a> (<a href="../../../oes/index.html#cre">run online</a>) · <a href="../../../panel-data-guide/twfe.html">Two-way fixed effects: clustering, wild bootstrap, placebo</a> (<a href="../../../oes/index.html#twfe">run online</a>) · <a href="../../../panel-data-guide/hausman-taylor.html">Hausman-Taylor estimator (endogenous and time-invariant regressors)</a> (<a href="../../../oes/index.html#hausman_taylor">run online</a>)</p><p><strong>Further reading in the guides:</strong> <a href="../../../panel-data-guide/diff.html">Panel in first differences</a> · <a href="../../../panel-data-guide/fedk.html">Fixed effects with Driscoll-Kraay errors</a> · <a href="../../../panel-data-guide/pcse.html">Panel-corrected standard errors (PCSE, Beck-Katz)</a> · <a href="../../../panel-data-guide/fgls.html">Feasible GLS (Parks-Kmenta)</a> · <a href="../../../panel-data-guide/interactive-fixed-effects.html">Interactive fixed effects (Bai 2009): common factors with unit-specific loadings</a> · <a href="../../../panel-data-guide/pquant.html">Panel quantile regression (pooled, Canay, MM-QR)</a> · <a href="../../../microeconometrics-guide/panel-logit-probit.html">Panel logit and probit (pooled, random effects, fixed effects)</a> · <a href="../../../panel-data-guide/spatial.html">Spatial panel models (SAR, SEM, SDM)</a> · <a href="../../../productivity-guide/spatial-regression.html">Spatial regression: Moran&#x27;s I, spatial lag and spatial error</a></p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/12-mixed-models.html">Statistics, Lecture 12: Linear Mixed Models and Hierarchical Data</a></p></div>
@@ -340,8 +426,8 @@ strict exogeneity discussed in Lecture 7, and it calls for an instrument or a dy
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>

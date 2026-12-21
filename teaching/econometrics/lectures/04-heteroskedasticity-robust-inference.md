@@ -22,7 +22,7 @@ The White (1980) insight is that we do not need to estimate each \(\sigma_i^2\) 
 | Estimator | Weight on \(\widehat u_i^2\) | Rationale |
 |---|---|---|
 | HC0 | \(1\) | White (1980); consistent, biased downward in small samples |
-| HC1 | \(n/(n-k)\) | degrees-of-freedom scaling; Stata's `robust` |
+| HC1 | \(n/(n-k)\) | degrees-of-freedom scaling; a common software default |
 | HC2 | \(1/(1-h_{ii})\) | unbiased under homoskedasticity |
 | HC3 | \(1/(1-h_{ii})^2\) | approximates the jackknife; best small-sample size in most simulations |
 
@@ -155,7 +155,7 @@ rej = np.array([sim() for _ in range(2000)]).mean(axis=0)
 print("rejection rate under H0: HC =", rej[0], " cluster =", rej[1])
 ```
 
-Tasks: (i) compare the HC rejection rate with the Moulton prediction \(1+(m-1)\rho_u\); (ii) reduce \(G\) to 10 and observe the cluster-robust size; (iii) implement a wild cluster bootstrap with Rademacher weights and the null imposed. In R, use `fixest::feols(y ~ d, cluster = ~g)` and `fwildclusterboot::boottest()`. In Stata, use `reg y d, vce(cluster g)` and `boottest`.
+Tasks: (i) compare the HC rejection rate with the Moulton prediction \(1+(m-1)\rho_u\); (ii) reduce \(G\) to 10 and observe the cluster-robust size; (iii) implement a wild cluster bootstrap with Rademacher weights and the null imposed. In Python, `statsmodels` gives cluster-robust covariance through `cov_type="cluster"`; Lab 4.B below codes the wild cluster bootstrap.
 
 ## Coding exercises
 
@@ -285,6 +285,105 @@ correlated observations as independent. Inference here rests on 545 worker clust
 and on the remaining issue that pooled OLS ignores the unobserved worker effect, which Exercise 7.1 addresses.
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 4.A — Heteroscedasticity
+
+**Files:** [dataset (CSV)](../data/lec04-heteroscedasticity.csv){: download } · [Python script](../code/lec04-heteroscedasticity.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+from statsmodels.stats.diagnostic import het_breuschpagan, het_white
+
+ols = smf.ols("food ~ income + size", df).fit()
+X = ols.model.exog
+print(f"Breusch-Pagan p = {het_breuschpagan(ols.resid, X)[1]:.2g}")
+print(f"White p         = {het_white(ols.resid, X)[1]:.2g}")
+
+h = np.exp(smf.ols("np.log(r2) ~ income + size", df.assign(r2=ols.resid**2)).fit().fittedvalues)
+fgls = smf.wls("food ~ income + size", df, weights=1 / h).fit()
+hc3 = ols.get_robustcov_results("HC3")
+print(pd.DataFrame({"OLS": ols.params, "se usual": ols.bse, "se HC3": hc3.bse,
+                    "FGLS": fgls.params, "se FGLS": fgls.bse}).round(4))
+```
+
+**Output**
+
+```text
+Breusch-Pagan p = 3.5e-36
+White p         = 3.3e-40
+              OLS  se usual  se HC3    FGLS  se FGLS
+Intercept  2.0541    0.1858  0.1756  2.0879   0.0986
+income     0.5955    0.0224  0.0265  0.5822   0.0176
+size       0.3888    0.0341  0.0347  0.3942   0.0198
+```
+
+**Reading the output.** Both tests reject constant variance. OLS and FGLS agree on the coefficients within sampling error, while FGLS is more precise because it down-weights noisy high-income households.
+
+**Exercises**
+
+1. Show that OLS remains unbiased under heteroscedasticity.
+2. When is WLS with the wrong weights still consistent?
+3. Simulate the coverage of the usual and HC3 95% intervals.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. \(E[\hat\beta\mid X]=\beta+(X'X)^{-1}X'E[u\mid X]=\beta\).
+2. Whenever weights depend only on \(x\) and \(E[u\mid x]=0\); use robust standard errors.
+3. The usual interval under-covers for the income slope; HC3 is close to 95%.
+
+</details>
+
+### Lab 4.B — Linear Regression: Advanced Treatment
+
+**Files:** [dataset (CSV)](../data/lec04-linear-regression.csv){: download } · [Python script](../code/lec04-linear-regression.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+f = "y ~ policy + x"
+kw = dict(cov_type="cluster", cov_kwds={"groups": df["school"]})
+iid = smf.ols(f, df).fit()
+cl = smf.ols(f, df).fit(**kw)
+print(f"policy estimate {iid.params['policy']:.3f} (truth 0)")
+print(f"se iid {iid.bse['policy']:.3f}   se cluster {cl.bse['policy']:.3f}")
+
+rng = np.random.default_rng(7)
+r = smf.ols("y ~ x", df).fit()
+gid = df["school"].to_numpy()
+t = []
+for _ in range(999):
+    s = rng.choice([-1.0, 1.0], gid.max() + 1)[gid]
+    b = smf.ols(f, df.assign(y=r.fittedvalues + s * r.resid)).fit(**kw)
+    t.append(b.tvalues["policy"])
+p = np.mean(np.abs(t) >= abs(cl.tvalues["policy"]))
+print(f"p-values: iid {iid.pvalues['policy']:.3g}  cluster {cl.pvalues['policy']:.3g}  wild bootstrap {p:.3g}")
+```
+
+**Output**
+
+```text
+policy estimate -0.017 (truth 0)
+se iid 0.062   se cluster 0.148
+p-values: iid 0.779  cluster 0.907  wild bootstrap 0.918
+```
+
+**Reading the output.** The true policy effect is zero. The i.i.d. standard error ignores the school shock and is far too small for a school-level regressor.
+
+**Exercises**
+
+1. Show \(P\) is symmetric and idempotent.
+2. Derive the Moulton factor for equicorrelated errors.
+3. Estimate the size of the three tests with \(G=10\).
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Multiply out \(P'\) and \(PP\).
+2. \(\operatorname{Var}(\bar u_g)=\sigma^2[1+(m-1)\rho]/m\).
+3. The i.i.d. test over-rejects heavily; the wild bootstrap is closest to nominal size.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

@@ -154,7 +154,7 @@ for t in range(300, 399):                               # expanding-window 1-ste
 print("pseudo out-of-sample RMSFE:", np.sqrt(np.mean(np.square(errs))).round(3))
 ```
 
-Tasks: (i) relate the sample ACF/PACF to the theoretical patterns; (ii) simulate \(y_t=0.5y_{t-1}+u_t\), \(u_t=0.5u_{t-1}+e_t\), and confirm the OLS limit from problem 3; (iii) compare the AR forecast with a random-walk forecast using a Diebold–Mariano test. In R, use `arima()`, `forecast::auto.arima()` and `forecast::dm.test()`.
+Tasks: (i) relate the sample ACF/PACF to the theoretical patterns; (ii) simulate \(y_t=0.5y_{t-1}+u_t\), \(u_t=0.5u_{t-1}+e_t\), and confirm the OLS limit from problem 3; (iii) compare the AR forecast with a random-walk forecast using a Diebold–Mariano test. In Python, use `statsmodels.tsa.arima.model.ARIMA` and code the Diebold–Mariano statistic with a HAC variance.
 
 ## Coding exercises
 
@@ -283,6 +283,82 @@ was 5.5, 5.1, 4.6, 4.6 and 5.8% — all inside the intervals. But 2009's 9.3% wo
 anticipate a financial crisis.
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 9.A — ARIMA Models and Forecasting
+
+#### Model
+\(\phi(L)(1-L)^dy_t=c+\theta(L)e_t\). Stationarity needs the roots of \(\phi\) outside the unit circle; invertibility needs the same for \(\theta\).
+
+#### Workflow
+Test for a unit root (ADF has a unit-root null, KPSS a stationary null), difference if needed, compare information criteria, check residuals, then forecast.
+
+#### Forecast evaluation
+Hold out the end of the sample. Never choose the model on the hold-out period.
+
+
+**Files:** [dataset (CSV)](../data/lec09-time-series-arima-models.csv){: download } · [Python script](../code/lec09-time-series-arima-models.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+from statsmodels.tsa.stattools import adfuller, kpss
+from statsmodels.tsa.arima.model import ARIMA
+from statsmodels.stats.diagnostic import acorr_ljungbox
+
+y = df["y"].to_numpy()
+train, test = y[:-24], y[-24:]
+print(f"ADF p: level {adfuller(train, regression='ct')[1]:.3f}, difference {adfuller(np.diff(train))[1]:.4f}")
+print(f"KPSS p: difference {kpss(np.diff(train), nlags='auto')[1]:.3f}")
+
+fits = {(p, q): ARIMA(np.diff(train), order=(p, 0, q), trend="c").fit()
+        for p in range(4) for q in range(4)}
+p, q = min(fits, key=lambda k: fits[k].bic)
+m = fits[p, q]
+print(f"\nBIC choice: ARIMA({p},1,{q})")
+print({k: round(float(v), 3) for k, v in zip(m.model.param_names, m.params)})
+print(f"Ljung-Box p (lag 12): {acorr_ljungbox(m.resid, lags=[12], model_df=p + q)['lb_pvalue'].iloc[0]:.3f}")
+
+f = train[-1] + np.cumsum(m.forecast(24))
+drift = train[-1] + np.diff(train).mean() * np.arange(1, 25)
+for name, fc in (("ARIMA", f), ("random walk with drift", drift)):
+    print(f"24-step RMSE {name:23s} {np.sqrt(np.mean((test - fc)**2)):.3f}")
+one = m.append(np.diff(y)[len(train) - 1:], refit=False).predict(start=len(train) - 1, end=len(y) - 2)
+print(f"1-step RMSE: ARIMA {np.sqrt(np.mean((test - (y[-25:-1] + one))**2)):.3f}, "
+      f"random walk {np.sqrt(np.mean(np.diff(y)[-24:]**2)):.3f}")
+```
+
+**Output**
+
+```text
+ADF p: level 0.047, difference 0.0000
+KPSS p: difference 0.100
+
+BIC choice: ARIMA(1,1,1)
+{'const': 0.517, 'ar.L1': 0.558, 'ma.L1': 0.35, 'sigma2': 1.111}
+Ljung-Box p (lag 12): 0.062
+24-step RMSE ARIMA                   11.400
+24-step RMSE random walk with drift  14.213
+1-step RMSE: ARIMA 0.994, random walk 1.322
+```
+
+**Reading the output.** The data came from an ARIMA(1,1,1), and BIC finds it. The ADF test on the level rejects a unit root only marginally, at about 5%, although the series has one by construction: do not rest the choice of \(d\) on one p-value. A KPSS p-value of 0.1 means "0.1 or larger", the edge of its table. One-step forecasts beat the random walk clearly; over long horizons both forecasts converge towards the drift and the gain disappears.
+
+**Exercises**
+
+1. Write the MA(∞) form of an ARMA(1,1).
+2. Why difference a unit-root series rather than detrend it?
+3. Run a rolling-origin evaluation and a Diebold–Mariano test.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. \(\psi_0=1\), \(\psi_j=\phi^{j-1}(\phi+\theta)\) for \(j\ge1\).
+2. Detrending leaves the stochastic trend, so the residual stays nonstationary.
+3. Re-estimate at each origin and test the mean difference of squared errors with a HAC variance.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

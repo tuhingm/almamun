@@ -155,7 +155,7 @@ print("ADF p-value ignoring break:", round(adfuller(y, regression="c")[1], 3),
       "| KPSS p-value:", kpss(y, regression="c", nlags="auto")[1])
 ```
 
-Tasks: (i) compare the simulated critical value with the tabulated one; (ii) plot power as a function of \(\phi\in[0.8,1]\) for \(T=100,200,500\); (iii) apply `statsmodels.tsa.stattools.zivot_andrews` to the break series; (iv) download log real GDP (FRED: GDPC1) and reproduce the worked example. In R, use `urca::ur.df`, `ur.ers` (DF-GLS), `ur.kpss`, and `strucchange::Fstats` / `breakpoints`.
+Tasks: (i) compare the simulated critical value with the tabulated one; (ii) plot power as a function of \(\phi\in[0.8,1]\) for \(T=100,200,500\); (iii) apply `statsmodels.tsa.stattools.zivot_andrews` to the break series; (iv) download log real GDP (FRED: GDPC1) and reproduce the worked example. In Python, `arch.unitroot` provides DF-GLS and other unit-root tests.
 
 ## Coding exercises
 
