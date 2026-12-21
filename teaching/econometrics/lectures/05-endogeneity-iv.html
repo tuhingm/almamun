@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 5: Endogeneity, Instrumental Variables, and Two-Stage Least Squares</title>
+<title>Lecture 5: Endogeneity, Instrumental Variables, and Two-Stage Least Squares | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 5 of Econometrics (Part II · Endogeneity and identification): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html","name":"Lecture 5: Endogeneity, Instrumental Variables, and Two-Stage Least Squares","description":"Lecture 5 of Econometrics (Part II · Endogeneity and identification): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/05-endogeneity-iv.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 5: Endogeneity, Instrumental Variables, and Two-Stage Least Squares","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html","name":"Lecture 5: Endogeneity, Instrumental Variables, and Two-Stage Least Squares | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 5 of Econometrics (Part II · Endogeneity and identification): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/05-endogeneity-iv.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 5: Endogeneity, Instrumental Variables, and Two-Stage Least Squares","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/05-endogeneity-iv.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 5</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 5 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 5 of 21</div>
       <h1 class="lec-title">Endogeneity, Instrumental Variables, and Two-Stage Least Squares</h1>
       <p class="subtitle">Part II · Endogeneity and identification</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="06-simultaneous-equations.html">Next: Lecture 6 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 5</h3>
       <div class="profile-item"><strong>Part</strong><span>Part II · Endogeneity and identification</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 21 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 26 min read</span></div>
       <div class="profile-item"><strong>Previous</strong><span><a href="04-heteroskedasticity-robust-inference.html">Lecture 4: Heteroskedasticity, Dependence, and Robust Inference</a></span></div>
       
     </aside>
@@ -224,7 +224,7 @@ for pi in (0.05, 0.15, 0.5):
     print(f&quot;pi={pi}: median F={np.median(R[:,4]):6.1f}  median OLS={np.median(R[:,0]):.2f}  &quot;
           f&quot;median IV={np.median(R[:,1]):.2f}  Wald size={R[:,2].mean():.3f}  AR size={R[:,3].mean():.3f}&quot;)
 </code></pre>
-<p>Tasks: (i) explain why the median IV estimate moves toward the OLS limit as <span class="arithmatex">\(F\)</span> falls; (ii) confirm that AR has correct size for every <span class="arithmatex">\(\pi\)</span> while the Wald test does not; (iii) invert AR over a grid of <span class="arithmatex">\(\beta_0\)</span> to build a confidence set. In R, <code>ivreg::ivreg()</code> or <code>fixest::feols(y ~ 1 | x ~ z)</code> with <code>fitstat(~ivwald)</code>; <code>ivmodel</code> for AR and CLR. In Stata, <code>ivreg2</code> (with <code>ffirst</code>) and <code>weakiv</code>.</p>
+<p>Tasks: (i) explain why the median IV estimate moves toward the OLS limit as <span class="arithmatex">\(F\)</span> falls; (ii) confirm that AR has correct size for every <span class="arithmatex">\(\pi\)</span> while the Wald test does not; (iii) invert AR over a grid of <span class="arithmatex">\(\beta_0\)</span> to build a confidence set. In Python, use <code>linearmodels.iv.IV2SLS</code> and its first-stage diagnostics; Lab 5.B below computes LIML and the Anderson–Rubin set.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -326,6 +326,124 @@ control-function coefficient on <code>educ</code> equals 2SLS exactly, and the e
 the data cannot sharply distinguish OLS from 2SLS here. Note also the sample selection: wages are observed only for
 women who work, so these regressions condition on participation (Heckman, 1979).</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-5a-instrumental-variables-and-two-stage-least-squares">Lab 5.A — Instrumental Variables and Two-Stage Least Squares</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec05-instrumental-variables.csv">dataset (CSV)</a> · <a download="download" href="../code/lec05-instrumental-variables.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">ols = smf.ols(&quot;lwage ~ educ&quot;, df).fit()
+first = smf.ols(&quot;educ ~ near_college&quot;, df).fit()
+print(f&quot;first stage: {first.params['near_college']:.3f}, F = {first.fvalue:.1f}&quot;)
+
+y = df[&quot;lwage&quot;].to_numpy()
+X = sm.add_constant(df[&quot;educ&quot;]).to_numpy()
+Z = sm.add_constant(df[&quot;near_college&quot;]).to_numpy()
+Xhat = Z @ np.linalg.lstsq(Z, X, rcond=None)[0]
+b = np.linalg.solve(Xhat.T @ X, Xhat.T @ y)
+u = y - X @ b
+A = np.linalg.inv(Xhat.T @ Xhat)
+V = A @ (Xhat.T * u**2) @ Xhat @ A
+print(f&quot;OLS  {ols.params['educ']:.4f} (se {ols.bse['educ']:.4f})&quot;)
+print(f&quot;2SLS {b[1]:.4f} (robust se {np.sqrt(V[1,1]):.4f})   truth 0.08&quot;)
+
+# control-function test of exogeneity
+cf = smf.ols(&quot;lwage ~ educ + v&quot;, df.assign(v=first.resid)).fit(cov_type=&quot;HC1&quot;)
+print(f&quot;endogeneity test on first-stage residual: p = {cf.pvalues['v']:.2g}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">first stage: 0.809, F = 512.3
+OLS  0.1226 (se 0.0018)
+2SLS 0.0754 (robust se 0.0083)   truth 0.08
+endogeneity test on first-stage residual: p = 1.7e-09
+</code></pre>
+<p><strong>Reading the output.</strong> OLS overstates the return to schooling because ability raises both. 2SLS is centred near the truth but has a much larger standard error: that is the price of using only the variation from college proximity.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Give one threat to the exclusion restriction for college proximity.</li>
+<li>Show that with a binary instrument the IV estimator is the Wald ratio.</li>
+<li>Reduce the first-stage coefficient to 0.05 and repeat 500 times.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Families near colleges may live in cities with higher wages.</li>
+<li>Both covariances are proportional to differences in group means.</li>
+<li>The estimates become widely dispersed, with a median pulled toward OLS.</li>
+</ol>
+</details>
+<h3 id="lab-5b-instrumental-variables-gmm-and-weak-instruments">Lab 5.B — Instrumental Variables: GMM and Weak Instruments</h3>
+<h4 id="gmm">GMM</h4>
+<p>From <span class="arithmatex">\(E[z_i(y_i-x_i'\beta)]=0\)</span>,</p>
+<div class="arithmatex">\[
+\hat\beta(W)=(X'ZWZ'X)^{-1}X'ZWZ'y .
+\]</div>
+<p>The efficient weight is the inverse of the moment covariance, estimated from 2SLS residuals.</p>
+<h4 id="j-test">J test</h4>
+<p>The minimised criterion is <span class="arithmatex">\(\chi^2_{\ell-k}\)</span> under valid instruments. It cannot detect instruments that are all wrong in the same way.</p>
+<h4 id="andersonrubin">Anderson–Rubin</h4>
+<p>Test <span class="arithmatex">\(\beta=b\)</span> by regressing <span class="arithmatex">\(y-xb\)</span> on the instruments. The set of values not rejected is valid whatever the instrument strength.</p>
+<p><strong>Files:</strong> <a download="download" href="../data/lec05-advanced-instrumental-variables.csv">dataset (CSV)</a> · <a download="download" href="../code/lec05-advanced-instrumental-variables.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">from scipy import stats, linalg
+
+n = len(df)
+y = df[&quot;y&quot;].to_numpy()
+X = sm.add_constant(df[&quot;x&quot;]).to_numpy()
+Z = sm.add_constant(df[[&quot;z1&quot;, &quot;z2&quot;, &quot;z3&quot;]]).to_numpy()
+
+def gmm(W):
+    A = X.T @ Z @ W
+    return np.linalg.solve(A @ Z.T @ X, A @ Z.T @ y)
+
+b1 = gmm(np.linalg.inv(Z.T @ Z / n))
+u = y - X @ b1
+Wopt = np.linalg.inv((Z.T * u**2) @ Z / n)
+b2 = gmm(Wopt)
+g = Z.T @ (y - X @ b2) / n
+J = n * g @ Wopt @ g
+F = smf.ols(&quot;x ~ z1 + z2 + z3&quot;, df).fit().fvalue
+
+P = Z @ np.linalg.pinv(Z)
+Y = np.column_stack([y, df[&quot;x&quot;]])
+M1 = np.eye(n) - 1 / n
+k = linalg.eigh(Y.T @ M1 @ Y, Y.T @ (np.eye(n) - P) @ Y, eigvals_only=True)[0]
+Mz = np.eye(n) - P
+liml = np.linalg.solve(X.T @ (np.eye(n) - k * Mz) @ X, X.T @ (np.eye(n) - k * Mz) @ y)
+
+grid = np.linspace(-1, 2, 601)
+keep = [b for b in grid
+        if smf.ols(&quot;e ~ z1 + z2 + z3&quot;, df.assign(e=y - b * df[&quot;x&quot;])).fit(cov_type=&quot;HC1&quot;)
+              .wald_test(&quot;z1 = 0, z2 = 0, z3 = 0&quot;, use_f=False, scalar=True).pvalue &gt; 0.05]
+
+print(f&quot;first-stage F {F:.1f}&quot;)
+print(f&quot;OLS  {np.linalg.lstsq(X, y, rcond=None)[0][1]:.3f}&quot;)
+print(f&quot;2SLS {b1[1]:.3f}   efficient GMM {b2[1]:.3f}   LIML {liml[1]:.3f}   truth 0.5&quot;)
+print(f&quot;J = {J:.2f}, p = {stats.chi2.sf(J, 2):.3f}&quot;)
+print(f&quot;robust Anderson-Rubin 95% set: [{min(keep):.3f}, {max(keep):.3f}]&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">first-stage F 12.4
+OLS  1.273
+2SLS 0.429   efficient GMM 0.512   LIML 0.339   truth 0.5
+J = 2.40, p = 0.302
+robust Anderson-Rubin 95% set: [-0.285, 0.810]
+</code></pre>
+<p><strong>Reading the output.</strong> Compare the point estimates with OLS, then read the Anderson–Rubin set: it shows how much the data really say about <span class="arithmatex">\(\beta\)</span>.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Show that GMM with <span class="arithmatex">\(W=(Z'Z)^{-1}\)</span> is 2SLS.</li>
+<li>When can the Anderson–Rubin set be unbounded?</li>
+<li>Make one instrument invalid and study the J test.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Substitute into the formula.</li>
+<li>When the first stage is too weak to reject arbitrarily large values of <span class="arithmatex">\(b\)</span>.</li>
+<li>Power rises with the size of the violation relative to the noise.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/gmm.html">2SLS and GMM</a> (<a href="../../../oes/index.html#iv_gmm">run online</a>) · <a href="../../../causal-inference-guide/iv.html">Instrumental variables (2SLS)</a> (<a href="../../../oes/index.html#iv">run online</a>) · <a href="../../../causal-inference-guide/weak-iv.html">Weak-instrument-robust IV inference (AR, LM, CLR, LIML)</a> (<a href="../../../oes/index.html#weakiv">run online</a>)</p><p><strong>Further reading in the guides:</strong> <a href="../../../microeconometrics-guide/iv-probit.html">IV probit and control function (endogenous regressors in a binary model)</a> · <a href="../../../causal-inference-guide/bartik.html">Shift-share (Bartik) instrumental variables</a> · <a href="../../../causal-inference-guide/bayesian-iv.html">Bayesian IV with a flat prior on instrument strength (Giannone-Lenza-Primiceri)</a></p></div>
@@ -348,8 +466,8 @@ women who work, so these regressions condition on participation (Heckman, 1979).
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>

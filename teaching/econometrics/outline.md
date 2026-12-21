@@ -6,7 +6,7 @@ A condensed map of the core definitions and results in Econometrics. Each topic 
 **Level:** Advanced undergraduate and graduate. **Scope:** Probability foundations, regression, inference, endogeneity, IV, panel data, time series, causal inference, and reproducible computation.
 
 ## Learning objectives
-Students will formulate estimands, derive estimators, state identification assumptions, distinguish finite-sample from asymptotic results, diagnose model failures, and implement reproducible analyses in R, Python, or Stata.
+Students will formulate estimands, derive estimators, state identification assumptions, distinguish finite-sample from asymptotic results, diagnose model failures, and implement reproducible analyses in Python.
 
 ## 1. Probability and asymptotic foundations
 Let (Y,X) be random variables. Conditional expectation E(Y|X) is the minimum mean-square predictor among functions of X. Use iterated expectations, total variance, covariance decompositions, LLN, CLT, Slutsky's theorem, continuous mapping, and the delta method. Distinguish convergence in probability from convergence in distribution.
@@ -54,7 +54,7 @@ Potential outcomes Y(1),Y(0), ATE=E[Y(1)-Y(0)], ignorability, overlap, matching,
 5. Explain spurious regression and how cointegration changes the interpretation.
 
 ## Computational labs
-Python: statsmodels OLS, HC3 covariance, IV/2SLS, panel models, VAR and ARDL. R: lm, sandwich, lmtest, fixest, plm, vars, urca. Stata: regress, ivregress, xtreg, xtabond2, var, ardl. Each lab must report sample construction, estimand, assumptions, covariance estimator, diagnostics, and replication steps.
+Python: statsmodels OLS, HC3 covariance, IV/2SLS, panel models, VAR and ARDL. linearmodels for panel and IV estimators. Each lab must report sample construction, estimand, assumptions, covariance estimator, diagnostics, and replication steps.
 
 ## Assessment
 Problem sets 30%; replication project 25%; midterm 20%; final applied paper 25%. Graduate extension requires asymptotic derivations, identification defense, and Monte Carlo comparison.

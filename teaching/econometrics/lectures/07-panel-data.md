@@ -161,7 +161,7 @@ b_mundlak = np.linalg.lstsq(Xm, y.ravel(), rcond=None)[0][1]
 print(f"pooled {b_pool:.3f}  FE {b_fe:.3f}  FD {b_fd:.3f}  Mundlak {b_mundlak:.3f}")
 ```
 
-Tasks: (i) explain the pooled-OLS bias using the OVB formula; (ii) add classical measurement error to \(x\) and compare the attenuation of pooled OLS and FE; (iii) estimate RE with `linearmodels.panel.RandomEffects` and test \(\xi=0\) in the Mundlak regression with standard errors clustered by unit. In R, use `fixest::feols(y ~ x | id, cluster = ~id)` and `plm(model = "random")`. In Stata, use `xtreg, fe vce(cluster id)` and `xtreg, re` followed by the Mundlak regression.
+Tasks: (i) explain the pooled-OLS bias using the OVB formula; (ii) add classical measurement error to \(x\) and compare the attenuation of pooled OLS and FE; (iii) estimate RE with `linearmodels.panel.RandomEffects` and test \(\xi=0\) in the Mundlak regression with standard errors clustered by unit.
 
 ## Coding exercises
 
@@ -284,6 +284,108 @@ crime rises — which county fixed effects cannot fix because the feedback is ti
 strict exogeneity discussed in Lecture 7, and it calls for an instrument or a dynamic model.
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 7.A — Simple Panel Data Methods
+
+**Files:** [dataset (CSV)](../data/lec07-simple-panel-data-models.csv){: download } · [Python script](../code/lec07-simple-panel-data-models.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+cells = df.groupby(["treated", "post"])["y"].mean().unstack()
+print(cells.round(3), "\n")
+print(f"DiD from means: {(cells.loc[1,1] - cells.loc[1,0]) - (cells.loc[0,1] - cells.loc[0,0]):.3f}")
+
+did = smf.ols("y ~ treated * post", df).fit(cov_type="cluster", cov_kwds={"groups": df["id"]})
+print(f"DiD regression: {did.params['treated:post']:.3f}  se {did.bse['treated:post']:.3f}  (truth 2.5)")
+
+diff = df.sort_values(["id", "post"]).groupby("id")[["y", "d"]].diff().dropna()
+fd = smf.ols("y ~ d", diff).fit()
+print(f"first difference: {fd.params['d']:.3f}")
+print(f"naive post-period gap: {cells.loc[1,1] - cells.loc[0,1]:.3f}")
+```
+
+**Output**
+
+```text
+post          0       1
+treated                
+0         8.808   9.866
+1        11.079  14.763 
+
+DiD from means: 2.626
+DiD regression: 2.626  se 0.128  (truth 2.5)
+first difference: 2.626
+naive post-period gap: 4.897
+```
+
+**Reading the output.** Treated units already had higher outcomes before treatment, so the post-period gap overstates the effect. DiD and first differences remove the permanent gap.
+
+**Exercises**
+
+1. Prove that FD and DiD coincide in a balanced two-period panel.
+2. What breaks if treated units were on a steeper trend?
+3. Add that trend to the data and measure the bias.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. The FD slope on a binary \(\Delta d\) is the difference in mean changes between groups.
+2. Parallel trends fails and the estimate absorbs the trend difference.
+3. The bias equals the extra trend per period.
+
+</details>
+
+### Lab 7.B — Fixed and Random Effects
+
+**Files:** [dataset (CSV)](../data/lec07-panel-data-models.csv){: download } · [Python script](../code/lec07-panel-data-models.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+g = df.groupby("id")
+cl = dict(cov_type="cluster", cov_kwds={"groups": df["id"]})
+pooled = smf.ols("y ~ x", df).fit(**cl)
+w = df[["x", "y"]] - g[["x", "y"]].transform("mean")
+fe = smf.ols("y ~ x - 1", w).fit(**cl)
+
+T = 8
+su2 = (fe.resid**2).sum() / (len(df) - df["id"].nunique() - 1)
+means = g[["x", "y"]].mean()
+between = smf.ols("y ~ x", means).fit()
+sa2 = max(between.mse_resid - su2 / T, 0)
+theta = 1 - np.sqrt(su2 / (su2 + T * sa2))
+q = df[["x", "y"]] - theta * g[["x", "y"]].transform("mean")
+re = sm.OLS(q["y"], sm.add_constant(q["x"]) * [1 - theta, 1]).fit()
+
+mund = smf.ols("y ~ x + xbar", df.assign(xbar=g["x"].transform("mean"))).fit(**cl)
+print(f"pooled {pooled.params['x']:.3f}   FE {fe.params['x']:.3f} (se {fe.bse['x']:.3f})   "
+      f"RE {re.params['x']:.3f}   theta {theta:.2f}   (truth 0.5)")
+print(f"Mundlak: coef on x {mund.params['x']:.3f}, on xbar {mund.params['xbar']:.3f}, p = {mund.pvalues['xbar']:.2g}")
+```
+
+**Output**
+
+```text
+pooled 0.987   FE 0.538 (se 0.020)   RE 0.793   theta 0.35   (truth 0.5)
+Mundlak: coef on x 0.538, on xbar 0.983, p = 7e-122
+```
+
+**Reading the output.** Pooled OLS is badly biased upward. RE is biased less but still biased, and the Mundlak term rejects its assumption.
+
+**Exercises**
+
+1. Show that \(\theta=0\) gives pooled OLS and \(\theta=1\) gives FE.
+2. Why can FE not estimate the effect of a time-invariant regressor?
+3. Set the 0.8 loading to zero and compare the standard errors of FE and RE.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Substitute into the quasi-demeaned equation.
+2. Demeaning turns it into a column of zeros.
+3. Both become consistent and RE is more precise.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

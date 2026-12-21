@@ -170,7 +170,7 @@ for pi in (0.05, 0.15, 0.5):
           f"median IV={np.median(R[:,1]):.2f}  Wald size={R[:,2].mean():.3f}  AR size={R[:,3].mean():.3f}")
 ```
 
-Tasks: (i) explain why the median IV estimate moves toward the OLS limit as \(F\) falls; (ii) confirm that AR has correct size for every \(\pi\) while the Wald test does not; (iii) invert AR over a grid of \(\beta_0\) to build a confidence set. In R, `ivreg::ivreg()` or `fixest::feols(y ~ 1 | x ~ z)` with `fitstat(~ivwald)`; `ivmodel` for AR and CLR. In Stata, `ivreg2` (with `ffirst`) and `weakiv`.
+Tasks: (i) explain why the median IV estimate moves toward the OLS limit as \(F\) falls; (ii) confirm that AR has correct size for every \(\pi\) while the Wald test does not; (iii) invert AR over a grid of \(\beta_0\) to build a confidence set. In Python, use `linearmodels.iv.IV2SLS` and its first-stage diagnostics; Lab 5.B below computes LIML and the Anderson–Rubin set.
 
 ## Coding exercises
 
@@ -294,6 +294,144 @@ the data cannot sharply distinguish OLS from 2SLS here. Note also the sample sel
 women who work, so these regressions condition on participation (Heckman, 1979).
 
 </details>
+
+<!--py-labs-->
+## Computational labs with new datasets
+
+### Lab 5.A — Instrumental Variables and Two-Stage Least Squares
+
+**Files:** [dataset (CSV)](../data/lec05-instrumental-variables.csv){: download } · [Python script](../code/lec05-instrumental-variables.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+ols = smf.ols("lwage ~ educ", df).fit()
+first = smf.ols("educ ~ near_college", df).fit()
+print(f"first stage: {first.params['near_college']:.3f}, F = {first.fvalue:.1f}")
+
+y = df["lwage"].to_numpy()
+X = sm.add_constant(df["educ"]).to_numpy()
+Z = sm.add_constant(df["near_college"]).to_numpy()
+Xhat = Z @ np.linalg.lstsq(Z, X, rcond=None)[0]
+b = np.linalg.solve(Xhat.T @ X, Xhat.T @ y)
+u = y - X @ b
+A = np.linalg.inv(Xhat.T @ Xhat)
+V = A @ (Xhat.T * u**2) @ Xhat @ A
+print(f"OLS  {ols.params['educ']:.4f} (se {ols.bse['educ']:.4f})")
+print(f"2SLS {b[1]:.4f} (robust se {np.sqrt(V[1,1]):.4f})   truth 0.08")
+
+# control-function test of exogeneity
+cf = smf.ols("lwage ~ educ + v", df.assign(v=first.resid)).fit(cov_type="HC1")
+print(f"endogeneity test on first-stage residual: p = {cf.pvalues['v']:.2g}")
+```
+
+**Output**
+
+```text
+first stage: 0.809, F = 512.3
+OLS  0.1226 (se 0.0018)
+2SLS 0.0754 (robust se 0.0083)   truth 0.08
+endogeneity test on first-stage residual: p = 1.7e-09
+```
+
+**Reading the output.** OLS overstates the return to schooling because ability raises both. 2SLS is centred near the truth but has a much larger standard error: that is the price of using only the variation from college proximity.
+
+**Exercises**
+
+1. Give one threat to the exclusion restriction for college proximity.
+2. Show that with a binary instrument the IV estimator is the Wald ratio.
+3. Reduce the first-stage coefficient to 0.05 and repeat 500 times.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Families near colleges may live in cities with higher wages.
+2. Both covariances are proportional to differences in group means.
+3. The estimates become widely dispersed, with a median pulled toward OLS.
+
+</details>
+
+### Lab 5.B — Instrumental Variables: GMM and Weak Instruments
+
+#### GMM
+From \(E[z_i(y_i-x_i'\beta)]=0\),
+\[
+\hat\beta(W)=(X'ZWZ'X)^{-1}X'ZWZ'y .
+\]
+The efficient weight is the inverse of the moment covariance, estimated from 2SLS residuals.
+
+#### J test
+The minimised criterion is \(\chi^2_{\ell-k}\) under valid instruments. It cannot detect instruments that are all wrong in the same way.
+
+#### Anderson–Rubin
+Test \(\beta=b\) by regressing \(y-xb\) on the instruments. The set of values not rejected is valid whatever the instrument strength.
+
+
+**Files:** [dataset (CSV)](../data/lec05-advanced-instrumental-variables.csv){: download } · [Python script](../code/lec05-advanced-instrumental-variables.py){: download }. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.
+
+```python
+from scipy import stats, linalg
+
+n = len(df)
+y = df["y"].to_numpy()
+X = sm.add_constant(df["x"]).to_numpy()
+Z = sm.add_constant(df[["z1", "z2", "z3"]]).to_numpy()
+
+def gmm(W):
+    A = X.T @ Z @ W
+    return np.linalg.solve(A @ Z.T @ X, A @ Z.T @ y)
+
+b1 = gmm(np.linalg.inv(Z.T @ Z / n))
+u = y - X @ b1
+Wopt = np.linalg.inv((Z.T * u**2) @ Z / n)
+b2 = gmm(Wopt)
+g = Z.T @ (y - X @ b2) / n
+J = n * g @ Wopt @ g
+F = smf.ols("x ~ z1 + z2 + z3", df).fit().fvalue
+
+P = Z @ np.linalg.pinv(Z)
+Y = np.column_stack([y, df["x"]])
+M1 = np.eye(n) - 1 / n
+k = linalg.eigh(Y.T @ M1 @ Y, Y.T @ (np.eye(n) - P) @ Y, eigvals_only=True)[0]
+Mz = np.eye(n) - P
+liml = np.linalg.solve(X.T @ (np.eye(n) - k * Mz) @ X, X.T @ (np.eye(n) - k * Mz) @ y)
+
+grid = np.linspace(-1, 2, 601)
+keep = [b for b in grid
+        if smf.ols("e ~ z1 + z2 + z3", df.assign(e=y - b * df["x"])).fit(cov_type="HC1")
+              .wald_test("z1 = 0, z2 = 0, z3 = 0", use_f=False, scalar=True).pvalue > 0.05]
+
+print(f"first-stage F {F:.1f}")
+print(f"OLS  {np.linalg.lstsq(X, y, rcond=None)[0][1]:.3f}")
+print(f"2SLS {b1[1]:.3f}   efficient GMM {b2[1]:.3f}   LIML {liml[1]:.3f}   truth 0.5")
+print(f"J = {J:.2f}, p = {stats.chi2.sf(J, 2):.3f}")
+print(f"robust Anderson-Rubin 95% set: [{min(keep):.3f}, {max(keep):.3f}]")
+```
+
+**Output**
+
+```text
+first-stage F 12.4
+OLS  1.273
+2SLS 0.429   efficient GMM 0.512   LIML 0.339   truth 0.5
+J = 2.40, p = 0.302
+robust Anderson-Rubin 95% set: [-0.285, 0.810]
+```
+
+**Reading the output.** Compare the point estimates with OLS, then read the Anderson–Rubin set: it shows how much the data really say about \(\beta\).
+
+**Exercises**
+
+1. Show that GMM with \(W=(Z'Z)^{-1}\) is 2SLS.
+2. When can the Anderson–Rubin set be unbounded?
+3. Make one instrument invalid and study the J test.
+
+<details class="solution" markdown="1"><summary>Solution guide</summary>
+
+1. Substitute into the formula.
+2. When the first stage is too weak to reject arbitrarily large values of \(b\).
+3. Power rises with the size of the violation relative to the noise.
+
+</details>
+
+<!--/py-labs-->
 
 <!--course-links-->
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0033a0">
-<title>Lecture 6: Simultaneous Equations and Structural Identification</title>
+<title>Lecture 6: Simultaneous Equations and Structural Identification | Econometrics | Tuhin G. M. Al Mamun</title>
 <meta name="description" content="Lecture 6 of Econometrics (Part II · Endogeneity and identification): full notes, problem set and coding exercises.">
 <link rel="canonical" href="https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html">
 <meta property="og:locale" content="en_US">
@@ -27,21 +27,21 @@
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams',macros:{E:'\\mathbb{E}',Var:'\\operatorname{Var}',Cov:'\\operatorname{Cov}',plim:'\\operatorname*{plim}',tr:'\\operatorname{tr}',rank:'\\operatorname{rank}',R:'\\mathbb{R}'}},options:{processHtmlClass:'arithmatex',ignoreHtmlClass:'.*'},chtml:{scale:1.0}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/css/site-header.css">
-<link rel="stylesheet" href="../../../assets/css/share.css">
 <link rel="stylesheet" href="../../../assets/css/author-note.css">
-<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html","name":"Lecture 6: Simultaneous Equations and Structural Identification","description":"Lecture 6 of Econometrics (Part II · Endogeneity and identification): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/06-simultaneous-equations.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 6: Simultaneous Equations and Structural Identification","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/site-header.css">
+<script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html#webpage","url":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html","name":"Lecture 6: Simultaneous Equations and Structural Identification | Econometrics | Tuhin G. M. Al Mamun","description":"Lecture 6 of Econometrics (Part II · Endogeneity and identification): full notes, problem set and coding exercises.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/econometrics/lectures/06-simultaneous-equations.jpg"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Teaching Courses","item":"https://tuhingm.github.io/almamun/teaching/"},{"@type":"ListItem","position":3,"name":"Econometrics","item":"https://tuhingm.github.io/almamun/teaching/econometrics/"},{"@type":"ListItem","position":4,"name":"Lecture 6: Simultaneous Equations and Structural Identification","item":"https://tuhingm.github.io/almamun/teaching/econometrics/lectures/06-simultaneous-equations.html"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/css/share.css">
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Econometrics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 6</div>
   <div class="hero-grid">
     <div>
       
-      <div class="eyebrow">Econometrics · Lecture 6 of 14</div>
+      <div class="eyebrow">Econometrics · Lecture 6 of 21</div>
       <h1 class="lec-title">Simultaneous Equations and Structural Identification</h1>
       <p class="subtitle">Part II · Endogeneity and identification</p>
       <div class="actions"><a class="btn btn-light" href="../lecture-notes.html">All lecture notes</a><a class="btn btn-outline" href="07-panel-data.html">Next: Lecture 7 →</a><button class="btn btn-outline" type="button" onclick="window.print()">Print / PDF</button></div>
@@ -52,7 +52,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
       <small>THIS LECTURE</small>
       <h3>Econometrics · Lecture 6</h3>
       <div class="profile-item"><strong>Part</strong><span>Part II · Endogeneity and identification</span></div>
-      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 18 min read</span></div>
+      <div class="profile-item"><strong>Format</strong><span>Notes, worked example, problem set, lab and readings · 22 min read</span></div>
       <div class="profile-item"><strong>Previous</strong><span><a href="05-endogeneity-iv.html">Lecture 5: Endogeneity, Instrumental Variables, and Two-Stage Least Squares</a></span></div>
       
     </aside>
@@ -210,7 +210,7 @@ iv_s = tsls(q, np.column_stack([one, p, w]), np.column_stack([one, y, w]))
 print(&quot;demand slope  OLS:&quot;, ols_d[1].round(3), &quot; 2SLS:&quot;, iv_d[1].round(3))
 print(&quot;supply slope 2SLS:&quot;, iv_s[1].round(3))
 </code></pre>
-<p>Tasks: (i) compute the theoretical OLS limit for the demand slope (exogenous shifters included) and compare; (ii) set the weather coefficient to zero and observe what happens to the demand estimate (rank failure); (iii) estimate both equations jointly by 3SLS with <code>linearmodels.system.IV3SLS</code> (Python) or <code>systemfit</code> (R) and compare standard errors.</p>
+<p>Tasks: (i) compute the theoretical OLS limit for the demand slope (exogenous shifters included) and compare; (ii) set the weather coefficient to zero and observe what happens to the demand estimate (rank failure); (iii) estimate both equations jointly by 3SLS with <code>linearmodels.system.IV3SLS</code> and compare standard errors.</p>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>real data</strong> and run in Python. Install the packages once with
 <code>pip install wooldridge statsmodels linearmodels scipy</code>. The <code>wooldridge</code> package contains the datasets
@@ -304,6 +304,104 @@ inflation, and 2SLS is larger in absolute value, consistent with Romer's argumen
 affects inflation only through openness. Size could also matter through the political economy of central banking or
 seigniorage needs, so the restriction is an assumption to be argued, not a fact.</p>
 </details>
+<!--py-labs-->
+</section><section class="box lab"><h2 id="computational-labs-with-new-datasets">Computational labs with new datasets</h2>
+<h3 id="lab-6a-simultaneous-equations">Lab 6.A — Simultaneous Equations</h3>
+<p><strong>Files:</strong> <a download="download" href="../data/lec06-simultaneous-equations.csv">dataset (CSV)</a> · <a download="download" href="../code/lec06-simultaneous-equations.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">def tsls(y, X, Z):
+    Xh = Z @ np.linalg.lstsq(Z, X, rcond=None)[0]
+    return np.linalg.solve(Xh.T @ X, Xh.T @ df[y].to_numpy())
+
+c = np.ones(len(df))
+Z = np.column_stack([c, df[&quot;inc&quot;], df[&quot;cost&quot;]])
+demand = tsls(&quot;q&quot;, np.column_stack([c, df[&quot;p&quot;], df[&quot;inc&quot;]]), Z)
+supply = tsls(&quot;q&quot;, np.column_stack([c, df[&quot;p&quot;], df[&quot;cost&quot;]]), Z)
+print(&quot;OLS demand:&quot;, smf.ols(&quot;q ~ p + inc&quot;, df).fit().params.round(3).to_dict())
+print(&quot;OLS supply:&quot;, smf.ols(&quot;q ~ p + cost&quot;, df).fit().params.round(3).to_dict())
+print(f&quot;2SLS demand [const, p, inc]:  {demand.round(3)}   truth [20, -1.5, 0.8]&quot;)
+print(f&quot;2SLS supply [const, p, cost]: {supply.round(3)}   truth [2, 1.0, -1.2]&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">OLS demand: {'Intercept': 12.702, 'p': -0.75, 'inc': 0.568}
+OLS supply: {'Intercept': 7.473, 'p': 0.467, 'cost': -0.935}
+2SLS demand [const, p, inc]:  [19.108 -1.427  0.792]   truth [20, -1.5, 0.8]
+2SLS supply [const, p, cost]: [ 1.968  1.007 -1.214]   truth [2, 1.0, -1.2]
+</code></pre>
+<p><strong>Reading the output.</strong> OLS mixes the two curves. Each 2SLS regression recovers its own curve using the other curve's shifter.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Solve for both reduced forms.</li>
+<li>What happens to identification of demand if <span class="arithmatex">\(\gamma_2=0\)</span>?</li>
+<li>Recover the price slopes by indirect least squares.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>Equate supply and demand and solve for <span class="arithmatex">\(p\)</span>, then substitute.</li>
+<li>Cost no longer shifts supply, the rank condition fails and demand is not identified.</li>
+<li>The demand slope is the ratio of the cost coefficients in the <span class="arithmatex">\(q\)</span> and <span class="arithmatex">\(p\)</span> reduced forms; the supply slope uses income.</li>
+</ol>
+</details>
+<h3 id="lab-6b-seemingly-unrelated-regressions">Lab 6.B — Seemingly Unrelated Regressions</h3>
+<h4 id="system">System</h4>
+<p><span class="arithmatex">\(y_j=X_j\beta_j+u_j\)</span> with <span class="arithmatex">\(E[u_{ij}u_{ik}]=\sigma_{jk}\)</span>. Stacked, <span class="arithmatex">\(\operatorname{Var}(u)=\Sigma\otimes I_n\)</span>, and</p>
+<div class="arithmatex">\[
+\hat\beta=[X'(\hat\Sigma^{-1}\otimes I)X]^{-1}X'(\hat\Sigma^{-1}\otimes I)y .
+\]</div>
+<h4 id="gains">Gains</h4>
+<p>SUR equals OLS if all equations share the same regressors or <span class="arithmatex">\(\Sigma\)</span> is diagonal. Gains rise with error correlation and with differences between regressors.</p>
+<h4 id="risk">Risk</h4>
+<p>Misspecification in one equation can contaminate the others.</p>
+<p><strong>Files:</strong> <a download="download" href="../data/lec06-seemingly-unrelated-regressions.csv">dataset (CSV)</a> · <a download="download" href="../code/lec06-seemingly-unrelated-regressions.py">Python script</a>. The data are synthetic, so the true parameters are known. The listing omits the imports and data load.</p>
+<pre><code class="language-python">from scipy import linalg, stats
+
+n = len(df)
+Xs = [sm.add_constant(df[v]).to_numpy() for v in (&quot;q_a&quot;, &quot;q_b&quot;)]
+ys = [df[v].to_numpy() for v in (&quot;inv_a&quot;, &quot;inv_b&quot;)]
+ols = [sm.OLS(y, X).fit() for y, X in zip(ys, Xs)]
+E = np.column_stack([m.resid for m in ols])
+S = E.T @ E / n
+X, y = linalg.block_diag(*Xs), np.concatenate(ys)
+Om = np.kron(np.linalg.inv(S), np.eye(n))
+V = np.linalg.inv(X.T @ Om @ X)
+b = V @ X.T @ Om @ y
+
+print(f&quot;residual correlation {S[0,1] / np.sqrt(S[0,0] * S[1,1]):.3f}&quot;)
+print(pd.DataFrame({&quot;OLS&quot;: np.r_[ols[0].params, ols[1].params], &quot;se OLS&quot;: np.r_[ols[0].bse, ols[1].bse],
+                    &quot;SUR&quot;: b, &quot;se SUR&quot;: np.sqrt(np.diag(V))},
+                   index=[&quot;a: const&quot;, &quot;a: q&quot;, &quot;b: const&quot;, &quot;b: q&quot;]).round(3))
+R = np.array([0, 1, 0, -1.0])
+W = (R @ b)**2 / (R @ V @ R)
+print(f&quot;\nH0: equal q slopes  Wald = {W:.3f}, p = {stats.chi2.sf(W, 1):.3f}&quot;)
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code class="language-text">residual correlation 0.886
+            OLS  se OLS    SUR  se SUR
+a: const  1.035   0.101  1.037   0.100
+a: q      0.583   0.102  0.547   0.049
+b: const  2.088   0.101  2.087   0.100
+b: q      0.438   0.106  0.475   0.051
+
+H0: equal q slopes  Wald = 1.459, p = 0.227
+</code></pre>
+<p><strong>Reading the output.</strong> With strongly correlated errors and different regressors, SUR gives visibly smaller standard errors than equation-by-equation OLS.</p>
+<p><strong>Exercises</strong></p>
+<ol>
+<li>Prove SUR equals OLS with identical regressors.</li>
+<li>Set the error correlation to zero and compare.</li>
+<li>Iterate FGLS to convergence.</li>
+</ol>
+<details class="solution">
+<summary>Solution guide</summary>
+<ol>
+<li>The Kronecker product factors out of both matrices and cancels.</li>
+<li>The two sets of estimates become almost identical.</li>
+<li>Under normality the limit is maximum likelihood.</li>
+</ol>
+</details>
+<!--/py-labs-->
+
+
 </section><!--course-links-->
 
 <div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../microeconometrics-guide/systems-sur-3sls.html">Systems of equations: SUR and three-stage least squares</a> (<a href="../../../oes/index.html#systems">run online</a>) · <a href="../../../time-series-guide/gmm.html">2SLS and GMM</a> (<a href="../../../oes/index.html#iv_gmm">run online</a>)</p></div>
@@ -326,8 +424,8 @@ seigniorage needs, so the restriction is an assumption to be argued, not a fact.
   <div class="copyright">© 2026 Tuhin G. M. Al Mamun · Teaching portfolio</div>
 </div></footer>
 <script src="../../../assets/js/course.js" defer></script>
+<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 <script src="../../../assets/js/share.js" defer></script>
 <script defer src="../../../assets/ai/ask.js" data-site-ask></script>
-<script src="../../../assets/js/lang.js" defer></script><script src="../../../assets/js/nav-dropdown.js" defer></script>
 </body>
 </html>
