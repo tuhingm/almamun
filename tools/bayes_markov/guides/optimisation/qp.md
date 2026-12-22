@@ -1,21 +1,29 @@
 title: Quadratic programming: two instruments and two targets
 short: Quadratic programming
 when: Several instruments and several targets
-data: U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009, with government spending growth
+data: A simulated quarterly economy: output gap, inflation and policy rate (not real data), with government spending growth
 tools: Python · numpy · scipy · OES engine
 oes: opt_qp
 lead: Several instruments and several targets. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** Inflation and output are both off target, and we have two instruments. How much should each one move?
+
+**Why we optimise.** Each instrument affects both targets, so they cannot be set one at a time. A quadratic loss with a limit on spending gives one best mix, and shows when the limit stops you.
+
 ## The question and the model
 
 A government wants higher output and lower inflation. It has two tools: the interest rate and public spending.
 
-In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (here minus the deviation of unemployment from its mean) and a Phillips curve for four-quarter inflation \(\pi_t\):
+In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (the output_gap column in the example data) and a Phillips curve for four-quarter inflation \(\pi_t\):
 \[
 x_t=a_0+a_1x_{t-1}+a_2x_{t-2}-b\,(i_{t-1}-\pi_{t-1})+e_t,\qquad \pi_t=c_0+c\,\pi_{t-1}+k\,x_{t-1}+u_t .
 \]
-The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\). Reduced-form data often cannot identify \(b\), because central banks raise rates when demand is strong. When the estimate has the wrong sign or is near zero, OES says so and uses the value you set (0.1 by default). Report this whenever it happens. Government spending growth is added to the demand equation as a second instrument. Both instruments work through demand, so they cannot steer inflation and the gap independently.
+The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\), with \(\lambda=0.5\) and \(\mu=0.1\).
+
+The example data are simulated with known coefficients, so you can see that the method works. On real data, check the sign of \(b\) first: central banks raise rates when demand is strong, so a regression often cannot identify it. OES then warns you and uses the value you set. Government spending growth is added to the demand equation as a second instrument. Both instruments work through demand, so they cannot steer inflation and the gap independently.
 
 <div class="read" markdown="1">
 **What you will learn**
@@ -53,7 +61,7 @@ print(f"output gap {e[0]:.3f}, inflation {2+e[1]:.3f}")
 
 ## Load the data
 
-U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009, with government spending growth. In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
+A simulated quarterly economy: output gap, inflation and policy rate (not real data), with government spending growth. In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
 
 ```python
 import sys, io
@@ -71,7 +79,7 @@ print(f"\n{len(oes_frame)} rows")
 This runs the same model as the OES page. The first two stages check the data and set up the problem.
 
 ```python
-oes_spec = {'unemp': 'unemp', 'inflation': 'inflation', 'rate': 'tbilrate', 'time': 'date', 'spending': 'gov_growth'}
+oes_spec = {'unemp': 'output_gap', 'inflation': 'inflation', 'rate': 'policy_rate', 'time': 'date', 'activity': 'gap', 'infl': 'annual', 'spending': 'spending_growth'}
 res_oes = oes.run("opt_qp", open("opt_qp.csv").read(), oes_spec)
 assert "error" not in res_oes, res_oes.get("error")
 def show(step, limit=14):
@@ -84,6 +92,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

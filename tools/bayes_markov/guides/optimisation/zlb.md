@@ -1,21 +1,29 @@
 title: Kuhn-Tucker conditions: the lower bound on interest rates
 short: Kuhn-Tucker
 when: A policy limit may bind
-data: U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009
+data: A simulated quarterly economy: output gap, inflation and policy rate (not real data)
 tools: Python · numpy · scipy · OES engine
 oes: opt_zlb
 lead: A policy limit may bind. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** A recession calls for a large rate cut, but the rate cannot fall below a floor. What should the bank do, and what does the floor cost?
+
+**Why we optimise.** The ordinary rule 'slope equals zero' fails when the best choice is out of reach. Kuhn-Tucker conditions handle limits that may or may not bind, and the multiplier prices the limit: it shows how much loss one point of extra room would remove.
+
 ## The question and the model
 
 In a deep recession a central bank would like a negative interest rate, but it cannot go much below zero.
 
-In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (here minus the deviation of unemployment from its mean) and a Phillips curve for four-quarter inflation \(\pi_t\):
+In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (the output_gap column in the example data) and a Phillips curve for four-quarter inflation \(\pi_t\):
 \[
 x_t=a_0+a_1x_{t-1}+a_2x_{t-2}-b\,(i_{t-1}-\pi_{t-1})+e_t,\qquad \pi_t=c_0+c\,\pi_{t-1}+k\,x_{t-1}+u_t .
 \]
-The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\). Reduced-form data often cannot identify \(b\), because central banks raise rates when demand is strong. When the estimate has the wrong sign or is near zero, OES says so and uses the value you set (0.1 by default). Report this whenever it happens. A fall in demand is added to the latest observation, and the rate may not go below a floor.
+The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\), with \(\lambda=0.5\) and \(\mu=0.1\).
+
+The example data are simulated with known coefficients, so you can see that the method works. On real data, check the sign of \(b\) first: central banks raise rates when demand is strong, so a regression often cannot identify it. OES then warns you and uses the value you set. A fall in demand is added to the latest observation, and the rate may not go below a floor.
 
 <div class="read" markdown="1">
 **What you will learn**
@@ -53,7 +61,7 @@ print(f"constrained rate {i:.2f}, output gap {y:.2f}, inflation {p:.2f}, multipl
 
 ## Load the data
 
-U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009. In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
+A simulated quarterly economy: output gap, inflation and policy rate (not real data). In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
 
 ```python
 import sys, io
@@ -71,7 +79,7 @@ print(f"\n{len(oes_frame)} rows")
 This runs the same model as the OES page. The first two stages check the data and set up the problem.
 
 ```python
-oes_spec = {'unemp': 'unemp', 'inflation': 'inflation', 'rate': 'tbilrate', 'time': 'date'}
+oes_spec = {'unemp': 'output_gap', 'inflation': 'inflation', 'rate': 'policy_rate', 'time': 'date', 'activity': 'gap', 'infl': 'annual', 'shock': 12}
 res_oes = oes.run("opt_zlb", open("opt_zlb.csv").read(), oes_spec)
 assert "error" not in res_oes, res_oes.get("error")
 def show(step, limit=14):
@@ -84,6 +92,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

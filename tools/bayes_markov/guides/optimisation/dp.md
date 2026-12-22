@@ -7,6 +7,12 @@ oes: opt_dp
 lead: A decision repeated every year with a state that carries over. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** How much fish should be caught each year, given that today's catch changes tomorrow's stock?
+
+**Why we optimise.** Catching everything now pays this year and ruins later years. Dynamic programming weighs today's catch against the value of the stock left behind and gives a rule for any stock level.
+
 ## The question and the model
 
 A fisheries agency sets the yearly catch. Fishing more today leaves a smaller stock to reproduce.
@@ -94,6 +100,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

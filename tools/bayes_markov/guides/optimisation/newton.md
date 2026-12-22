@@ -1,21 +1,29 @@
 title: Newton's method: optimal Taylor-rule coefficients
 short: Newton's method
 when: Fast, accurate solution of a smooth problem
-data: U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009
+data: A simulated quarterly economy: output gap, inflation and policy rate (not real data)
 tools: Python · numpy · scipy · OES engine
 oes: opt_newton
 lead: Fast, accurate solution of a smooth problem. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** How strongly should the policy rate react to inflation and to the output gap?
+
+**Why we optimise.** A central bank that reacts too little lets inflation drift; one that reacts too much makes output and interest rates swing. The right strength of reaction cannot be read from a regression, because the regression describes what the bank did, not what it should do. Newton's method uses the curvature of the loss as well as its slope, so it reaches the best rule in a few steps where gradient descent needs many.
+
 ## The question and the model
 
 The same central bank wants the optimal rule quickly and to high accuracy.
 
-In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (here minus the deviation of unemployment from its mean) and a Phillips curve for four-quarter inflation \(\pi_t\):
+In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (the output_gap column in the example data) and a Phillips curve for four-quarter inflation \(\pi_t\):
 \[
 x_t=a_0+a_1x_{t-1}+a_2x_{t-2}-b\,(i_{t-1}-\pi_{t-1})+e_t,\qquad \pi_t=c_0+c\,\pi_{t-1}+k\,x_{t-1}+u_t .
 \]
-The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\). Reduced-form data often cannot identify \(b\), because central banks raise rates when demand is strong. When the estimate has the wrong sign or is near zero, OES says so and uses the value you set (0.1 by default). Report this whenever it happens. The two rule coefficients are optimised by Newton's method, with the Hessian adjusted when it is not positive definite.
+The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\), with \(\lambda=0.5\) and \(\mu=0.1\).
+
+The example data are simulated with known coefficients, so you can see that the method works. On real data, check the sign of \(b\) first: central banks raise rates when demand is strong, so a regression often cannot identify it. OES then warns you and uses the value you set. The two rule coefficients are optimised by Newton's method, with the Hessian adjusted when it is not positive definite.
 
 <div class="read" markdown="1">
 **What you will learn**
@@ -77,7 +85,7 @@ phi, it = newton(loss, [1.5, 0.5], verbose=True)
 
 ## Load the data
 
-U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009. In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
+A simulated quarterly economy: output gap, inflation and policy rate (not real data). In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
 
 ```python
 import sys, io
@@ -95,7 +103,7 @@ print(f"\n{len(oes_frame)} rows")
 This runs the same model as the OES page. The first two stages check the data and set up the problem.
 
 ```python
-oes_spec = {'unemp': 'unemp', 'inflation': 'inflation', 'rate': 'tbilrate', 'time': 'date'}
+oes_spec = {'unemp': 'output_gap', 'inflation': 'inflation', 'rate': 'policy_rate', 'time': 'date', 'activity': 'gap', 'infl': 'annual'}
 res_oes = oes.run("opt_newton", open("opt_newton.csv").read(), oes_spec)
 assert "error" not in res_oes, res_oes.get("error")
 def show(step, limit=14):
@@ -108,6 +116,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution
