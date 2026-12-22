@@ -104,7 +104,7 @@ The long-run (Blanchard-Quah) shock gives almost the same answer as the max-shar
 <div class="write" markdown="1">
 **How to write it: results**
 
-We identify the main long-run driver of U.S. output in a VAR(4) of GDP growth, unemployment and inflation (1959Q2-2009Q3) as the shock that maximises the share of the forecast-error variance of the level of GDP over 40 quarters (Uhlig 2004; Francis et al. 2014). The shock raises GDP by 1.9 per cent on impact and 3.6 per cent after two years, lowers unemployment by 0.24 points and inflation by 1.3 points, and explains 84 per cent of the variance of GDP at ten years. The long-run restriction of Blanchard and Quah (1989) gives nearly the same shock (80 per cent of the variance). Results are robust to the share horizon and the lag order; the impact response is smaller before 1984.
+We identify the main long-run driver of U.S. output in a VAR(4) of GDP growth, unemployment and inflation (1959Q2-2009Q3) as the shock that maximizes the share of the forecast-error variance of the level of GDP over 40 quarters (Uhlig 2004; Francis et al. 2014). The shock raises GDP by 1.9 per cent on impact and 3.6 per cent after two years, lowers unemployment by 0.24 points and inflation by 1.3 points, and explains 84 per cent of the variance of GDP at ten years. The long-run restriction of Blanchard and Quah (1989) gives nearly the same shock (80 per cent of the variance). Results are robust to the share horizon and the lag order; the impact response is smaller before 1984.
 </div>
 
 | Report | What | Where |

@@ -151,7 +151,7 @@ multiplier and the \(F\) statistic carry the same information, which is the logi
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/portfolio.html">Portfolio optimisation: minimum variance, maximum Sharpe, risk parity</a> (<a href="../../../oes/index.html#portfolio">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/01-dynamic-household.html">Advanced Macroeconomics, Lecture 1: The Dynamic Household: Intertemporal Choice and Euler Equations</a> · <a href="../../finance/lectures/03-portfolio-theory.html">Finance, Lecture 3: Mean-Variance Portfolio Theory and the Efficient Frontier</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/portfolio.html">Portfolio optimization: minimum variance, maximum Sharpe, risk parity</a> (<a href="../../../oes/index.html#portfolio">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/01-dynamic-household.html">Advanced Macroeconomics, Lecture 1: The Dynamic Household: Intertemporal Choice and Euler Equations</a> · <a href="../../finance/lectures/03-portfolio-theory.html">Finance, Lecture 3: Mean-Variance Portfolio Theory and the Efficient Frontier</a></p></div>
 
 <!--/course-links-->
 

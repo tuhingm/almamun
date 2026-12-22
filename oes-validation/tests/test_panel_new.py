@@ -289,7 +289,7 @@ def test_ife_without_factors_is_two_way_fixed_effects():
     assert ifecoef(r0) == pytest.approx(m.params[['x1', 'x2']].to_numpy(), abs=1e-3)
 
 
-def test_ife_matches_concentrated_objective_minimiser():
+def test_ife_matches_concentrated_objective_minimizer():
     from scipy.optimize import minimize
     d, _ = ife_sim(seed=2, N=30, T=30); r = panel_extra.ife(d, dict(IS, factors=1))
     Y = d.pivot(index="t", columns="u", values="y").to_numpy(); X = [d.pivot(index="t", columns="u", values=v).to_numpy() for v in ["x1", "x2"]]

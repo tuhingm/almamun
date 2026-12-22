@@ -34,7 +34,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 </head>
 <body class="is-lecture">
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a><a href="../../../oes/consultation.html">Statistical Consulting</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../../../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../../../index.html">Home</a><a href="../../../teaching/index.html" class="current" aria-current="page">Teaching Courses</a><a href="../../../working-papers/index.html">Working Papers</a><a href="../../../time-series-guide/index.html">Time Series</a><a href="../../../panel-data-guide/index.html">Panel Data</a><a href="../../../causal-inference-guide/index.html">Causal Inference</a><a href="../../../dsge-guide/index.html">DSGE</a><a href="../../../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../../../bayesian-guide/index.html">Bayesian</a><a href="../../../markov-guide/index.html">Markov Switching</a><a href="../../../microeconometrics-guide/index.html">Microeconometrics</a><a href="../../../finance-guide/index.html">Finance</a><a href="../../../productivity-guide/index.html">Productivity</a><a href="../../../nonparametric-guide/index.html">Nonparametric</a><a href="../../../optimization-guide/index.html">Optimization</a><a href="../../../dsge-book/index.html">DSGE Book</a><a href="../../../handbook/index.html">Handbook</a></div></div><a href="../../../oes/index.html">Open Econometric Systems</a></nav></div></header>
 
 <section class="hero hero-compact"><div class="wrap">
   <div class="crumbs"><a href="../../../teaching/index.html">Teaching</a><span>/</span><a href="../index.html">Monetary Economics</a><span>/</span><a href="../lecture-notes.html">Lecture Notes</a><span>/</span>Lecture 6</div>
@@ -98,7 +98,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 \pi_t=\beta E_t\pi_{t+1}+\kappa\tilde y_t+u_t .
 \]</div>
 <p>Now the central bank must trade off inflation against the output gap.</p>
-<p><strong>Discretion.</strong> A central bank that re-optimises every period takes expectations as given. The first-order condition is <span class="arithmatex">\(\tilde y_t=-\frac{\kappa}{\vartheta}\pi_t\)</span>: lean against inflation by contracting output. With AR(1) cost-push shocks,</p>
+<p><strong>Discretion.</strong> A central bank that re-optimizes every period takes expectations as given. The first-order condition is <span class="arithmatex">\(\tilde y_t=-\frac{\kappa}{\vartheta}\pi_t\)</span>: lean against inflation by contracting output. With AR(1) cost-push shocks,</p>
 <div class="arithmatex">\[
 \pi_t=\frac{\vartheta}{\kappa^2+\vartheta(1-\beta\rho_u)}u_t,\qquad \tilde y_t=-\frac{\kappa}{\kappa^2+\vartheta(1-\beta\rho_u)}u_t .
 \]</div>
@@ -107,14 +107,14 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <h2 id="4-inflation-bias">4. Inflation bias</h2>
 <p>If the steady state is inefficient (because of monopoly markups not offset by subsidies), the loss contains a target <span class="arithmatex">\(\tilde y^*&gt;0\)</span> for the output gap. Under discretion the central bank is tempted to create surprise inflation; rational agents anticipate it, and the equilibrium has average inflation <span class="arithmatex">\(\pi=\frac{\vartheta\kappa}{\kappa^2+\vartheta(1-\beta)}\tilde y^*&gt;0\)</span> with an output gap of only <span class="arithmatex">\((1-\beta)\pi/\kappa\)</span>, close to zero: inflation is higher with almost no output gain (Kydland and Prescott, 1977; Barro and Gordon, 1983). Solutions include reputation, delegation to a conservative central banker (Rogoff, 1985), inflation contracts (Walsh, 1995) and central-bank independence with a clear mandate (Lecture 15).</p>
 <h2 id="5-optimal-policy-versus-simple-rules">5. Optimal policy versus simple rules</h2>
-<p>Optimal commitment policy is history dependent and depends on all shocks. In practice central banks follow, or are described by, simple rules. One can choose the coefficients of a simple rule to minimise the welfare loss — the approach of Exercise 6.2 — or compute the <strong>Ramsey policy</strong> directly. Dynare supports both: <code>ramsey_model(planner_discount=0.99)</code> with a <code>planner_objective</code> computes optimal commitment, <code>discretionary_policy</code> the discretionary solution, and <code>osr</code> optimises the coefficients of a simple rule. Schmitt-Grohé and Uribe (2007) find that optimised simple rules responding strongly to inflation, with little response to output, come close to Ramsey welfare in medium-scale models.</p>
+<p>Optimal commitment policy is history dependent and depends on all shocks. In practice central banks follow, or are described by, simple rules. One can choose the coefficients of a simple rule to minimize the welfare loss — the approach of Exercise 6.2 — or compute the <strong>Ramsey policy</strong> directly. Dynare supports both: <code>ramsey_model(planner_discount=0.99)</code> with a <code>planner_objective</code> computes optimal commitment, <code>discretionary_policy</code> the discretionary solution, and <code>osr</code> optimizes the coefficients of a simple rule. Schmitt-Grohé and Uribe (2007) find that optimized simple rules responding strongly to inflation, with little response to output, come close to Ramsey welfare in medium-scale models.</p>
 <section class="box problems"><h2 id="problem-set">Problem set</h2>
 <ol>
 <li>Explain why price dispersion makes inflation costly in the Calvo model, and why the loss weight on inflation rises with <span class="arithmatex">\(\epsilon\)</span> and with <span class="arithmatex">\(\theta\)</span>.</li>
 <li>Derive the discretionary solution with AR(1) cost-push shocks.</li>
 <li>Derive the first-order conditions under commitment and show that the timeless-perspective policy implies a stationary price level.</li>
 <li>Show how a positive output target produces inflation bias under discretion but not under commitment.</li>
-<li>Explain why an optimised simple rule may assign little weight to the output gap even though the central bank cares about it.</li>
+<li>Explain why an optimized simple rule may assign little weight to the output gap even though the central bank cares about it.</li>
 </ol>
 </section><section class="box lab"><h2 id="coding-exercises">Coding exercises</h2>
 <p>These exercises use <strong>MATLAB and Dynare only</strong>. Download the course <a href="../index.html#data-and-code">data files and helper functions</a>
@@ -126,7 +126,7 @@ printed result was produced by running the solution files as shown: the <code>.m
 preprocessor and solved at first order, and the MATLAB code was run in GNU Octave.</p>
 <h3 id="exercise-61-discretion-versus-commitment-after-a-cost-push-shock">Exercise 6.1 — Discretion versus commitment after a cost-push shock</h3>
 <p><em>Data:</em> Model calibration (<span class="arithmatex">\(\beta=0.99,\ \kappa=0.1717,\ \epsilon=9\)</span>).</p>
-<p>The central bank minimises <span class="arithmatex">\(E_0\sum\beta^t(\pi_t^2+\vartheta\tilde y_t^2)\)</span> with <span class="arithmatex">\(\vartheta=\kappa/\epsilon\)</span>,
+<p>The central bank minimizes <span class="arithmatex">\(E_0\sum\beta^t(\pi_t^2+\vartheta\tilde y_t^2)\)</span> with <span class="arithmatex">\(\vartheta=\kappa/\epsilon\)</span>,
 subject to <span class="arithmatex">\(\pi_t=\beta E_t\pi_{t+1}+\kappa\tilde y_t+u_t\)</span>. Consider an i.i.d. cost-push shock of 1 at <span class="arithmatex">\(t=0\)</span>.</p>
 <ol>
 <li>Under <strong>discretion</strong>, <span class="arithmatex">\(\tilde y_t=-(\kappa/\vartheta)\pi_t\)</span>, giving
@@ -194,7 +194,7 @@ price-level and average-inflation targeting try to mimic (Lecture 7).</p>
 <ol>
 <li>For each <span class="arithmatex">\((\phi_\pi,\phi_y)\)</span> on a grid, compute the theoretical variances of inflation and the output gap from
    <code>oo_.var</code> and the loss <span class="arithmatex">\(L=\mathrm{var}(\pi)+\vartheta\,\mathrm{var}(\tilde y)\)</span> with <span class="arithmatex">\(\vartheta=\kappa/9\)</span>.</li>
-<li>Which rule minimises the loss? Repeat with the cost-push shock switched off (set its variance to zero in
+<li>Which rule minimizes the loss? Repeat with the cost-push shock switched off (set its variance to zero in
    <code>M_.Sigma_e</code>).</li>
 <li>Explain the result using the "divine coincidence".</li>
 </ol>

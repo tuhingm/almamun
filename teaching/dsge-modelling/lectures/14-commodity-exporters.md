@@ -239,7 +239,7 @@ A fall in the currency raised output in this lecture because the model has *no b
 ## Problem set
 1. After a +10% commodity price windfall, a floating exchange rate appreciates (\(-0.36\%\)) and non-commodity output falls (\(-0.22\%\)). Name the mechanism and say why the peg reverses the sign of the output response (\(+0.07\%\)).
 2. After a +1 pp rise in the premium, the currency depreciates by 0.68% under floating and non-commodity output rises by 0.38%. Why is the policy rate response smallest under floating and largest under the managed regime?
-3. From the unconditional-volatility table, describe the trade-off between the three regimes. Which regime minimises the volatility of CPI inflation, and what does it cost?
+3. From the unconditional-volatility table, describe the trade-off between the three regimes. Which regime minimizes the volatility of CPI inflation, and what does it cost?
 4. The lecture's model has no balance-sheet effect from foreign-currency debt. Which feature of Lecture 15 is missing, and how would it change the sign of the output response to a currency fall?
 5. Run `cx_float.mod`, `cx_managed.mod` and `cx_peg.mod` (Lab 14.1) and reproduce the impact table.
 
@@ -249,7 +249,7 @@ A fall in the currency raised output in this lecture because the model has *no b
 
 **2.** Under floating, the depreciation itself provides the adjustment: expenditure switches toward the island's goods and the policy rate needs to move little (\(+0.50\) pp). The managed regime leans against the depreciation with a large rate rise (\(+1.27\) pp), and the peg needs a rise of \(0.99\) pp to hold the currency.
 
-**3.** The peg minimises the volatility of CPI inflation (0.61 against 1.40 pp under floating) but raises the volatility of consumption (1.02 against 0.84%) and of domestic inflation (1.01 against 0.61 pp) and of the policy rate (1.65 against 0.90 pp). The managed regime sits between them on most rows.
+**3.** The peg minimizes the volatility of CPI inflation (0.61 against 1.40 pp under floating) but raises the volatility of consumption (1.02 against 0.84%) and of domestic inflation (1.01 against 0.61 pp) and of the policy rate (1.65 against 0.90 pp). The managed regime sits between them on most rows.
 
 **4.** The balance-sheet effect: if firms owe debt in foreign currency, a depreciation raises the value of debt and reduces net worth, and investment falls. Lecture 15 shows that with all debt in foreign currency, the output gain from a depreciation shrinks to almost nothing and turns into a contraction within two quarters.
 

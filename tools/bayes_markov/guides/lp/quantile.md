@@ -36,7 +36,7 @@ Write down the claim you want to test. "Spreads matter" is a claim about the mea
 <div class="write" markdown="1">
 **How to write it: model section**
 
-We estimate quantile regressions of four-quarter-ahead real GDP growth on the Baa–Treasury credit spread, the term spread and current growth, at the 5th, 10th, 25th, 50th, 75th, 90th and 95th percentiles. The coefficients minimise the check loss of Koenker and Bassett (1978). Because the four-quarter growth rates overlap, standard errors come from a moving-block bootstrap with blocks of eight quarters.
+We estimate quantile regressions of four-quarter-ahead real GDP growth on the Baa–Treasury credit spread, the term spread and current growth, at the 5th, 10th, 25th, 50th, 75th, 90th and 95th percentiles. The coefficients minimize the check loss of Koenker and Bassett (1978). Because the four-quarter growth rates overlap, standard errors come from a moving-block bootstrap with blocks of eight quarters.
 </div>
 
 ## Load the data and look at the relationship

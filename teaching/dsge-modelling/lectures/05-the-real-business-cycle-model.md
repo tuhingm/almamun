@@ -74,7 +74,7 @@ The first line deserves a second look, because it holds the answer to the questi
 
 ## Step 3: The Bakery’s problem
 
-The Bakery picks hours and capital to maximise profit, \(A_t k_{t-1}^{\alpha}n_t^{1-\alpha} - w_t n_t - r_t k_{t-1}\). The first-order conditions are: 
+The Bakery picks hours and capital to maximize profit, \(A_t k_{t-1}^{\alpha}n_t^{1-\alpha} - w_t n_t - r_t k_{t-1}\). The first-order conditions are: 
 
 \[w_t = (1-\alpha)\frac{y_t}{n_t}, \qquad r_t = \alpha\,\frac{y_t}{k_{t-1}} .\]
 

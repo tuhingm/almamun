@@ -9,7 +9,7 @@ lead: Use this guide to fit a flexible curve when the shape changes quickly in s
 
 ## The question and the model
 
-**What smooth curve describes y as a function of x?** The fit minimises
+**What smooth curve describes y as a function of x?** The fit minimizes
 
 \[
 \sum_i \bigl(y_i - B(x_i)'\alpha\bigr)^2 + \lambda\, \alpha' D'D\, \alpha ,

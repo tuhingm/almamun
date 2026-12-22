@@ -23,7 +23,7 @@ The **Bayesian** version (Miranda-Agrippino and Ricco 2021; Barnichon and Brownl
 \theta_h=\theta_{h-1}+\eta_h,\quad \eta_h\sim N(0,\tau^2),\qquad \theta_1\sim N(0,s_0^2).
 \]
 
-Together with the estimates \(\hat\theta_h\sim N(\theta_h,v_h)\), the posterior of the whole path is normal and exact, with no simulation needed. The tightness \(\tau\) can be chosen by maximising the marginal likelihood (empirical Bayes). With \(\tau\to\infty\) you get the plain local projections; with \(\tau\to0\) a constant response.
+Together with the estimates \(\hat\theta_h\sim N(\theta_h,v_h)\), the posterior of the whole path is normal and exact, with no simulation needed. The tightness \(\tau\) can be chosen by maximizing the marginal likelihood (empirical Bayes). With \(\tau\to\infty\) you get the plain local projections; with \(\tau\to0\) a constant response.
 
 <div class="read" markdown="1">
 **What the prior does and does not do**
@@ -34,7 +34,7 @@ The smoothness prior reduces noise by borrowing strength across horizons. It doe
 <div class="write" markdown="1">
 **How to write it: the model**
 
-We estimate impulse responses of unemployment and inflation to a monetary policy shock with Bayesian local projections. For each horizon from one to sixteen quarters we regress the outcome on the Treasury bill rate, controlling for contemporaneous inflation and unemployment, which identifies the shock recursively with the interest rate ordered last, and for four lags of the three variables. We place a random-walk prior on the response across horizons, with the prior standard deviation chosen by maximising the marginal likelihood of the local-projection estimates (Miranda-Agrippino and Ricco 2021), and report posterior means with 68% and 90% credible sets. Standard errors of the single-horizon estimates are Newey-West with \(h+1\) lags.
+We estimate impulse responses of unemployment and inflation to a monetary policy shock with Bayesian local projections. For each horizon from one to sixteen quarters we regress the outcome on the Treasury bill rate, controlling for contemporaneous inflation and unemployment, which identifies the shock recursively with the interest rate ordered last, and for four lags of the three variables. We place a random-walk prior on the response across horizons, with the prior standard deviation chosen by maximizing the marginal likelihood of the local-projection estimates (Miranda-Agrippino and Ricco 2021), and report posterior means with 68% and 90% credible sets. Standard errors of the single-horizon estimates are Newey-West with \(h+1\) lags.
 </div>
 
 ## Load the data and run the local projections

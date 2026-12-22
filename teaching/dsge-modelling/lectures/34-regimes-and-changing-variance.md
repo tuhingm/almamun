@@ -87,7 +87,7 @@ In Part VII the policy shock had one standard deviation. Here it has two: \(\sig
 
 **The regimes are found.** With the true parameters, the filter’s probability of turbulence averages 0.76 in the 56 turbulent quarters and 0.09 in the calm ones; classifying by probability above one half gets 93% of quarters right, 84% of the turbulent ones. The regime-switching estimates of the two standard deviations average 0.25 and 0.72 (truth 0.25 and 0.75). The constant-variance estimate sits between them, at 0.41, which describes neither regime.
 
-**Fit.** The regime filter raises the maximised log likelihood by 47.0 on average, at the price of one extra parameter.
+**Fit.** The regime filter raises the maximized log likelihood by 47.0 on average, at the price of one extra parameter.
 
 ## How to write it
 
@@ -241,7 +241,7 @@ transposed matrix: change -15.0
 turbulence lasting two quarters (stay prob 0.5): change -3.4
 ```
 
-The 30-sample Monte Carlo of the lecture (`mc34.py`, a long optimisation, not run here) was not rerun; its table is quoted from the lecture. Dynare has no regime-switching estimation for DSGE models in the setup the book used.
+The 30-sample Monte Carlo of the lecture (`mc34.py`, a long optimization, not run here) was not rerun; its table is quoted from the lecture. Dynare has no regime-switching estimation for DSGE models in the setup the book used.
 </details>
 
 <div class="remark" markdown="1">

@@ -23,7 +23,7 @@ with weights that fall slowly (hyperbolically), so the autocorrelations of the s
 | \(0.5 \le d < 1\) | not stationary, but reverts to its mean: shocks die out, very slowly |
 | \(d = 1\) | unit root |
 
-Two semiparametric estimators use only the \(m\) lowest Fourier frequencies, so they do not require a model for the short-run dynamics. The GPH estimator of Geweke and Porter-Hudak regresses the log periodogram on \(-2\ln(2\sin(\lambda_j/2))\); the local Whittle estimator of Robinson maximises an approximate likelihood on the same frequencies. The bandwidth is \(m = n^{\alpha}\), with \(\alpha\) between 0.5 and 0.8.
+Two semiparametric estimators use only the \(m\) lowest Fourier frequencies, so they do not require a model for the short-run dynamics. The GPH estimator of Geweke and Porter-Hudak regresses the log periodogram on \(-2\ln(2\sin(\lambda_j/2))\); the local Whittle estimator of Robinson maximizes an approximate likelihood on the same frequencies. The bandwidth is \(m = n^{\alpha}\), with \(\alpha\) between 0.5 and 0.8.
 
 <div class="read" markdown="1">
 **Before you estimate anything**

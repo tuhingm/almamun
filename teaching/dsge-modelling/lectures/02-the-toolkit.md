@@ -134,7 +134,7 @@ Step 4 deserves emphasis. A first-order condition is the statement that, at the 
 
 **How to write it**
 
-**Wording for a paper.** “The household chooses consumption, hours and capital to maximise expected discounted utility subject to its budget constraint; the first-order conditions are standard and are reported in Appendix A. The model is closed by the firm’s cost-minimisation conditions, a resource constraint and an exogenous process for productivity.”
+**Wording for a paper.** “The household chooses consumption, hours and capital to maximize expected discounted utility subject to its budget constraint; the first-order conditions are standard and are reported in Appendix A. The model is closed by the firm’s cost-minimization conditions, a resource constraint and an exogenous process for productivity.”
 
 </div>
 

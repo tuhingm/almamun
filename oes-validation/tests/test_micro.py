@@ -160,7 +160,7 @@ def test_ordered_matches_published_MASS_housing_results():
     assert -2 * summ(r, "Log-likelihood") == pytest.approx(3479.149, abs=5e-3)
 
 
-def test_ordered_logit_equals_an_independent_likelihood_maximisation():
+def test_ordered_logit_equals_an_independent_likelihood_maximization():
     from scipy.optimize import minimize
     d = pd.read_csv(os.path.join(ME, "housing.csv")); X = d[HX].to_numpy(float); yy = d.Sat.to_numpy() - 1
     def nll(t):
@@ -229,7 +229,7 @@ def beps(**kw):
     return o.run("multinomial", open(os.path.join(ME, "beps.csv")).read(), spec)
 
 
-def test_multinomial_equals_an_independent_likelihood_maximisation():
+def test_multinomial_equals_an_independent_likelihood_maximization():
     from scipy.optimize import minimize
     d = pd.read_csv(os.path.join(ME, "beps.csv")); X = sm.add_constant(d[BX]).to_numpy(float); yy = d.vote.to_numpy().astype(int)
     def nll(t):
@@ -470,7 +470,7 @@ def test_zinb_and_hurdle_likelihoods_by_hand():
     from scipy import optimize
     d = pd.read_csv(os.path.join(ME, "arrests.csv")); xs = o.BY_ID["zero_count"]["example"]["spec"]["x"]
     X = sm.add_constant(d[xs]).values; y = d.narr86.values.astype(float)
-    # Poisson hurdle: the logit part and the zero-truncated Poisson part separate, so the log-likelihood is the sum of the two maximised parts
+    # Poisson hurdle: the logit part and the zero-truncated Poisson part separate, so the log-likelihood is the sum of the two maximized parts
     lg = sm.Logit((y > 0).astype(float), X).fit(disp=0)
     pos = y > 0
 

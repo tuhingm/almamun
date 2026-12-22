@@ -59,7 +59,7 @@ The sampler is random-walk Metropolis–Hastings. From the current draw \(\theta
 
 1.  **The kernel against Dynare 6.0.** At my posterior mode the log kernel is \(-343.6247\). Dynare’s `estimation(mode_compute=0, mh_replic=0)` evaluated at the same point reports \(-343.6247\).
 
-2.  **The mode against Dynare’s own optimiser.** Starting Dynare’s `mode_compute=4` from the true values, it converges to my mode; the largest difference over the nine parameters is 2e-05. Two different optimisers and two different codes reaching the same point is evidence that the kernel has no coding error *and* that the mode is not a local accident.
+2.  **The mode against Dynare’s own optimizer.** Starting Dynare’s `mode_compute=4` from the true values, it converges to my mode; the largest difference over the nine parameters is 2e-05. Two different optimizers and two different codes reaching the same point is evidence that the kernel has no coding error *and* that the mode is not a local accident.
 
 3.  **Convergence of the chain.** Four chains of 9000 retained draws each after 3000 discarded, acceptance 26%, 157 seconds in all. The largest \(\hat R\) is 1.003 and the smallest effective sample size is 898, for `phix`.
 

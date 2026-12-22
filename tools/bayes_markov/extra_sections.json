@@ -27,8 +27,8 @@
    },
    {
     "slug": "portfolio",
-    "situation": "How should I split money across assets, and does the optimised portfolio really beat equal weights out of sample?",
-    "method": "Portfolio optimisation",
+    "situation": "How should I split money across assets, and does the optimized portfolio really beat equal weights out of sample?",
+    "method": "Portfolio optimization",
     "data": [
      "oes/examples/eustock.csv"
     ]

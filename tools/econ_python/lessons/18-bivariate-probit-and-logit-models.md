@@ -78,7 +78,7 @@ print(f"P(both) {both:.3f}   P(ebank | internet) {both / ndtr(a):.3f}   P(ebank)
 <details class="solution" markdown="1"><summary>Solution guide</summary>
 
 1. Integrating a bivariate normal over one argument leaves a standard normal.
-2. It keeps \(\rho\) inside \((-1,1)\) during unconstrained optimisation.
+2. It keeps \(\rho\) inside \((-1,1)\) during unconstrained optimization.
 3. Nonlinearity alone identifies it weakly; an excluded instrument in the first equation is preferable.
 
 </details>

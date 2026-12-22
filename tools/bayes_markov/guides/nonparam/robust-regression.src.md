@@ -9,7 +9,7 @@ lead: Use this guide when least squares may be driven by a few unusual observati
 
 ## The question and the model
 
-**Are the estimates driven by a few observations, and what are they without them?** Least squares minimises squared residuals, so one large residual can dominate. An M estimator minimises \(\sum \rho(e_i/s)\) with a \(\rho\) that grows more slowly: Huber's is quadratic near zero and linear beyond a cut-off, and Tukey's bisquare gives zero weight to very large residuals. These are not robust to points that are far out in \(x\) (leverage). The MM estimator starts from an S estimate of scale with a 50% breakdown point and then takes an efficient M step. Observations with a robust residual above 2.5 scales are flagged.
+**Are the estimates driven by a few observations, and what are they without them?** Least squares minimizes squared residuals, so one large residual can dominate. An M estimator minimizes \(\sum \rho(e_i/s)\) with a \(\rho\) that grows more slowly: Huber's is quadratic near zero and linear beyond a cut-off, and Tukey's bisquare gives zero weight to very large residuals. These are not robust to points that are far out in \(x\) (leverage). The MM estimator starts from an S estimate of scale with a 50% breakdown point and then takes an efficient M step. Observations with a robust residual above 2.5 scales are flagged.
 
 <div class="write" markdown="1">
 **How to write it: the model**

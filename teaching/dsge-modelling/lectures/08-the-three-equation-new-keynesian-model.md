@@ -51,7 +51,7 @@ Ayesha writes in her notebook: *not every baker changes his price at the same ti
 
 ## Step 2: Ayesha’s problem becomes the IS curve
 
-Ayesha maximises \(\mathbb{E}_0\sum\beta^t\big[\tfrac{C_t^{1-\sigma}}{1-\sigma}-\tfrac{N_t^{1+\varphi}}{1+\varphi}\big]\) subject to a budget constraint in which she can save in a nominal bond. Her saving first-order condition is the Euler equation again: give up a loaf today, earn the *real* return, eat more tomorrow. Log-linearised, and written in terms of the **output gap** \(x_t\) (the difference between output and the output that would prevail if all prices were flexible), it becomes 
+Ayesha maximizes \(\mathbb{E}_0\sum\beta^t\big[\tfrac{C_t^{1-\sigma}}{1-\sigma}-\tfrac{N_t^{1+\varphi}}{1+\varphi}\big]\) subject to a budget constraint in which she can save in a nominal bond. Her saving first-order condition is the Euler equation again: give up a loaf today, earn the *real* return, eat more tomorrow. Log-linearised, and written in terms of the **output gap** \(x_t\) (the difference between output and the output that would prevail if all prices were flexible), it becomes 
 
 \[\boxed{\;x_t = \mathbb{E}_t x_{t+1}-\frac{1}{\sigma}\Big(i_t-\mathbb{E}_t\pi_{t+1}-r^{n}_t\Big)\;}\]
 

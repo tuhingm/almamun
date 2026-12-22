@@ -56,7 +56,7 @@ N.set("phi_star_T", gT, 2); N.set("phi_star_W", gW, 2)
 LT_at_gW = LT[np.nanargmin(LW)]; N.set("regret", 100 * (LT_at_gW / np.nanmin(LT) - 1), 1)
 N.set("loss_T_opt", np.nanmin(LT), 4); N.set("loss_W_pred", np.nanmin(LW), 4); N.set("loss_T_at_gW", LT_at_gW, 4)
 N.set("pred_err", 100 * (np.nanmin(LW) / LT_at_gW - 1), 0, True)
-# robust rule: minimise the larger of the two models' relative regrets
+# robust rule: minimize the larger of the two models' relative regrets
 rr = np.maximum(LT / np.nanmin(LT), LW / np.nanmin(LW)); gR = grid[np.nanargmin(rr)]
 N.set("phi_robust", gR, 2); N.set("rob_T", 100 * (LT[np.nanargmin(rr)] / np.nanmin(LT) - 1), 1); N.set("rob_W", 100 * (LW[np.nanargmin(rr)] / np.nanmin(LW) - 1), 1)
 # weak-rule loss in the true model at the Chapter 10 benchmark rule 1.5

@@ -58,7 +58,7 @@ A benevolent Governor cares about the welfare of Ayesha’s island. A second-ord
 
 2.  **Strict inflation targeting:** \(\pi_t=0\) every period.
 
-3.  **Optimal policy under discretion.** The Governor re-optimises every period and cannot bind her future self. Taking expectations as given, the first-order condition of minimising \(\tfrac12(\pi^2+\alpha_x x^2)\) subject to the Phillips curve is 
+3.  **Optimal policy under discretion.** The Governor re-optimizes every period and cannot bind her future self. Taking expectations as given, the first-order condition of minimizing \(\tfrac12(\pi^2+\alpha_x x^2)\) subject to the Phillips curve is 
 
 \[\kappa\,\pi_t+\alpha_x\,x_t=0 .\]
 
@@ -235,7 +235,7 @@ The Taylor rule did worst in this lecture, with \(\phi_\pi=1.5\). But a Taylor r
 </div>
 
 ## Problem set
-1. Under discretion the Governor takes expectations as given and minimises \(\pi_t^2+\alpha_xx_t^2\) subject to the Phillips curve. Derive \(\kappa\pi_t+\alpha_xx_t=0\).
+1. Under discretion the Governor takes expectations as given and minimizes \(\pi_t^2+\alpha_xx_t^2\) subject to the Phillips curve. Derive \(\kappa\pi_t+\alpha_xx_t=0\).
 2. Guess \(\pi_t=\delta u_t\), \(x_t=-(\kappa/\alpha_x)\delta u_t\) with \(u_t=\rho_uu_{t-1}+\varepsilon_t\) and find \(\delta\). Evaluate it for \(\rho_u=0.5\), \(\beta=0.99\), \(\kappa=0.1717\), \(\varepsilon=6\).
 3. Show that the commitment rule \(\kappa\pi_t+\alpha_x(x_t-x_{t-1})=0\) implies \(p_t=-(\alpha_x/\kappa)x_t\), so that the price level is stationary after a transitory shock.
 4. Why is strict inflation targeting worse than discretion here, even though it eliminates inflation?
@@ -243,7 +243,7 @@ The Taylor rule did worst in this lecture, with \(\phi_\pi=1.5\). But a Taylor r
 
 <details class="solution" markdown="1"><summary>Solutions</summary>
 
-**1.** Substituting the Phillips curve with expectations fixed, minimise \(\tfrac12(\pi_t^2+\alpha_xx_t^2)\) over \(x_t\) with \(\pi_t=\kappa x_t+\text{(terms taken as given)}\). The first-order condition is \(\kappa\pi_t+\alpha_xx_t=0\): lean against inflation by a gap of the opposite sign.
+**1.** Substituting the Phillips curve with expectations fixed, minimize \(\tfrac12(\pi_t^2+\alpha_xx_t^2)\) over \(x_t\) with \(\pi_t=\kappa x_t+\text{(terms taken as given)}\). The first-order condition is \(\kappa\pi_t+\alpha_xx_t=0\): lean against inflation by a gap of the opposite sign.
 
 **2.** Because the shock is the only state, \(\mathbb{E}_t\pi_{t+1}=\rho_u\delta u_t\). The Phillips curve gives \(\delta u_t=\beta\rho_u\delta u_t-(\kappa^2/\alpha_x)\delta u_t+u_t\), so \(\delta=\alpha_x/[\alpha_x(1-\beta\rho_u)+\kappa^2]\). With \(\alpha_x=0.1717/6=0.0286\) this is \(0.6515\), so a 1% shock raises inflation by 0.65 and lowers the gap by \((\kappa/\alpha_x)\delta=3.91\) percentage points, the numbers in the lecture.
 

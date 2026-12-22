@@ -14,7 +14,7 @@
 
 **Question:** If the economy has inertia that the three-equation model lacks, can we estimate it, and what does ignoring it cost?\
 **Model and data:** the Lecture 26 model with two added parameters; 200 quarters of data simulated from *this* model (a new seed, not the Lecture 26 data).\
-**Software:** Python (own solver, filter, optimiser); Dynare 6.0 for the likelihood and impulse responses.\
+**Software:** Python (own solver, filter, optimizer); Dynare 6.0 for the likelihood and impulse responses.\
 **Verified in this lecture:** likelihood and impulse responses against Dynare; the equations against my own parsing of the `.mod` file; three mistakes that run silently.
 
 </div>
@@ -29,7 +29,7 @@
 
 “Your model forgets the past,” says the supervisor, impatient with it, as one is with a friend’s bad habit. “Inflation depends on expected inflation and nothing else. In the data it comes back slowly, as if people remembered.”
 
-Ayesha looks at the second panel of her figure. “Two ways to remember, then. Households that get used to what they consumed last quarter. Firms that, when they cannot reoptimise, follow last quarter’s inflation.”
+Ayesha looks at the second panel of her figure. “Two ways to remember, then. Households that get used to what they consumed last quarter. Firms that, when they cannot reoptimize, follow last quarter’s inflation.”
 
 “Each is one number. Can the data tell them apart?” His eyes are bright.
 
@@ -39,7 +39,7 @@ Ayesha looks at the second panel of her figure. “Two ways to remember, then. H
 
 ## The idea and the equations
 
-I add two parameters to the model of Lecture 26. In the Phillips curve, firms that cannot reoptimise raise prices with last quarter’s inflation, with weight \(\gamma\); in the IS curve, households form a habit with strength \(h\). The two linearised equations I use are the standard forms in the literature on habit and indexation (Fuhrer 2000; Christiano, Eichenbaum and Evans 2005): 
+I add two parameters to the model of Lecture 26. In the Phillips curve, firms that cannot reoptimize raise prices with last quarter’s inflation, with weight \(\gamma\); in the IS curve, households form a habit with strength \(h\). The two linearised equations I use are the standard forms in the literature on habit and indexation (Fuhrer 2000; Christiano, Eichenbaum and Evans 2005): 
 
 \[\begin{aligned}
 \pi_t&=\frac{\gamma}{1+\beta\gamma}\pi_{t-1}+\frac{\beta}{1+\beta\gamma}E_t\pi_{t+1}+\frac{\kappa}{1+\beta\gamma}x_t+u_t,\\
@@ -70,7 +70,7 @@ x_t&=\frac{h}{1+h}x_{t-1}+\frac{1}{1+h}E_tx_{t+1}-\frac{1-h}{1+h}\big(i_t-E_t\pi
 
 ## Estimation
 
-I maximise the likelihood of the extended model (all 11 parameters, in logs) starting from the truth, using Nelder–Mead followed by BFGS (10 seconds). Starting from the truth is an advantage a real study does not have. Standard errors come from the numerical Hessian.
+I maximize the likelihood of the extended model (all 11 parameters, in logs) starting from the truth, using Nelder–Mead followed by BFGS (10 seconds). Starting from the truth is an advantage a real study does not have. Standard errors come from the numerical Hessian.
 
 | Parameter |  True |   MLE | Std. error (% of value) | Truth within 90% |
 |:----------|------:|------:|------------------------:|-----------------:|
@@ -88,13 +88,13 @@ I maximise the likelihood of the extended model (all 11 parameters, in logs) sta
 
 All 11 of 11 true values lie within a 90% band of the estimate. The weakest parameters are \(\phi_x\) (standard error 82% of its value, as in Lecture 26) and \(\gamma\) (30%); \(h\) is better pinned down (12%). The Hessian condition number in log-parameters is 1950.
 
-![Profile log-likelihood of \(h\) and \(\gamma\) (other parameters re-optimised); dotted line: the truth; grey line: \(-1.92\).](../figs/ch29_hab_prof.png)
+![Profile log-likelihood of \(h\) and \(\gamma\) (other parameters re-optimized); dotted line: the truth; grey line: \(-1.92\).](../figs/ch29_hab_prof.png)
 
 The profiles tell the same story. Pushing \(h\) to \(0.02\) costs \(-23.0\) log-likelihood points; pushing \(\gamma\) to \(0.02\) costs \(-6.4\), to \(0.98\) costs \(-11.0\). The habit is sharply identified in this sample, the indexation less so.
 
 ## What does ignoring the inertia cost?
 
-Fitting the Lecture 26 model (no habit, no indexation) to the same data gives a maximised log-likelihood of \(-280.68\), against \(-254.1945\) for the extended model. The likelihood-ratio statistic is 53.0 for two extra parameters; the usual \(\chi^2(2)\) \(p\)-value is 0.000 (below the printed precision). That test is asymptotic and I did nothing to check its size in 200 observations. In this sample, with data that come from the larger model, the answer is not surprising. The baseline model also reports different parameters: slope \(\kappa=\)0.259 against the truth \(0.17\), persistence of the cost-push shock 0.701 against \(0.5\). The simpler model pushes the missing inertia into the shocks. Lecture 32 returns to this.
+Fitting the Lecture 26 model (no habit, no indexation) to the same data gives a maximized log-likelihood of \(-280.68\), against \(-254.1945\) for the extended model. The likelihood-ratio statistic is 53.0 for two extra parameters; the usual \(\chi^2(2)\) \(p\)-value is 0.000 (below the printed precision). That test is asymptotic and I did nothing to check its size in 200 observations. In this sample, with data that come from the larger model, the answer is not surprising. The baseline model also reports different parameters: slope \(\kappa=\)0.259 against the truth \(0.17\), persistence of the cost-push shock 0.701 against \(0.5\). The simpler model pushes the missing inertia into the shocks. Lecture 32 returns to this.
 
 ## How to write it
 
@@ -186,7 +186,7 @@ Ayesha puts the profile for \(\gamma\) beside the one for \(h\). One falls like 
 2. The standard errors in the table are 12% (\(h\)) and 30% (\(\gamma\)). Which parameter does the profile likelihood say is better pinned down, and by how much does the likelihood fall at the boundary for each?
 3. The baseline fitted to the same data has log-likelihood \(-280.68\) against \(-254.1945\). Compute the likelihood-ratio statistic and say why the \(p\)-value of 0.000 should not be taken literally in 200 observations.
 4. The simpler model reports \(\kappa=0.259\) and \(\rho_u=0.701\), against truths of 0.17 and 0.5. In words, where does the missing inertia go?
-5. Run Lab 29.1 and reproduce the likelihood at the truth, the two maximised likelihoods and the likelihood-ratio statistic.
+5. Run Lab 29.1 and reproduce the likelihood at the truth, the two maximized likelihoods and the likelihood-ratio statistic.
 
 <details class="solution" markdown="1"><summary>Solutions</summary>
 
@@ -216,20 +216,20 @@ Ayesha puts the profile for \(\gamma\) beside the one for \(h\). One falls like 
 ```python
 import numpy as np, est, est2
 d = np.loadtxt('../data/hab_data.csv', delimiter=',', skiprows=1)
-# TODO: maximise est2.loglik2 over log-parameters, with (h, gamma) free and with both fixed at zero
+# TODO: maximize est2.loglik2 over log-parameters, with (h, gamma) free and with both fixed at zero
 ```
 
 <details class="solution" markdown="1"><summary>Solution and output</summary>
 
 ```text
 log-likelihood of the extended model at the true parameters: -259.2934
-baseline (h = gamma = 0) maximised log-likelihood: -280.68
+baseline (h = gamma = 0) maximized log-likelihood: -280.68
 baseline estimates: kappa 0.259 (true 0.17), rho_u 0.701 (true 0.5)
-extended maximised log-likelihood: -254.1945; h = 0.456, gamma = 0.337
+extended maximized log-likelihood: -254.1945; h = 0.456, gamma = 0.337
 likelihood-ratio statistic for two extra parameters: 53.0
 ```
 
-The output equals the lecture's numbers. The maximisation starts from the truth, an advantage a real study does not have.
+The output equals the lecture's numbers. The maximization starts from the truth, an advantage a real study does not have.
 </details>
 
 <div class="remark" markdown="1">

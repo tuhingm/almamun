@@ -9,7 +9,7 @@ Explain why intrinsically useless money is valued, and build the two workhorse w
 In an Arrow–Debreu economy there is no role for money. Money is valued because it overcomes frictions: the absence of a double coincidence of wants, limited commitment and imperfect record keeping (Kiyotaki and Wright, 1989; Kocherlakota, 1998). Search-theoretic models microfound these frictions, but for macroeconomic questions two shortcuts are standard. They deliver a demand for real balances that depends on the nominal interest rate, which is all most policy analysis needs.
 
 ## 2. Money in the utility function (Sidrauski, 1967)
-A household maximises \(\sum_{t}\beta^tU(c_t,m_t)\), where \(m_t=M_t/P_t\) are real balances, subject to
+A household maximizes \(\sum_{t}\beta^tU(c_t,m_t)\), where \(m_t=M_t/P_t\) are real balances, subject to
 \[
 c_t+k_{t}+m_t+b_t = f(k_{t-1})+(1-\delta)k_{t-1}+\frac{m_{t-1}}{\Pi_t}+\frac{(1+i_{t-1})b_{t-1}}{\Pi_t}+\tau_t ,
 \]
@@ -21,7 +21,7 @@ The marginal rate of substitution between money and consumption equals the oppor
 
 **Superneutrality.** In the steady state with money growth \(\mu\), \(\Pi=1+\mu\), the Euler equation gives \(f'(k)=1/\beta-1+\delta\): the capital stock and consumption do not depend on \(\mu\). Money growth affects only real balances. This result relies on separability between money and consumption and on inelastic labour supply; with non-separable utility or a leisure choice, inflation changes real allocations.
 
-**The Friedman rule.** Real balances are free to produce, so welfare is maximised when their marginal utility is zero: \(i=0\), which requires deflation at the rate of time preference, \(\Pi=\beta\) (Friedman, 1969).
+**The Friedman rule.** Real balances are free to produce, so welfare is maximized when their marginal utility is zero: \(i=0\), which requires deflation at the rate of time preference, \(\Pi=\beta\) (Friedman, 1969).
 
 ## 3. Cash in advance (Clower, 1967; Lucas and Stokey, 1987)
 Alternatively, require purchases of (some) goods to be paid with money carried into the period: \(P_tc_t\le M_{t-1}+\text{transfers}\). In the steady state the household's marginal rate of substitution between leisure and consumption becomes
@@ -38,7 +38,7 @@ w(i)=\int_0^{i}m(x)\,dx-i\,m(i).
 For semi-log demand \(m(i)=Ae^{-\xi i}\), \(w(i)=\frac{A}{\xi}[1-(1+\xi i)e^{-\xi i}]\); for log-log demand \(m(i)=Ai^{-\eta}\), \(w(i)=A\frac{\eta}{1-\eta}i^{1-\eta}\). Lucas (2000) shows the general-equilibrium welfare cost in a money-in-utility model is well approximated by these formulas. With U.S. M1 demand the cost of 10% inflation relative to zero is around 1% of GDP with the log-log form and smaller with the semi-log form. These "shoe-leather" costs are modest; most arguments for low inflation in modern models come from relative-price distortions under sticky prices (Lectures 4–6), from tax-system non-neutralities and from inflation uncertainty.
 
 ## 5. Seigniorage
-The government's real revenue from money creation is \(s_t=\frac{M_t-M_{t-1}}{P_t}=\mu_t\frac{m_t}{1+\mu_t}\) in a steady state. Because real balances fall with inflation, seigniorage is a Laffer curve in the inflation rate: revenue first rises and then falls. Cagan's (1956) study of hyperinflations shows that governments often printed money at rates beyond the revenue-maximising rate — a sign that hyperinflations are fiscal and political, not just monetary, phenomena (Lecture 11).
+The government's real revenue from money creation is \(s_t=\frac{M_t-M_{t-1}}{P_t}=\mu_t\frac{m_t}{1+\mu_t}\) in a steady state. Because real balances fall with inflation, seigniorage is a Laffer curve in the inflation rate: revenue first rises and then falls. Cagan's (1956) study of hyperinflations shows that governments often printed money at rates beyond the revenue-maximizing rate — a sign that hyperinflations are fiscal and political, not just monetary, phenomena (Lecture 11).
 
 ## 6. Computational lab
 The coding exercises estimate U.S. money demand, compute Bailey–Lucas welfare triangles, and solve a cash-in-advance model with endogenous labour to show how inflation taxes market work. The model in Exercise 2.2 has a closed-form steady state, \(n=1/(1+\psi R)\), which makes the mechanism transparent.
@@ -47,7 +47,7 @@ The coding exercises estimate U.S. money demand, compute Bailey–Lucas welfare 
 1. Derive the money-demand condition \(U_m/U_c=i/(1+i)\) from the MIU problem, stating the timing of money holdings.
 2. Show that steady-state capital is independent of money growth in the Sidrauski model. Which assumption would you relax to break superneutrality?
 3. In the cash-in-advance model with labour, derive the steady-state labour–consumption condition and show that \(n\) falls with \(\mu\).
-4. Derive the Bailey welfare cost for semi-log money demand. At what inflation rate is seigniorage maximised?
+4. Derive the Bailey welfare cost for semi-log money demand. At what inflation rate is seigniorage maximized?
 5. Explain why the Friedman rule is rarely followed in practice. Give at least two reasons from later lectures.
 
 ## Coding exercises
@@ -137,7 +137,7 @@ more on the relative-price distortions that sticky prices create (Lectures 4–6
 
 *Data:* Model calibration (no data).
 
-Households maximise \(\sum\beta^t[\log c_t+\psi\log(1-n_t)]\), output is \(y_t=n_t\), and consumption must be paid
+Households maximize \(\sum\beta^t[\log c_t+\psi\log(1-n_t)]\), output is \(y_t=n_t\), and consumption must be paid
 with money held from the previous period (cash in advance). In the steady state with money growth \(\mu\) the gross
 nominal rate is \(R=(1+\mu)/\beta\), and the labour–consumption condition becomes
 \[ \frac{\psi c}{1-n}=\frac{1}{R},\qquad c=n \;\Rightarrow\; n=\frac{1}{1+\psi R}. \]

@@ -14,7 +14,7 @@
 
 **Question:** If the model I estimate is a simplification of the truth, what do the estimates mean, and what happens when a central bank sets policy using them? (This answers the question left open in Lecture 10: “Optimal policy assumes the central bank knows the model exactly. What if the model is misspecified?”)\
 **Models and data:** data simulated from the extended model of Lecture 29 (habit and indexation); the fitted model is the baseline of Lecture 26, which lacks both.\
-**Software:** Python (own solver, likelihood, optimiser); Dynare 6.0 for the variances and error messages.\
+**Software:** Python (own solver, likelihood, optimizer); Dynare 6.0 for the variances and error messages.\
 **Verified in this lecture:** model variances against Dynare; the size of the bias in a long sample; two silent errors.
 
 </div>
@@ -81,7 +81,7 @@ The fitted model still looks acceptable if one only compares variances. Its vari
 
 2.  **The likelihood and the solution** are those verified in Lectures 27 and 29 (agreement with Dynare to four decimals).
 
-3.  I did not verify the pseudo-true values by a second optimiser; they come from Nelder–Mead followed by BFGS. I did not check that the optimum is global.
+3.  I did not verify the pseudo-true values by a second optimizer; they come from Nelder–Mead followed by BFGS. I did not check that the optimum is global.
 
 ## Impulse responses
 
@@ -101,9 +101,9 @@ The two models disagree about the economy’s response. After a policy shock the
 
 ## Policy under the wrong model
 
-The rule that minimises the loss in the true model has \(\phi_\pi=\)8.00; the one that minimises it in the fitted model has \(\phi_\pi=\)21.50. If the central bank trusts the fitted model, the true loss at its chosen rule is 0.2130, against 0.1677 at the true optimum: 27.0% higher. The fitted model *predicts* a loss of 0.0863 for its chosen rule, which is \(-59\)% relative to what the true model delivers. The central bank would expect much better outcomes than it gets.
+The rule that minimizes the loss in the true model has \(\phi_\pi=\)8.00; the one that minimizes it in the fitted model has \(\phi_\pi=\)21.50. If the central bank trusts the fitted model, the true loss at its chosen rule is 0.2130, against 0.1677 at the true optimum: 27.0% higher. The fitted model *predicts* a loss of 0.0863 for its chosen rule, which is \(-59\)% relative to what the true model delivers. The central bank would expect much better outcomes than it gets.
 
-A *robust* rule that minimises the larger of the two relative regrets across the two models has \(\phi_\pi=\)11.00, and costs at most 3.2% in the true model and 3.2% in the fitted one. These very large responses reflect the small weights on output and interest-rate variability in the loss, and the absence of any constraint on implementation; I do not offer them as policy advice. The conclusion that matters is the comparison across models: a rule chosen against two plausible models loses little in either, a rule tuned to one loses much in the other.
+A *robust* rule that minimizes the larger of the two relative regrets across the two models has \(\phi_\pi=\)11.00, and costs at most 3.2% in the true model and 3.2% in the fitted one. These very large responses reflect the small weights on output and interest-rate variability in the loss, and the absence of any constraint on implementation; I do not offer them as policy advice. The conclusion that matters is the comparison across models: a rule chosen against two plausible models loses little in either, a rule tuned to one loses much in the other.
 
 ## How to write it
 
@@ -113,7 +113,7 @@ A *robust* rule that minimises the larger of the two relative regrets across the
 
 **How to write it**
 
-*“The baseline model is misspecified relative to the data-generating process. Its estimates converge to pseudo-true values that differ from the truth; fitting to 3000 quarters of simulated data gives \(\hat\rho_u=\,\)0.742 against a true 0.5. Using the fitted model to set the policy rule increases the true loss by 27.0% relative to the true optimum in our experiment, and the fitted model understates the loss at its own optimum by \(-59\)%. A rule that minimises the worst-case relative regret across both models loses at most 3.2% in either.”*
+*“The baseline model is misspecified relative to the data-generating process. Its estimates converge to pseudo-true values that differ from the truth; fitting to 3000 quarters of simulated data gives \(\hat\rho_u=\,\)0.742 against a true 0.5. Using the fitted model to set the policy rule increases the true loss by 27.0% relative to the true optimum in our experiment, and the fitted model understates the loss at its own optimum by \(-59\)%. A rule that minimizes the worst-case relative regret across both models loses at most 3.2% in either.”*
 
 </div>
 
@@ -205,12 +205,12 @@ Ayesha brings two plots to the Governor: one rule, best on the first map; anothe
 1. The fitted baseline has \(\hat\rho_u=0.742\) at \(T=3000\) against a true 0.5. Explain why this does not shrink as \(T\) grows, and in which direction.
 2. The fitted model's variances of inflation, the gap and the rate are 1.01, 0.84 and 1.17 times the true model's. Why does matching variances not show the model is right?
 3. Under the rule that is optimal in the fitted model the true loss is 0.2130, against 0.1677 at the true optimum. Compute the percentage increase, and compute how far the fitted model's predicted loss (0.0863) is below the true loss at that rule.
-4. The robust rule minimises the larger of the two relative regrets. Explain why it can cost little in both models while the tuned rule costs much in one.
+4. The robust rule minimizes the larger of the two relative regrets. Explain why it can cost little in both models while the tuned rule costs much in one.
 5. Run Lab 32.1 and compare the \(T=200\) estimates with the lecture's table. Then compute the impulse-response comparison and say which quantities the lab reports differently from the lecture and why.
 
 <details class="solution" markdown="1"><summary>Solutions</summary>
 
-**1.** The fitted model has no \(h\) or \(\gamma\), so the likelihood is maximised over a set that does not contain the truth. The estimates converge to the point of that set closest to the truth in the Kullback–Leibler sense (the pseudo-true value), and more data only pins down that point more precisely. The shocks' persistence is pushed up (0.742 against 0.5) because it is the only persistence the model has.
+**1.** The fitted model has no \(h\) or \(\gamma\), so the likelihood is maximized over a set that does not contain the truth. The estimates converge to the point of that set closest to the truth in the Kullback–Leibler sense (the pseudo-true value), and more data only pins down that point more precisely. The shocks' persistence is pushed up (0.742 against 0.5) because it is the only persistence the model has.
 
 **2.** The unconditional variances are three numbers; a model with nine free parameters can match them while implying wrong dynamics (impulse responses, serial correlation). The log-likelihood, which uses the whole autocovariance structure, is lower by 0.182 per observation, and the impulse responses differ (policy shock, impact on output \(-0.979\) true against \(-1.448\) fitted).
 
@@ -236,7 +236,7 @@ Ayesha brings two plots to the Governor: one rule, best on the first map; anothe
 ```python
 import numpy as np, est, est2
 d = np.loadtxt('../data/hab_data.csv', delimiter=',', skiprows=1)
-# TODO: maximise est2.loglik2 with h = gamma = 0; build P, Q for the fitted and true models; compare responses
+# TODO: maximize est2.loglik2 with h = gamma = 0; build P, Q for the fitted and true models; compare responses
 ```
 
 <details class="solution" markdown="1"><summary>Solution and output</summary>

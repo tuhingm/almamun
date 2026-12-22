@@ -17,7 +17,7 @@ model(linear);
   u  = rho_u * u(-1) + e_u;                                 // cost-push shock
   rn = rho_rn * rn(-1) + e_rn;                              // natural-rate shock
 @#if POL == 3
-  i  = phi_pi * pi + phi_x * x;                             // simple rule, coefficients optimised below
+  i  = phi_pi * pi + phi_x * x;                             // simple rule, coefficients optimized below
 @#endif
 end;
 

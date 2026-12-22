@@ -9,7 +9,7 @@ lead: Use this guide when the question is about real mechanisms (productivity, c
 
 **Can productivity shocks alone generate business cycles that look like the data?** That was the question of Kydland and Prescott (1982), and the real business cycle (RBC) model is still the starting point of every DSGE model: the New Keynesian models in the later guides add frictions to exactly this core.
 
-A representative household chooses consumption \(C_t\), hours \(H_t\) and investment to maximise
+A representative household chooses consumption \(C_t\), hours \(H_t\) and investment to maximize
 
 \[
 E_0 \sum_{t=0}^{\infty} \beta^t \left[ \ln C_t - \psi \frac{H_t^{1+\varphi}}{1+\varphi} \right]

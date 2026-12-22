@@ -78,7 +78,7 @@ oes.plot(r, "ROC curve", ncols=1, size=(5, 4))
 <div class="read" markdown="1">
 **How to read it**
 
-At the default cut-off of 0.5 the forest approves almost everything: it catches 99.8% of the approvals (sensitivity) but only 7.7% of the rejections (specificity). Moving the cut-off to 0.871, the value that maximises sensitivity plus specificity, gives 81.8% and 70.8%: 46 of the 65 rejections are now found, at the price of refusing 78 of the 428 applications that were approved. The cut-off is a policy decision, and which error costs more (lending to a bad risk or refusing a good one) should set it. Calibration by quintile of predicted probability is good in the upper four quintiles (predicted 0.88, 0.93, 0.95 and 0.98 against observed 0.88, 0.90, 1.00 and 0.96) and over-optimistic in the lowest, where the model predicts 72% approved and 61% were.
+At the default cut-off of 0.5 the forest approves almost everything: it catches 99.8% of the approvals (sensitivity) but only 7.7% of the rejections (specificity). Moving the cut-off to 0.871, the value that maximizes sensitivity plus specificity, gives 81.8% and 70.8%: 46 of the 65 rejections are now found, at the price of refusing 78 of the 428 applications that were approved. The cut-off is a policy decision, and which error costs more (lending to a bad risk or refusing a good one) should set it. Calibration by quintile of predicted probability is good in the upper four quintiles (predicted 0.88, 0.93, 0.95 and 0.98 against observed 0.88, 0.90, 1.00 and 0.96) and over-optimistic in the lowest, where the model predicts 72% approved and 61% were.
 </div>
 
 ## Should a sensitive predictor be in the model?

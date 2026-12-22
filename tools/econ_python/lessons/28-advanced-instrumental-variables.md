@@ -16,7 +16,7 @@ From \(E[z_i(y_i-x_i'\beta)]=0\),
 The efficient weight is the inverse of the moment covariance, estimated from 2SLS residuals.
 
 ## 2. J test
-The minimised criterion is \(\chi^2_{\ell-k}\) under valid instruments. It cannot detect instruments that are all wrong in the same way.
+The minimized criterion is \(\chi^2_{\ell-k}\) under valid instruments. It cannot detect instruments that are all wrong in the same way.
 
 ## 3. Anderson–Rubin
 Test \(\beta=b\) by regressing \(y-xb\) on the instruments. The set of values not rejected is valid whatever the instrument strength.

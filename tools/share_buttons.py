@@ -8,7 +8,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 n = 0
-for f in sorted(ROOT.rglob("*.html")):
+for f in sorted(q for q in ROOT.rglob("*.html") if "oes/m/" not in q.as_posix() and "optimisation-guide/" not in q.as_posix()):
     rel = f.relative_to(ROOT)
     if f.name.startswith("google") or rel.parts[0] in ("tools", "node_modules") or rel.parts[0].startswith("."):
         continue

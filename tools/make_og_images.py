@@ -28,7 +28,7 @@ cards += [
          sub="Six full course sites with lecture notes, coding exercises, problem sets and exams.",
          tags=["Econometrics", "Statistics", "Calculus", "Macroeconomics", "Finance", "Monetary"]),
 ]
-for _g in (ROOT / "tools" / "model_selector" / "guide_cards.json", ROOT / "tools" / "og_cards_site.json", ROOT / "tools" / "og_cards_extra.json"):
+for _g in (ROOT / "tools" / "model_selector" / "guide_cards.json", ROOT / "tools" / "og_cards_site.json", ROOT / "tools" / "og_cards_extra.json", ROOT / "tools" / "og_cards_models.json"):
     if _g.exists():
         cards += json.loads(_g.read_text())
 if os.environ.get("OG_ONLY"):  # comma-separated path prefixes, e.g. OG_ONLY=assets/og/dsge-guide

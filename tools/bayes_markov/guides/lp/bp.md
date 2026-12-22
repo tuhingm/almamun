@@ -15,7 +15,7 @@ lead: Use this guide when a series or a relationship may have changed at dates y
 y_t = x_t' \beta_j + u_t, \qquad t = T_{j-1}+1, \dots, T_j, \qquad j = 1, \dots, m+1,
 \]
 
-where \(x_t\) always contains a constant, so the simplest case is a model of shifting means. For each \(m\) the break dates are the least-squares minimisers over all partitions in which every regime has at least a fraction \(\varepsilon\) of the sample (the trimming). A dynamic-programming algorithm finds them exactly. The number of breaks is chosen by the \(\sup F(\ell)\) tests of no break against \(\ell\) breaks, the UDmax test against an unknown number, the sequential tests of \(\ell\) against \(\ell+1\) breaks, or an information criterion.
+where \(x_t\) always contains a constant, so the simplest case is a model of shifting means. For each \(m\) the break dates are the least-squares minimizers over all partitions in which every regime has at least a fraction \(\varepsilon\) of the sample (the trimming). A dynamic-programming algorithm finds them exactly. The number of breaks is chosen by the \(\sup F(\ell)\) tests of no break against \(\ell\) breaks, the UDmax test against an unknown number, the sequential tests of \(\ell\) against \(\ell+1\) breaks, or an information criterion.
 
 <div class="read" markdown="1">
 **Three checks before you trust break dates**
@@ -28,7 +28,7 @@ where \(x_t\) always contains a constant, so the simplest case is a model of shi
 <div class="write" markdown="1">
 **How to write it: the model**
 
-We test for structural change in the mean of U.S. inflation with the procedure of Bai and Perron (1998, 2003). The model allows the mean to shift at up to five unknown dates, with each regime containing at least 15% of the 240 quarterly observations (36 quarters). Break dates are the global least-squares minimisers, and the number of breaks is chosen by the BIC and checked against the sequential supF(\(\ell+1\,|\,\ell\)) test at the 5% level. Critical values are asymptotic and were simulated for this engine. Confidence intervals for the dates follow Bai (1997).
+We test for structural change in the mean of U.S. inflation with the procedure of Bai and Perron (1998, 2003). The model allows the mean to shift at up to five unknown dates, with each regime containing at least 15% of the 240 quarterly observations (36 quarters). Break dates are the global least-squares minimizers, and the number of breaks is chosen by the BIC and checked against the sequential supF(\(\ell+1\,|\,\ell\)) test at the 5% level. Critical values are asymptotic and were simulated for this engine. Confidence intervals for the dates follow Bai (1997).
 </div>
 
 ## Load the data and look at the series

@@ -17,7 +17,7 @@ y_t = x_t'\beta_1 \,\mathbf 1(s_t \le \gamma) + x_t'\beta_2 \,\mathbf 1(s_t > \g
 
 When \(s_t = y_{t-d}\) and \(x_t\) holds lags of \(y_t\), the model is the self-exciting threshold autoregression (SETAR); \(d\) is the delay. The regime is determined by the data, not by the calendar, which is the difference from a structural break (see the [Bai–Perron guide](bp.html)): the same regime can occur in 1965 and in 1985. The switch is abrupt. If you expect a gradual move between regimes, use the [smooth-transition guide](str.html).
 
-The threshold \(\gamma\) is estimated as the value that minimises the sum of squared residuals, searched over observed values of \(s_t\) that leave at least a fraction \(\varepsilon\) of the sample in each regime. Because \(\gamma\) does not exist under the null of linearity, the usual F test is not valid. Hansen (1996) shows how to bootstrap its distribution, and the confidence interval for \(\gamma\) is the set of values whose likelihood-ratio statistic stays below 7.35 (Hansen 2000).
+The threshold \(\gamma\) is estimated as the value that minimizes the sum of squared residuals, searched over observed values of \(s_t\) that leave at least a fraction \(\varepsilon\) of the sample in each regime. Because \(\gamma\) does not exist under the null of linearity, the usual F test is not valid. Hansen (1996) shows how to bootstrap its distribution, and the confidence interval for \(\gamma\) is the set of values whose likelihood-ratio statistic stays below 7.35 (Hansen 2000).
 
 <div class="read" markdown="1">
 **Four checks before you trust a threshold**

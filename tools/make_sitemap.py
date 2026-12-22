@@ -26,7 +26,7 @@ def priority(rel):
     return "0.6" if "/lectures/" in rel else "0.5"
 
 
-pages = sorted(p for p in ROOT.rglob("*.html")
+pages = sorted(p for p in (q for q in ROOT.rglob("*.html") if "oes/m/" not in q.as_posix() and "optimisation-guide/" not in q.as_posix())
                if not p.name.startswith("google") and not any(part.startswith((".", "tools", "node_modules")) for part in p.relative_to(ROOT).parts))
 rows = []
 for p in pages:

@@ -1,6 +1,6 @@
-title: Portfolio Optimisation and Out-of-Sample Comparison
-short: Portfolio optimisation
-when: You must decide how to split money across assets, and want to know whether an optimised portfolio beats equal weights once estimation error is taken into account
+title: Portfolio Optimization and Out-of-Sample Comparison
+short: Portfolio optimization
+when: You must decide how to split money across assets, and want to know whether an optimized portfolio beats equal weights once estimation error is taken into account
 data: Daily log returns of four European stock indexes (DAX, SMI, CAC, FTSE), 1991-1998; 1,859 trading days
 tools: Python · OES engine · SciPy · scikit-learn
 oes: portfolio
@@ -9,7 +9,7 @@ lead: Use this guide to build portfolios from estimated means and covariances an
 
 ## The question and the model
 
-**Does optimising beat not optimising?** Given mean returns \(\mu\) and a covariance matrix \(\Sigma\), Markowitz (1952) chooses weights \(w\) with \(\sum_i w_i = 1\):
+**Does optimizing beat not optimizing?** Given mean returns \(\mu\) and a covariance matrix \(\Sigma\), Markowitz (1952) chooses weights \(w\) with \(\sum_i w_i = 1\):
 
 | Strategy | Weights |
 |---|---|
@@ -18,7 +18,7 @@ lead: Use this guide to build portfolios from estimated means and covariances an
 | **Maximum Sharpe ratio** | \(\max_w (w'\mu - r_f)/\sqrt{w'\Sigma w}\); unconstrained solution \(w \propto \Sigma^{-1}(\mu - r_f)\) |
 | **Risk parity** | each asset contributes the same share \(w_i(\Sigma w)_i/w'\Sigma w = 1/N\) |
 
-The problem is that \(\mu\) and \(\Sigma\) are estimated, and the optimiser puts large weights where the estimates are most favourable (and most wrong). Three remedies are standard: **shrink the covariance matrix** towards a structured target (Ledoit and Wolf 2004), **forbid short positions**, and **use strategies that need no means** (minimum variance, risk parity, equal weights). The test of any of them is the **out-of-sample** performance: estimate on a rolling window, hold the weights for a month, and compare the realised returns.
+The problem is that \(\mu\) and \(\Sigma\) are estimated, and the optimizer puts large weights where the estimates are most favourable (and most wrong). Three remedies are standard: **shrink the covariance matrix** towards a structured target (Ledoit and Wolf 2004), **forbid short positions**, and **use strategies that need no means** (minimum variance, risk parity, equal weights). The test of any of them is the **out-of-sample** performance: estimate on a rolling window, hold the weights for a month, and compare the realised returns.
 
 <div class="write" markdown="1">
 **How to write it: the model**

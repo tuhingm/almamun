@@ -2,7 +2,7 @@ title: Optimal Monetary Policy
 short: Optimal policy
 when: Design policy: commitment, discretion or simple rules
 data: Calibrated New Keynesian model with cost-push and demand shocks
-lead: Use this guide when the question is how policy should be set, not how it was set. It computes optimal policy under commitment (Ramsey) and under discretion, and an optimised simple Taylor rule, in one Dynare file, and compares them by the central bank's loss.
+lead: Use this guide when the question is how policy should be set, not how it was set. It computes optimal policy under commitment (Ramsey) and under discretion, and an optimized simple Taylor rule, in one Dynare file, and compares them by the central bank's loss.
 ---
 
 ## The question and the setup
@@ -18,7 +18,7 @@ The constraints are the IS curve and the Phillips curve of the NK guide, with a 
 | Policy | Dynare command | Meaning |
 |---|---|---|
 | **Commitment** | `ramsey_model` | The central bank chooses the whole future path of policy once and sticks to it |
-| **Discretion** | `discretionary_policy` | It re-optimises every period, taking future policy as given |
+| **Discretion** | `discretionary_policy` | It re-optimizes every period, taking future policy as given |
 | **Optimal simple rule** | `osr` | The best Taylor rule \(i_t = \phi_\pi \pi_t + \phi_x x_t\) |
 
 <div class="read" markdown="1">
@@ -49,7 +49,7 @@ model(linear);
   u  = rho_u * u(-1) + e_u;                                 // cost-push shock
   rn = rho_rn * rn(-1) + e_rn;                              // natural-rate shock
 @#if POL == 3
-  i  = phi_pi * pi + phi_x * x;                             // simple rule, coefficients optimised below
+  i  = phi_pi * pi + phi_x * x;                             // simple rule, coefficients optimized below
 @#endif
 end;
 
@@ -78,7 +78,7 @@ osr(opt_algo = 9, irf = 16, nograph) x pi i;
 
 - Under commitment and discretion there is **no policy rule** in the model block: the interest rate is the planner's instrument, and Dynare derives the optimality conditions itself. That is why the model has one equation fewer than variables.
 - `planner_objective` states the period loss; `planner_discount` its discount factor.
-- For the simple rule, the rule is in the model and `osr` searches over its coefficients to minimise the weighted sum of variances given in `optim_weights`. The bounds keep \(\phi_\pi\) above 1 (determinacy) and within a range a central bank could announce.
+- For the simple rule, the rule is in the model and `osr` searches over its coefficients to minimize the weighted sum of variances given in `optim_weights`. The bounds keep \(\phi_\pi\) above 1 (determinacy) and within a range a central bank could announce.
 - The output above is the commitment solution: note how the cost-push shock of the previous period still affects today's choices, a sign of the history dependence of commitment.
 </div>
 
@@ -103,7 +103,7 @@ fprintf('%-12s %8s %8s %8s %10s %12s\n', '', 'sd(x)', 'sd(pi)', 'sd(i)', 'loss',
 for p = 1:3
   fprintf('%-12s %8.3f %8.3f %8.3f %10.4f %11.1f%%\n', pols{p}, P(p).sdx, P(p).sdpi, P(p).sdi, P(p).loss, 100*(P(p).loss/P(1).loss - 1));
 end
-fprintf('\nOptimised simple rule: phi_pi = %.2f, phi_x = %.2f\n', P(3).coef);
+fprintf('\nOptimized simple rule: phi_pi = %.2f, phi_x = %.2f\n', P(3).coef);
 ```
 
 <div class="read" markdown="1">
@@ -111,7 +111,7 @@ fprintf('\nOptimised simple rule: phi_pi = %.2f, phi_x = %.2f\n', P(3).coef);
 
 - **Commitment** has the lowest loss by construction.
 - **Discretion** is worse: the stabilisation bias. Without the ability to promise future restraint, the central bank must fight a cost-push shock entirely with today's output gap, while under commitment it spreads the adjustment over time by promising to keep policy tight after the shock fades.
-- **The optimised simple rule** does worse than both. It hits the upper bound of \(\phi_\pi = 10\): optimal policy fully offsets demand shocks (the divine coincidence), and a rule can only approximate that by responding ever more strongly to inflation. Even so, a rule that reacts only to current inflation and the gap cannot reproduce the history dependence of commitment, the promise to stay tight after a cost-push shock has passed. Adding the lagged interest rate or the price level to the rule is the standard way to close much of this gap.
+- **The optimized simple rule** does worse than both. It hits the upper bound of \(\phi_\pi = 10\): optimal policy fully offsets demand shocks (the divine coincidence), and a rule can only approximate that by responding ever more strongly to inflation. Even so, a rule that reacts only to current inflation and the gap cannot reproduce the history dependence of commitment, the promise to stay tight after a cost-push shock has passed. Adding the lagged interest rate or the price level to the rule is the standard way to close much of this gap.
 - **Volatility of the interest rate** is not in the loss here. Adding a term in \(i_t^2\) to the objective is the standard way to obtain smoother, more realistic optimal rules.
 </div>
 
@@ -147,7 +147,7 @@ fid = fopen(fullfile(export_dir, 'optimal.json'), 'w'); fputs(fid, jsonencode(ex
 <div class="write" markdown="1">
 **How to write it: results**
 
-We compute optimal monetary policy under commitment and under discretion, and the Taylor rule that minimises the central bank's loss, in the calibrated New Keynesian model. Discretion raises the loss substantially relative to commitment, reflecting the stabilisation bias: under commitment, the central bank keeps policy tight after a cost-push shock has dissipated, which lowers inflation expectations and spreads the adjustment over time, so that the price level returns close to its initial path. A Taylor rule with optimised coefficients performs worse than discretion in this model, because a rule responding only to current inflation and the output gap cannot replicate the history dependence of optimal commitment policy.
+We compute optimal monetary policy under commitment and under discretion, and the Taylor rule that minimizes the central bank's loss, in the calibrated New Keynesian model. Discretion raises the loss substantially relative to commitment, reflecting the stabilisation bias: under commitment, the central bank keeps policy tight after a cost-push shock has dissipated, which lowers inflation expectations and spreads the adjustment over time, so that the price level returns close to its initial path. A Taylor rule with optimized coefficients performs worse than discretion in this model, because a rule responding only to current inflation and the output gap cannot replicate the history dependence of optimal commitment policy.
 </div>
 
 <div class="warn" markdown="1">
@@ -155,6 +155,6 @@ We compute optimal monetary policy under commitment and under discretion, and th
 
 - Leaving the policy rule in the model when computing Ramsey or discretionary policy: the instrument must be free.
 - Using an ad hoc loss function and calling the result “optimal”. Derive the weights from welfare, or state that the loss is a mandate.
-- Optimising a simple rule without bounds: coefficients run off to extreme values that no central bank would announce.
+- Optimizing a simple rule without bounds: coefficients run off to extreme values that no central bank would announce.
 - Comparing policies by one variable's volatility rather than by the loss.
 </div>
