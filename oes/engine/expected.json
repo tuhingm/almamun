@@ -3474,5 +3474,325 @@
    "label": "Value of rule",
    "value": 0.4625
   }
+ },
+ "opt_loss": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Optimal rate change",
+   "value": -1.9418
+  }
+ },
+ "opt_zlb": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Rate chosen",
+   "value": 0.0
+  }
+ },
+ "opt_soc": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.8278
+  }
+ },
+ "opt_envelope": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.8278
+  }
+ },
+ "opt_golden": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.5236
+  }
+ },
+ "opt_gd": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.8278
+  }
+ },
+ "opt_newton": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.8278
+  }
+ },
+ "opt_bfgs": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.5062
+  }
+ },
+ "opt_nm": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 1.4,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.2126
+  }
+ },
+ "opt_frontier": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.8278
+  }
+ },
+ "opt_lqr": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.9514
+  }
+ },
+ "opt_control": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "First-quarter rate",
+   "value": 8.0237
+  }
+ },
+ "opt_qp": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.8851,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Interest rate change",
+   "value": -1.8415
+  }
+ },
+ "opt_lagrange": {
+  "nobs": 816,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "gsp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 61014.3199,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Its share",
+   "value": 0.6279
+  }
+ },
+ "opt_lp": {
+  "nobs": 4,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "people_helped",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.0,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Total benefit",
+   "value": 1600.0
+  }
+ },
+ "opt_dual": {
+  "nobs": 4,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "people_helped",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.0,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Total benefit",
+   "value": 1600.0
+  }
+ },
+ "opt_integer": {
+  "nobs": 8,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "benefit",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 48.25,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Total benefit",
+   "value": 179.0
+  }
+ },
+ "opt_nlp": {
+  "nobs": 158,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "cost",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 53.27,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Cost increase (%)",
+   "value": 5.9913
+  }
+ },
+ "opt_barrier": {
+  "nobs": 10,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "weight",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 23.4,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "First-year spending",
+   "value": 22.3793
+  }
+ },
+ "opt_dp": {
+  "nobs": 40,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "stock",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 713.3575,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Recommended catch",
+   "value": 179.1588
+  }
  }
 }
