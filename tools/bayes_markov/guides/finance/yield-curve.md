@@ -23,12 +23,12 @@ Each factor has a meaning:
 | \(\beta_1\) | Decays from 1 to 0 | **Slope**: the short rate minus the long rate with a negative sign (a negative \(\beta_1\) is a normal, upward-sloping curve) |
 | \(\beta_2\) | Hump-shaped | **Curvature**: the medium-term yield relative to the short and long ones |
 
-The parameter \(\lambda\) fixes where the curvature loading peaks (at about \(1.79/\lambda\) months). With \(\lambda\) given, the factors are linear and are estimated by OLS at every date; \(\lambda\) is estimated here by minimising the squared fitting error over the whole sample. Diebold and Li (2006) model the factors as AR(1) processes and forecast the curve by forecasting the factors.
+The parameter \(\lambda\) fixes where the curvature loading peaks (at about \(1.79/\lambda\) months). With \(\lambda\) given, the factors are linear and are estimated by OLS at every date; \(\lambda\) is estimated here by minimizing the squared fitting error over the whole sample. Diebold and Li (2006) model the factors as AR(1) processes and forecast the curve by forecasting the factors.
 
 <div class="write" markdown="1">
 **How to write it: the model**
 
-We fit the Nelson-Siegel curve to the yields of seven maturities (1, 3, 6, 12, 36, 60 and 120 months) at every month, with the decay parameter \(\lambda\) chosen to minimise the squared fitting error over the whole sample. The level, slope and curvature factors are estimated by OLS at each date. We forecast the yields 12 months ahead by AR(1) forecasts of the factors, estimated on an expanding window, and compare them with the random walk and with AR(1) forecasts of each yield, with root mean squared errors on the last 40% of the sample.
+We fit the Nelson-Siegel curve to the yields of seven maturities (1, 3, 6, 12, 36, 60 and 120 months) at every month, with the decay parameter \(\lambda\) chosen to minimize the squared fitting error over the whole sample. The level, slope and curvature factors are estimated by OLS at each date. We forecast the yields 12 months ahead by AR(1) forecasts of the factors, estimated on an expanding window, and compare them with the random walk and with AR(1) forecasts of each yield, with root mean squared errors on the last 40% of the sample.
 </div>
 
 ## Load the data
@@ -66,7 +66,7 @@ oes.plot(r)
 <div class="read" markdown="1">
 **How to read it**
 
-The decay parameter that minimises the fitting error is \(\lambda = 0.138\) per month, which puts the peak of the curvature loading at about 13 months (Diebold and Li (2006) fix 0.0609, a peak at 30 months, for monthly data). The mean root mean squared error of the fit across the seven maturities is 0.108 percentage points, ranging from 0.074 at 12 months to 0.131 at 10 years. Three factors reproduce yields of seven maturities to within about a tenth of a percentage point; the mean errors by maturity are within 0.09. The chart shows the average and the last yield curve with the fitted curve.
+The decay parameter that minimizes the fitting error is \(\lambda = 0.138\) per month, which puts the peak of the curvature loading at about 13 months (Diebold and Li (2006) fix 0.0609, a peak at 30 months, for monthly data). The mean root mean squared error of the fit across the seven maturities is 0.108 percentage points, ranging from 0.074 at 12 months to 0.131 at 10 years. Three factors reproduce yields of seven maturities to within about a tenth of a percentage point; the mean errors by maturity are within 0.09. The chart shows the average and the last yield curve with the fitted curve.
 </div>
 
 ## The factors over time
@@ -137,7 +137,7 @@ Fitting a known curve with the three factors and \(\lambda = 0.0609\) on 200 dat
 <div class="write" markdown="1">
 **How to write it: results**
 
-We fit the Nelson-Siegel curve to the monthly yields of seven maturities, 1 to 120 months, December 1946 to February 1991 (531 months). The decay parameter, estimated by minimising the squared fitting error, is 0.138 per month; the mean root mean squared error of the fit is 0.108 percentage points. The level factor is very persistent (autocorrelation 0.996) and ranges from 1.7 to 14.9; the slope factor averages \(-1.35\) (upward-sloping curve) and is transitory (autocorrelation 0.35 after 12 months). The AR(1) forecasts of the factors do not beat the random walk at a 12-month horizon (root mean squared errors of 2.68, 2.47 and 1.74 against 2.40, 2.16 and 1.54 for the 1-month, 12-month and 10-year yields), and the result is the same for \(\lambda = 0.0609\) and \(\lambda = 0.3\) and for horizons of 6 and 24 months. In simulation the fit recovers a known curve and its decay parameter.
+We fit the Nelson-Siegel curve to the monthly yields of seven maturities, 1 to 120 months, December 1946 to February 1991 (531 months). The decay parameter, estimated by minimizing the squared fitting error, is 0.138 per month; the mean root mean squared error of the fit is 0.108 percentage points. The level factor is very persistent (autocorrelation 0.996) and ranges from 1.7 to 14.9; the slope factor averages \(-1.35\) (upward-sloping curve) and is transitory (autocorrelation 0.35 after 12 months). The AR(1) forecasts of the factors do not beat the random walk at a 12-month horizon (root mean squared errors of 2.68, 2.47 and 1.74 against 2.40, 2.16 and 1.54 for the 1-month, 12-month and 10-year yields), and the result is the same for \(\lambda = 0.0609\) and \(\lambda = 0.3\) and for horizons of 6 and 24 months. In simulation the fit recovers a known curve and its decay parameter.
 </div>
 
 **References.** Nelson and Siegel (1987), *Journal of Business*; Diebold and Li (2006), *Journal of Econometrics*; Svensson (1994), NBER Working Paper 4871; Litterman and Scheinkman (1991), *Journal of Fixed Income*; Diebold, Rudebusch and Aruoba (2006), *Journal of Econometrics*; McCulloch and Kwon (1993), Ohio State University Working Paper 93-6.

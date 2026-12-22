@@ -1,6 +1,6 @@
-title: Portfolio Optimisation and Out-of-Sample Comparison
-short: Portfolio optimisation
-when: You must decide how to split money across assets, and want to know whether an optimised portfolio beats equal weights once estimation error is taken into account
+title: Portfolio Optimization and Out-of-Sample Comparison
+short: Portfolio optimization
+when: You must decide how to split money across assets, and want to know whether an optimized portfolio beats equal weights once estimation error is taken into account
 data: Daily log returns of four European stock indexes (DAX, SMI, CAC, FTSE), 1991-1998; 1,859 trading days
 tools: Python · OES engine · SciPy · scikit-learn
 oes: portfolio
@@ -9,7 +9,7 @@ lead: Use this guide to build portfolios from estimated means and covariances an
 
 ## The question and the model
 
-**Does optimising beat not optimising?** Given mean returns \(\mu\) and a covariance matrix \(\Sigma\), Markowitz (1952) chooses weights \(w\) with \(\sum_i w_i = 1\):
+**Does optimizing beat not optimizing?** Given mean returns \(\mu\) and a covariance matrix \(\Sigma\), Markowitz (1952) chooses weights \(w\) with \(\sum_i w_i = 1\):
 
 | Strategy | Weights |
 |---|---|
@@ -18,7 +18,7 @@ lead: Use this guide to build portfolios from estimated means and covariances an
 | **Maximum Sharpe ratio** | \(\max_w (w'\mu - r_f)/\sqrt{w'\Sigma w}\); unconstrained solution \(w \propto \Sigma^{-1}(\mu - r_f)\) |
 | **Risk parity** | each asset contributes the same share \(w_i(\Sigma w)_i/w'\Sigma w = 1/N\) |
 
-The problem is that \(\mu\) and \(\Sigma\) are estimated, and the optimiser puts large weights where the estimates are most favourable (and most wrong). Three remedies are standard: **shrink the covariance matrix** towards a structured target (Ledoit and Wolf 2004), **forbid short positions**, and **use strategies that need no means** (minimum variance, risk parity, equal weights). The test of any of them is the **out-of-sample** performance: estimate on a rolling window, hold the weights for a month, and compare the realised returns.
+The problem is that \(\mu\) and \(\Sigma\) are estimated, and the optimizer puts large weights where the estimates are most favourable (and most wrong). Three remedies are standard: **shrink the covariance matrix** towards a structured target (Ledoit and Wolf 2004), **forbid short positions**, and **use strategies that need no means** (minimum variance, risk parity, equal weights). The test of any of them is the **out-of-sample** performance: estimate on a rolling window, hold the weights for a month, and compare the realised returns.
 
 <div class="write" markdown="1">
 **How to write it: the model**
@@ -73,7 +73,7 @@ oes.plot(r)
 <div class="read" markdown="1">
 **How to read it**
 
-The bootstrap shows how little the maximum-Sharpe weights are determined by the data. The SMI weight has a 95% interval from 0.24 to 1.00; the DAX and FTSE weights range from 0 to 0.60 and 0.56. The CAC weight is below 1% in 92% of the resamples and the DAX weight in 59%: the optimiser puts the money in whichever market looked best in each resample. This is the estimation-error problem: means are estimated imprecisely (a daily mean has a standard error of about 0.02 percentage points, a third of its size), and the optimiser acts on the noise. The chart plots the weights of the four strategies.
+The bootstrap shows how little the maximum-Sharpe weights are determined by the data. The SMI weight has a 95% interval from 0.24 to 1.00; the DAX and FTSE weights range from 0 to 0.60 and 0.56. The CAC weight is below 1% in 92% of the resamples and the DAX weight in 59%: the optimizer puts the money in whichever market looked best in each resample. This is the estimation-error problem: means are estimated imprecisely (a daily mean has a standard error of about 0.02 percentage points, a third of its size), and the optimizer acts on the noise. The chart plots the weights of the four strategies.
 </div>
 
 ## The honest test: out of sample
@@ -85,7 +85,7 @@ oes.show(r, "Out-of-sample")
 <div class="read" markdown="1">
 **How to read it**
 
-Out of sample, the picture is different. All four strategies earn very similar Sharpe ratios: 1.18 for equal weights, 1.20 for minimum variance, 1.19 for maximum Sharpe and 1.21 for risk parity. The in-sample Sharpe ratio of the maximum-Sharpe portfolio, 1.40, falls to 1.19 out of sample. None of the differences from equal weights is statistically significant (z between 0.05 and 1.09; p between 0.28 and 0.96). The optimised portfolios differ in how they get there: the maximum-Sharpe portfolio trades 40% of the portfolio at each monthly rebalancing (turnover 0.40), minimum variance 9% and risk parity only 1.7%, which matters if there are trading costs. Minimum variance and risk parity reduce volatility (12.0% and 13.0% against 13.3%) at a small cost in return.
+Out of sample, the picture is different. All four strategies earn very similar Sharpe ratios: 1.18 for equal weights, 1.20 for minimum variance, 1.19 for maximum Sharpe and 1.21 for risk parity. The in-sample Sharpe ratio of the maximum-Sharpe portfolio, 1.40, falls to 1.19 out of sample. None of the differences from equal weights is statistically significant (z between 0.05 and 1.09; p between 0.28 and 0.96). The optimized portfolios differ in how they get there: the maximum-Sharpe portfolio trades 40% of the portfolio at each monthly rebalancing (turnover 0.40), minimum variance 9% and risk parity only 1.7%, which matters if there are trading costs. Minimum variance and risk parity reduce volatility (12.0% and 13.0% against 13.3%) at a small cost in return.
 </div>
 
 ## Robustness: shorting, shrinkage and the window

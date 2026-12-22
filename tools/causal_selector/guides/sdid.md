@@ -69,7 +69,7 @@ Yc = Y.loc[ctrl].values; yt = Y.loc[tr].values
 did = (yt[T0:].mean() - yt[:T0].mean()) - (Yc[:, T0:].mean() - Yc[:, :T0].mean())
 
 def simplex(A, b, ridge, intercept):
-    """minimise ||A w + c - b||^2 + ridge * ||w||^2 over weights w >= 0 summing to one (and a free constant c if intercept)."""
+    """minimize ||A w + c - b||^2 + ridge * ||w||^2 over weights w >= 0 summing to one (and a free constant c if intercept)."""
     n = A.shape[1]
     def f(x):
         r = A @ x[:n] + (x[n] if intercept else 0) - b; return r @ r + ridge * (x[:n] @ x[:n])

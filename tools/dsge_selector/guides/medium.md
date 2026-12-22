@@ -46,7 +46,7 @@ model(linear);
   q  = beta*(1-delta)*q(+1) + (1 - beta*(1-delta))*rk(+1) - (R - pi(+1)); // Tobin's q
   k  = (1-delta)*k(-1) + delta*i;                                        // capital
   y  = a + alpha*k(-1) + (1-alpha)*l;                                    // production
-  rk = w + l - k(-1);                                                    // cost minimisation
+  rk = w + l - k(-1);                                                    // cost minimization
   mc = alpha*rk + (1-alpha)*w - a;                                       // real marginal cost
   w  = sigma_l*l + (c - h*c(-1))/(1-h);                                  // labour supply
   pi = iota_p/(1+beta*iota_p)*pi(-1) + beta/(1+beta*iota_p)*pi(+1) + kappa*mc + ep;  // Phillips curve

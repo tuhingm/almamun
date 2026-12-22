@@ -13,7 +13,7 @@ Each period a firm may reset its price with probability \(1-\theta\), independen
 \[
 \pi_t=(1-\theta)(p^*_t-p_{t-1}),
 \]
-where \(p^*_t\) is the (common) log reset price. A resetting firm maximises the expected discounted profits over the period its price is in force:
+where \(p^*_t\) is the (common) log reset price. A resetting firm maximizes the expected discounted profits over the period its price is in force:
 \[
 \max_{P^*_t}\sum_{k=0}^{\infty}\theta^kE_t\left[Q_{t,t+k}\left(P^*_tY_{t+k|t}-\Psi_{t+k}(Y_{t+k|t})\right)\right].
 \]

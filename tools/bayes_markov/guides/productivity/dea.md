@@ -92,7 +92,7 @@ print("without Wyoming: mean CCR", rw["summary"][1]["value"], ", units on the fr
 <div class="read" markdown="1">
 **How to read it**
 
-*Orientation.* Minimising inputs and maximising output give nearly the same mean scores (CCR 0.862 in both; BCC 0.899 against 0.894), as expected when returns to scale are close to constant. *Inputs.* With employment as the only input, the mean CCR score falls to 0.653 and only one state is on the frontier; adding public capital and utilities capital as inputs raises the mean to 0.893 and puts 8 states on the frontier. More inputs means more ways for a unit to look special: the scores rise with the number of variables and are not comparable across specifications. *Outliers.* Without Wyoming the mean is 0.870 and four states are still efficient, since California, New York and Rhode Island stay and Louisiana, which has the third highest output per worker, joins them.
+*Orientation.* Minimizing inputs and maximizing output give nearly the same mean scores (CCR 0.862 in both; BCC 0.899 against 0.894), as expected when returns to scale are close to constant. *Inputs.* With employment as the only input, the mean CCR score falls to 0.653 and only one state is on the frontier; adding public capital and utilities capital as inputs raises the mean to 0.893 and puts 8 states on the frontier. More inputs means more ways for a unit to look special: the scores rise with the number of variables and are not comparable across specifications. *Outliers.* Without Wyoming the mean is 0.870 and four states are still efficient, since California, New York and Rhode Island stay and Louisiana, which has the third highest output per worker, joins them.
 </div>
 
 ## Diagnostics: bias in small samples and noise

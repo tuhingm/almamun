@@ -117,7 +117,7 @@ shock_decomposition(nograph) INFL;
 
 - **`estimated_params`** lists each estimated parameter with its prior: distribution, mean, standard deviation.
 - **`varobs`** names the observables; their names must match the column headers of the data file.
-- **`estimation`** first finds the **posterior mode** (`mode_compute = 5`, Dynare's Newton-type optimiser), then runs two independent **Metropolis–Hastings** chains of 10,000 draws each, discards the first half of each chain as burn-in (`mh_drop`), and reports posterior means and 90% highest-posterior-density intervals. `mh_jscale` scales the proposal distribution; it is tuned so that about a quarter to a third of proposals are accepted.
+- **`estimation`** first finds the **posterior mode** (`mode_compute = 5`, Dynare's Newton-type optimizer), then runs two independent **Metropolis–Hastings** chains of 10,000 draws each, discards the first half of each chain as burn-in (`mh_drop`), and reports posterior means and 90% highest-posterior-density intervals. `mh_jscale` scales the proposal distribution; it is tuned so that about a quarter to a third of proposals are accepted.
 - **Chains for a paper** should be much longer (at least 2 × 100,000); this page uses short chains so that it can be rebuilt in minutes.
 
 The output reports, for each parameter: the prior mean, the posterior mean, the 90% HPD interval, the prior distribution and the prior standard deviation.

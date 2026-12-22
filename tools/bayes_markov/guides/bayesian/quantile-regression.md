@@ -17,7 +17,7 @@ The **quantile regression** of Koenker and Bassett models a chosen quantile of t
 Q_\tau(y_i \mid x_i) = x_i'\beta(\tau), \qquad \tau \in (0, 1),
 \]
 
-so that \(\tau = 0.5\) is the median line and \(\tau = 0.9\) is the line below which 90% of the households lie, given their income. The coefficients \(\beta(\tau)\) are found by minimising an asymmetric absolute loss, the check function. The Bayesian version (Yu and Moyeed 2001) turns that loss into a likelihood, the **asymmetric Laplace distribution**, whose maximum is the quantile-regression line, and adds a prior. Kozumi and Kobayashi (2011) write the asymmetric Laplace as a mixture of normals with an exponential mixing variable, which gives exact Gibbs conditionals, so the sampler is simple and fast.
+so that \(\tau = 0.5\) is the median line and \(\tau = 0.9\) is the line below which 90% of the households lie, given their income. The coefficients \(\beta(\tau)\) are found by minimizing an asymmetric absolute loss, the check function. The Bayesian version (Yu and Moyeed 2001) turns that loss into a likelihood, the **asymmetric Laplace distribution**, whose maximum is the quantile-regression line, and adds a prior. Kozumi and Kobayashi (2011) write the asymmetric Laplace as a mixture of normals with an exponential mixing variable, which gives exact Gibbs conditionals, so the sampler is simple and fast.
 
 Two points need care, and the engine handles both.
 

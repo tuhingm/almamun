@@ -110,7 +110,7 @@ A necessary condition for identification is that the moments the data carry chan
 
 *Standard errors from the inverse of the observed information (Hessian of the log-likelihood in logarithms) at the true values, as a percentage of the value.*
 
-![Profile log-likelihoods (others re-optimised) for \(\kappa\) and \(\phi_\pi\) with 200 and 2000 simulated quarters. Dotted: true value; grey: the usual 95% threshold (\(-1.92\)).](../figs/ch26_id_prof.png)
+![Profile log-likelihoods (others re-optimized) for \(\kappa\) and \(\phi_\pi\) with 200 and 2000 simulated quarters. Dotted: true value; grey: the usual 95% threshold (\(-1.92\)).](../figs/ch26_id_prof.png)
 
 
 
@@ -120,7 +120,7 @@ A necessary condition for identification is that the moments the data carry chan
 
 **The coefficient on the gap is weakly identified.** With 200 quarters the standard error of \(\phi_x\) is 58% of its value (and 15% with 5000); that of \(\phi_\pi\) is 15% and of \(\kappa\) 17%. The smallest eigenvalue of the information matrix is 2.8 at \(T=200\) and 41.2 at \(T=5000\).
 
-**The profile is the more honest picture.** At 200 quarters the profile log-likelihood of \(\phi_\pi\) falls by only \(-0.5\) at \(\phi_\pi=1.1\), close to the lower limit for a unique solution: the data do not rule that value out. For \(\kappa\) it falls by \(-20.2\) at 0.04 and \(-50.2\) at 0.70. With 2000 quarters the drops are \(-26.8\) and \(-163.7\). I computed profiles on a coarse grid with a Nelder–Mead optimiser; they are not exact to the last digit.
+**The profile is the more honest picture.** At 200 quarters the profile log-likelihood of \(\phi_\pi\) falls by only \(-0.5\) at \(\phi_\pi=1.1\), close to the lower limit for a unique solution: the data do not rule that value out. For \(\kappa\) it falls by \(-20.2\) at 0.04 and \(-50.2\) at 0.70. With 2000 quarters the drops are \(-26.8\) and \(-163.7\). I computed profiles on a coarse grid with a Nelder–Mead optimizer; they are not exact to the last digit.
 
 </div>
 

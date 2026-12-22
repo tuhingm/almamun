@@ -35,12 +35,14 @@ NAV = [("Home", "index.html", ""), ("Teaching Courses", "teaching/index.html", "
        ("Microeconometrics", "microeconometrics-guide/index.html", "microeconometrics-guide"),
        ("Finance", "finance-guide/index.html", "finance-guide"), ("Productivity", "productivity-guide/index.html", "productivity-guide"),
        ("Nonparametric", "nonparametric-guide/index.html", "nonparametric-guide"),
+       ("Optimization", "optimization-guide/index.html", "optimization-guide"),
        ("DSGE Book", "dsge-book/index.html", "dsge-book"), ("Handbook", "handbook/index.html", "handbook"),
        ("Open Econometric Systems", "oes/index.html", "oes")]
 SECTION = {"teaching": "Teaching Courses", "working-papers": "Working Papers",
            "time-series-guide": "Time-Series Research Guide", "panel-data-guide": "Panel Data Research Guide",
            "causal-inference-guide": "Causal Inference Research Guide", "dsge-guide": "DSGE Research Guide",
            "ml-guide": "Machine Learning Research Guide", "oes": "Open Econometric Systems",
+           "optimization-guide": "Policy Optimization Guide",
            "bayesian-guide": "Bayesian Research Guide", "markov-guide": "Markov-Switching Research Guide",
            "microeconometrics-guide": "Microeconometrics Research Guide",
            "finance-guide": "Finance Research Guide", "productivity-guide": "Productivity and Spatial Research Guide", "nonparametric-guide": "Nonparametric and Robust Research Guide"}
@@ -99,7 +101,7 @@ def set_meta(s, key, value, attr="property"):
 
 
 GROUP_LABEL = "More Guides"
-GROUPED = {"bayesian-guide", "markov-guide", "microeconometrics-guide", "finance-guide", "productivity-guide", "nonparametric-guide", "dsge-book", "handbook"}
+GROUPED = {"bayesian-guide", "markov-guide", "microeconometrics-guide", "finance-guide", "productivity-guide", "nonparametric-guide", "optimization-guide", "dsge-book", "handbook"}
 
 
 def header(root, section):
@@ -150,7 +152,7 @@ def page_name(title):
     return html.unescape(title.split(" | ")[0]).strip()
 
 
-pages = sorted(p for p in ROOT.rglob("*.html") if not p.name.startswith("google")
+pages = sorted(p for p in ROOT.rglob("*.html") if not p.name.startswith("google") and "oes/m/" not in p.as_posix() and "optimisation-guide/" not in p.as_posix()
                and not any(part.startswith((".", "tools", "node_modules")) for part in p.relative_to(ROOT).parts))
 texts = {p: p.read_text() for p in pages}
 

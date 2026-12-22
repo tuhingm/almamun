@@ -193,7 +193,7 @@ def test_dcc_errors():
     assert "two to five" in o.run("dcc", _csv(d), dict(y=["x"], time="t"))["error"]
 
 
-# ================================================================== portfolio optimisation
+# ================================================================== portfolio optimization
 EUS = os.path.join(ROOT, "oes", "examples", "eustock.csv")
 SHI = os.path.join(ROOT, "oes", "examples", "shiller.csv")
 IRA = os.path.join(ROOT, "oes", "examples", "irates.csv")

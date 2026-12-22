@@ -58,7 +58,7 @@ With cost-push shocks, any monetary policy makes a pair: how volatile inflation 
 
 **Read this first**
 
-**The answer to the Level-up question.** Yes. A simple Taylor rule with \(\phi_\pi=5\) and no gap response has a loss of 0.526, *below* discretion (0.574). A bank that commits to a firm, simple rule can do better than a bank that re-optimises every period. The best simple rule on this grid sits near \(\phi_\pi=5\) to \(10\).
+**The answer to the Level-up question.** Yes. A simple Taylor rule with \(\phi_\pi=5\) and no gap response has a loss of 0.526, *below* discretion (0.574). A bank that commits to a firm, simple rule can do better than a bank that re-optimizes every period. The best simple rule on this grid sits near \(\phi_\pi=5\) to \(10\).
 
 **But no simple rule reaches commitment.** The star in the figure lies below the whole Taylor frontier: loss 0.383 against 0.526. The gain comes from the *history dependence* of the optimal rule, the feature that the Taylor rule, which looks only at today’s variables, cannot imitate.
 
@@ -254,7 +254,7 @@ One proposed cure for the puzzle is to make households *different* from one anot
 *Data:* simulated. *Software:* Octave or MATLAB. Files `cp_policy.m` (extended to take \(\phi_\pi,\phi_x\)), `solve_lre.m`, `lre_add.m`.
 
 1. For \(\phi_x=0\) and \(\phi_\pi\in\{1.05,1.5,2,3,5,10,30\}\) compute sd(\(\pi\)), sd(\(x\)) and the loss per period under the Taylor rule.
-2. Add discretion and commitment, and find the \(\phi_\pi\) that minimises the loss on this grid.
+2. Add discretion and commitment, and find the \(\phi_\pi\) that minimizes the loss on this grid.
 
 *Starter*
 

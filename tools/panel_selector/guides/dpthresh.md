@@ -32,7 +32,7 @@ Decide how you treat the regressors. Here the wage change is treated as exogenou
 <div class="write" markdown="1">
 **How to write it: model section**
 
-We estimate a dynamic panel threshold model for annual hours. The model is differenced to remove individual effects, the lagged change in hours is instrumented with its second and third lags in levels, and the regime is defined by the lagged log wage. We choose the threshold by minimising the instrumental-variable residual sum of squares over a grid of the 15th to 85th percentiles of the threshold variable, test for its existence with a fixed-regressor wild bootstrap clustered by individual, and report cluster-robust standard errors for the slopes.
+We estimate a dynamic panel threshold model for annual hours. The model is differenced to remove individual effects, the lagged change in hours is instrumented with its second and third lags in levels, and the regime is defined by the lagged log wage. We choose the threshold by minimizing the instrumental-variable residual sum of squares over a grid of the 15th to 85th percentiles of the threshold variable, test for its existence with a fixed-regressor wild bootstrap clustered by individual, and report cluster-robust standard errors for the slopes.
 </div>
 
 ## Load the data and see the Nickell bias

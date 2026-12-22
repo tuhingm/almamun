@@ -15,7 +15,7 @@ lead: Use this guide to let the data draw the regression function. Local-linear 
 \hat m(x_0) = \hat a,\qquad (\hat a,\hat b) = \arg\min \sum_i K\!\left(\tfrac{x_i - x_0}{h}\right)\bigl(y_i - a - b(x_i - x_0)\bigr)^2 .
 \]
 
-The bandwidth \(h\) controls the trade-off: a small \(h\) follows the noise, a large \(h\) approaches a straight line. We choose it by minimising the leave-one-out prediction error, which has a closed form for a linear smoother. A wild bootstrap compares the straight-line model with the kernel fit (Härdle and Mammen 1993).
+The bandwidth \(h\) controls the trade-off: a small \(h\) follows the noise, a large \(h\) approaches a straight line. We choose it by minimizing the leave-one-out prediction error, which has a closed form for a linear smoother. A wild bootstrap compares the straight-line model with the kernel fit (Härdle and Mammen 1993).
 
 <div class="write" markdown="1">
 **How to write it: the model**

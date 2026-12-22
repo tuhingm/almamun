@@ -14,7 +14,7 @@ lead: Use this guide when a relation may not be stable over time: inflation pers
 y_t = x_t'\beta_t + \varepsilon_t,\quad \varepsilon_t\sim N(0,\sigma^2_\varepsilon),\qquad \beta_{t} = \beta_{t-1} + \eta_t,\quad \eta_t\sim N(0,Q),
 \]
 
-with a diagonal \(Q\) whose elements are the variances of the shocks to each coefficient. The Kalman filter computes the likelihood, which is maximised over \(\sigma^2_\varepsilon\) and the diagonal of \(Q\); the Kalman smoother then gives the path of each coefficient using the whole sample. A variance of zero for a coefficient means that it is constant. The model is a Phillips curve:
+with a diagonal \(Q\) whose elements are the variances of the shocks to each coefficient. The Kalman filter computes the likelihood, which is maximized over \(\sigma^2_\varepsilon\) and the diagonal of \(Q\); the Kalman smoother then gives the path of each coefficient using the whole sample. A variance of zero for a coefficient means that it is constant. The model is a Phillips curve:
 
 \[
 \pi_t = \alpha_t + \rho_t\,\pi_{t-1} + \gamma_t\, u_t + \varepsilon_t .

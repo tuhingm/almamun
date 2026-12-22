@@ -107,7 +107,7 @@ for _ in range(20):
     for row in e["tables"][0]["rows"]:
         res.setdefault(row[0], []).append((row[1], row[2]))
 print("true density: equal mixture of N(-1.5, 0.5) and N(1.5, 0.5), n = 500, 20 samples")
-print("bandwidth minimising the integrated squared error:", round(hs[np.argmin(ise)], 2))
+print("bandwidth minimizing the integrated squared error:", round(hs[np.argmin(ise)], 2))
 print("selector                                   mean bandwidth   share with exactly two modes")
 for k, v in res.items():
     v = np.array(v, float)
@@ -117,7 +117,7 @@ for k, v in res.items():
 <div class="read" markdown="1">
 **How to read it**
 
-For an equal mixture of N(-1.5, 0.5) and N(1.5, 0.5) with 500 observations, the bandwidth that minimises the integrated squared error is 0.19. Sheather-Jones gives 0.186 on average and cross-validation 0.173, close to the optimum, while Scott (0.48) and Silverman (0.41) are more than twice too large. The data-driven bandwidths pay for the closeness with some spurious extra modes: exactly two modes appear in 90% of samples for Sheather-Jones and in 75% for cross-validation, against 100% for the two over-smoothing rules. A mode in a kernel estimate needs to be backed by a test, as above.
+For an equal mixture of N(-1.5, 0.5) and N(1.5, 0.5) with 500 observations, the bandwidth that minimizes the integrated squared error is 0.19. Sheather-Jones gives 0.186 on average and cross-validation 0.173, close to the optimum, while Scott (0.48) and Silverman (0.41) are more than twice too large. The data-driven bandwidths pay for the closeness with some spurious extra modes: exactly two modes appear in 90% of samples for Sheather-Jones and in 75% for cross-validation, against 100% for the two over-smoothing rules. A mode in a kernel estimate needs to be backed by a test, as above.
 </div>
 
 ## Write the results

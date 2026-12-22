@@ -65,7 +65,7 @@ The calibration strategy, popularised by Kydland and Prescott (1982), is to set 
 
 ## Filtering: what “business cycle” means in practice
 
-Raw data contain a trend and a cycle. The **HP filter** splits a series \(x_t\) into trend \(\tau_t\) and cycle \(x_t-\tau_t\) by choosing the trend that minimises 
+Raw data contain a trend and a cycle. The **HP filter** splits a series \(x_t\) into trend \(\tau_t\) and cycle \(x_t-\tau_t\) by choosing the trend that minimizes 
 
 \[\sum_t (x_t-\tau_t)^2 + \lambda\sum_t\big[(\tau_{t+1}-\tau_t)-(\tau_t-\tau_{t-1})\big]^2 .\]
 
@@ -280,7 +280,7 @@ On the first page of her notebook, below *“Count before you code,”* she writ
 
 **2.** (1) Build or take a capital series; (2) compute \(\ln z_t=\ln y_t-\alpha\ln k_t-(1-\alpha)\ln n_t\); (3) remove a trend; (4) fit an AR(1) by least squares and take the slope as \(\rho\) and the residual standard deviation as \(\sigma\). The residual absorbs unmeasured utilisation, demand shifts and measurement error, so it contains more than technology; the true technology volatility is smaller.
 
-**3.** The HP trend minimises \(\sum(x_t-\tau_t)^2+\lambda\sum[(\tau_{t+1}-\tau_t)-(\tau_t-\tau_{t-1})]^2\), which is linear in \(x\); its cycle filter passes fluctuations of 8–32 quarters and removes slow ones. If the data are filtered and the model is not (or the filters differ), a difference in moments may be an artefact of the filter and not of the economics.
+**3.** The HP trend minimizes \(\sum(x_t-\tau_t)^2+\lambda\sum[(\tau_{t+1}-\tau_t)-(\tau_t-\tau_{t-1})]^2\), which is linear in \(x\); its cycle filter passes fluctuations of 8–32 quarters and removes slow ones. If the data are filtered and the model is not (or the filters differ), a difference in moments may be an artefact of the filter and not of the economics.
 
 **4.** The sampling distribution of sd(output) in 200 quarters is wide: 5th–95th percentile 1.43–1.97%. A data value of 1.9% lies inside it, so the model does not reject on this moment. Comparing one sample statistic to a theoretical moment without the range overstates the evidence.
 
