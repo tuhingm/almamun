@@ -1,21 +1,29 @@
 title: Unconstrained optimisation: the central bank's loss function
 short: Loss function
 when: One policy instrument and a loss to minimise
-data: U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009
+data: A simulated quarterly economy: output gap, inflation and policy rate (not real data)
 tools: Python · numpy · scipy · OES engine
 oes: opt_loss
 lead: One policy instrument and a loss to minimise. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** Inflation is away from target today. By how much should the policy rate change?
+
+**Why we optimise.** Every rate change has a benefit (inflation closer to target) and a cost (output and rate movements). Optimisation finds the change where the last bit of benefit equals the last bit of cost. The loss is smooth and has no limits, so setting its slope to zero solves it exactly.
+
 ## The question and the model
 
 Inflation is 5% and the target is 2%. The central bank can raise its policy rate. A higher rate lowers inflation but also lowers output. How far should it go?
 
-In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (here minus the deviation of unemployment from its mean) and a Phillips curve for four-quarter inflation \(\pi_t\):
+In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (the output_gap column in the example data) and a Phillips curve for four-quarter inflation \(\pi_t\):
 \[
 x_t=a_0+a_1x_{t-1}+a_2x_{t-2}-b\,(i_{t-1}-\pi_{t-1})+e_t,\qquad \pi_t=c_0+c\,\pi_{t-1}+k\,x_{t-1}+u_t .
 \]
-The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\). Reduced-form data often cannot identify \(b\), because central banks raise rates when demand is strong. When the estimate has the wrong sign or is near zero, OES says so and uses the value you set (0.1 by default). Report this whenever it happens. This model picks a single sustained rate change that brings inflation and the gap closest to target after a chosen horizon.
+The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\), with \(\lambda=0.5\) and \(\mu=0.1\).
+
+The example data are simulated with known coefficients, so you can see that the method works. On real data, check the sign of \(b\) first: central banks raise rates when demand is strong, so a regression often cannot identify it. OES then warns you and uses the value you set. This model picks a single sustained rate change that brings inflation and the gap closest to target after a chosen horizon.
 
 <div class="read" markdown="1">
 **What you will learn**
@@ -56,7 +64,7 @@ print(f"inflation {5-0.8*x:.3f}, output gap {1-0.5*x:.3f}, loss {res.fun:.3f}")
 
 ## Load the data
 
-U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009. In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
+A simulated quarterly economy: output gap, inflation and policy rate (not real data). In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
 
 ```python
 import sys, io
@@ -74,7 +82,7 @@ print(f"\n{len(oes_frame)} rows")
 This runs the same model as the OES page. The first two stages check the data and set up the problem.
 
 ```python
-oes_spec = {'unemp': 'unemp', 'inflation': 'inflation', 'rate': 'tbilrate', 'time': 'date'}
+oes_spec = {'unemp': 'output_gap', 'inflation': 'inflation', 'rate': 'policy_rate', 'time': 'date', 'activity': 'gap', 'infl': 'annual'}
 res_oes = oes.run("opt_loss", open("opt_loss.csv").read(), oes_spec)
 assert "error" not in res_oes, res_oes.get("error")
 def show(step, limit=14):
@@ -87,6 +95,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

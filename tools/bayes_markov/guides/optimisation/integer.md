@@ -7,6 +7,12 @@ oes: opt_integer
 lead: Yes-or-no choices under a budget. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** Which projects should the city build with a fixed budget? A project is built fully or not at all.
+
+**Why we optimise.** The common shortcut ranks projects by benefit per unit of cost and buys down the list. It can leave money unused that no remaining project fits. Integer programming compares whole combinations and finds the best set.
+
 ## The question and the model
 
 A city has 100 million and six projects. A bridge cannot be half built. Which projects should it fund?
@@ -83,6 +89,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

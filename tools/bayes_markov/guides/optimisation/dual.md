@@ -7,6 +7,12 @@ oes: opt_dual
 lead: Decide which limit is worth relaxing. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** We can raise one limit. Should it be money or storage space, and what is it worth?
+
+**Why we optimise.** Every constrained problem has a partner, the dual, whose solution is a price for each limit. These shadow prices say which limit holds the programme back and the most you should pay to relax it.
+
 ## The question and the model
 
 The relief agency in our disaster-relief example can rent more trucks or raise more money. Which is worth more?
@@ -77,6 +83,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

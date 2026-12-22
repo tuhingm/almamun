@@ -54,10 +54,13 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html">TGM <b>AL MAMUN</b></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching/index.html">Teaching Courses</a><a href="../working-papers/index.html">Working Papers</a><a href="../time-series-guide/index.html">Time-Series Guide</a><a href="../ml-guide/index.html" class="current" aria-current="page">ML Guide</a><a href="../causal-inference-guide/index.html">Causal Inference</a><a href="../dsge-guide/index.html">DSGE Guide</a><a href="../Tuhin%20Al%20Mamun_CV.pdf">CV</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">A cost-minimising choice with a cap</div><h1>Nonlinear programming: energy policy with a cap on fuel</h1><p class="lead">A cost-minimising choice with a cap. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>10</strong> steps</span><span>Data: <strong>Costs and input prices of US electric utilities, 1970 (Christensen and Greene)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
+<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">A cost-minimising choice with a cap</div><h1>Nonlinear programming: energy policy with a cap on fuel</h1><p class="lead">A cost-minimising choice with a cap. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>12</strong> steps</span><span>Data: <strong>Costs and input prices of US electric utilities, 1970 (Christensen and Greene)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
 <main class="wrap"><div class="lay">
-<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>The question and the model</a><a href="#s2"><span>02</span>The method</a><a href="#s3"><span>03</span>A small example you can check by hand</a><a href="#s4"><span>04</span>Load the data</a><a href="#s5"><span>05</span>Checks and specification</a><a href="#s6"><span>06</span>The solution</a><a href="#s7"><span>07</span>Is it really the optimum?</a><a href="#s8"><span>08</span>Robustness</a><a href="#s9"><span>09</span>Write the paper</a><a href="#s10"><span>10</span>Exercises and solutions</a></aside>
-<article><p class="oes-run"><a href="../oes/index.html#opt_nlp">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>The question and the model</h2>
+<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>Why do we optimise here?</a><a href="#s2"><span>02</span>The question and the model</a><a href="#s3"><span>03</span>The method</a><a href="#s4"><span>04</span>A small example you can check by hand</a><a href="#s5"><span>05</span>Load the data</a><a href="#s6"><span>06</span>Checks and specification</a><a href="#s7"><span>07</span>The answer</a><a href="#s8"><span>08</span>The solution</a><a href="#s9"><span>09</span>Is it really the optimum?</a><a href="#s10"><span>10</span>Robustness</a><a href="#s11"><span>11</span>Write the paper</a><a href="#s12"><span>12</span>Exercises and solutions</a></aside>
+<article><p class="oes-run"><a href="../oes/index.html#opt_nlp">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>Why do we optimise here?</h2>
+<p><strong>The question.</strong> Fuel use must fall by a set share while output is kept. What is the cheapest way, and what fuel tax would achieve it?</p>
+<p><strong>Why we optimise.</strong> Firms can replace fuel with labour and capital, but not one for one. The trade-off is curved, so linear methods give the wrong mix. Nonlinear programming finds the cheapest inputs, and its multiplier gives the tax that does the same job as the cap.</p>
+<h2 id="s2"><span class="stepno">Step 2</span>The question and the model</h2>
 <p>A country must supply a given amount of electricity at least cost while keeping emissions under a cap. It can use coal or renewables.</p>
 <p>In OES a Cobb-Douglas cost function is estimated from plant data. The implied technology is then used to find the cheapest inputs when fuel use must fall, and the fuel tax that would have the same effect.</p>
 <div class="read">
@@ -68,9 +71,9 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 <li>check feasibility</li>
 </ol>
 </div>
-<h2 id="s2"><span class="stepno">Step 2</span>The method</h2>
+<h2 id="s3"><span class="stepno">Step 3</span>The method</h2>
 <p>Sequential quadratic programming (SLSQP) solves a series of quadratic approximations. The carbon price is the fall in cost from relaxing the cap by one unit.</p>
-<h2 id="s3"><span class="stepno">Step 3</span>A small example you can check by hand</h2>
+<h2 id="s4"><span class="stepno">Step 4</span>A small example you can check by hand</h2>
 <p>These numbers are made up to show the method. The next steps use the dataset.</p>
 <p>Output is <span class="arithmatex">\(E=(0.5c^{0.6}+0.5r^{0.6})^{1/0.6}=50\)</span> (imperfect substitutes). Cost is <span class="arithmatex">\(2c+4r\)</span>; emissions are <span class="arithmatex">\(c\le \bar M\)</span>.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
@@ -88,7 +91,7 @@ print(f&quot;carbon price {solve(cap=39.5)[1] - solve(cap=40.5)[1]:.3f} per unit
 cap 40: coal 40.00, renewables 60.87, cost 323.49
 carbon price 2.732 per unit</pre></div>
 <p><strong>What the small example says for policy.</strong> The implied carbon price is the tax that would lead a cost-minimising supplier to respect the cap on its own. It rises as the cap tightens.</p>
-<h2 id="s4"><span class="stepno">Step 4</span>Load the data</h2>
+<h2 id="s5"><span class="stepno">Step 5</span>Load the data</h2>
 <p>Costs and input prices of US electric utilities, 1970 (Christensen and Greene). In OES, choose this model and press <strong>Load example</strong>, or upload your own file with the same kind of columns.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import sys, io
 import pandas as pd
@@ -105,7 +108,7 @@ print(f&quot;\n{len(oes_frame)} rows&quot;)</code></pre><div class="cell-label o
 2.2587   295.0 8218.40      0.1772   71.940        0.1623 39.200     0.6606
 
 158 rows</pre></div>
-<h2 id="s5"><span class="stepno">Step 5</span>Checks and specification</h2>
+<h2 id="s6"><span class="stepno">Step 6</span>Checks and specification</h2>
 <p>This runs the same model as the OES page. The first two stages check the data and set up the problem.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>oes_spec = {&#x27;cost&#x27;: &#x27;cost&#x27;, &#x27;output&#x27;: &#x27;output&#x27;, &#x27;plabor&#x27;: &#x27;labor&#x27;, &#x27;pcapital&#x27;: &#x27;capital&#x27;, &#x27;pfuel&#x27;: &#x27;fuel&#x27;}
 res_oes = oes.run(&quot;opt_nlp&quot;, open(&quot;opt_nlp.csv&quot;).read(), oes_spec)
@@ -137,7 +140,14 @@ log(capital price / fuel price)  0.1620     0.0402   4.0265   0.0001      0.0832
 Note: Implied cost shares: labour 0.152, capital 0.162, fuel 0.686.
 
 Note: Fuel is used as a stand-in for emissions. A Cobb-Douglas technology fixes the elasticity of substitution at one.</pre></div>
-<h2 id="s6"><span class="stepno">Step 6</span>The solution</h2>
+<h2 id="s7"><span class="stepno">Step 7</span>The answer</h2>
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import textwrap
+for label, text in res_oes[&quot;explain&quot;][2:]:
+    print(textwrap.fill(f&quot;{label}: {text}&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">The answer: Cut fuel by using more labour and capital. A fuel tax of 103% of the fuel price would
+bring the same choice.
+What optimising gains: Total cost rises by 6.0% at the old prices: the cheapest possible price of
+meeting the cap with this technology.</pre></div>
+<h2 id="s8"><span class="stepno">Step 8</span>The solution</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(3)
 def draw(ch):
     fig, ax = plt.subplots()
@@ -159,15 +169,15 @@ Total cost 28.3675        30.0671      5.9913
 Price instrument with the same effect
                     Quantity   Value
            Fuel tax per unit 31.6730
-As a share of the fuel price  1.0331</pre><img class="fig" src="img/nlp-4.png" alt="Figure produced by the code above" loading="lazy"></div>
-<h2 id="s7"><span class="stepno">Step 7</span>Is it really the optimum?</h2>
+As a share of the fuel price  1.0331</pre><img class="fig" src="img/nlp-5.png" alt="Figure produced by the code above" loading="lazy"></div>
+<h2 id="s9"><span class="stepno">Step 9</span>Is it really the optimum?</h2>
 <p>A solver can stop at a point that is not the best one. These checks test the optimality conditions and the constraints.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(4)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Kuhn-Tucker and equivalence checks
                                                           Test  Statistic p-value                   Detail
                                     Output constraint residual       -0.0    None              should be 0
                                              Fuel cap residual        0.0    None should be 0 when binding
 Inputs chosen under the tax against under the cap: largest gap        0.0    None                 relative</pre></div>
-<h2 id="s8"><span class="stepno">Step 8</span>Robustness</h2>
+<h2 id="s10"><span class="stepno">Step 10</span>Robustness</h2>
 <p>The answer is solved again under other assumptions. A recommendation that changes a lot here should be stated with that range.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(5)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Robustness of the main results
           Specification  Estimate Std. err. p-value Note
@@ -178,7 +188,7 @@ Capital price 20% lower    1.0331      None    None
 Small plants&#x27; estimates    0.9639      None    None     
 Large plants&#x27; estimates    1.3393      None    None     
 Note: The estimate is the fuel tax as a share of the fuel price.</pre></div>
-<h2 id="s9"><span class="stepno">Step 9</span>Write the paper</h2>
+<h2 id="s11"><span class="stepno">Step 11</span>Write the paper</h2>
 <p>The code below writes a first draft of the results paragraph from the numbers above. Edit it in your own words.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>values = [row[1] for row in res_oes[&quot;tables&quot;][-1][&quot;rows&quot;] if row[1] is not None]
 found = &quot;; &quot;.join(f&quot;{s[&#x27;label&#x27;].lower()} = {s[&#x27;value&#x27;]}&quot; for s in res_oes[&quot;summary&quot;])
@@ -188,7 +198,7 @@ print(textwrap.fill(f&quot;We solve the problem (nonlinear programming: energy p
 observations. The solution gives cost increase (%) = 5.9913; equivalent fuel tax share = 1.0331.
 Across 6 variants, the reported robustness estimate ranges from 0.398 to 2.11.</pre></div>
 <p><strong>State this limitation.</strong> A Cobb-Douglas technology fixes the elasticity of substitution at one, and fuel is only a stand-in for emissions.</p>
-<h2 id="s10"><span class="stepno">Step 10</span>Exercises and solutions</h2>
+<h2 id="s12"><span class="stepno">Step 12</span>Exercises and solutions</h2>
 <p>The exercises use the small example above.</p>
 <ol>
 <li>Tighten the cap to 25 and report the carbon price.</li>

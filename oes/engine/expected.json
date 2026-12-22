@@ -3476,30 +3476,30 @@
   }
  },
  "opt_loss": {
-  "nobs": 202,
+  "nobs": 207,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
+  "value": -0.0505,
   "rtol": 0.001,
   "seconds": 0.0,
   "summary": {
    "label": "Optimal rate change",
-   "value": -1.9418
+   "value": 1.2121
   }
  },
  "opt_zlb": {
-  "nobs": 202,
+  "nobs": 240,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
+  "value": -0.1102,
   "rtol": 0.001,
   "seconds": 0.0,
   "summary": {
@@ -3508,179 +3508,179 @@
   }
  },
  "opt_soc": {
-  "nobs": 202,
+  "nobs": 240,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
-  "rtol": 0.001,
-  "seconds": 0.3,
-  "summary": {
-   "label": "Response to inflation",
-   "value": 1.8278
-  }
- },
- "opt_envelope": {
-  "nobs": 202,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 5.8851,
-  "rtol": 0.001,
-  "seconds": 0.4,
-  "summary": {
-   "label": "Response to inflation",
-   "value": 1.8278
-  }
- },
- "opt_golden": {
-  "nobs": 202,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 5.8851,
-  "rtol": 0.001,
-  "seconds": 0.1,
-  "summary": {
-   "label": "Response to inflation",
-   "value": 1.5236
-  }
- },
- "opt_gd": {
-  "nobs": 202,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 5.8851,
-  "rtol": 0.001,
-  "seconds": 0.3,
-  "summary": {
-   "label": "Response to inflation",
-   "value": 1.8278
-  }
- },
- "opt_newton": {
-  "nobs": 202,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 5.8851,
+  "value": -0.1102,
   "rtol": 0.001,
   "seconds": 0.2,
   "summary": {
    "label": "Response to inflation",
-   "value": 1.8278
+   "value": 2.2121
+  }
+ },
+ "opt_envelope": {
+  "nobs": 240,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "output_gap",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.1102,
+  "rtol": 0.001,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 2.2121
+  }
+ },
+ "opt_golden": {
+  "nobs": 240,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "output_gap",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.1102,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 1.7631
+  }
+ },
+ "opt_gd": {
+  "nobs": 240,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "output_gap",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.1102,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 2.2121
+  }
+ },
+ "opt_newton": {
+  "nobs": 240,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "output_gap",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.1102,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Response to inflation",
+   "value": 2.2121
   }
  },
  "opt_bfgs": {
-  "nobs": 202,
+  "nobs": 240,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
+  "value": -0.1102,
   "rtol": 0.001,
-  "seconds": 0.3,
+  "seconds": 0.4,
   "summary": {
    "label": "Response to inflation",
-   "value": 1.5062
+   "value": 1.1145
   }
  },
  "opt_nm": {
-  "nobs": 202,
+  "nobs": 240,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
+  "value": -0.1102,
   "rtol": 0.001,
-  "seconds": 1.4,
+  "seconds": 2.0,
   "summary": {
    "label": "Response to inflation",
-   "value": 1.2126
+   "value": 2.0318
   }
  },
  "opt_frontier": {
-  "nobs": 202,
+  "nobs": 240,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
+  "value": -0.1102,
   "rtol": 0.001,
   "seconds": 0.3,
   "summary": {
    "label": "Response to inflation",
-   "value": 1.8278
+   "value": 2.2121
   }
  },
  "opt_lqr": {
-  "nobs": 202,
+  "nobs": 240,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
+  "value": -0.1102,
   "rtol": 0.001,
   "seconds": 0.1,
   "summary": {
    "label": "Response to inflation",
-   "value": 1.9514
+   "value": 2.1811
   }
  },
  "opt_control": {
-  "nobs": 202,
+  "nobs": 240,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
+  "value": -0.1102,
   "rtol": 0.001,
   "seconds": 0.0,
   "summary": {
    "label": "First-quarter rate",
-   "value": 8.0237
+   "value": 5.8213
   }
  },
  "opt_qp": {
-  "nobs": 202,
+  "nobs": 207,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "unemp",
+  "row": "output_gap",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 5.8851,
+  "value": -0.0505,
   "rtol": 0.001,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "summary": {
    "label": "Interest rate change",
-   "value": -1.8415
+   "value": 0.6463
   }
  },
  "opt_lagrange": {
@@ -3693,7 +3693,7 @@
   "col_index": 2,
   "value": 61014.3199,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.0,
   "summary": {
    "label": "Its share",
    "value": 0.6279
@@ -3732,19 +3732,19 @@
   }
  },
  "opt_integer": {
-  "nobs": 8,
+  "nobs": 7,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
   "row": "benefit",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 48.25,
+  "value": 29.7143,
   "rtol": 0.001,
-  "seconds": 0.1,
+  "seconds": 0.0,
   "summary": {
    "label": "Total benefit",
-   "value": 179.0
+   "value": 110.0
   }
  },
  "opt_nlp": {

@@ -54,10 +54,13 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html">TGM <b>AL MAMUN</b></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching/index.html">Teaching Courses</a><a href="../working-papers/index.html">Working Papers</a><a href="../time-series-guide/index.html">Time-Series Guide</a><a href="../ml-guide/index.html" class="current" aria-current="page">ML Guide</a><a href="../causal-inference-guide/index.html">Causal Inference</a><a href="../dsge-guide/index.html">DSGE Guide</a><a href="../Tuhin%20Al%20Mamun_CV.pdf">CV</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">A decision repeated every year with a state that carries over</div><h1>Dynamic programming: a harvest rule for a renewable resource</h1><p class="lead">A decision repeated every year with a state that carries over. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>10</strong> steps</span><span>Data: <strong>A simulated fishery: stock and catch for 40 years (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
+<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">A decision repeated every year with a state that carries over</div><h1>Dynamic programming: a harvest rule for a renewable resource</h1><p class="lead">A decision repeated every year with a state that carries over. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>12</strong> steps</span><span>Data: <strong>A simulated fishery: stock and catch for 40 years (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
 <main class="wrap"><div class="lay">
-<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>The question and the model</a><a href="#s2"><span>02</span>The method</a><a href="#s3"><span>03</span>A small example you can check by hand</a><a href="#s4"><span>04</span>Load the data</a><a href="#s5"><span>05</span>Checks and specification</a><a href="#s6"><span>06</span>The solution</a><a href="#s7"><span>07</span>Is it really the optimum?</a><a href="#s8"><span>08</span>Robustness</a><a href="#s9"><span>09</span>Write the paper</a><a href="#s10"><span>10</span>Exercises and solutions</a></aside>
-<article><p class="oes-run"><a href="../oes/index.html#opt_dp">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>The question and the model</h2>
+<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>Why do we optimise here?</a><a href="#s2"><span>02</span>The question and the model</a><a href="#s3"><span>03</span>The method</a><a href="#s4"><span>04</span>A small example you can check by hand</a><a href="#s5"><span>05</span>Load the data</a><a href="#s6"><span>06</span>Checks and specification</a><a href="#s7"><span>07</span>The answer</a><a href="#s8"><span>08</span>The solution</a><a href="#s9"><span>09</span>Is it really the optimum?</a><a href="#s10"><span>10</span>Robustness</a><a href="#s11"><span>11</span>Write the paper</a><a href="#s12"><span>12</span>Exercises and solutions</a></aside>
+<article><p class="oes-run"><a href="../oes/index.html#opt_dp">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>Why do we optimise here?</h2>
+<p><strong>The question.</strong> How much fish should be caught each year, given that today's catch changes tomorrow's stock?</p>
+<p><strong>Why we optimise.</strong> Catching everything now pays this year and ruins later years. Dynamic programming weighs today's catch against the value of the stock left behind and gives a rule for any stock level.</p>
+<h2 id="s2"><span class="stepno">Step 2</span>The question and the model</h2>
 <p>A fisheries agency sets the yearly catch. Fishing more today leaves a smaller stock to reproduce.</p>
 <p>In OES a logistic growth curve is fitted to stock and catch data, and value function iteration gives the harvest control rule.</p>
 <div class="read">
@@ -68,9 +71,9 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 <li>read the policy function as a rule</li>
 </ol>
 </div>
-<h2 id="s2"><span class="stepno">Step 2</span>The method</h2>
+<h2 id="s3"><span class="stepno">Step 3</span>The method</h2>
 <p>Start with a guess of V, apply the right-hand side on a grid, and repeat until V stops changing. Discounting makes this a contraction, so it converges.</p>
-<h2 id="s3"><span class="stepno">Step 3</span>A small example you can check by hand</h2>
+<h2 id="s4"><span class="stepno">Step 4</span>A small example you can check by hand</h2>
 <p>These numbers are made up to show the method. The next steps use the dataset.</p>
 <p>Stock <span class="arithmatex">\(s\)</span> (share of capacity) and catch <span class="arithmatex">\(h\le s\)</span>. The remaining stock grows to <span class="arithmatex">\(s'=x+0.8x(1-x)\)</span> with <span class="arithmatex">\(x=s-h\)</span>. Yearly value is <span class="arithmatex">\(\sqrt h\)</span>, discounted by 0.95.</p>
 <div class="arithmatex">\[
@@ -103,7 +106,7 @@ stock 0.5: catch 0.118
 stock 0.8: catch 0.277
 long-run stock 0.667, yearly catch 0.199</pre></div>
 <p><strong>What the small example says for policy.</strong> The policy function is a harvest control rule: it says how much to catch at every stock level, so the quota adjusts automatically after a bad year.</p>
-<h2 id="s4"><span class="stepno">Step 4</span>Load the data</h2>
+<h2 id="s5"><span class="stepno">Step 5</span>Load the data</h2>
 <p>A simulated fishery: stock and catch for 40 years (not real data). In OES, choose this model and press <strong>Load example</strong>, or upload your own file with the same kind of columns.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import sys, io
 import pandas as pd
@@ -120,7 +123,7 @@ print(f&quot;\n{len(oes_frame)} rows&quot;)</code></pre><div class="cell-label o
  1991  670.4  159.2
 
 40 rows</pre></div>
-<h2 id="s5"><span class="stepno">Step 5</span>Checks and specification</h2>
+<h2 id="s6"><span class="stepno">Step 6</span>Checks and specification</h2>
 <p>This runs the same model as the OES page. The first two stages check the data and set up the problem.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>oes_spec = {&#x27;stock&#x27;: &#x27;stock&#x27;, &#x27;catch&#x27;: &#x27;catch&#x27;, &#x27;time&#x27;: &#x27;year&#x27;}
 res_oes = oes.run(&quot;opt_dp&quot;, open(&quot;opt_dp.csv&quot;).read(), oes_spec)
@@ -146,7 +149,13 @@ Escapement squared -0.0006 2.7000e-05 -21.4340      0.0     -0.0006      -0.0005
 Note: Implied growth rate 0.584 and carrying capacity 1005.
 
 Note: The growth curve is fitted by least squares without measurement error in the stock.</pre></div>
-<h2 id="s6"><span class="stepno">Step 6</span>The solution</h2>
+<h2 id="s7"><span class="stepno">Step 7</span>The answer</h2>
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import textwrap
+for label, text in res_oes[&quot;explain&quot;][2:]:
+    print(textwrap.fill(f&quot;{label}: {text}&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">The answer: Catch about 179 now. In the long run the stock settles near 602 with a catch of 146 a
+year.
+What optimising gains: The rule keeps the yearly catch close to the largest sustainable one (147).</pre></div>
+<h2 id="s8"><span class="stepno">Step 8</span>The solution</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(3)
 def draw(ch):
     fig, ax = plt.subplots()
@@ -177,15 +186,15 @@ Long run under the optimal rule
              Yearly catch 145.5096
 Maximum sustainable yield 146.7380
     Latest observed stock 675.0000
-    Recommended catch now 179.1588</pre><img class="fig" src="img/dp-4.png" alt="Figure produced by the code above" loading="lazy"></div>
-<h2 id="s7"><span class="stepno">Step 7</span>Is it really the optimum?</h2>
+    Recommended catch now 179.1588</pre><img class="fig" src="img/dp-5.png" alt="Figure produced by the code above" loading="lazy"></div>
+<h2 id="s9"><span class="stepno">Step 9</span>Is it really the optimum?</h2>
 <p>A solver can stop at a point that is not the best one. These checks test the optimality conditions and the constraints.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(4)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Solution checks
                                                  Test  Statistic  p-value                 Detail
 Bellman iteration: final change in the value function      0.000      NaN    after 19 iterations
                            Catch rises with the stock        NaN      NaN                    yes
         Density dependence (squared term is negative)    -21.434      0.0 H0: no limit to growth</pre></div>
-<h2 id="s8"><span class="stepno">Step 8</span>Robustness</h2>
+<h2 id="s10"><span class="stepno">Step 10</span>Robustness</h2>
 <p>The answer is solved again under other assumptions. A recommendation that changes a lot here should be stated with that range.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(5)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Robustness of the main results
              Specification  Estimate Std. err. p-value Note
@@ -196,7 +205,7 @@ Baseline recommended catch  179.1588      None    None
       Discount factor 0.85  227.5449      None    None     
 Logarithmic value of catch  170.6201      None    None     
 Note: The estimate is the recommended catch at the latest stock.</pre></div>
-<h2 id="s9"><span class="stepno">Step 9</span>Write the paper</h2>
+<h2 id="s11"><span class="stepno">Step 11</span>Write the paper</h2>
 <p>The code below writes a first draft of the results paragraph from the numbers above. Edit it in your own words.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>values = [row[1] for row in res_oes[&quot;tables&quot;][-1][&quot;rows&quot;] if row[1] is not None]
 found = &quot;; &quot;.join(f&quot;{s[&#x27;label&#x27;].lower()} = {s[&#x27;value&#x27;]}&quot; for s in res_oes[&quot;summary&quot;])
@@ -206,7 +215,7 @@ print(textwrap.fill(f&quot;We solve the problem (dynamic programming: a harvest 
 observations. The solution gives recommended catch = 179.1588; long-run stock = 602.0884. Across 6
 variants, the reported robustness estimate ranges from 162 to 228.</pre></div>
 <p><strong>State this limitation.</strong> The example data are simulated. Real stocks are measured with error.</p>
-<h2 id="s10"><span class="stepno">Step 10</span>Exercises and solutions</h2>
+<h2 id="s12"><span class="stepno">Step 12</span>Exercises and solutions</h2>
 <p>The exercises use the small example above.</p>
 <ol>
 <li>The discount factor falls to 0.80. What happens to the long-run stock?</li>

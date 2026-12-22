@@ -54,10 +54,13 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html">TGM <b>AL MAMUN</b></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching/index.html">Teaching Courses</a><a href="../working-papers/index.html">Working Papers</a><a href="../time-series-guide/index.html">Time-Series Guide</a><a href="../ml-guide/index.html" class="current" aria-current="page">ML Guide</a><a href="../causal-inference-guide/index.html">Causal Inference</a><a href="../dsge-guide/index.html">DSGE Guide</a><a href="../Tuhin%20Al%20Mamun_CV.pdf">CV</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">A constraint that must hold along a path</div><h1>Penalty and interior-point methods: spending under a debt ceiling</h1><p class="lead">A constraint that must hold along a path. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>10</strong> steps</span><span>Data: <strong>An illustrative ten-year spending plan (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
+<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">A constraint that must hold along a path</div><h1>Penalty and interior-point methods: spending under a debt ceiling</h1><p class="lead">A constraint that must hold along a path. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>12</strong> steps</span><span>Data: <strong>An illustrative ten-year spending plan (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
 <main class="wrap"><div class="lay">
-<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>The question and the model</a><a href="#s2"><span>02</span>The method</a><a href="#s3"><span>03</span>A small example you can check by hand</a><a href="#s4"><span>04</span>Load the data</a><a href="#s5"><span>05</span>Checks and specification</a><a href="#s6"><span>06</span>The solution</a><a href="#s7"><span>07</span>Is it really the optimum?</a><a href="#s8"><span>08</span>Robustness</a><a href="#s9"><span>09</span>Write the paper</a><a href="#s10"><span>10</span>Exercises and solutions</a></aside>
-<article><p class="oes-run"><a href="../oes/index.html#opt_barrier">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>The question and the model</h2>
+<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>Why do we optimise here?</a><a href="#s2"><span>02</span>The question and the model</a><a href="#s3"><span>03</span>The method</a><a href="#s4"><span>04</span>A small example you can check by hand</a><a href="#s5"><span>05</span>Load the data</a><a href="#s6"><span>06</span>Checks and specification</a><a href="#s7"><span>07</span>The answer</a><a href="#s8"><span>08</span>The solution</a><a href="#s9"><span>09</span>Is it really the optimum?</a><a href="#s10"><span>10</span>Robustness</a><a href="#s11"><span>11</span>Write the paper</a><a href="#s12"><span>12</span>Exercises and solutions</a></aside>
+<article><p class="oes-run"><a href="../oes/index.html#opt_barrier">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>Why do we optimise here?</h2>
+<p><strong>The question.</strong> The government wants to spend early, but debt must never pass a ceiling. What is the best spending plan?</p>
+<p><strong>Why we optimise.</strong> The limit applies in every year, and spending today adds to debt in all later years. A barrier method adds a cost that grows steeply near the ceiling, solves the smooth problem, then shrinks that cost. The answer approaches the true optimum from inside the limit.</p>
+<h2 id="s2"><span class="stepno">Step 2</span>The question and the model</h2>
 <p>A government wants to front-load spending over five years, but debt must not pass 60% of GDP.</p>
 <p>In OES you upload one row per year with the value weight of spending and expected revenue, and set the starting debt and ceiling.</p>
 <div class="read">
@@ -68,9 +71,9 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 <li>plan spending under a debt limit</li>
 </ol>
 </div>
-<h2 id="s2"><span class="stepno">Step 2</span>The method</h2>
+<h2 id="s3"><span class="stepno">Step 3</span>The method</h2>
 <p>A barrier method maximises <span class="arithmatex">\(\text{benefit}+\tau\sum\ln(60-d_t)\)</span> from inside the feasible set and lets <span class="arithmatex">\(\tau\to0\)</span>. A penalty method subtracts <span class="arithmatex">\(\rho\sum\max(0,d_t-60)^2\)</span> and lets <span class="arithmatex">\(\rho\to\infty\)</span>, approaching from outside.</p>
-<h2 id="s3"><span class="stepno">Step 3</span>A small example you can check by hand</h2>
+<h2 id="s4"><span class="stepno">Step 4</span>A small example you can check by hand</h2>
 <p>These numbers are made up to show the method. The next steps use the dataset.</p>
 <p>Spending <span class="arithmatex">\(g_t\)</span> (per cent of GDP) gives benefit <span class="arithmatex">\(\sum 0.95^{t}w_t\ln g_t\)</span> with <span class="arithmatex">\(w=(30,28,24,20,20)\)</span>. Debt is <span class="arithmatex">\(d_{t+1}=1.02d_t+g_t-20\)</span>, where 20 is revenue, <span class="arithmatex">\(d_0=55\)</span>, and <span class="arithmatex">\(d_t\le60\)</span>.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
@@ -99,7 +102,7 @@ tau=0.01   spending [22.35 20.31 18.83 18.63 19.01]  peak debt 59.988
 tau=0.001  spending [22.43 20.29 18.8  18.77 18.83]  peak debt 59.999
 constrained solver: [22.44 20.29 18.8  18.8  18.8 ]</pre></div>
 <p><strong>What the small example says for policy.</strong> The barrier solution stays strictly under the ceiling, which suits limits that must never be broken. The penalty form suits soft targets. Compare the plan with and without the ceiling to show what the rule costs.</p>
-<h2 id="s4"><span class="stepno">Step 4</span>Load the data</h2>
+<h2 id="s5"><span class="stepno">Step 5</span>Load the data</h2>
 <p>An illustrative ten-year spending plan (not real data). In OES, choose this model and press <strong>Load example</strong>, or upload your own file with the same kind of columns.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import sys, io
 import pandas as pd
@@ -116,7 +119,7 @@ print(f&quot;\n{len(oes_frame)} rows&quot;)</code></pre><div class="cell-label o
  2031      22       20
 
 10 rows</pre></div>
-<h2 id="s5"><span class="stepno">Step 5</span>Checks and specification</h2>
+<h2 id="s6"><span class="stepno">Step 6</span>Checks and specification</h2>
 <p>This runs the same model as the OES page. The first two stages check the data and set up the problem.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>oes_spec = {&#x27;weight&#x27;: &#x27;weight&#x27;, &#x27;revenue&#x27;: &#x27;revenue&#x27;, &#x27;time&#x27;: &#x27;year&#x27;}
 res_oes = oes.run(&quot;opt_barrier&quot;, open(&quot;opt_barrier.csv&quot;).read(), oes_spec)
@@ -142,7 +145,13 @@ Starting debt                                     55.0
       Ceiling                                     60.0
         r - g                                     0.02
     Objective discounted sum of weight x log(spending)</pre></div>
-<h2 id="s6"><span class="stepno">Step 6</span>The solution</h2>
+<h2 id="s7"><span class="stepno">Step 7</span>The answer</h2>
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import textwrap
+for label, text in res_oes[&quot;explain&quot;][2:]:
+    print(textwrap.fill(f&quot;{label}: {text}&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">The answer: Spend 22.4% of GDP in 2027 and 18.8% in 2036.
+What optimising gains: Debt stays within the ceiling in every year, and the ceiling binds from 2029.
+The shadow values show in which years a higher ceiling would matter.</pre></div>
+<h2 id="s8"><span class="stepno">Step 8</span>The solution</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(3)
 def draw(ch):
     fig, ax = plt.subplots()
@@ -175,8 +184,8 @@ Barrier path
      1.0000e-02              22.1738    59.9848
      1.0000e-03              22.3415    59.9985
      1.0000e-04              22.3747    59.9999
-     1.0000e-05              22.3793    60.0000</pre><img class="fig" src="img/barrier-4.png" alt="Figure produced by the code above" loading="lazy"></div>
-<h2 id="s7"><span class="stepno">Step 7</span>Is it really the optimum?</h2>
+     1.0000e-05              22.3793    60.0000</pre><img class="fig" src="img/barrier-5.png" alt="Figure produced by the code above" loading="lazy"></div>
+<h2 id="s9"><span class="stepno">Step 9</span>Is it really the optimum?</h2>
 <p>A solver can stop at a point that is not the best one. These checks test the optimality conditions and the constraints.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(4)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Kuhn-Tucker conditions
                                    Test   Statistic p-value                          Detail
@@ -189,7 +198,7 @@ Penalty method (approaches from outside)
             1.0    60.3298              22.4099
           100.0    60.0034              22.3802
         10000.0    60.0000              22.3794</pre></div>
-<h2 id="s8"><span class="stepno">Step 8</span>Robustness</h2>
+<h2 id="s10"><span class="stepno">Step 10</span>Robustness</h2>
 <p>The answer is solved again under other assumptions. A recommendation that changes a lot here should be stated with that range.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(5)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Robustness of the main results
                Specification  Estimate Std. err. p-value Note
@@ -200,7 +209,7 @@ Baseline first-year spending   22.3793      None    None
         Discount factor 0.90   23.0060      None    None     
                Equal weights   21.0561      None    None     
 Note: The estimate is first-year spending.</pre></div>
-<h2 id="s9"><span class="stepno">Step 9</span>Write the paper</h2>
+<h2 id="s11"><span class="stepno">Step 11</span>Write the paper</h2>
 <p>The code below writes a first draft of the results paragraph from the numbers above. Edit it in your own words.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>values = [row[1] for row in res_oes[&quot;tables&quot;][-1][&quot;rows&quot;] if row[1] is not None]
 found = &quot;; &quot;.join(f&quot;{s[&#x27;label&#x27;].lower()} = {s[&#x27;value&#x27;]}&quot; for s in res_oes[&quot;summary&quot;])
@@ -210,7 +219,7 @@ print(textwrap.fill(f&quot;We solve the problem (penalty and interior-point meth
 observations. The solution gives first-year spending = 22.3793; peak debt = 60.0. Across 6 variants,
 the reported robustness estimate ranges from 20.7 to 24.2.</pre></div>
 <p><strong>State this limitation.</strong> The example numbers are made up, and revenue does not respond to spending.</p>
-<h2 id="s10"><span class="stepno">Step 10</span>Exercises and solutions</h2>
+<h2 id="s12"><span class="stepno">Step 12</span>Exercises and solutions</h2>
 <p>The exercises use the small example above.</p>
 <ol>
 <li>Solve with a ceiling of 65.</li>

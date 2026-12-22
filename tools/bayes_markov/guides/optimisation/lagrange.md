@@ -7,6 +7,12 @@ oes: opt_lagrange
 lead: A fixed budget must be split between uses. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** The investment budget is fixed. How much should each type of public capital get?
+
+**Why we optimise.** Giving more to one type means giving less to another. The Lagrange method finds the split where one more unit of money raises output by the same proportion everywhere. If it did not, moving money would raise output.
+
 ## The question and the model
 
 A government has 100 billion to divide between health and education. Each gives diminishing returns. How should it split the money?
@@ -78,6 +84,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

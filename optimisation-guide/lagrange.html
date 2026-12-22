@@ -54,10 +54,13 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html">TGM <b>AL MAMUN</b></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching/index.html">Teaching Courses</a><a href="../working-papers/index.html">Working Papers</a><a href="../time-series-guide/index.html">Time-Series Guide</a><a href="../ml-guide/index.html" class="current" aria-current="page">ML Guide</a><a href="../causal-inference-guide/index.html">Causal Inference</a><a href="../dsge-guide/index.html">DSGE Guide</a><a href="../Tuhin%20Al%20Mamun_CV.pdf">CV</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">A fixed budget must be split between uses</div><h1>Lagrange multipliers: allocating a public investment budget</h1><p class="lead">A fixed budget must be split between uses. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>10</strong> steps</span><span>Data: <strong>US state public and private capital, employment and output, 1970–1986 (Munnell)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
+<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">A fixed budget must be split between uses</div><h1>Lagrange multipliers: allocating a public investment budget</h1><p class="lead">A fixed budget must be split between uses. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>12</strong> steps</span><span>Data: <strong>US state public and private capital, employment and output, 1970–1986 (Munnell)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
 <main class="wrap"><div class="lay">
-<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>The question and the model</a><a href="#s2"><span>02</span>The method</a><a href="#s3"><span>03</span>A small example you can check by hand</a><a href="#s4"><span>04</span>Load the data</a><a href="#s5"><span>05</span>Checks and specification</a><a href="#s6"><span>06</span>The solution</a><a href="#s7"><span>07</span>Is it really the optimum?</a><a href="#s8"><span>08</span>Robustness</a><a href="#s9"><span>09</span>Write the paper</a><a href="#s10"><span>10</span>Exercises and solutions</a></aside>
-<article><p class="oes-run"><a href="../oes/index.html#opt_lagrange">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>The question and the model</h2>
+<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>Why do we optimise here?</a><a href="#s2"><span>02</span>The question and the model</a><a href="#s3"><span>03</span>The method</a><a href="#s4"><span>04</span>A small example you can check by hand</a><a href="#s5"><span>05</span>Load the data</a><a href="#s6"><span>06</span>Checks and specification</a><a href="#s7"><span>07</span>The answer</a><a href="#s8"><span>08</span>The solution</a><a href="#s9"><span>09</span>Is it really the optimum?</a><a href="#s10"><span>10</span>Robustness</a><a href="#s11"><span>11</span>Write the paper</a><a href="#s12"><span>12</span>Exercises and solutions</a></aside>
+<article><p class="oes-run"><a href="../oes/index.html#opt_lagrange">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>Why do we optimise here?</h2>
+<p><strong>The question.</strong> The investment budget is fixed. How much should each type of public capital get?</p>
+<p><strong>Why we optimise.</strong> Giving more to one type means giving less to another. The Lagrange method finds the split where one more unit of money raises output by the same proportion everywhere. If it did not, moving money would raise output.</p>
+<h2 id="s2"><span class="stepno">Step 2</span>The question and the model</h2>
 <p>A government has 100 billion to divide between health and education. Each gives diminishing returns. How should it split the money?</p>
 <p>In OES a Cobb-Douglas production function <span class="arithmatex">\(\ln y=\alpha+\sum_j\beta_j\ln k_j+\gamma'\ln z+e\)</span> is estimated, and a capital budget is allocated to maximise predicted output. The Lagrange conditions give shares proportional to the elasticities.</p>
 <div class="read">
@@ -68,9 +71,9 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 <li>allocate a fixed budget</li>
 </ol>
 </div>
-<h2 id="s2"><span class="stepno">Step 2</span>The method</h2>
+<h2 id="s3"><span class="stepno">Step 3</span>The method</h2>
 <p>Form <span class="arithmatex">\(\mathcal L=60\ln h+40\ln e+\mu\,(100-h-e)\)</span>. The conditions <span class="arithmatex">\(60/h=\mu\)</span>, <span class="arithmatex">\(40/e=\mu\)</span> and <span class="arithmatex">\(h+e=100\)</span> say that the last unit of money must do equal good in both uses.</p>
-<h2 id="s3"><span class="stepno">Step 3</span>A small example you can check by hand</h2>
+<h2 id="s4"><span class="stepno">Step 4</span>A small example you can check by hand</h2>
 <p>These numbers are made up to show the method. The next steps use the dataset.</p>
 <p>Social benefit is <span class="arithmatex">\(B=60\ln h+40\ln e\)</span> with <span class="arithmatex">\(h+e=100\)</span>.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
@@ -84,7 +87,7 @@ print(f&quot;health {x[0]:.2f}, education {x[1]:.2f}, multiplier {60/x[0]:.3f}&q
 print(f&quot;gain from one extra billion: {solve(101)[1] - B:.3f}&quot;)</code></pre><div class="cell-label out-l">Output</div><pre class="out">health 60.00, education 40.00, multiplier 1.000
 gain from one extra billion: 0.995</pre></div>
 <p><strong>What the small example says for policy.</strong> The multiplier is the value of one more billion. Compare it with the cost of raising that billion: if the value is higher, a larger budget is worth it.</p>
-<h2 id="s4"><span class="stepno">Step 4</span>Load the data</h2>
+<h2 id="s5"><span class="stepno">Step 5</span>Load the data</h2>
 <p>US state public and private capital, employment and output, 1970–1986 (Munnell). In OES, choose this model and press <strong>Load example</strong>, or upload your own file with the same kind of columns.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import sys, io
 import pandas as pd
@@ -101,7 +104,7 @@ ALABAMA  1973       6 16406.26 7907.66 1742.41 6756.19 40084.01 33430 1135.5    
 ALABAMA  1974       6 16762.67 8025.52 1734.85 7002.29 42057.31 33749 1169.8    5.5
 
 816 rows</pre></div>
-<h2 id="s5"><span class="stepno">Step 5</span>Checks and specification</h2>
+<h2 id="s6"><span class="stepno">Step 6</span>Checks and specification</h2>
 <p>This runs the same model as the OES page. The first two stages check the data and set up the problem.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>oes_spec = {&#x27;y&#x27;: &#x27;gsp&#x27;, &#x27;public&#x27;: [&#x27;hwy&#x27;, &#x27;water&#x27;, &#x27;util&#x27;], &#x27;controls&#x27;: [&#x27;pc&#x27;, &#x27;emp&#x27;], &#x27;unit&#x27;: &#x27;state&#x27;}
 res_oes = oes.run(&quot;opt_lagrange&quot;, open(&quot;opt_lagrange.csv&quot;).read(), oes_spec)
@@ -134,7 +137,14 @@ log water 0.1145     0.0347 3.2993   0.0010      0.0465       0.1825
   log emp 0.5579     0.0652 8.5553   0.0000      0.4301       0.6857
 
 Note: Production-function elasticities are associations, not causal effects; the allocation is only as good as they are.</pre></div>
-<h2 id="s6"><span class="stepno">Step 6</span>The solution</h2>
+<h2 id="s7"><span class="stepno">Step 7</span>The answer</h2>
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import textwrap
+for label, text in res_oes[&quot;explain&quot;][2:]:
+    print(textwrap.fill(f&quot;{label}: {text}&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">The answer: Split the budget: hwy 35%, water 63%, util 2%.
+What optimising gains: Compared with the current mix, the model predicts about 15.9% more output
+from the same money. The elasticities are associations, so treat this as a direction, not a
+forecast.</pre></div>
+<h2 id="s8"><span class="stepno">Step 8</span>The solution</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(3)
 def draw(ch):
     fig, ax = plt.subplots()
@@ -156,15 +166,15 @@ Summary
                                                Quantity      Value
                                                  Budget 2.5037e+04
     Multiplier: proportional output gain per extra unit 7.0000e-06
-Proportional output gain from reallocating funded types 1.4742e-01</pre><img class="fig" src="img/lagrange-4.png" alt="Figure produced by the code above" loading="lazy"></div>
-<h2 id="s7"><span class="stepno">Step 7</span>Is it really the optimum?</h2>
+Proportional output gain from reallocating funded types 1.4742e-01</pre><img class="fig" src="img/lagrange-5.png" alt="Figure produced by the code above" loading="lazy"></div>
+<h2 id="s9"><span class="stepno">Step 9</span>Is it really the optimum?</h2>
 <p>A solver can stop at a point that is not the best one. These checks test the optimality conditions and the constraints.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(4)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Optimality checks
                                              Test   Statistic p-value                                   Detail
             Budget constraint: spent minus budget -0.0000e+00    None                              should be 0
 Closed form against numerical solver: largest gap  7.5000e-05    None                          share of budget
              Types with a non-positive elasticity  0.0000e+00    None they receive nothing: treat with caution</pre></div>
-<h2 id="s8"><span class="stepno">Step 8</span>Robustness</h2>
+<h2 id="s10"><span class="stepno">Step 10</span>Robustness</h2>
 <p>The answer is solved again under other assumptions. A recommendation that changes a lot here should be stated with that range.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(5)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Robustness of the main results
                       Specification  Estimate Std. err. p-value Note
@@ -173,7 +183,7 @@ Baseline: share of the largest item    0.6279      None    None
              First half of the rows    0.4496      None    None     
             Second half of the rows    0.6175      None    None     
            Constant returns imposed    0.8570      None    None</pre></div>
-<h2 id="s9"><span class="stepno">Step 9</span>Write the paper</h2>
+<h2 id="s11"><span class="stepno">Step 11</span>Write the paper</h2>
 <p>The code below writes a first draft of the results paragraph from the numbers above. Edit it in your own words.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>values = [row[1] for row in res_oes[&quot;tables&quot;][-1][&quot;rows&quot;] if row[1] is not None]
 found = &quot;; &quot;.join(f&quot;{s[&#x27;label&#x27;].lower()} = {s[&#x27;value&#x27;]}&quot; for s in res_oes[&quot;summary&quot;])
@@ -183,7 +193,7 @@ print(textwrap.fill(f&quot;We solve the problem (lagrange multipliers: allocatin
 observations. The solution gives largest item = water; its share = 0.6279. Across 5 variants, the
 reported robustness estimate ranges from 0.45 to 0.857.</pre></div>
 <p><strong>State this limitation.</strong> The elasticities are associations. Public capital and output affect each other, and fixed effects change the answer a great deal (see the robustness step).</p>
-<h2 id="s10"><span class="stepno">Step 10</span>Exercises and solutions</h2>
+<h2 id="s12"><span class="stepno">Step 12</span>Exercises and solutions</h2>
 <p>The exercises use the small example above.</p>
 <ol>
 <li>The budget rises to 120. Find the new split and multiplier.</li>

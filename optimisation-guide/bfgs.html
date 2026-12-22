@@ -54,16 +54,20 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html">TGM <b>AL MAMUN</b></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching/index.html">Teaching Courses</a><a href="../working-papers/index.html">Working Papers</a><a href="../time-series-guide/index.html">Time-Series Guide</a><a href="../ml-guide/index.html" class="current" aria-current="page">ML Guide</a><a href="../causal-inference-guide/index.html">Causal Inference</a><a href="../dsge-guide/index.html">DSGE Guide</a><a href="../Tuhin%20Al%20Mamun_CV.pdf">CV</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">More parameters, no second derivatives</div><h1>Quasi-Newton (BFGS): a rule with interest-rate smoothing</h1><p class="lead">More parameters, no second derivatives. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>10</strong> steps</span><span>Data: <strong>U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
+<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">More parameters, no second derivatives</div><h1>Quasi-Newton (BFGS): a rule with interest-rate smoothing</h1><p class="lead">More parameters, no second derivatives. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>12</strong> steps</span><span>Data: <strong>A simulated quarterly economy: output gap, inflation and policy rate (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
 <main class="wrap"><div class="lay">
-<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>The question and the model</a><a href="#s2"><span>02</span>The method</a><a href="#s3"><span>03</span>A small example you can check by hand</a><a href="#s4"><span>04</span>Load the data</a><a href="#s5"><span>05</span>Checks and specification</a><a href="#s6"><span>06</span>The solution</a><a href="#s7"><span>07</span>Is it really the optimum?</a><a href="#s8"><span>08</span>Robustness</a><a href="#s9"><span>09</span>Write the paper</a><a href="#s10"><span>10</span>Exercises and solutions</a></aside>
-<article><p class="oes-run"><a href="../oes/index.html#opt_bfgs">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>The question and the model</h2>
+<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>Why do we optimise here?</a><a href="#s2"><span>02</span>The question and the model</a><a href="#s3"><span>03</span>The method</a><a href="#s4"><span>04</span>A small example you can check by hand</a><a href="#s5"><span>05</span>Load the data</a><a href="#s6"><span>06</span>Checks and specification</a><a href="#s7"><span>07</span>The answer</a><a href="#s8"><span>08</span>The solution</a><a href="#s9"><span>09</span>Is it really the optimum?</a><a href="#s10"><span>10</span>Robustness</a><a href="#s11"><span>11</span>Write the paper</a><a href="#s12"><span>12</span>Exercises and solutions</a></aside>
+<article><p class="oes-run"><a href="../oes/index.html#opt_bfgs">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>Why do we optimise here?</h2>
+<p><strong>The question.</strong> Should the bank also move its rate gradually, keeping part of last quarter's rate?</p>
+<p><strong>Why we optimise.</strong> Sudden rate changes unsettle markets. Adding last quarter's rate gives a third coefficient. BFGS gets most of Newton's speed without computing second derivatives, which matters as the number of coefficients grows.</p>
+<h2 id="s2"><span class="stepno">Step 2</span>The question and the model</h2>
 <p>The bank asks whether its rule should also respond to last quarter's interest rate, that is, whether to smooth the rate.</p>
-<p>In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap <span class="arithmatex">\(x_t\)</span> (here minus the deviation of unemployment from its mean) and a Phillips curve for four-quarter inflation <span class="arithmatex">\(\pi_t\)</span>:</p>
+<p>In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap <span class="arithmatex">\(x_t\)</span> (the output_gap column in the example data) and a Phillips curve for four-quarter inflation <span class="arithmatex">\(\pi_t\)</span>:</p>
 <div class="arithmatex">\[
 x_t=a_0+a_1x_{t-1}+a_2x_{t-2}-b\,(i_{t-1}-\pi_{t-1})+e_t,\qquad \pi_t=c_0+c\,\pi_{t-1}+k\,x_{t-1}+u_t .
 \]</div>
-<p>The policymaker weighs inflation, the gap and the interest rate: <span class="arithmatex">\(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\)</span>. Reduced-form data often cannot identify <span class="arithmatex">\(b\)</span>, because central banks raise rates when demand is strong. When the estimate has the wrong sign or is near zero, OES says so and uses the value you set (0.1 by default). Report this whenever it happens. The rule is extended with last quarter's rate, <span class="arithmatex">\(i_t=\rho i_{t-1}+\phi_\pi\pi_t+\phi_xx_t\)</span>, and rate changes are penalised.</p>
+<p>The policymaker weighs inflation, the gap and the interest rate: <span class="arithmatex">\(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\)</span>, with <span class="arithmatex">\(\lambda=0.5\)</span> and <span class="arithmatex">\(\mu=0.1\)</span>.</p>
+<p>The example data are simulated with known coefficients, so you can see that the method works. On real data, check the sign of <span class="arithmatex">\(b\)</span> first: central banks raise rates when demand is strong, so a regression often cannot identify it. OES then warns you and uses the value you set. The rule is extended with last quarter's rate, <span class="arithmatex">\(i_t=\rho i_{t-1}+\phi_\pi\pi_t+\phi_xx_t\)</span>, and rate changes are penalised.</p>
 <div class="read">
 <p><strong>What you will learn</strong></p>
 <ol>
@@ -72,9 +76,9 @@ x_t=a_0+a_1x_{t-1}+a_2x_{t-2}-b\,(i_{t-1}-\pi_{t-1})+e_t,\qquad \pi_t=c_0+c\,\pi
 <li>measure the value of a more complex rule</li>
 </ol>
 </div>
-<h2 id="s2"><span class="stepno">Step 2</span>The method</h2>
+<h2 id="s3"><span class="stepno">Step 3</span>The method</h2>
 <p>BFGS starts with a simple guess of the inverse Hessian and improves it using the change in the gradient at each step. It needs no second derivatives.</p>
-<h2 id="s3"><span class="stepno">Step 3</span>A small example you can check by hand</h2>
+<h2 id="s4"><span class="stepno">Step 4</span>A small example you can check by hand</h2>
 <p>These numbers are made up to show the method. The next steps use the dataset.</p>
 <p>Output and inflation (deviations from steady state) follow</p>
 <div class="arithmatex">\[
@@ -111,8 +115,8 @@ print(f&quot;two coefficients: {two.x.round(3)}, loss {two.fun:.4f}&quot;)
 print(f&quot;with smoothing:  {three.x.round(3)}, loss {three.fun:.4f}, {three.nit} iterations&quot;)</code></pre><div class="cell-label out-l">Output</div><pre class="out">two coefficients: [1.302 0.502], loss 2.3218
 with smoothing:  [0.774 0.489 0.495], loss 2.1912, 9 iterations</pre></div>
 <p><strong>What the small example says for policy.</strong> Compare the improvement with the cost of a harder rule to communicate. Smoothing matters more when the bank dislikes rate changes.</p>
-<h2 id="s4"><span class="stepno">Step 4</span>Load the data</h2>
-<p>U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009. In OES, choose this model and press <strong>Load example</strong>, or upload your own file with the same kind of columns.</p>
+<h2 id="s5"><span class="stepno">Step 5</span>Load the data</h2>
+<p>A simulated quarterly economy: output gap, inflation and policy rate (not real data). In OES, choose this model and press <strong>Load example</strong>, or upload your own file with the same kind of columns.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import sys, io
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -120,17 +124,17 @@ sys.path.insert(0, &quot;../../oes/engine&quot;)
 import oes_engine as oes
 oes_frame = pd.read_csv(&quot;opt_bfgs.csv&quot;)
 print(oes_frame.head().to_string(index=False))
-print(f&quot;\n{len(oes_frame)} rows&quot;)</code></pre><div class="cell-label out-l">Output</div><pre class="out">  date  gdp_growth  cons_growth  inv_growth  gov_growth  income_growth  inflation  m1_growth  tbilrate  unemp
-1959Q2      9.9769       6.1144     32.0851      9.4658         6.8935     2.3396     5.6860      3.08    5.1
-1959Q3     -0.4772       4.1544    -28.8524      8.1923        -0.6882     2.7351    -3.4019      3.82    5.3
-1959Q4      1.3978       0.4336     13.7700     -5.9125         3.0980     0.2725    -1.4260      4.33    5.6
-1960Q1      8.8761       3.8137     41.0655    -18.4787         4.9810     2.3086    -1.1445      3.50    5.2
-1960Q2     -1.8738       5.0290    -42.6775     -1.5599         2.1624     0.1354     1.7155      2.68    5.2
+print(f&quot;\n{len(oes_frame)} rows&quot;)</code></pre><div class="cell-label out-l">Output</div><pre class="out">  date  output_gap  inflation  policy_rate  spending_growth
+1965Q1      -3.934      2.644        5.539            2.499
+1965Q2      -4.303      2.069        4.794            4.563
+1965Q3      -4.292      1.916        3.182            2.122
+1965Q4      -4.637      1.223        0.917            2.964
+1966Q1      -3.199     -0.019        1.124            3.686
 
-202 rows</pre></div>
-<h2 id="s5"><span class="stepno">Step 5</span>Checks and specification</h2>
+240 rows</pre></div>
+<h2 id="s6"><span class="stepno">Step 6</span>Checks and specification</h2>
 <p>This runs the same model as the OES page. The first two stages check the data and set up the problem.</p>
-<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>oes_spec = {&#x27;unemp&#x27;: &#x27;unemp&#x27;, &#x27;inflation&#x27;: &#x27;inflation&#x27;, &#x27;rate&#x27;: &#x27;tbilrate&#x27;, &#x27;time&#x27;: &#x27;date&#x27;}
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>oes_spec = {&#x27;unemp&#x27;: &#x27;output_gap&#x27;, &#x27;inflation&#x27;: &#x27;inflation&#x27;, &#x27;rate&#x27;: &#x27;policy_rate&#x27;, &#x27;time&#x27;: &#x27;date&#x27;, &#x27;activity&#x27;: &#x27;gap&#x27;, &#x27;infl&#x27;: &#x27;annual&#x27;}
 res_oes = oes.run(&quot;opt_bfgs&quot;, open(&quot;opt_bfgs.csv&quot;).read(), oes_spec)
 assert &quot;error&quot; not in res_oes, res_oes.get(&quot;error&quot;)
 def show(step, limit=14):
@@ -143,38 +147,43 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes[&quot;notes&quot;]: print(&quot;Note:&quot;, note)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Descriptive statistics
- Variable  Obs.   Mean  Std. dev.     Min    Max  Skewness  Kurtosis
-    unemp   202 5.8851     1.4622  3.4000 10.700     0.758     3.589
-inflation   202 3.9811     3.2495 -8.7916 14.623     0.739     5.254
- tbilrate   202 5.3241     2.8045  0.1200 15.330     0.983     4.646
+   Variable  Obs.    Mean  Std. dev.    Min   Max  Skewness  Kurtosis
+ output_gap   240 -0.1102     1.5990 -4.637 4.367     0.329     3.212
+  inflation   240  1.5570     1.3846 -1.498 5.086     0.173     2.576
+policy_rate   240  3.5357     2.1066 -2.836 9.013     0.191     2.929
 
 Is the transmission channel identified?
-                                                         Test  Statistic  p-value                                                 Detail
-Demand falls when the real rate rises (estimated sensitivity)    -0.0042   0.7338 calibrated value used instead: wrong sign or near zero
+                                                         Test  Statistic  p-value        Detail
+Demand falls when the real rate rises (estimated sensitivity)     0.1883      0.0 estimate used
 Note: Reduced-form estimates often fail to identify the effect of the policy rate, because the central bank raises rates when demand is strong.
 
 Demand equation
-     Variable   Coef.  Std. err.        z  p-value  95% CI low  95% CI high
-     Constant -0.0078     0.0172  -0.4552   0.6490     -0.0414       0.0258
-      Gap(-1)  1.6632     0.0657  25.3168   0.0000      1.5345       1.7920
-      Gap(-2) -0.7027     0.0610 -11.5165   0.0000     -0.8223      -0.5831
-Real rate(-1)  0.0042     0.0125   0.3401   0.7338     -0.0202       0.0287
+     Variable   Coef.  Std. err.       z  p-value  95% CI low  95% CI high
+     Constant  0.0130     0.0434  0.3004   0.7638     -0.0720       0.0981
+      Gap(-1)  1.1658     0.0551 21.1444   0.0000      1.0578       1.2739
+      Gap(-2) -0.3024     0.0565 -5.3512   0.0000     -0.4132      -0.1917
+Real rate(-1) -0.1883     0.0367 -5.1308   0.0000     -0.2602      -0.1164
 
 Phillips curve (four-quarter inflation)
-     Variable   Coef.  Std. err.       z  p-value  95% CI low  95% CI high
-     Constant -0.0080     0.0644 -0.1240   0.9013     -0.1341       0.1182
-Inflation(-1)  0.9728     0.0301 32.2822   0.0000      0.9137       1.0318
-      Gap(-1)  0.1081     0.0432  2.5001   0.0124      0.0234       0.1929
+     Variable  Coef.  Std. err.       z  p-value  95% CI low  95% CI high
+     Constant 0.0036     0.0303  0.1182   0.9059     -0.0559       0.0630
+Inflation(-1) 0.9302     0.0205 45.2974   0.0000      0.8900       0.9705
+      Gap(-1) 0.1157     0.0183  6.3049   0.0000      0.0797       0.1516
 
 Objective
                    Item                                           Value
                    Loss var(inflation) + lambda var(gap) + mu var(rate)
                  lambda                                             0.5
-                     mu                                             0.5
-Demand sensitivity used                                             0.1
-
-Note: The data give a demand sensitivity with the wrong sign or near zero; the value you set (0.1) is used. State this in any write-up.</pre></div>
-<h2 id="s6"><span class="stepno">Step 6</span>The solution</h2>
+                     mu                                             0.1
+Demand sensitivity used                                          0.1883</pre></div>
+<h2 id="s7"><span class="stepno">Step 7</span>The answer</h2>
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import textwrap
+for label, text in res_oes[&quot;explain&quot;][2:]:
+    print(textwrap.fill(f&quot;{label}: {text}&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">The answer: Put a weight of 0.32 on last quarter&#x27;s rate, with responses of 1.11 to inflation and
+0.73 to the gap.
+What optimising gains: Smoothing lowers the loss from 3.01 to 2.92. Compared with the rule in your
+data (inflation 1.23, gap 0.20), the loss falls from 3.68 to 2.92, or 21% lower.</pre></div>
+<h2 id="s8"><span class="stepno">Step 8</span>The solution</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(3)
 def draw(ch):
     fig, ax = plt.subplots()
@@ -187,51 +196,51 @@ def draw(ch):
             ax.plot(xv, yv, label=sr[&quot;name&quot;])
     ax.set_title(ch[&quot;title&quot;]); ax.set_xlabel(ch[&quot;xlabel&quot;]); ax.set_ylabel(ch[&quot;ylabel&quot;]); ax.legend()
 draw(res_oes[&quot;charts&quot;][0])</code></pre><div class="cell-label out-l">Output</div><pre class="out">Optimised rule with smoothing
-                    Quantity   Value
-       Response to inflation  1.5062
-         Response to the gap  0.8980
-Weight on last period&#x27;s rate  0.0976
-                        Loss 11.1035
-         Var(change in rate)  1.5923
+                    Quantity  Value
+       Response to inflation 1.1145
+         Response to the gap 0.7307
+Weight on last period&#x27;s rate 0.3205
+                        Loss 2.9170
+         Var(change in rate) 0.7051
 
 Value of the extra term
-            Rule    Loss
-Two coefficients 11.1384
-  With smoothing 11.1035
+            Rule   Loss
+Two coefficients 3.0097
+  With smoothing 2.9170
 
 BFGS alone from (1.5, 0.5, 0)
- Iterations  Function evaluations    Loss
-          8                    48 11.1035</pre><img class="fig" src="img/bfgs-4.png" alt="Figure produced by the code above" loading="lazy"></div>
-<h2 id="s7"><span class="stepno">Step 7</span>Is it really the optimum?</h2>
+ Iterations  Function evaluations  Loss
+          9                    48 2.917</pre><img class="fig" src="img/bfgs-5.png" alt="Figure produced by the code above" loading="lazy"></div>
+<h2 id="s9"><span class="stepno">Step 9</span>Is it really the optimum?</h2>
 <p>A solver can stop at a point that is not the best one. These checks test the optimality conditions and the constraints.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(4)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Optimality conditions
                                                Test  Statistic p-value                             Detail
                First-order condition: gradient norm     0.0000    None                      close to zero
-Second-order condition: smallest Hessian eigenvalue     1.5722    None          positive: a local minimum
-                    Condition number of the Hessian    35.9400    None large values mean a flat direction</pre></div>
-<h2 id="s8"><span class="stepno">Step 8</span>Robustness</h2>
+Second-order condition: smallest Hessian eigenvalue     0.5307    None          positive: a local minimum
+                    Condition number of the Hessian    18.5500    None large values mean a flat direction</pre></div>
+<h2 id="s10"><span class="stepno">Step 10</span>Robustness</h2>
 <p>The answer is solved again under other assumptions. A recommendation that changes a lot here should be stated with that range.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(5)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Robustness of the main results
                      Specification  Estimate Std. err. p-value Note
-                          Baseline    1.5062      None    None     
-          Weight on the gap halved    1.4988      None    None     
-         Weight on the gap doubled    1.5224      None    None     
-      Interest-rate weight doubled    1.5306      None    None     
-     Demand sensitivity 50% larger    1.5104      None    None     
- Model estimated on the first half    1.7246      None    None     
-Model estimated on the second half    0.6185      None    None     
-        No penalty on rate changes    2.2161      None    None</pre></div>
-<h2 id="s9"><span class="stepno">Step 9</span>Write the paper</h2>
+                          Baseline    1.1145      None    None     
+          Weight on the gap halved    1.0977      None    None     
+         Weight on the gap doubled    1.1392      None    None     
+      Interest-rate weight doubled    1.1072      None    None     
+     Demand sensitivity 50% larger    1.1791      None    None     
+ Model estimated on the first half    0.8774      None    None     
+Model estimated on the second half    1.1289      None    None     
+        No penalty on rate changes    2.6188      None    None</pre></div>
+<h2 id="s11"><span class="stepno">Step 11</span>Write the paper</h2>
 <p>The code below writes a first draft of the results paragraph from the numbers above. Edit it in your own words.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>values = [row[1] for row in res_oes[&quot;tables&quot;][-1][&quot;rows&quot;] if row[1] is not None]
 found = &quot;; &quot;.join(f&quot;{s[&#x27;label&#x27;].lower()} = {s[&#x27;value&#x27;]}&quot; for s in res_oes[&quot;summary&quot;])
 import textwrap
 print(textwrap.fill(f&quot;We solve the problem (quasi-newton (bfgs): a rule with interest-rate smoothing) using {res_oes[&#x27;nobs&#x27;]} observations. The solution gives {found}. &quot;
-      f&quot;Across {len(values)} variants, the reported robustness estimate ranges from {min(values):.3g} to {max(values):.3g}.&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">We solve the problem (quasi-newton (bfgs): a rule with interest-rate smoothing) using 202
-observations. The solution gives response to inflation = 1.5062; smoothing = 0.0976; loss = 11.1035.
-Across 8 variants, the reported robustness estimate ranges from 0.619 to 2.22.</pre></div>
+      f&quot;Across {len(values)} variants, the reported robustness estimate ranges from {min(values):.3g} to {max(values):.3g}.&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">We solve the problem (quasi-newton (bfgs): a rule with interest-rate smoothing) using 240
+observations. The solution gives response to inflation = 1.1145; smoothing = 0.3205; loss = 2.917.
+Across 8 variants, the reported robustness estimate ranges from 0.877 to 2.62.</pre></div>
 <p><strong>State this limitation.</strong> A rule optimised on an estimated model assumes the model does not change with the rule (the Lucas critique).</p>
-<h2 id="s10"><span class="stepno">Step 10</span>Exercises and solutions</h2>
+<h2 id="s12"><span class="stepno">Step 12</span>Exercises and solutions</h2>
 <p>The exercises use the small example above.</p>
 <ol>
 <li>Set the smoothing penalty to zero. What happens to <span class="arithmatex">\(\rho\)</span> and the gain?</li>

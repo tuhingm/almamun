@@ -7,6 +7,12 @@ oes: opt_barrier
 lead: A constraint that must hold along a path. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** The government wants to spend early, but debt must never pass a ceiling. What is the best spending plan?
+
+**Why we optimise.** The limit applies in every year, and spending today adds to debt in all later years. A barrier method adds a cost that grows steeply near the ceiling, solves the smooth problem, then shrinks that cost. The answer approaches the true optimum from inside the limit.
+
 ## The question and the model
 
 A government wants to front-load spending over five years, but debt must not pass 60% of GDP.
@@ -89,6 +95,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution
