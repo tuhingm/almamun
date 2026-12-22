@@ -153,6 +153,7 @@ def page_name(title):
 
 
 pages = sorted(p for p in ROOT.rglob("*.html") if not p.name.startswith("google") and "oes/m/" not in p.as_posix() and "optimisation-guide/" not in p.as_posix()
+               and p.relative_to(ROOT).parts[0] not in ("bn", "ko")
                and not any(part.startswith((".", "tools", "node_modules")) for part in p.relative_to(ROOT).parts))
 texts = {p: p.read_text() for p in pages}
 
