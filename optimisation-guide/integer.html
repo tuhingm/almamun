@@ -54,10 +54,13 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html">TGM <b>AL MAMUN</b></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching/index.html">Teaching Courses</a><a href="../working-papers/index.html">Working Papers</a><a href="../time-series-guide/index.html">Time-Series Guide</a><a href="../ml-guide/index.html" class="current" aria-current="page">ML Guide</a><a href="../causal-inference-guide/index.html">Causal Inference</a><a href="../dsge-guide/index.html">DSGE Guide</a><a href="../Tuhin%20Al%20Mamun_CV.pdf">CV</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">Yes-or-no choices under a budget</div><h1>Integer programming: choosing public projects</h1><p class="lead">Yes-or-no choices under a budget. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>10</strong> steps</span><span>Data: <strong>An illustrative list of city projects (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
+<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">Yes-or-no choices under a budget</div><h1>Integer programming: choosing public projects</h1><p class="lead">Yes-or-no choices under a budget. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>12</strong> steps</span><span>Data: <strong>An illustrative list of city projects (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
 <main class="wrap"><div class="lay">
-<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>The question and the model</a><a href="#s2"><span>02</span>The method</a><a href="#s3"><span>03</span>A small example you can check by hand</a><a href="#s4"><span>04</span>Load the data</a><a href="#s5"><span>05</span>Checks and specification</a><a href="#s6"><span>06</span>The solution</a><a href="#s7"><span>07</span>Is it really the optimum?</a><a href="#s8"><span>08</span>Robustness</a><a href="#s9"><span>09</span>Write the paper</a><a href="#s10"><span>10</span>Exercises and solutions</a></aside>
-<article><p class="oes-run"><a href="../oes/index.html#opt_integer">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>The question and the model</h2>
+<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>Why do we optimise here?</a><a href="#s2"><span>02</span>The question and the model</a><a href="#s3"><span>03</span>The method</a><a href="#s4"><span>04</span>A small example you can check by hand</a><a href="#s5"><span>05</span>Load the data</a><a href="#s6"><span>06</span>Checks and specification</a><a href="#s7"><span>07</span>The answer</a><a href="#s8"><span>08</span>The solution</a><a href="#s9"><span>09</span>Is it really the optimum?</a><a href="#s10"><span>10</span>Robustness</a><a href="#s11"><span>11</span>Write the paper</a><a href="#s12"><span>12</span>Exercises and solutions</a></aside>
+<article><p class="oes-run"><a href="../oes/index.html#opt_integer">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>Why do we optimise here?</h2>
+<p><strong>The question.</strong> Which projects should the city build with a fixed budget? A project is built fully or not at all.</p>
+<p><strong>Why we optimise.</strong> The common shortcut ranks projects by benefit per unit of cost and buys down the list. It can leave money unused that no remaining project fits. Integer programming compares whole combinations and finds the best set.</p>
+<h2 id="s2"><span class="stepno">Step 2</span>The question and the model</h2>
 <p>A city has 100 million and six projects. A bridge cannot be half built. Which projects should it fund?</p>
 <p>In OES you upload a list of projects with a benefit and a cost each, and set the budget.</p>
 <div class="read">
@@ -68,9 +71,9 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 <li>see why ranking by benefit-cost ratio can fail</li>
 </ol>
 </div>
-<h2 id="s2"><span class="stepno">Step 2</span>The method</h2>
+<h2 id="s3"><span class="stepno">Step 3</span>The method</h2>
 <p>Branch and bound searches the yes/no combinations efficiently. SciPy's <code>milp</code> implements it.</p>
-<h2 id="s3"><span class="stepno">Step 3</span>A small example you can check by hand</h2>
+<h2 id="s4"><span class="stepno">Step 4</span>A small example you can check by hand</h2>
 <p>These numbers are made up to show the method. The next steps use the dataset.</p>
 <p>Let <span class="arithmatex">\(x_j\in\{0,1\}\)</span>. Maximise <span class="arithmatex">\(\sum b_jx_j\)</span> subject to <span class="arithmatex">\(\sum c_jx_j\le100\)</span>.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
@@ -89,7 +92,7 @@ for j in np.argsort(-ben/cost):
 print(&quot;ratio ranking:&quot;, picked, int(sum(ben[names.index(n)] for n in picked)), spent)</code></pre><div class="cell-label out-l">Output</div><pre class="out">optimal: ([&#x27;school&#x27;, &#x27;clinic&#x27;, &#x27;buses&#x27;], 171, 100)
 ratio ranking: [&#x27;bridge&#x27;, &#x27;clinic&#x27;] 162 90</pre></div>
 <p><strong>What the small example says for policy.</strong> Ranking by ratio is quick but can leave money unused. The integer programme looks at combinations. Political rules such as 'at least one health project' are simply extra constraints.</p>
-<h2 id="s4"><span class="stepno">Step 4</span>Load the data</h2>
+<h2 id="s5"><span class="stepno">Step 5</span>Load the data</h2>
 <p>An illustrative list of city projects (not real data). In OES, choose this model and press <strong>Load example</strong>, or upload your own file with the same kind of columns.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import sys, io
 import pandas as pd
@@ -98,15 +101,15 @@ sys.path.insert(0, &quot;../../oes/engine&quot;)
 import oes_engine as oes
 oes_frame = pd.read_csv(&quot;opt_integer.csv&quot;)
 print(oes_frame.head().to_string(index=False))
-print(f&quot;\n{len(oes_frame)} rows&quot;)</code></pre><div class="cell-label out-l">Output</div><pre class="out">project  benefit  cost
- bridge       99    55
- school       68    40
- clinic       63    35
-  buses       40    25
-   park       21    15
+print(f&quot;\n{len(oes_frame)} rows&quot;)</code></pre><div class="cell-label out-l">Output</div><pre class="out"> project  benefit  cost
+  bridge       62    52
+  school       55    50
+  clinic       55    50
+    park       10    12
+lighting        9    10
 
-8 rows</pre></div>
-<h2 id="s5"><span class="stepno">Step 5</span>Checks and specification</h2>
+7 rows</pre></div>
+<h2 id="s6"><span class="stepno">Step 6</span>Checks and specification</h2>
 <p>This runs the same model as the OES page. The first two stages check the data and set up the problem.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>oes_spec = {&#x27;name&#x27;: &#x27;project&#x27;, &#x27;benefit&#x27;: &#x27;benefit&#x27;, &#x27;cost&#x27;: &#x27;cost&#x27;, &#x27;budget&#x27;: 100}
 res_oes = oes.run(&quot;opt_integer&quot;, open(&quot;opt_integer.csv&quot;).read(), oes_spec)
@@ -121,21 +124,25 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes[&quot;notes&quot;]: print(&quot;Note:&quot;, note)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Descriptive statistics
-Variable  Obs.  Mean  Std. dev.  Min  Max  Skewness  Kurtosis
- benefit     8 48.25    27.5253 17.0 99.0     0.617     2.404
-    cost     8 29.00    14.4222 10.0 55.0     0.464     2.431
+Variable  Obs.    Mean  Std. dev.  Min  Max  Skewness  Kurtosis
+ benefit     7 29.7143    25.9853  6.0 62.0     0.303     1.142
+    cost     7 28.2857    21.0295  9.0 52.0     0.268     1.106
 
 Projects
  Project  Benefit  Cost  Benefit per unit of cost
-  bridge     99.0  55.0                    1.8000
-  school     68.0  40.0                    1.7000
-  clinic     63.0  35.0                    1.8000
-   buses     40.0  25.0                    1.6000
-    park     21.0  15.0                    1.4000
-  drains     48.0  30.0                    1.6000
- library     30.0  22.0                    1.3636
-lighting     17.0  10.0                    1.7000</pre></div>
-<h2 id="s6"><span class="stepno">Step 6</span>The solution</h2>
+  bridge     62.0  52.0                    1.1923
+  school     55.0  50.0                    1.1000
+  clinic     55.0  50.0                    1.1000
+    park     10.0  12.0                    0.8333
+lighting      9.0  10.0                    0.9000
+  drains     11.0  15.0                    0.7333
+ library      6.0   9.0                    0.6667</pre></div>
+<h2 id="s7"><span class="stepno">Step 7</span>The answer</h2>
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import textwrap
+for label, text in res_oes[&quot;explain&quot;][2:]:
+    print(textwrap.fill(f&quot;{label}: {text}&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">The answer: Build: school, clinic.
+What optimising gains: Total benefit is 110, against 98 from ranking by benefit per unit of cost.</pre></div>
+<h2 id="s8"><span class="stepno">Step 8</span>The solution</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(3)
 def draw(ch):
     fig, ax = plt.subplots()
@@ -148,44 +155,43 @@ def draw(ch):
             ax.plot(xv, yv, label=sr[&quot;name&quot;])
     ax.set_title(ch[&quot;title&quot;]); ax.set_xlabel(ch[&quot;xlabel&quot;]); ax.set_ylabel(ch[&quot;ylabel&quot;]); ax.legend()
 draw(res_oes[&quot;charts&quot;][0])</code></pre><div class="cell-label out-l">Output</div><pre class="out">Chosen projects
- Project  Benefit  Cost
-  bridge     99.0  55.0
-  clinic     63.0  35.0
-lighting     17.0  10.0
+Project  Benefit  Cost
+ school     55.0  50.0
+ clinic     55.0  50.0
 
 Comparison
                              Method  Total benefit  Total cost
-                  Integer programme          179.0       100.0
-         Rank by benefit-cost ratio          179.0       100.0
-Fractional relaxation (upper bound)          179.0       100.0</pre><img class="fig" src="img/integer-4.png" alt="Figure produced by the code above" loading="lazy"></div>
-<h2 id="s7"><span class="stepno">Step 7</span>Is it really the optimum?</h2>
+                  Integer programme          110.0       100.0
+         Rank by benefit-cost ratio           98.0        98.0
+Fractional relaxation (upper bound)          114.8       100.0</pre><img class="fig" src="img/integer-5.png" alt="Figure produced by the code above" loading="lazy"></div>
+<h2 id="s9"><span class="stepno">Step 9</span>Is it really the optimum?</h2>
 <p>A solver can stop at a point that is not the best one. These checks test the optimality conditions and the constraints.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(4)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Solution checks
                Test  Statistic p-value                         Detail
         Budget used      100.0    None                         of 100
-    Integrality gap        0.0    None relaxation minus integer value
+    Integrality gap        4.8    None relaxation minus integer value
 Whole projects only        NaN    None                            yes</pre></div>
-<h2 id="s8"><span class="stepno">Step 8</span>Robustness</h2>
+<h2 id="s10"><span class="stepno">Step 10</span>Robustness</h2>
 <p>The answer is solved again under other assumptions. A recommendation that changes a lot here should be stated with that range.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(5)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Robustness of the main results
                                Specification  Estimate Std. err. p-value Note
-                            Baseline benefit     179.0      None    None     
-                            Budget 10% lower     162.0      None    None     
-                           Budget 10% higher     188.0      None    None     
-     Costs of chosen projects overrun by 10%     162.0      None    None     
-Benefit of the largest chosen project halved     171.0      None    None     
+                            Baseline benefit     110.0      None    None     
+                            Budget 10% lower      92.0      None    None     
+                           Budget 10% higher     119.0      None    None     
+     Costs of chosen projects overrun by 10%      98.0      None    None     
+Benefit of the largest chosen project halved      98.0      None    None     
 Note: The estimate is the total benefit of the chosen set under each variant (baseline benefits).</pre></div>
-<h2 id="s9"><span class="stepno">Step 9</span>Write the paper</h2>
+<h2 id="s11"><span class="stepno">Step 11</span>Write the paper</h2>
 <p>The code below writes a first draft of the results paragraph from the numbers above. Edit it in your own words.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>values = [row[1] for row in res_oes[&quot;tables&quot;][-1][&quot;rows&quot;] if row[1] is not None]
 found = &quot;; &quot;.join(f&quot;{s[&#x27;label&#x27;].lower()} = {s[&#x27;value&#x27;]}&quot; for s in res_oes[&quot;summary&quot;])
 import textwrap
 print(textwrap.fill(f&quot;We solve the problem (integer programming: choosing public projects) using {res_oes[&#x27;nobs&#x27;]} observations. The solution gives {found}. &quot;
-      f&quot;Across {len(values)} variants, the reported robustness estimate ranges from {min(values):.3g} to {max(values):.3g}.&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">We solve the problem (integer programming: choosing public projects) using 8 observations. The
-solution gives total benefit = 179.0; projects chosen = 3. Across 5 variants, the reported
-robustness estimate ranges from 162 to 188.</pre></div>
+      f&quot;Across {len(values)} variants, the reported robustness estimate ranges from {min(values):.3g} to {max(values):.3g}.&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">We solve the problem (integer programming: choosing public projects) using 7 observations. The
+solution gives total benefit = 110.0; projects chosen = 2. Across 5 variants, the reported
+robustness estimate ranges from 92 to 119.</pre></div>
 <p><strong>State this limitation.</strong> The example numbers are made up, and benefits are assumed to add up across projects.</p>
-<h2 id="s10"><span class="stepno">Step 10</span>Exercises and solutions</h2>
+<h2 id="s12"><span class="stepno">Step 12</span>Exercises and solutions</h2>
 <p>The exercises use the small example above.</p>
 <ol>
 <li>The budget rises to 120.</li>

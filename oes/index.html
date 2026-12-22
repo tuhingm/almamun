@@ -143,6 +143,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 </section>
 
 <section class="step" id="s-results" hidden><span class="stepno">05 · Results</span><h2 id="res-title">Results</h2><p class="sub" id="res-sub"></p>
+<div id="explain" hidden></div>
 <div class="metrics" id="metrics"></div>
 <details class="rx" id="setup-wrap" open hidden><summary>Model setup</summary><div class="setup" id="setup"></div></details>
 <div id="estout"></div>
@@ -584,6 +585,10 @@ function renderResult() {
   $("res-sub").textContent = `${model.name} · ${RESULT.data} · ${out.nobs.toLocaleString()} observations · estimated in ${seconds.toFixed(1)} s with OES engine ${out.engine}`;
   $("metrics").innerHTML = out.summary.map(s => `<div class="metric"><small>${esc(s.label)}</small><strong>${esc(NUM(s.value))}</strong></div>`).join("");
   $("tables").innerHTML = out.tables.map(t => tableHTML(t)).join("");
+  $("explain").hidden = !out.explain;
+  $("explain").innerHTML = !out.explain ? "" : `<div style="border:1px solid #9fdcc2;border-left:5px solid #0f7a4f;background:#f6fdf9;border-radius:10px;padding:14px 18px;margin:0 0 14px">` +
+    out.explain.map(([k, v]) => `<p style="margin:6px 0"><b>${esc(k)}.</b> ${esc(v)}</p>`).join("") +
+    (model.example.note && RESULT.data === exName(model) ? `<p class="hint" style="margin:8px 0 0">${esc(model.example.note)}</p>` : "") + `</div>`;
   $("estout").innerHTML = (out.estimation_output || []).map(t => tableHTML(t)).join("");
   const hdr = out.header || [];
   $("setup-wrap").hidden = !hdr.length;

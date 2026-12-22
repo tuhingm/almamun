@@ -7,6 +7,12 @@ oes: opt_lp
 lead: Allocate limited resources across activities. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** Money and storage space are limited. How many of each relief item should be bought to help the most people?
+
+**Why we optimise.** Buying the item that helps most per unit uses up one resource while another sits idle. Linear programming weighs all the limits at once and finds the mix that no other feasible mix can beat.
+
 ## The question and the model
 
 After a flood, an agency sends food kits and medical kits. It has limited money and truck space. How many of each should it send?
@@ -79,6 +85,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

@@ -1,21 +1,29 @@
 title: Linear-quadratic regulator: optimal interest-rate feedback
 short: Linear-quadratic regulator
 when: The best feedback rule for a linear model
-data: U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009
+data: A simulated quarterly economy: output gap, inflation and policy rate (not real data)
 tools: Python · numpy · scipy · OES engine
 oes: opt_lqr
 lead: The best feedback rule for a linear model. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** What is the best possible way to set the rate from everything we observe today?
+
+**Why we optimise.** A two-coefficient rule ignores part of the information. When the economy is linear and the loss quadratic, the regulator gives the best feedback from all the state variables, and is the benchmark for judging simple rules.
+
 ## The question and the model
 
 The central bank wants the best possible feedback from the state of the economy to the interest rate.
 
-In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (here minus the deviation of unemployment from its mean) and a Phillips curve for four-quarter inflation \(\pi_t\):
+In OES the same problem is solved on data. Two equations are estimated: a demand equation for the output gap \(x_t\) (the output_gap column in the example data) and a Phillips curve for four-quarter inflation \(\pi_t\):
 \[
 x_t=a_0+a_1x_{t-1}+a_2x_{t-2}-b\,(i_{t-1}-\pi_{t-1})+e_t,\qquad \pi_t=c_0+c\,\pi_{t-1}+k\,x_{t-1}+u_t .
 \]
-The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\). Reduced-form data often cannot identify \(b\), because central banks raise rates when demand is strong. When the estimate has the wrong sign or is near zero, OES says so and uses the value you set (0.1 by default). Report this whenever it happens. The Riccati equation gives the best linear rule in the state of the economy.
+The policymaker weighs inflation, the gap and the interest rate: \(\operatorname{Var}(\pi)+\lambda\operatorname{Var}(x)+\mu\operatorname{Var}(i)\), with \(\lambda=0.5\) and \(\mu=0.1\).
+
+The example data are simulated with known coefficients, so you can see that the method works. On real data, check the sign of \(b\) first: central banks raise rates when demand is strong, so a regression often cannot identify it. OES then warns you and uses the value you set. The Riccati equation gives the best linear rule in the state of the economy.
 
 <div class="read" markdown="1">
 **What you will learn**
@@ -63,7 +71,7 @@ print("closed-loop eigenvalue moduli", np.abs(np.linalg.eigvals(A - B @ F)).roun
 
 ## Load the data
 
-U.S. quarterly inflation, unemployment and the 3-month Treasury bill rate, 1959–2009. In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
+A simulated quarterly economy: output gap, inflation and policy rate (not real data). In OES, choose this model and press **Load example**, or upload your own file with the same kind of columns.
 
 ```python
 import sys, io
@@ -81,7 +89,7 @@ print(f"\n{len(oes_frame)} rows")
 This runs the same model as the OES page. The first two stages check the data and set up the problem.
 
 ```python
-oes_spec = {'unemp': 'unemp', 'inflation': 'inflation', 'rate': 'tbilrate', 'time': 'date'}
+oes_spec = {'unemp': 'output_gap', 'inflation': 'inflation', 'rate': 'policy_rate', 'time': 'date', 'activity': 'gap', 'infl': 'annual'}
 res_oes = oes.run("opt_lqr", open("opt_lqr.csv").read(), oes_spec)
 assert "error" not in res_oes, res_oes.get("error")
 def show(step, limit=14):
@@ -94,6 +102,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

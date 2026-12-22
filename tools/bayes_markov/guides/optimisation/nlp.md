@@ -7,6 +7,12 @@ oes: opt_nlp
 lead: A cost-minimising choice with a cap. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.
 ---
 
+## Why do we optimise here?
+
+**The question.** Fuel use must fall by a set share while output is kept. What is the cheapest way, and what fuel tax would achieve it?
+
+**Why we optimise.** Firms can replace fuel with labour and capital, but not one for one. The trade-off is curved, so linear methods give the wrong mix. Nonlinear programming finds the cheapest inputs, and its multiplier gives the tax that does the same job as the cap.
+
 ## The question and the model
 
 A country must supply a given amount of electricity at least cost while keeping emissions under a cap. It can use coal or renewables.
@@ -81,6 +87,14 @@ def show(step, limit=14):
             print()
 show(1); show(2)
 for note in res_oes["notes"]: print("Note:", note)
+```
+
+## The answer
+
+```python
+import textwrap
+for label, text in res_oes["explain"][2:]:
+    print(textwrap.fill(f"{label}: {text}", 100))
 ```
 
 ## The solution

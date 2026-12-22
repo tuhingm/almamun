@@ -54,10 +54,13 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html">TGM <b>AL MAMUN</b></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching/index.html">Teaching Courses</a><a href="../working-papers/index.html">Working Papers</a><a href="../time-series-guide/index.html">Time-Series Guide</a><a href="../ml-guide/index.html" class="current" aria-current="page">ML Guide</a><a href="../causal-inference-guide/index.html">Causal Inference</a><a href="../dsge-guide/index.html">DSGE Guide</a><a href="../Tuhin%20Al%20Mamun_CV.pdf">CV</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">Decide which limit is worth relaxing</div><h1>Duality and shadow prices: which limit to relax</h1><p class="lead">Decide which limit is worth relaxing. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>10</strong> steps</span><span>Data: <strong>An illustrative disaster-relief table (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
+<section class="hero"><div class="wrap"><div class="crumbs"><a href="index.html">Optimisation Guide</a><span>/</span>Method guide</div><div class="kicker">Decide which limit is worth relaxing</div><h1>Duality and shadow prices: which limit to relax</h1><p class="lead">Decide which limit is worth relaxing. This guide explains the method on a small example, then runs it in Open Econometric Systems with data checks, the solution, optimality conditions, robustness checks and draft text for a paper.</p><div class="meta"><span><strong>12</strong> steps</span><span>Data: <strong>An illustrative disaster-relief table (not real data)</strong></span><span>Python · numpy · scipy · OES engine</span></div></div></section>
 <main class="wrap"><div class="lay">
-<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>The question and the model</a><a href="#s2"><span>02</span>The method</a><a href="#s3"><span>03</span>A small example you can check by hand</a><a href="#s4"><span>04</span>Load the data</a><a href="#s5"><span>05</span>Checks and specification</a><a href="#s6"><span>06</span>The solution</a><a href="#s7"><span>07</span>Is it really the optimum?</a><a href="#s8"><span>08</span>Robustness</a><a href="#s9"><span>09</span>Write the paper</a><a href="#s10"><span>10</span>Exercises and solutions</a></aside>
-<article><p class="oes-run"><a href="../oes/index.html#opt_dual">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>The question and the model</h2>
+<aside class="toc" aria-label="Steps in this guide"><span class="label">Steps</span><a href="#s1"><span>01</span>Why do we optimise here?</a><a href="#s2"><span>02</span>The question and the model</a><a href="#s3"><span>03</span>The method</a><a href="#s4"><span>04</span>A small example you can check by hand</a><a href="#s5"><span>05</span>Load the data</a><a href="#s6"><span>06</span>Checks and specification</a><a href="#s7"><span>07</span>The answer</a><a href="#s8"><span>08</span>The solution</a><a href="#s9"><span>09</span>Is it really the optimum?</a><a href="#s10"><span>10</span>Robustness</a><a href="#s11"><span>11</span>Write the paper</a><a href="#s12"><span>12</span>Exercises and solutions</a></aside>
+<article><p class="oes-run"><a href="../oes/index.html#opt_dual">Run this model on your own data in Open Econometric Systems →</a></p><h2 id="s1"><span class="stepno">Step 1</span>Why do we optimise here?</h2>
+<p><strong>The question.</strong> We can raise one limit. Should it be money or storage space, and what is it worth?</p>
+<p><strong>Why we optimise.</strong> Every constrained problem has a partner, the dual, whose solution is a price for each limit. These shadow prices say which limit holds the programme back and the most you should pay to relax it.</p>
+<h2 id="s2"><span class="stepno">Step 2</span>The question and the model</h2>
 <p>The relief agency in our disaster-relief example can rent more trucks or raise more money. Which is worth more?</p>
 <p>In OES the same table gives the shadow price of each resource, checked by solving the problem again with one more unit.</p>
 <div class="read">
@@ -68,9 +71,9 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 <li>decide which limit to relax first</li>
 </ol>
 </div>
-<h2 id="s2"><span class="stepno">Step 2</span>The method</h2>
+<h2 id="s3"><span class="stepno">Step 3</span>The method</h2>
 <p>Strong duality: the primal and dual optimal values are equal. Each dual variable is the gain from one more unit of that resource, valid while the same constraints stay binding.</p>
-<h2 id="s3"><span class="stepno">Step 3</span>A small example you can check by hand</h2>
+<h2 id="s4"><span class="stepno">Step 4</span>A small example you can check by hand</h2>
 <p>These numbers are made up to show the method. The next steps use the dataset.</p>
 <p>The dual problem chooses a price <span class="arithmatex">\(p_1\)</span> for money and <span class="arithmatex">\(p_2\)</span> for space:</p>
 <div class="arithmatex">\[
@@ -83,7 +86,7 @@ print(f&quot;price of money {d.x[0]:.4f} people per unit, price of space {d.x[1]
 print(f&quot;dual value {d.fun:.0f}&quot;)</code></pre><div class="cell-label out-l">Output</div><pre class="out">price of money 0.0667 people per unit, price of space 1.6667 people per unit
 dual value 1467</pre></div>
 <p><strong>What the small example says for policy.</strong> If a unit of space costs less than its shadow price (converted to money), rent it. The shadow price of space divided by that of money is the most you should pay for one unit of space.</p>
-<h2 id="s4"><span class="stepno">Step 4</span>Load the data</h2>
+<h2 id="s5"><span class="stepno">Step 5</span>Load the data</h2>
 <p>An illustrative disaster-relief table (not real data). In OES, choose this model and press <strong>Load example</strong>, or upload your own file with the same kind of columns.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import sys, io
 import pandas as pd
@@ -99,7 +102,7 @@ print(f&quot;\n{len(oes_frame)} rows&quot;)</code></pre><div class="cell-label o
 water filter              2     10    0.5        0
 
 4 rows</pre></div>
-<h2 id="s5"><span class="stepno">Step 5</span>Checks and specification</h2>
+<h2 id="s6"><span class="stepno">Step 6</span>Checks and specification</h2>
 <p>This runs the same model as the OES page. The first two stages check the data and set up the problem.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>oes_spec = {&#x27;name&#x27;: &#x27;item&#x27;, &#x27;benefit&#x27;: &#x27;people_helped&#x27;, &#x27;resources&#x27;: [&#x27;money&#x27;, &#x27;space&#x27;], &#x27;limits&#x27;: &#x27;12000, 400&#x27;, &#x27;minimum&#x27;: &#x27;minimum&#x27;}
 res_oes = oes.run(&quot;opt_dual&quot;, open(&quot;opt_dual.csv&quot;).read(), oes_spec)
@@ -133,7 +136,13 @@ water filter      2.0   10.0    0.5      0.0
 Note: Maximise total benefit subject to the limits: money &lt;= 12000, space &lt;= 400
 
 Note: Quantities may be fractions; use the integer-programming model if they must be whole.</pre></div>
-<h2 id="s6"><span class="stepno">Step 6</span>The solution</h2>
+<h2 id="s7"><span class="stepno">Step 7</span>The answer</h2>
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import textwrap
+for label, text in res_oes[&quot;explain&quot;][2:]:
+    print(textwrap.fill(f&quot;{label}: {text}&quot;, 100))</code></pre><div class="cell-label out-l">Output</div><pre class="out">The answer: One more unit of money is worth 0.0333 and space is worth 3.33 in benefit.
+What optimising gains: Do not pay more than these prices to relax a limit. This helps 1600, against
+1160 if the spare resources were split into equal quantities of every item.</pre></div>
+<h2 id="s8"><span class="stepno">Step 8</span>The solution</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(3)
 def draw(ch):
     fig, ax = plt.subplots()
@@ -156,8 +165,8 @@ Optimal quantities
  medical kit     120.0    600.0        0.0000
  shelter kit      20.0    120.0        6.6667
 water filter     440.0    880.0        0.0000
-Note: Total benefit 1,600.</pre><img class="fig" src="img/dual-4.png" alt="Figure produced by the code above" loading="lazy"></div>
-<h2 id="s7"><span class="stepno">Step 7</span>Is it really the optimum?</h2>
+Note: Total benefit 1,600.</pre><img class="fig" src="img/dual-5.png" alt="Figure produced by the code above" loading="lazy"></div>
+<h2 id="s9"><span class="stepno">Step 9</span>Is it really the optimum?</h2>
 <p>A solver can stop at a point that is not the best one. These checks test the optimality conditions and the constraints.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(4)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Duality checks
                                    Test  Statistic p-value      Detail
@@ -168,7 +177,7 @@ Shadow price checked by re-solving
 Resource  Shadow price  Actual gain from one more unit
    money        0.0333                          0.0333
    space        3.3333                          3.3333</pre></div>
-<h2 id="s8"><span class="stepno">Step 8</span>Robustness</h2>
+<h2 id="s10"><span class="stepno">Step 10</span>Robustness</h2>
 <p>The answer is solved again under other assumptions. A recommendation that changes a lot here should be stated with that range.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>show(5)</code></pre><div class="cell-label out-l">Output</div><pre class="out">Robustness of the main results
                              Specification  Estimate Std. err. p-value Note
@@ -178,7 +187,7 @@ Resource  Shadow price  Actual gain from one more unit
 All benefits of the largest item 10% lower 1512.0000      None    None     
                    No minimum requirements 1733.3333      None    None     
 Note: The estimate is the total benefit.</pre></div>
-<h2 id="s9"><span class="stepno">Step 9</span>Write the paper</h2>
+<h2 id="s11"><span class="stepno">Step 11</span>Write the paper</h2>
 <p>The code below writes a first draft of the results paragraph from the numbers above. Edit it in your own words.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>values = [row[1] for row in res_oes[&quot;tables&quot;][-1][&quot;rows&quot;] if row[1] is not None]
 found = &quot;; &quot;.join(f&quot;{s[&#x27;label&#x27;].lower()} = {s[&#x27;value&#x27;]}&quot; for s in res_oes[&quot;summary&quot;])
@@ -188,7 +197,7 @@ print(textwrap.fill(f&quot;We solve the problem (duality and shadow prices: whic
 solution gives total benefit = 1600.0; highest shadow price = 3.3333. Across 5 variants, the
 reported robustness estimate ranges from 1.46e+03 to 1.73e+03.</pre></div>
 <p><strong>State this limitation.</strong> The example numbers are made up. A shadow price holds only while the same limits bind.</p>
-<h2 id="s10"><span class="stepno">Step 10</span>Exercises and solutions</h2>
+<h2 id="s12"><span class="stepno">Step 12</span>Exercises and solutions</h2>
 <p>The exercises use the small example above.</p>
 <ol>
 <li>What is the most the agency should pay for one extra unit of space?</li>
