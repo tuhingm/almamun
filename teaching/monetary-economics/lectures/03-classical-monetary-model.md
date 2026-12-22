@@ -6,7 +6,7 @@
 Solve a monetary model with flexible prices, show monetary neutrality, and study how the price level is determined under money-supply rules and interest-rate rules. Understand price-level indeterminacy under an interest-rate peg and the role of the Taylor principle. Implement the model in Dynare.
 
 ## 1. Households and firms
-Following Galí (2015, ch. 2), a representative household maximises \(E_0\sum\beta^t\left(\frac{C_t^{1-\sigma}}{1-\sigma}-\frac{N_t^{1+\varphi}}{1+\varphi}\right)\) subject to \(P_tC_t+Q_tB_t\le B_{t-1}+W_tN_t+D_t\), where \(Q_t=1/(1+i_t)\) is the price of a one-period nominal bond. The optimality conditions are
+Following Galí (2015, ch. 2), a representative household maximizes \(E_0\sum\beta^t\left(\frac{C_t^{1-\sigma}}{1-\sigma}-\frac{N_t^{1+\varphi}}{1+\varphi}\right)\) subject to \(P_tC_t+Q_tB_t\le B_{t-1}+W_tN_t+D_t\), where \(Q_t=1/(1+i_t)\) is the price of a one-period nominal bond. The optimality conditions are
 \[
 \frac{W_t}{P_t}=C_t^{\sigma}N_t^{\varphi},\qquad Q_t=\beta E_t\left[\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}\frac{P_t}{P_{t+1}}\right].
 \]

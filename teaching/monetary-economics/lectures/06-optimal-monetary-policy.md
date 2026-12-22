@@ -23,7 +23,7 @@ The coincidence fails if the Phillips curve contains a **cost-push shock** \(u_t
 \]
 Now the central bank must trade off inflation against the output gap.
 
-**Discretion.** A central bank that re-optimises every period takes expectations as given. The first-order condition is \(\tilde y_t=-\frac{\kappa}{\vartheta}\pi_t\): lean against inflation by contracting output. With AR(1) cost-push shocks,
+**Discretion.** A central bank that re-optimizes every period takes expectations as given. The first-order condition is \(\tilde y_t=-\frac{\kappa}{\vartheta}\pi_t\): lean against inflation by contracting output. With AR(1) cost-push shocks,
 \[
 \pi_t=\frac{\vartheta}{\kappa^2+\vartheta(1-\beta\rho_u)}u_t,\qquad \tilde y_t=-\frac{\kappa}{\kappa^2+\vartheta(1-\beta\rho_u)}u_t .
 \]
@@ -35,14 +35,14 @@ Bygones are bygones: once the shock is over, the price level stays permanently h
 If the steady state is inefficient (because of monopoly markups not offset by subsidies), the loss contains a target \(\tilde y^*>0\) for the output gap. Under discretion the central bank is tempted to create surprise inflation; rational agents anticipate it, and the equilibrium has average inflation \(\pi=\frac{\vartheta\kappa}{\kappa^2+\vartheta(1-\beta)}\tilde y^*>0\) with an output gap of only \((1-\beta)\pi/\kappa\), close to zero: inflation is higher with almost no output gain (Kydland and Prescott, 1977; Barro and Gordon, 1983). Solutions include reputation, delegation to a conservative central banker (Rogoff, 1985), inflation contracts (Walsh, 1995) and central-bank independence with a clear mandate (Lecture 15).
 
 ## 5. Optimal policy versus simple rules
-Optimal commitment policy is history dependent and depends on all shocks. In practice central banks follow, or are described by, simple rules. One can choose the coefficients of a simple rule to minimise the welfare loss — the approach of Exercise 6.2 — or compute the **Ramsey policy** directly. Dynare supports both: `ramsey_model(planner_discount=0.99)` with a `planner_objective` computes optimal commitment, `discretionary_policy` the discretionary solution, and `osr` optimises the coefficients of a simple rule. Schmitt-Grohé and Uribe (2007) find that optimised simple rules responding strongly to inflation, with little response to output, come close to Ramsey welfare in medium-scale models.
+Optimal commitment policy is history dependent and depends on all shocks. In practice central banks follow, or are described by, simple rules. One can choose the coefficients of a simple rule to minimize the welfare loss — the approach of Exercise 6.2 — or compute the **Ramsey policy** directly. Dynare supports both: `ramsey_model(planner_discount=0.99)` with a `planner_objective` computes optimal commitment, `discretionary_policy` the discretionary solution, and `osr` optimizes the coefficients of a simple rule. Schmitt-Grohé and Uribe (2007) find that optimized simple rules responding strongly to inflation, with little response to output, come close to Ramsey welfare in medium-scale models.
 
 ## Problem set
 1. Explain why price dispersion makes inflation costly in the Calvo model, and why the loss weight on inflation rises with \(\epsilon\) and with \(\theta\).
 2. Derive the discretionary solution with AR(1) cost-push shocks.
 3. Derive the first-order conditions under commitment and show that the timeless-perspective policy implies a stationary price level.
 4. Show how a positive output target produces inflation bias under discretion but not under commitment.
-5. Explain why an optimised simple rule may assign little weight to the output gap even though the central bank cares about it.
+5. Explain why an optimized simple rule may assign little weight to the output gap even though the central bank cares about it.
 
 ## Coding exercises
 
@@ -58,7 +58,7 @@ preprocessor and solved at first order, and the MATLAB code was run in GNU Octav
 
 *Data:* Model calibration (\(\beta=0.99,\ \kappa=0.1717,\ \epsilon=9\)).
 
-The central bank minimises \(E_0\sum\beta^t(\pi_t^2+\vartheta\tilde y_t^2)\) with \(\vartheta=\kappa/\epsilon\),
+The central bank minimizes \(E_0\sum\beta^t(\pi_t^2+\vartheta\tilde y_t^2)\) with \(\vartheta=\kappa/\epsilon\),
 subject to \(\pi_t=\beta E_t\pi_{t+1}+\kappa\tilde y_t+u_t\). Consider an i.i.d. cost-push shock of 1 at \(t=0\).
 
 1. Under **discretion**, \(\tilde y_t=-(\kappa/\vartheta)\pi_t\), giving
@@ -139,7 +139,7 @@ Use the three-equation model with a natural-rate shock and a cost-push shock and
 
 1. For each \((\phi_\pi,\phi_y)\) on a grid, compute the theoretical variances of inflation and the output gap from
    `oo_.var` and the loss \(L=\mathrm{var}(\pi)+\vartheta\,\mathrm{var}(\tilde y)\) with \(\vartheta=\kappa/9\).
-2. Which rule minimises the loss? Repeat with the cost-push shock switched off (set its variance to zero in
+2. Which rule minimizes the loss? Repeat with the cost-push shock switched off (set its variance to zero in
    `M_.Sigma_e`).
 3. Explain the result using the "divine coincidence".
 

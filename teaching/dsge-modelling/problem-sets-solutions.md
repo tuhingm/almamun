@@ -102,7 +102,7 @@ Each problem set collects problems from the lectures of one part, with the solut
 3. *(Lecture 13, Problem 1)* Under complete markets, \(\sigma(c_t-c^*_t)=q_t\) and \(q_t=(1-2\alpha)s_t\). Show that the correlation between relative consumption and the real exchange rate is exactly one, and say what the data say about this correlation.
 4. *(Lecture 13, Problem 3)* In the table for \(\sigma=2,\eta=1.5\), the correlation of consumption across countries is 0.80 under complete markets and 0.29 with \(\psi=0.1\). Explain why a larger premium on net foreign debt lowers it.
 5. *(Lecture 14, Problem 1)* After a +10% commodity price windfall, a floating exchange rate appreciates (\(-0.36\%\)) and non-commodity output falls (\(-0.22\%\)). Name the mechanism and say why the peg reverses the sign of the output response (\(+0.07\%\)).
-6. *(Lecture 14, Problem 3)* From the unconditional-volatility table, describe the trade-off between the three regimes. Which regime minimises the volatility of CPI inflation, and what does it cost?
+6. *(Lecture 14, Problem 3)* From the unconditional-volatility table, describe the trade-off between the three regimes. Which regime minimizes the volatility of CPI inflation, and what does it cost?
 7. *Computational task:* Run the three exchange-rate regimes of Lab 12.1 and the three commodity-exporter files of Lab 14.1. Write one table with the impact responses to a terms-of-trade shock under each regime and say, for each, which variable the central bank is stabilising at the cost of which other.
 
 <details class="solution" markdown="1"><summary>Solutions</summary>
@@ -117,7 +117,7 @@ Each problem set collects problems from the lectures of one part, with the solut
 
 **5.** A windfall raises national income and demand for non-traded goods, appreciating the real exchange rate and shifting resources out of the non-commodity sector (a Dutch-disease effect). Under the peg, the nominal exchange rate cannot appreciate, so the real appreciation comes through higher domestic inflation (CPI \(+0.34\) pp against \(-0.47\) under floating), which stimulates domestic output rather than reducing it.
 
-**6.** The peg minimises the volatility of CPI inflation (0.61 against 1.40 pp under floating) but raises the volatility of consumption (1.02 against 0.84%) and of domestic inflation (1.01 against 0.61 pp) and of the policy rate (1.65 against 0.90 pp). The managed regime sits between them on most rows.
+**6.** The peg minimizes the volatility of CPI inflation (0.61 against 1.40 pp under floating) but raises the volatility of consumption (1.02 against 0.84%) and of domestic inflation (1.01 against 0.61 pp) and of the policy rate (1.65 against 0.90 pp). The managed regime sits between them on most rows.
 
 **7.** Marking guidance: the table must come from a run, not from the lecture; units must be stated; every discrepancy with the lecture must be named and explained or reported as unexplained.
 </details>
@@ -221,7 +221,7 @@ Each problem set collects problems from the lectures of one part, with the solut
 11. *(Lecture 31, Problem 3)* Using only inflation and the policy rate, the cost-push shock has RMSE 0.86 and correlation 0.56, while the policy shock has RMSE 0.13 and correlation 0.99. Explain why the policy shock still looks right.
 12. *(Lecture 31, Problem 4)* Adding 0.5 to inflation leaves the correlation of the recovered cost-push shock with the truth at 1.00 but shifts it by +0.79 standard deviations. Why is a correlation table not a sufficient check?
 13. *(Lecture 32, Problem 3)* Under the rule that is optimal in the fitted model the true loss is 0.2130, against 0.1677 at the true optimum. Compute the percentage increase, and compute how far the fitted model's predicted loss (0.0863) is below the true loss at that rule.
-14. *(Lecture 32, Problem 4)* The robust rule minimises the larger of the two relative regrets. Explain why it can cost little in both models while the tuned rule costs much in one.
+14. *(Lecture 32, Problem 4)* The robust rule minimizes the larger of the two relative regrets. Explain why it can cost little in both models while the tuned rule costs much in one.
 15. *Computational task:* With Labs 26.1 to 32.1, estimate the extended model on the simulated data, report which parameters are identified weakly, and compare the baseline and the extended model by likelihood ratio and by Bayes factor from the lecture's table. Say what each answer would be if the data came from the other model.
 
 <details class="solution" markdown="1"><summary>Solutions</summary>

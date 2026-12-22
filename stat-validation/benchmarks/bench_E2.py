@@ -12,7 +12,7 @@ for nodes in (1,15,25):
     res=M.glmm(c,dict(y='incidence',trials='size',group='herd',factors=['period'],family='binomial',nodes=nodes))
     fx=res['tables'][0]['rows'];sd=res['tables'][1]['rows'][0]
     print(nodes,round(time.time()-t0,2),'s',[(r[0],r[1],r[2]) for r in fx],'sd',sd[1:],'ll',res['summary'][2]['value'])
-# independent check: brute-force quad likelihood with scipy.integrate.quad, optimise with Nelder-Mead
+# independent check: brute-force quad likelihood with scipy.integrate.quad, optimize with Nelder-Mead
 X=np.column_stack([np.ones(len(c))]+[(c.period==k).astype(float) for k in (2,3,4)])
 y=c.incidence.values.astype(float);n=c['size'].values.astype(float);g=c.herd.values
 const=np.sum(special.gammaln(n+1)-special.gammaln(y+1)-special.gammaln(n-y+1))

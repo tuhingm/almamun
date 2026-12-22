@@ -153,7 +153,7 @@ more on the relative-price distortions that sticky prices create (Lectures 4–6
 dict(title="Cash in advance: inflation as a tax on market work",
 data="Model calibration (no data).",
 task="""
-Households maximise \\(\\sum\\beta^t[\\log c_t+\\psi\\log(1-n_t)]\\), output is \\(y_t=n_t\\), and consumption must be paid
+Households maximize \\(\\sum\\beta^t[\\log c_t+\\psi\\log(1-n_t)]\\), output is \\(y_t=n_t\\), and consumption must be paid
 with money held from the previous period (cash in advance). In the steady state with money growth \\(\\mu\\) the gross
 nominal rate is \\(R=(1+\\mu)/\\beta\\), and the labour–consumption condition becomes
 \\[ \\frac{\\psi c}{1-n}=\\frac{1}{R},\\qquad c=n \\;\\Rightarrow\\; n=\\frac{1}{1+\\psi R}. \\]
@@ -612,7 +612,7 @@ EXERCISES["06-optimal-monetary-policy.md"] = [
 dict(title="Discretion versus commitment after a cost-push shock",
 data="Model calibration (\\(\\beta=0.99,\\ \\kappa=0.1717,\\ \\epsilon=9\\)).",
 task="""
-The central bank minimises \\(E_0\\sum\\beta^t(\\pi_t^2+\\vartheta\\tilde y_t^2)\\) with \\(\\vartheta=\\kappa/\\epsilon\\),
+The central bank minimizes \\(E_0\\sum\\beta^t(\\pi_t^2+\\vartheta\\tilde y_t^2)\\) with \\(\\vartheta=\\kappa/\\epsilon\\),
 subject to \\(\\pi_t=\\beta E_t\\pi_{t+1}+\\kappa\\tilde y_t+u_t\\). Consider an i.i.d. cost-push shock of 1 at \\(t=0\\).
 
 1. Under **discretion**, \\(\\tilde y_t=-(\\kappa/\\vartheta)\\pi_t\\), giving
@@ -667,7 +667,7 @@ Use the three-equation model with a natural-rate shock and a cost-push shock and
 
 1. For each \\((\\phi_\\pi,\\phi_y)\\) on a grid, compute the theoretical variances of inflation and the output gap from
    `oo_.var` and the loss \\(L=\\mathrm{var}(\\pi)+\\vartheta\\,\\mathrm{var}(\\tilde y)\\) with \\(\\vartheta=\\kappa/9\\).
-2. Which rule minimises the loss? Repeat with the cost-push shock switched off (set its variance to zero in
+2. Which rule minimizes the loss? Repeat with the cost-push shock switched off (set its variance to zero in
    `M_.Sigma_e`).
 3. Explain the result using the "divine coincidence".
 """,

@@ -28,7 +28,7 @@ and \(\log L(\theta)=-\frac12\sum_t\left[k\log2\pi+\log|F_t|+v_t'F_t^{-1}v_t\rig
 Bayes' rule gives \(p(\theta\mid Y)\propto L(Y\mid\theta)p(\theta)\). Priors encode information from micro data and other studies and regularise weakly identified parameters. Standard choices: Beta distributions for parameters in \((0,1)\) such as autocorrelations and Calvo probabilities; Gamma for positive parameters such as the Phillips-curve slope; Normal for policy coefficients; inverse Gamma for shock standard deviations. Priors should be reported and their influence checked by comparing prior and posterior densities.
 
 ## 4. Computing the posterior
-1. **Mode.** Maximise \(\log p(\theta\mid Y)\) numerically after transforming parameters to an unbounded space (logs for positive parameters, logits for probabilities). Multiple starting points guard against local maxima.
+1. **Mode.** Maximize \(\log p(\theta\mid Y)\) numerically after transforming parameters to an unbounded space (logs for positive parameters, logits for probabilities). Multiple starting points guard against local maxima.
 2. **Metropolis–Hastings.** Draw \(\theta'=\theta^{(j)}+c\,\Sigma^{1/2}\eta\), \(\eta\sim N(0,I)\), with \(\Sigma\) the inverse Hessian at the mode, and accept with probability \(\min\{1,p(\theta'\mid Y)/p(\theta^{(j)}\mid Y)\}\). When sampling in transformed parameters, add the log Jacobian of the transformation. Tune \(c\) for an acceptance rate of 20–35%.
 3. **Diagnostics.** Run several chains, check trace plots, the Brooks–Gelman (1998) diagnostic and effective sample sizes.
 4. **Model comparison.** The marginal likelihood \(p(Y)=\int L(Y\mid\theta)p(\theta)d\theta\) (computed with the modified harmonic mean, Geweke 1999) gives posterior odds between models.

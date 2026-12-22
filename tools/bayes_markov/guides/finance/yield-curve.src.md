@@ -23,12 +23,12 @@ Each factor has a meaning:
 | \(\beta_1\) | Decays from 1 to 0 | **Slope**: the short rate minus the long rate with a negative sign (a negative \(\beta_1\) is a normal, upward-sloping curve) |
 | \(\beta_2\) | Hump-shaped | **Curvature**: the medium-term yield relative to the short and long ones |
 
-The parameter \(\lambda\) fixes where the curvature loading peaks (at about \(1.79/\lambda\) months). With \(\lambda\) given, the factors are linear and are estimated by OLS at every date; \(\lambda\) is estimated here by minimising the squared fitting error over the whole sample. Diebold and Li (2006) model the factors as AR(1) processes and forecast the curve by forecasting the factors.
+The parameter \(\lambda\) fixes where the curvature loading peaks (at about \(1.79/\lambda\) months). With \(\lambda\) given, the factors are linear and are estimated by OLS at every date; \(\lambda\) is estimated here by minimizing the squared fitting error over the whole sample. Diebold and Li (2006) model the factors as AR(1) processes and forecast the curve by forecasting the factors.
 
 <div class="write" markdown="1">
 **How to write it: the model**
 
-We fit the Nelson-Siegel curve to the yields of seven maturities (1, 3, 6, 12, 36, 60 and 120 months) at every month, with the decay parameter \(\lambda\) chosen to minimise the squared fitting error over the whole sample. The level, slope and curvature factors are estimated by OLS at each date. We forecast the yields 12 months ahead by AR(1) forecasts of the factors, estimated on an expanding window, and compare them with the random walk and with AR(1) forecasts of each yield, with root mean squared errors on the last 40% of the sample.
+We fit the Nelson-Siegel curve to the yields of seven maturities (1, 3, 6, 12, 36, 60 and 120 months) at every month, with the decay parameter \(\lambda\) chosen to minimize the squared fitting error over the whole sample. The level, slope and curvature factors are estimated by OLS at each date. We forecast the yields 12 months ahead by AR(1) forecasts of the factors, estimated on an expanding window, and compare them with the random walk and with AR(1) forecasts of each yield, with root mean squared errors on the last 40% of the sample.
 </div>
 
 ## Load the data

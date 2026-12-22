@@ -11,7 +11,7 @@ lead: Use this guide when the aim is a typology: groups of countries with simila
 
 **Is there group structure in these variables, and how many groups?** The variables are first standardised (mean 0, variance 1) so that each counts equally. Three methods:
 
-- **k-means** minimises the within-cluster sum of squares \(\sum_c\sum_{i\in c}\lVert z_i-\bar z_c\rVert^2\) for a given \(k\); clusters are compact and roughly spherical.
+- **k-means** minimizes the within-cluster sum of squares \(\sum_c\sum_{i\in c}\lVert z_i-\bar z_c\rVert^2\) for a given \(k\); clusters are compact and roughly spherical.
 - **Ward hierarchical clustering** merges, at each step, the two clusters whose union increases the within-cluster sum of squares least.
 - **Gaussian mixture** assigns each observation a probability of belonging to each of \(k\) multivariate normal components, and \(k\) can be chosen by the BIC.
 

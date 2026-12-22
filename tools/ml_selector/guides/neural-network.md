@@ -15,9 +15,9 @@ lead: Use this guide when a linear model underfits and you want a neural network
 \hat y = w_0 + \sum_j w_j\,\mathrm{ReLU}\Big(b_j + \sum_k v_{jk}x_k\Big),
 \]
 
-by minimising the squared error plus an L2 penalty \(\alpha\lVert\theta\rVert^2\) with the Adam optimiser. Four choices decide whether the result can be trusted:
+by minimizing the squared error plus an L2 penalty \(\alpha\lVert\theta\rVert^2\) with the Adam optimizer. Four choices decide whether the result can be trusted:
 
-- **Standardise** the inputs and the outcome, otherwise the optimiser is dominated by the variables with large scales.
+- **Standardise** the inputs and the outcome, otherwise the optimizer is dominated by the variables with large scales.
 - **Choose the size and penalty by cross-validation** on the training sample, not by looking at the test set.
 - **Stop early:** hold back 15% of the training sample and stop when its \(R^2\) has not improved for 25 epochs, which limits overfitting without choosing the number of epochs by hand.
 - **Average over random starts:** training is not convex, so different seeds reach different solutions. The mean of \(S\) networks has a lower test error than the average single network (by convexity of the squared error) and removes most of the seed noise.

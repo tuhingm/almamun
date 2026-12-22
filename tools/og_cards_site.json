@@ -3,7 +3,7 @@
   "out": "assets/og/bayesian-guide/bayes-logit.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Logit and Probit",
-  "sub": "A yes/no outcome where you want probabilities for effects, a prior, or an estimate that survives a small or separated sample.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/bayes-reg.jpg",
@@ -15,19 +15,19 @@
   "out": "assets/og/bayesian-guide/bayes-shrinkage.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Shrinkage Regression (Horseshoe, Lasso, Ridge)",
-  "sub": "Many regressors relative to the sample (interactions, polynomials, dozens of controls), and you want estimates that do not…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/blp.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Local Projections",
-  "sub": "You want impulse responses without a full VAR, with smoother, more precise estimates at long horizons and probability statements…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/bma.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Model Averaging",
-  "sub": "Many candidate regressors and no theory that says which belong in the model. Step-by-step guide with Python code and real output."
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/bvar.jpg",
@@ -39,13 +39,13 @@
   "out": "assets/og/bayesian-guide/change-points.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Change Points",
-  "sub": "A series or a relationship that may have shifted at unknown dates, and you want probabilities for the number and the dates of the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/count-regression.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Count Regression",
-  "sub": "An outcome that counts events (visits, arrests, patents, accidents) where you want rate ratios with intervals, a check that the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/favar.jpg",
@@ -57,7 +57,7 @@
   "out": "assets/og/bayesian-guide/hier-panel.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Hierarchical Panel Regression",
-  "sub": "A panel where effects differ across countries or groups, some groups have little data, and you want partial pooling instead of a…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/index.jpg",
@@ -81,13 +81,13 @@
   "out": "assets/og/bayesian-guide/quantile-regression.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Quantile Regression",
-  "sub": "The effect of a regressor may differ between low and high values of the outcome, and you want probabilities, not only a median…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/sign-bvar.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Sign-Restricted Bayesian VAR",
-  "sub": "You want a structural shock identified by theory-based sign restrictions on the responses, without a causal ordering.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/steady-state.jpg",
@@ -99,7 +99,7 @@
   "out": "assets/og/bayesian-guide/structural-time-series.jpg",
   "kicker": "Bayesian Guide · Model guide",
   "title": "Bayesian Structural Time Series",
-  "sub": "A series with a drifting level, a trend or a seasonal pattern that you want to decompose, interpolate over gaps or forecast with…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/bayesian-guide/sv-var.jpg",
@@ -123,7 +123,19 @@
   "out": "assets/og/causal-inference-guide/bartik.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Shift-share (Bartik) instrumental variables",
-  "sub": "Regions differ in their exposure (initial shares) to common industry-level shocks, and you want to instrument a regional change…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/causal-inference-guide/bayesian-iv.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Bayesian IV with a Flat Prior on Instrument Strength",
+  "sub": "Your instruments may be weak and you want a posterior and credible interval that widen honestly when the first stage is…"
+ },
+ {
+  "out": "assets/og/causal-inference-guide/bayesian-synthetic-control.jpg",
+  "kicker": "Causal Inference Guide · Model guide",
+  "title": "Bayesian Synthetic Control (Spike-and-Slab Donor Selection)",
+  "sub": "You have one treated unit, many possible comparison units and a short pre-treatment period, and you want a counterfactual with…"
  },
  {
   "out": "assets/og/causal-inference-guide/did.jpg",
@@ -135,13 +147,13 @@
   "out": "assets/og/causal-inference-guide/eventstudy.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Event Study and Pre-Trend Sensitivity",
-  "sub": "You need dynamic effects around a policy, a valid test of pre-trends, and a way to judge how much a pre-trend would change the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/causal-inference-guide/experiments.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Randomised Experiments: Balance, Adjustment and Randomisation Inference",
-  "sub": "Treatment was assigned at random and you need to report the effect, check that the randomisation worked, adjust for covariates…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/causal-inference-guide/gsc.jpg",
@@ -171,25 +183,25 @@
   "out": "assets/og/causal-inference-guide/lee-bounds.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Lee Bounds for Sample Selection and Attrition",
-  "sub": "An outcome is observed only for some units, treatment changes who is observed, and you want an effect without a selection model.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/causal-inference-guide/matching.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Matching, inverse-probability weighting and doubly robust estimation",
-  "sub": "Treatment is not randomly assigned, but you observe the covariates that drive selection into it (selection on observables).…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/causal-inference-guide/mediation.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Causal Mediation Analysis",
-  "sub": "A treatment has an effect and you want to know how much of it works through a specific channel (the mediator) and how much does…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/causal-inference-guide/quantile-effects.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Distributional Effects: Quantile Treatment Effects and KS Tests",
-  "sub": "You want to know who gains from a treatment, not only the average gain, and whether the whole outcome distribution shifted.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/causal-inference-guide/rdd.jpg",
@@ -207,7 +219,7 @@
   "out": "assets/og/causal-inference-guide/sdid.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Synthetic Difference-in-Differences",
-  "sub": "One or a few treated units; neither parallel trends (DiD) nor a perfect pre-treatment fit (synthetic control) is credible alone.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/causal-inference-guide/staggered.jpg",
@@ -219,7 +231,7 @@
   "out": "assets/og/causal-inference-guide/weak-iv.jpg",
   "kicker": "Causal Inference Guide · Model guide",
   "title": "Weak-Instrument-Robust IV Inference",
-  "sub": "Your instruments are weak or you are not sure they are strong, and you need confidence sets that stay valid whatever the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/dsge-guide/estimation.jpg",
@@ -285,19 +297,19 @@
   "out": "assets/og/finance-guide/bubbles.jpg",
   "kicker": "Finance Guide · Model guide",
   "title": "Explosive Bubble Tests (SADF and GSADF)",
-  "sub": "You want to test whether a price or a price ratio has episodes of explosive growth faster than a random walk, and date the start…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/finance-guide/capm.jpg",
   "kicker": "Finance Guide · Model guide",
   "title": "Factor-Pricing Regressions and the GRS Test",
-  "sub": "You want to know whether a market factor, or several factors, explain the average returns of stocks, industries or funds, and…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/finance-guide/dcc.jpg",
   "kicker": "Finance Guide · Model guide",
   "title": "Dynamic Conditional Correlation (DCC-GARCH)",
-  "sub": "You want to know whether the correlation between assets is constant, how it moves over time, and whether it rises when markets…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/finance-guide/index.jpg",
@@ -308,32 +320,32 @@
  {
   "out": "assets/og/finance-guide/portfolio.jpg",
   "kicker": "Finance Guide · Model guide",
-  "title": "Portfolio Optimisation and Out-of-Sample Comparison",
-  "sub": "You must decide how to split money across assets, and want to know whether an optimised portfolio beats equal weights once…"
+  "title": "Portfolio Optimization and Out-of-Sample Comparison",
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/finance-guide/var-es.jpg",
   "kicker": "Finance Guide · Model guide",
   "title": "Value at Risk and Expected Shortfall",
-  "sub": "You need to say how much a portfolio can lose on a bad day, compare risk models, and show a regulator or a reader that the model…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/finance-guide/volatility-forecasts.jpg",
   "kicker": "Finance Guide · Model guide",
   "title": "Volatility Forecast Evaluation",
-  "sub": "You have several volatility models (GARCH, EWMA, rolling windows) and want to know which forecasts best, and whether the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/finance-guide/yield-curve.jpg",
   "kicker": "Finance Guide · Model guide",
   "title": "Nelson-Siegel Yield Curve",
-  "sub": "You have yields at several maturities and want to summarise the curve with a few interpretable factors (level, slope, curvature)…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/markov-guide/bayesian-ms.jpg",
   "kicker": "Markov-Switching Guide · Model guide",
   "title": "Bayesian Markov-Switching Regression",
-  "sub": "Hidden regimes (recession and expansion, calm and turbulent, high and low inflation) where you want probabilities for the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/markov-guide/index.jpg",
@@ -345,7 +357,7 @@
   "out": "assets/og/markov-guide/markov-chain.jpg",
   "kicker": "Markov-Switching Guide · Model guide",
   "title": "Markov Chain Transition Model",
-  "sub": "The state is observed (union member or not, a wage band, a credit rating) and you want transition probabilities, long-run shares…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/markov-guide/ms-ar.jpg",
@@ -369,7 +381,7 @@
   "out": "assets/og/markov-guide/ms-tvtp.jpg",
   "kicker": "Markov-Switching Guide · Model guide",
   "title": "Markov Switching with Time-Varying Transition Probabilities",
-  "sub": "Regimes are hidden, but you think an observed variable changes the probability of moving between them (a policy rate, a spread, a…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/markov-guide/ms-var.jpg",
@@ -381,25 +393,25 @@
   "out": "assets/og/microeconometrics-guide/conditional-mixed-logit.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Conditional and Mixed Logit (Discrete Choice)",
-  "sub": "People choose one option among several (travel mode, brand, product, site, school), and the options have attributes such as price…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/count-models.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Poisson and Negative-Binomial Regression (Counts)",
-  "sub": "An outcome that counts events (doctor visits, patents, arrests, accidents) and is zero or small for many observations.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/glm-fractional.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Generalized Linear Models and Fractional Responses",
-  "sub": "An outcome that is a proportion between 0 and 1 (participation rate, market share, budget share) or a positive skewed amount…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/heckman.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Heckman Sample-Selection Model",
-  "sub": "An outcome you observe only for a self-selected part of the sample, such as wages for women who work, and you want the effect for…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/index.jpg",
@@ -411,49 +423,49 @@
   "out": "assets/og/microeconometrics-guide/iv-probit.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "IV Probit and the Control Function (Endogenous Regressors in a Binary Model)",
-  "sub": "A binary outcome (employment, participation, adoption) with a regressor that is correlated with the error, and a valid instrument…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/microeconometrics-guide/logit-probit.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Logit and Probit Regression",
-  "sub": "A yes/no outcome (passed, defaulted, employed, adopted) explained by one or more regressors. Step-by-step guide with Python code…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/multinomial-logit.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Multinomial Logit Regression",
-  "sub": "An outcome with three or more categories that have no natural order (party voted for, mode of transport, occupation, brand)…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/ordered-logit-probit.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Ordered Logit and Probit Regression",
-  "sub": "An outcome with ordered categories (low, medium, high; a rating from 1 to 5; a degree level) explained by one or more regressors.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/panel-logit-probit.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Panel Logit and Probit (Pooled, Random and Fixed Effects)",
-  "sub": "A binary outcome observed for the same units over several periods (union membership, employment, default, adoption) and…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/systems-sur-3sls.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Systems of Equations: SUR and Three-Stage Least Squares",
-  "sub": "Several equations whose errors are correlated (time use, expenditure shares, labor supply and wages), or equations that determine…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/tobit.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Tobit Regression (Censored Outcomes)",
-  "sub": "An outcome that piles up at a limit, usually zero (hours worked, spending, number of affairs), explained by one or more…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/microeconometrics-guide/zero-inflated-hurdle.jpg",
   "kicker": "Microeconometrics Guide · Model guide",
   "title": "Zero-Inflated and Hurdle Count Models",
-  "sub": "A count outcome with more zeros than a Poisson or negative-binomial model predicts, where the zeros may come from a separate…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/ml-guide/causal-forest.jpg",
@@ -465,13 +477,13 @@
   "out": "assets/og/ml-guide/classification.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Classification: Logit, Penalised Logit, Random Forest and Boosting",
-  "sub": "The outcome is a yes/no event (approval, default, participation) and you want predicted probabilities, a cut-off and an honest…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/ml-guide/clustering.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Clustering: k-Means, Gaussian Mixtures and Ward, with a Test of Whether the Clusters Are Real",
-  "sub": "You want to group countries, firms or households by several characteristics and need to say how many groups there are and whether…"
+  "sub": "A step-by-step guide to writing the empirical paper and more."
  },
  {
   "out": "assets/og/ml-guide/dml-irm.jpg",
@@ -495,7 +507,7 @@
   "out": "assets/og/ml-guide/double-selection.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Double-Selection LASSO: Inference on One Variable with Many Controls",
-  "sub": "You want the effect of one variable and have dozens of possible controls, perhaps more than observations, and need valid standard…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/ml-guide/enet.jpg",
@@ -507,7 +519,7 @@
   "out": "assets/og/ml-guide/heterogeneity-gates.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Who Gains? Heterogeneous Effects with BLP, GATES and CLAN",
-  "sub": "A randomised treatment has an average effect and you want to know whether, and for whom, it differs, without searching subgroups…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/ml-guide/index.jpg",
@@ -519,13 +531,13 @@
   "out": "assets/og/ml-guide/interpretation.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Interpreting a Machine-Learning Model: Importance, Partial Dependence and Interactions",
-  "sub": "A forest or boosting model predicts well and you must say which variables matter, how they matter and whether they interact.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/ml-guide/krls.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Kernel-Based Regularized Least Squares (KRLS)",
-  "sub": "You want a flexible fit and interpretable marginal effects with standard errors, in samples up to a few thousand observations.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/ml-guide/lasso.jpg",
@@ -537,7 +549,7 @@
   "out": "assets/og/ml-guide/neural-network.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Neural Network Regression: Architecture, Early Stopping and Ensembles",
-  "sub": "A relationship is nonlinear in ways you cannot specify, and you want a neural network that is tuned, stopped and averaged…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/ml-guide/rf.jpg",
@@ -555,13 +567,13 @@
   "out": "assets/og/ml-guide/stacking.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Stacking: The Super Learner",
-  "sub": "Several reasonable models predict differently and you do not want to bet on one of them. Step-by-step guide with Python code and…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/ml-guide/svr.jpg",
   "kicker": "Machine Learning Guide · Model guide",
   "title": "Support Vector Regression",
-  "sub": "Smooth nonlinear outcome, small or medium sample, standardised predictors. Step-by-step guide with Python code and real output."
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/ml-guide/xgb.jpg",
@@ -573,7 +585,7 @@
   "out": "assets/og/nonparametric-guide/extreme-values.jpg",
   "kicker": "Nonparametric Guide · Model guide",
   "title": "Extreme Value Theory",
-  "sub": "You care about the far tail of a distribution (large losses, floods, claims) and need probabilities and levels beyond most of the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/nonparametric-guide/index.jpg",
@@ -585,43 +597,49 @@
   "out": "assets/og/nonparametric-guide/kernel-density.jpg",
   "kicker": "Nonparametric Guide · Model guide",
   "title": "Kernel Density Estimation",
-  "sub": "You want to see the shape of a distribution, including whether it has more than one mode, without assuming a family. Step-by-step…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/nonparametric-guide/kernel-regression.jpg",
   "kicker": "Nonparametric Guide · Model guide",
   "title": "Kernel Regression",
-  "sub": "You do not know the shape of the relation between an outcome and a regressor and want to estimate it without assuming a…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/nonparametric-guide/multiple-testing.jpg",
   "kicker": "Nonparametric Guide · Model guide",
   "title": "Multiple Testing and False Discovery Rate",
-  "sub": "You run many tests at once and want to control the false discoveries among the ones you report. Step-by-step guide with Python…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/nonparametric-guide/partially-linear.jpg",
   "kicker": "Nonparametric Guide · Model guide",
   "title": "Partially Linear Model",
-  "sub": "You want the effect of some regressors in a linear way while letting one control enter in an unknown, smooth way. Step-by-step…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/nonparametric-guide/robust-regression.jpg",
   "kicker": "Nonparametric Guide · Model guide",
   "title": "Robust Regression",
-  "sub": "A few observations may be outliers or high-leverage points and you want estimates that they cannot move. Step-by-step guide with…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/nonparametric-guide/splines.jpg",
   "kicker": "Nonparametric Guide · Model guide",
   "title": "Penalised Splines",
-  "sub": "You want a smooth curve through noisy data, with the smoothness chosen from the data and a test of whether a straight line would…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/nonparametric-guide/wild-cluster-bootstrap.jpg",
   "kicker": "Nonparametric Guide · Model guide",
   "title": "Cluster-Robust Inference and the Wild Bootstrap",
-  "sub": "Errors are correlated within groups, and with few groups the usual cluster-robust test is unreliable. Step-by-step guide with…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/panel-data-guide/amg.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "Augmented Mean Group (AMG)",
+  "sub": "You estimate slopes that differ by country in a macro panel where all countries are hit by the same unobserved shocks, such as…"
  },
  {
   "out": "assets/og/panel-data-guide/csardl.jpg",
@@ -639,7 +657,7 @@
   "out": "assets/og/panel-data-guide/dpthresh.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Dynamic Panel Threshold Regression",
-  "sub": "The effect of a regressor changes above and below a threshold, and the model includes the lagged dependent variable. Step-by-step…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/fe.jpg",
@@ -657,7 +675,7 @@
   "out": "assets/og/panel-data-guide/fgls.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Feasible GLS for Panels (Parks-Kmenta)",
-  "sub": "A long, balanced panel where you want efficiency gains from modelling heteroskedasticity, correlation across units and AR(1)…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/gmm.jpg",
@@ -666,10 +684,16 @@
   "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
+  "out": "assets/og/panel-data-guide/gvar.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "Global VAR (GVAR)",
+  "sub": "You want to trace how a shock in one country spreads to many others, with too many countries for one unrestricted VAR.…"
+ },
+ {
   "out": "assets/og/panel-data-guide/hausman-taylor.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Hausman-Taylor Estimator",
-  "sub": "You want the return to a time-invariant variable such as schooling, but you suspect it is correlated with the unit effect, so…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/index.jpg",
@@ -681,7 +705,7 @@
   "out": "assets/og/panel-data-guide/interactive-fixed-effects.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Interactive Fixed Effects (Bai 2009)",
-  "sub": "Units respond differently to common shocks that you cannot observe, so two-way fixed effects leaves cross-sectional dependence in…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/lectures/macro-panel-econometrics.jpg",
@@ -699,37 +723,49 @@
   "out": "assets/og/panel-data-guide/mundlak-cre.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Correlated Random Effects (Mundlak) and the Robust Hausman Test",
-  "sub": "You want random-effects estimates of time-invariant variables but need to guard against a unit effect that is correlated with the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
+ },
+ {
+  "out": "assets/og/panel-data-guide/panel-fmols.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "Panel FMOLS and CCR (Pedroni group mean)",
+  "sub": "You have a cointegrated macro panel and want the long-run coefficients with valid inference, letting the short-run dynamics…"
  },
  {
   "out": "assets/og/panel-data-guide/panel-granger.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Panel Granger Causality (Dumitrescu-Hurlin)",
-  "sub": "You want to know whether one variable helps predict another in a panel where the relationship may differ across units, such as…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/panel-data-guide/panel-nardl.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "Panel NARDL Workflow (Asymmetric Pooled Mean Group)",
+  "sub": "You want to know whether a panel of countries or firms responds differently to increases and decreases of a variable, in the…"
  },
  {
   "out": "assets/og/panel-data-guide/panel-unit-root.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Panel Unit-Root and Stationarity Tests",
-  "sub": "You have a panel of long series, such as inflation or output across countries, and need to know whether the variable is…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/pcoint.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Panel Cointegration Tests",
-  "sub": "Non-stationary panel variables that may share a long-run relation (demand, growth, convergence). Step-by-step guide with Python…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/pcse.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Panel-Corrected Standard Errors (PCSE)",
-  "sub": "A long panel (T of at least about 15) where units are hit by common shocks and have different error variances. Step-by-step guide…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/plp.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Panel Local Projections",
-  "sub": "You want the dynamic response of an outcome to a shock in a panel of units, horizon by horizon, with unit fixed effects.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/pmg.jpg",
@@ -747,13 +783,19 @@
   "out": "assets/og/panel-data-guide/pquant.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Panel Quantile Regression",
-  "sub": "The effect of a regressor differs across the distribution of the outcome, and units have permanent differences. Step-by-step…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/panel-data-guide/pstr.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "Panel Smooth Transition Regression Workflow (PSTR)",
+  "sub": "You think the slopes of a panel regression change smoothly with an observed variable, such as unemployment, debt or firm size…"
  },
  {
   "out": "assets/og/panel-data-guide/pthresh.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Panel Threshold Regression (Hansen)",
-  "sub": "The effect of a regressor may differ above and below a threshold in another variable, and you want to estimate where the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/panel-data-guide/re.jpg",
@@ -765,25 +807,31 @@
   "out": "assets/og/panel-data-guide/spatial.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Spatial Panel Models (SAR, SEM, SDM)",
-  "sub": "Outcomes of neighbouring units are related (spillovers, common regional shocks), and you can define who is a neighbour.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/panel-data-guide/system-gmm.jpg",
+  "kicker": "Panel Data Guide · Model guide",
+  "title": "System GMM (Blundell-Bond)",
+  "sub": "You estimate a dynamic panel with a persistent dependent variable, many units and few periods, such as firm employment over a…"
  },
  {
   "out": "assets/og/panel-data-guide/twfe.jpg",
   "kicker": "Panel Data Guide · Model guide",
   "title": "Two-Way Fixed Effects with Clustered Standard Errors",
-  "sub": "Unit and time effects are both needed and errors are correlated within units or across units. Step-by-step guide with Python code…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/productivity-guide/dea.jpg",
   "kicker": "Productivity Guide · Model guide",
   "title": "Data Envelopment Analysis",
-  "sub": "You have several inputs and outputs for a set of comparable units and want an efficiency score and a list of peers for each…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/productivity-guide/growth-regressions.jpg",
   "kicker": "Productivity Guide · Model guide",
   "title": "Growth Regressions: Solow and Convergence",
-  "sub": "You have cross-country (or cross-region) data on income, investment, population growth and schooling and want to test the Solow…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/productivity-guide/index.jpg",
@@ -795,48 +843,24 @@
   "out": "assets/og/productivity-guide/malmquist.jpg",
   "kicker": "Productivity Guide · Model guide",
   "title": "Malmquist Productivity Index",
-  "sub": "You have a panel of units with inputs and outputs over several periods and want productivity growth split into catch-up to the…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/productivity-guide/production-cost-function.jpg",
   "kicker": "Productivity Guide · Model guide",
   "title": "Production and Cost Functions",
-  "sub": "You want the output elasticities, returns to scale or cost structure of an industry from data on inputs, output or costs.…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  },
  {
   "out": "assets/og/productivity-guide/spatial-regression.jpg",
   "kicker": "Productivity Guide · Model guide",
   "title": "Spatial Regression: Moran's I, Spatial Lag and Spatial Error",
-  "sub": "Your observations are places (neighbourhoods, regions, countries) and you suspect that nearby places are alike or that outcomes…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code and more."
  },
  {
   "out": "assets/og/productivity-guide/stochastic-frontier.jpg",
   "kicker": "Productivity Guide · Model guide",
   "title": "Stochastic Frontier Analysis",
-  "sub": "You have inputs and output for many firms, farms or plants and want to measure how far each is below the best practice…"
- },
- {
-  "out": "assets/og/panel-data-guide/amg.jpg",
-  "kicker": "Panel Data Guide · Model guide",
-  "title": "Augmented Mean Group (AMG)",
-  "sub": "You estimate slopes that differ by country in a macro panel where all countries are hit by the same unobserved shocks, such as…"
- },
- {
-  "out": "assets/og/panel-data-guide/gvar.jpg",
-  "kicker": "Panel Data Guide · Model guide",
-  "title": "Global VAR (GVAR)",
-  "sub": "You want to trace how a shock in one country spreads to many others, with too many countries for one unrestricted VAR.…"
- },
- {
-  "out": "assets/og/panel-data-guide/panel-fmols.jpg",
-  "kicker": "Panel Data Guide · Model guide",
-  "title": "Panel FMOLS and CCR (Pedroni group mean)",
-  "sub": "You have a cointegrated macro panel and want the long-run coefficients with valid inference, letting the short-run dynamics…"
- },
- {
-  "out": "assets/og/panel-data-guide/system-gmm.jpg",
-  "kicker": "Panel Data Guide · Model guide",
-  "title": "System GMM (Blundell-Bond)",
-  "sub": "You estimate a dynamic panel with a persistent dependent variable, many units and few periods, such as firm employment over a…"
+  "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
  }
 ]
