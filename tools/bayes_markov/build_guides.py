@@ -33,6 +33,8 @@ SECTIONS = {
     "finance": dict(folder="finance-guide", name="Finance Research Guide", short="Finance Guide", order=[], data=[]),
     "productivity": dict(folder="productivity-guide", name="Productivity and Spatial Research Guide", short="Productivity Guide", order=[], data=[]),
     "nonparam": dict(folder="nonparametric-guide", name="Nonparametric and Robust Research Guide", short="Nonparametric Guide", order=[], data=[]),
+    "optimisation": dict(folder="optimisation-guide", name="Policy Optimisation Research Guide", short="Optimisation Guide", order=['loss', 'soc', 'lagrange', 'zlb', 'envelope', 'lp', 'dual', 'integer', 'qp', 'nlp', 'golden', 'gd', 'newton', 'bfgs', 'nm', 'barrier', 'frontier', 'dp', 'control', 'lqr'],
+                         data=[f"oes/examples/opt_{s}.csv" for s in ['loss', 'soc', 'lagrange', 'zlb', 'envelope', 'lp', 'dual', 'integer', 'qp', 'nlp', 'golden', 'gd', 'newton', 'bfgs', 'nm', 'barrier', 'frontier', 'dp', 'control', 'lqr']]),
     "causal": dict(folder="causal-inference-guide", src="tools/causal_selector/guides", name="Causal Inference Research Guide", short="Causal Guide",
                    order=['did', 'staggered', 'gsc', 'scm', 'its', 'rdd', 'iv', 'eventstudy', 'sdid', 'matching', 'bartik', 'weak-iv', 'experiments', 'mediation', 'lee-bounds', 'quantile-effects', 'bayesian-iv', 'bayesian-synthetic-control'],
                    static={"did": "DiD", "staggered": "Staggered DiD", "gsc": "GSC", "scm": "Synthetic control", "its": "ITS", "rdd": "RDD", "iv": "IV", "eventstudy": "Event study", "sdid": "Synthetic DiD", "matching": "Matching / IPW / DR", "bartik": "Shift-share IV"},
