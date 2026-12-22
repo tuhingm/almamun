@@ -1367,6 +1367,38 @@
    "value": 0.1704
   }
  },
+ "bayes_iv": {
+  "nobs": 200,
+  "table_index": 0,
+  "table": "Effect of real_rate on cons_growth: Bayesian IV and frequentist benchmarks",
+  "row": "Bayesian IV, flat prior on instrument strength (Giannone-Lenza-Primiceri)",
+  "row_index": 0,
+  "col": "Estimate",
+  "col_index": 1,
+  "value": 2.3532,
+  "rtol": 0.001,
+  "seconds": 3.7,
+  "summary": {
+   "label": "Posterior median of beta",
+   "value": 2.3532
+  }
+ },
+ "bayes_scm": {
+  "nobs": 1110,
+  "table_index": 0,
+  "table": "California: effect of the treatment on packs (Bayesian synthetic control)",
+  "row": "1989",
+  "row_index": 0,
+  "col": "Actual",
+  "col_index": 1,
+  "value": 82.4,
+  "rtol": 0.001,
+  "seconds": 14.0,
+  "summary": {
+   "label": "Average effect (posterior mean)",
+   "value": -7.7685
+  }
+ },
  "experiment": {
   "nobs": 445,
   "table_index": 0,
@@ -1539,6 +1571,270 @@
    "value": 0.0392
   }
  },
+ "proxy_svar": {
+  "nobs": 347,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ffr",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 2.8896,
+  "rtol": 0.001,
+  "seconds": 27.3,
+  "summary": {
+   "label": "First-stage robust F",
+   "value": 17.44
+  }
+ },
+ "maxshare_svar": {
+  "nobs": 198,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.1032,
+  "rtol": 0.001,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Variance share of gdp_growth at h = 40 (%)",
+   "value": 83.95
+  }
+ },
+ "lp_iv": {
+  "nobs": 347,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_cpi",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 524.6908,
+  "rtol": 0.001,
+  "seconds": 78.0,
+  "summary": {
+   "label": "Smoothing lambda",
+   "value": 3.938937
+  }
+ },
+ "qvar": {
+  "nobs": 241,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "spread",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.9953,
+  "rtol": 0.001,
+  "seconds": 6.0,
+  "summary": {
+   "label": "Koenker-Bassett p-value",
+   "value": 0.343
+  }
+ },
+ "asym_causality": {
+  "nobs": 600,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "baa_yield",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 8.5437,
+  "rtol": 0.001,
+  "seconds": 118.0
+ },
+ "freq_causality": {
+  "nobs": 243,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.0193,
+  "rtol": 0.001,
+  "seconds": 4.2
+ },
+ "dfm_nowcast": {
+  "nobs": 420,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ip_growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.7862,
+  "rtol": 0.001,
+  "seconds": 12.9,
+  "summary": {
+   "label": "Nowcast for 2019-12",
+   "value": 2.17
+  }
+ },
+ "midas": {
+  "nobs": 138,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Unit-root tests at each variable's own frequency",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "ADF level, constant: p",
+  "col_index": 3,
+  "value": 0.0,
+  "rtol": 0.001,
+  "seconds": 0.5,
+  "summary": {
+   "label": "Total effect (beta)",
+   "value": 0.336
+  }
+ },
+ "hlw_rstar": {
+  "nobs": 235,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_gdp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 98.1473,
+  "rtol": 0.001,
+  "seconds": 2.9,
+  "summary": {
+   "label": "r* in 2019Q3 (two-sided)",
+   "value": -0.131
+  }
+ },
+ "ucsv": {
+  "nobs": 239,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "pce_inflation",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.1899,
+  "rtol": 0.001,
+  "seconds": 3.2,
+  "summary": {
+   "label": "gamma",
+   "value": 0.2
+  }
+ },
+ "bn_filter": {
+  "nobs": 239,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.7439,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "delta (used)",
+   "value": 0.2586
+  }
+ },
+ "ms_dfm": {
+  "nobs": 202,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "gdp_growth",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 3.1032,
+  "rtol": 0.001,
+  "seconds": 8.1,
+  "summary": {
+   "label": "Low-regime mean of the factor",
+   "value": -1.835
+  }
+ },
+ "kss_ur": {
+  "nobs": 720,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "real_rate",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.3753,
+  "rtol": 0.001,
+  "seconds": 1.1,
+  "summary": {
+   "label": "KSS t_NL",
+   "value": -2.49
+  }
+ },
+ "tar_coint": {
+  "nobs": 531,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "r120",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 6.1575,
+  "rtol": 0.001,
+  "seconds": 7.7,
+  "summary": {
+   "label": "Phi",
+   "value": 15.027
+  }
+ },
+ "ardl_boot": {
+  "nobs": 148,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_real_dividend",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 2.7861,
+  "rtol": 0.001,
+  "seconds": 4.9,
+  "summary": {
+   "label": "F (all lagged levels)",
+   "value": 25.827
+  }
+ },
+ "panel_nardl": {
+  "nobs": 342,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "lgaspcar",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.2962,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "theta+ (PMG)",
+   "value": -0.3768
+  }
+ },
+ "pstr": {
+  "nobs": 816,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "log_gsp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 10.5088,
+  "rtol": 0.001,
+  "seconds": 1.1,
+  "summary": {
+   "label": "Linearity LM_F p-value",
+   "value": 0.0
+  }
+ },
  "wavelet": {
   "nobs": 720,
   "table_index": 0,
@@ -1613,6 +1909,54 @@
   "summary": {
    "label": "Total connectedness (%)",
    "value": 19.3
+  }
+ },
+ "tvp_connectedness": {
+  "nobs": 419,
+  "table_index": 0,
+  "table": "Average dynamic connectedness table (TVP-VAR(1), horizon 10, % of forecast-error variance)",
+  "row": "sp500_return",
+  "row_index": 0,
+  "col": "from sp500_return",
+  "col_index": 1,
+  "value": 85.1,
+  "rtol": 0.001,
+  "seconds": 0.8,
+  "summary": {
+   "label": "Average total connectedness (%)",
+   "value": 18.4
+  }
+ },
+ "cross_quantilogram": {
+  "nobs": 1859,
+  "table_index": 0,
+  "table": "Cross-quantilogram: r_dax in its tail, r_ftse in its tail k periods later",
+  "row": "0.05",
+  "row_index": 0,
+  "col": "rho",
+  "col_index": 2,
+  "value": 0.0492,
+  "rtol": 0.001,
+  "seconds": 14.9,
+  "summary": {
+   "label": "rho at lag 1, quantile 0.05",
+   "value": 0.0492
+  }
+ },
+ "tvar_copula": {
+  "nobs": 236,
+  "table_index": 0,
+  "table": "Threshold and regimes (output_gap, contemporaneous)",
+  "row": "Threshold (copula-corrected)",
+  "row_index": 0,
+  "col": "Value",
+  "col_index": 1,
+  "value": 0.1288,
+  "rtol": 0.001,
+  "seconds": 4.0,
+  "summary": {
+   "label": "Threshold",
+   "value": 0.1288
   }
  },
  "granger_ty": {
@@ -2335,348 +2679,800 @@
    "value": 10.0
   }
  },
- "proxy_svar": {
-  "nobs": 347,
+ "ppml_gravity": {
+  "nobs": 3600,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "ffr",
+  "row": "trade",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 2.8896,
+  "value": 6.6406,
   "rtol": 0.001,
-  "seconds": 27.3,
+  "seconds": 0.1,
   "summary": {
-   "label": "First-stage robust F",
-   "value": 17.44
+   "label": "ln_dist (PPML)",
+   "value": -0.8233
   }
  },
- "maxshare_svar": {
-  "nobs": 198,
+ "did_imputation": {
+  "nobs": 1800,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "gdp_growth",
+  "row": "y",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 3.1032,
+  "value": 1.5119,
   "rtol": 0.001,
-  "seconds": 0.4,
+  "seconds": 0.7,
   "summary": {
-   "label": "Variance share of gdp_growth at h = 40 (%)",
-   "value": 83.95
+   "label": "ATT",
+   "value": 1.9628
   }
  },
- "lp_iv": {
-  "nobs": 347,
+ "did_continuous": {
+  "nobs": 2000,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "log_cpi",
+  "row": "y",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 524.6908,
+  "value": 0.8636,
   "rtol": 0.001,
-  "seconds": 78.0,
+  "seconds": 0.1,
   "summary": {
-   "label": "Smoothing lambda",
-   "value": 3.938937
+   "label": "ATT per unit of dose",
+   "value": 0.4563
   }
  },
- "qvar": {
-  "nobs": 241,
+ "did_switching": {
+  "nobs": 2000,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "spread",
+  "row": "y",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 1.9953,
-  "rtol": 0.001,
-  "seconds": 6.0,
-  "summary": {
-   "label": "Koenker-Bassett p-value",
-   "value": 0.343
-  }
- },
- "asym_causality": {
-  "nobs": 600,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "baa_yield",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 8.5437,
-  "rtol": 0.001,
-  "seconds": 118.0
- },
- "freq_causality": {
-  "nobs": 243,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "growth",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 3.0193,
-  "rtol": 0.001,
-  "seconds": 4.2
- },
- "dfm_nowcast": {
-  "nobs": 420,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "ip_growth",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 1.7862,
-  "rtol": 0.001,
-  "seconds": 12.9,
-  "summary": {
-   "label": "Nowcast for 2019-12",
-   "value": 2.17
-  }
- },
- "midas": {
-  "nobs": 138,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Unit-root tests at each variable's own frequency",
-  "row": "gdp_growth",
-  "row_index": 0,
-  "col": "ADF level, constant: p",
-  "col_index": 3,
-  "value": 0.0,
-  "rtol": 0.001,
-  "seconds": 0.5,
-  "summary": {
-   "label": "Total effect (beta)",
-   "value": 0.336
-  }
- },
- "hlw_rstar": {
-  "nobs": 235,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "log_gdp",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 98.1473,
-  "rtol": 0.001,
-  "seconds": 2.9,
-  "summary": {
-   "label": "r* in 2019Q3 (two-sided)",
-   "value": -0.131
-  }
- },
- "ucsv": {
-  "nobs": 239,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "pce_inflation",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 3.1899,
-  "rtol": 0.001,
-  "seconds": 3.2,
-  "summary": {
-   "label": "gamma",
-   "value": 0.2
-  }
- },
- "bn_filter": {
-  "nobs": 239,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "growth",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 0.7439,
-  "rtol": 0.001,
-  "seconds": 0.3,
-  "summary": {
-   "label": "delta (used)",
-   "value": 0.2586
-  }
- },
- "ms_dfm": {
-  "nobs": 202,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "gdp_growth",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 3.1032,
-  "rtol": 0.001,
-  "seconds": 8.1,
-  "summary": {
-   "label": "Low-regime mean of the factor",
-   "value": -1.835
-  }
- },
- "kss_ur": {
-  "nobs": 720,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "real_rate",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 1.3753,
-  "rtol": 0.001,
-  "seconds": 1.1,
-  "summary": {
-   "label": "KSS t_NL",
-   "value": -2.49
-  }
- },
- "tar_coint": {
-  "nobs": 531,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "r120",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 6.1575,
-  "rtol": 0.001,
-  "seconds": 7.7,
-  "summary": {
-   "label": "Phi",
-   "value": 15.027
-  }
- },
- "ardl_boot": {
-  "nobs": 148,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "log_real_dividend",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 2.7861,
-  "rtol": 0.001,
-  "seconds": 4.9,
-  "summary": {
-   "label": "F (all lagged levels)",
-   "value": 25.827
-  }
- },
- "panel_nardl": {
-  "nobs": 342,
-  "table_index": 0,
-  "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "lgaspcar",
-  "row_index": 0,
-  "col": "Mean",
-  "col_index": 2,
-  "value": 4.2962,
+  "value": 0.3484,
   "rtol": 0.001,
   "seconds": 0.2,
   "summary": {
-   "label": "theta+ (PMG)",
-   "value": -0.3768
+   "label": "DID_M",
+   "value": 0.9374
   }
  },
- "pstr": {
-  "nobs": 816,
+ "rkd": {
+  "nobs": 20000,
   "table_index": 0,
   "table": "Step 1, pre-tests: Descriptive statistics",
-  "row": "log_gsp",
+  "row": "y",
   "row_index": 0,
   "col": "Mean",
   "col_index": 2,
-  "value": 10.5088,
+  "value": 2.3447,
   "rtol": 0.001,
-  "seconds": 1.1,
+  "seconds": 0.1,
   "summary": {
-   "label": "Linearity LM_F p-value",
-   "value": 0.0
+   "label": "Estimate",
+   "value": 0.8538
   }
  },
- "tvp_connectedness": {
-  "nobs": 419,
+ "bunching": {
+  "nobs": 40000,
   "table_index": 0,
-  "table": "Average dynamic connectedness table (TVP-VAR(1), horizon 10, % of forecast-error variance)",
-  "row": "sp500_return",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "income",
   "row_index": 0,
-  "col": "from sp500_return",
-  "col_index": 1,
-  "value": 85.1,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 105.0218,
+  "rtol": 0.001,
+  "seconds": 2.2,
+  "summary": {
+   "label": "Excess mass b",
+   "value": 0.512
+  }
+ },
+ "did_stacked": {
+  "nobs": 1316,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.4899,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "ATT",
+   "value": 1.4977
+  }
+ },
+ "cic": {
+  "nobs": 6000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 2.705,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Mean effect",
+   "value": 1.0533
+  }
+ },
+ "mte": {
+  "nobs": 6000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.6159,
+  "rtol": 0.001,
+  "seconds": 3.8,
+  "summary": {
+   "label": "ATE",
+   "value": 1.0069
+  }
+ },
+ "diff_disc": {
+  "nobs": 8000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.7018,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Estimate",
+   "value": 0.9181
+  }
+ },
+ "svar_het": {
+  "nobs": 1199,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "a",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.068,
+  "rtol": 0.001,
+  "seconds": 0.6,
+  "summary": {
+   "label": "Impact of shock 1 on b",
+   "value": 0.4681
+  }
+ },
+ "svar_ica": {
+  "nobs": 1199,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "a",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.0492,
+  "rtol": 0.001,
+  "seconds": 0.6,
+  "summary": {
+   "label": "Impact of shock 1 on b",
+   "value": 0.4354
+  }
+ },
+ "svar_hist": {
+  "nobs": 299,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "a",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.0416,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Share of switched-off shock",
+   "value": 0.3775
+  }
+ },
+ "har": {
+  "nobs": 2478,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "rv",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.1475,
+  "rtol": 0.001,
+  "seconds": 0.5,
+  "summary": {
+   "label": "Persistence",
+   "value": 0.8983
+  }
+ },
+ "garch_midas": {
+  "nobs": 3528,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ret",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.0019,
+  "rtol": 0.001,
+  "seconds": 3.1,
+  "summary": {
+   "label": "alpha + beta",
+   "value": 0.9018
+  }
+ },
+ "nkpc": {
+  "nobs": 1195,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "infl",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0989,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Forward weight",
+   "value": 0.4843
+  }
+ },
+ "policy_rule": {
+  "nobs": 495,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "rate",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.4711,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Long-run inflation response",
+   "value": 1.4783
+  }
+ },
+ "fiscal_reaction": {
+  "nobs": 199,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "pb",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 4.2863,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Response to debt",
+   "value": 0.0489
+  }
+ },
+ "persistence": {
+  "nobs": 399,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "rer",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.6688,
+  "rtol": 0.001,
+  "seconds": 0.6,
+  "summary": {
+   "label": "Sum of AR coefficients",
+   "value": 0.9127
+  }
+ },
+ "okun": {
+  "nobs": 238,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "unemp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 5.0119,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Okun coefficient",
+   "value": -0.3773
+  }
+ },
+ "covar": {
+  "nobs": 2000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "sys",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0001,
+  "rtol": 0.001,
+  "seconds": 2.9,
+  "summary": {
+   "label": "Delta CoVaR",
+   "value": -0.0128
+  }
+ },
+ "mes_srisk": {
+  "nobs": 2500,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "bank",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.0,
   "rtol": 0.001,
   "seconds": 0.8,
   "summary": {
-   "label": "Average total connectedness (%)",
-   "value": 18.4
+   "label": "MES",
+   "value": 0.025
   }
  },
- "cross_quantilogram": {
-  "nobs": 1859,
+ "predictive": {
+  "nobs": 799,
   "table_index": 0,
-  "table": "Cross-quantilogram: r_dax in its tail, r_ftse in its tail k periods later",
-  "row": "0.05",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ret",
   "row_index": 0,
-  "col": "rho",
+  "col": "Mean",
   "col_index": 2,
-  "value": 0.0492,
+  "value": 0.0019,
   "rtol": 0.001,
-  "seconds": 14.9,
+  "seconds": 0.1,
   "summary": {
-   "label": "rho at lag 1, quantile 0.05",
-   "value": 0.0492
+   "label": "IVX slope",
+   "value": 0.0289
   }
  },
- "bayes_iv": {
-  "nobs": 200,
+ "fin_event": {
+  "nobs": 80,
   "table_index": 0,
-  "table": "Effect of real_rate on cons_growth: Bayesian IV and frequentist benchmarks",
-  "row": "Bayesian IV, flat prior on instrument strength (Giannone-Lenza-Primiceri)",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ret",
   "row_index": 0,
-  "col": "Estimate",
-  "col_index": 1,
-  "value": 2.3532,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0005,
   "rtol": 0.001,
-  "seconds": 3.7,
+  "seconds": 0.1,
   "summary": {
-   "label": "Posterior median of beta",
-   "value": 2.3532
+   "label": "CAR",
+   "value": 0.0339
   }
  },
- "bayes_scm": {
-  "nobs": 1110,
+ "fama_macbeth": {
+  "nobs": 12000,
   "table_index": 0,
-  "table": "California: effect of the treatment on packs (Bayesian synthetic control)",
-  "row": "1989",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ret",
   "row_index": 0,
-  "col": "Actual",
-  "col_index": 1,
-  "value": 82.4,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0044,
   "rtol": 0.001,
-  "seconds": 14.0,
+  "seconds": 0.6,
   "summary": {
-   "label": "Average effect (posterior mean)",
-   "value": -7.7685
+   "label": "Premium on size",
+   "value": -0.0019
   }
  },
- "tvar_copula": {
-  "nobs": 236,
+ "portfolio_sorts": {
+  "nobs": 12000,
   "table_index": 0,
-  "table": "Threshold and regimes (output_gap, contemporaneous)",
-  "row": "Threshold (copula-corrected)",
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "ret",
   "row_index": 0,
-  "col": "Value",
-  "col_index": 1,
-  "value": 0.1288,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0061,
   "rtol": 0.001,
-  "seconds": 4.0,
+  "seconds": 1.0,
   "summary": {
-   "label": "Threshold",
-   "value": 0.1288
+   "label": "High minus low",
+   "value": 0.00806
+  }
+ },
+ "uip": {
+  "nobs": 359,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "s",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.184,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Beta",
+   "value": -0.9299
+  }
+ },
+ "convergence_clubs": {
+  "nobs": 800,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "income",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 34399.7548,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "log t slope",
+   "value": -0.6147
+  }
+ },
+ "saving_investment": {
+  "nobs": 1050,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "inv",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 22.9755,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "FE coefficient",
+   "value": 0.3754
+  }
+ },
+ "early_warning": {
+  "nobs": 900,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "credit_gap",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.2319,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "AUROC",
+   "value": 0.8366
+  }
+ },
+ "oaxaca": {
+  "nobs": 3000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "lwage",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 2.466,
+  "rtol": 0.001,
+  "seconds": 0.3,
+  "summary": {
+   "label": "Gap",
+   "value": 0.253
+  }
+ },
+ "rif": {
+  "nobs": 3000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "lwage",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 2.471,
+  "rtol": 0.001,
+  "seconds": 1.6,
+  "summary": {
+   "label": "Median effect of educ",
+   "value": 0.1054
+  }
+ },
+ "dfl": {
+  "nobs": 3000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "lwage",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 2.4844,
+  "rtol": 0.001,
+  "seconds": 0.6,
+  "summary": {
+   "label": "Gap",
+   "value": 0.2255
+  }
+ },
+ "inequality": {
+  "nobs": 4000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "income",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 97.2615,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Gini",
+   "value": 0.3611
+  }
+ },
+ "poverty": {
+  "nobs": 4000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "cons",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 98.3955,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Headcount",
+   "value": 0.249
+  }
+ },
+ "aids": {
+  "nobs": 1500,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "w_food",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.3998,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Own-price elasticity of w_food",
+   "value": -0.7005
+  }
+ },
+ "blp_logit": {
+  "nobs": 1200,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "share",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0803,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Price coefficient",
+   "value": -0.9813
+  }
+ },
+ "prodfn": {
+  "nobs": 4000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "va",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.5869,
+  "rtol": 0.001,
+  "seconds": 2.4,
+  "summary": {
+   "label": "Labour elasticity",
+   "value": 0.62
+  }
+ },
+ "markup": {
+  "nobs": 8000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "va",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.6136,
+  "rtol": 0.001,
+  "seconds": 2.5,
+  "summary": {
+   "label": "Median markup",
+   "value": 1.1255
+  }
+ },
+ "dev_accounting": {
+  "nobs": 600,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 423.6712,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Share explained by inputs",
+   "value": 0.6779
+  }
+ },
+ "conformal": {
+  "nobs": 2000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.9443,
+  "rtol": 0.05,
+  "seconds": 0.7,
+  "summary": {
+   "label": "Coverage",
+   "value": 0.878
+  }
+ },
+ "qrf": {
+  "nobs": 1500,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.0243,
+  "rtol": 0.05,
+  "seconds": 4.5,
+  "summary": {
+   "label": "Median skill",
+   "value": 0.4803
+  }
+ },
+ "forecast_race": {
+  "nobs": 238,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0616,
+  "rtol": 0.05,
+  "seconds": 11.0,
+  "summary": {
+   "label": "Best relative RMSE",
+   "value": 0.6836
+  }
+ },
+ "mcs": {
+  "nobs": 300,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "actual",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.001,
+  "rtol": 0.001,
+  "seconds": 1.1
+ },
+ "forecast_comb": {
+  "nobs": 300,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "actual",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": -0.045,
+  "rtol": 0.001,
+  "seconds": 0.4,
+  "summary": {
+   "label": "Equal-weight RMSE",
+   "value": 0.7453
+  }
+ },
+ "manski": {
+  "nobs": 3000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.4887,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "Lower bound (no assumptions)",
+   "value": -0.2417
+  }
+ },
+ "sensitivity": {
+  "nobs": 2000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0442,
+  "rtol": 0.001,
+  "seconds": 0.0,
+  "summary": {
+   "label": "Coefficient",
+   "value": 1.0191
+  }
+ },
+ "spec_curve": {
+  "nobs": 1000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0571,
+  "rtol": 0.001,
+  "seconds": 0.1,
+  "summary": {
+   "label": "Median estimate",
+   "value": 0.5097
+  }
+ },
+ "lpdid": {
+  "nobs": 1800,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 1.9785,
+  "rtol": 0.001,
+  "seconds": 0.2,
+  "summary": {
+   "label": "ATT",
+   "value": 1.8996
+  }
+ },
+ "policy_tree": {
+  "nobs": 2000,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "y",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0284,
+  "rtol": 0.05,
+  "seconds": 1.4,
+  "summary": {
+   "label": "Value of rule",
+   "value": 0.4625
   }
  }
 }
