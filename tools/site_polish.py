@@ -37,7 +37,8 @@ NAV = [("Home", "index.html", ""), ("Teaching Courses", "teaching/index.html", "
        ("Nonparametric", "nonparametric-guide/index.html", "nonparametric-guide"),
        ("Optimization", "optimization-guide/index.html", "optimization-guide"),
        ("DSGE Book", "dsge-book/index.html", "dsge-book"), ("Handbook", "handbook/index.html", "handbook"),
-       ("Open Econometric Systems", "oes/index.html", "oes")]
+       ("Open Econometric Systems", "oes/index.html", "oes"),
+       ("Statistical Consulting", "oes/consultation.html", None)]
 SECTION = {"teaching": "Teaching Courses", "working-papers": "Working Papers",
            "time-series-guide": "Time-Series Research Guide", "panel-data-guide": "Panel Data Research Guide",
            "causal-inference-guide": "Causal Inference Research Guide", "dsge-guide": "DSGE Research Guide",
@@ -153,7 +154,7 @@ def page_name(title):
 
 
 pages = sorted(p for p in ROOT.rglob("*.html") if not p.name.startswith("google") and "oes/m/" not in p.as_posix() and "optimisation-guide/" not in p.as_posix()
-               and p.relative_to(ROOT).parts[0] not in ("bn", "ko")
+               and p.relative_to(ROOT).parts[0] not in ("bn", "ko", "index.html")
                and not any(part.startswith((".", "tools", "node_modules")) for part in p.relative_to(ROOT).parts))
 texts = {p: p.read_text() for p in pages}
 

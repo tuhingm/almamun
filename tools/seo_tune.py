@@ -82,7 +82,7 @@ def jsonld(s, old, new):
 
 
 files = [f for f in sorted(ROOT.rglob("*.html"))
-         if not f.name.startswith("google") and "oes/m/" not in f.as_posix() and "optimisation-guide/" not in f.as_posix() and f.relative_to(ROOT).parts[0] not in ("bn", "ko") and f.relative_to(ROOT).parts[0] not in ("tools", "node_modules")]
+         if not f.name.startswith("google") and "oes/m/" not in f.as_posix() and "optimisation-guide/" not in f.as_posix() and f.relative_to(ROOT).parts[0] not in ("bn", "ko", "index.html") and f.relative_to(ROOT).parts[0] not in ("tools", "node_modules")]
 first = {}
 for f in files:
     m = re.search(r"<title>(.*?)</title>", f.read_text(), re.S)
