@@ -22,11 +22,11 @@ async function boot(version) {
   BASE.forEach(p => loaded.add(p));
   say("Loading the OES engine…");
   py.FS.mkdirTree("/home/pyodide/oes_engine");
-  for (const f of FILES) {
+  await Promise.all(FILES.map(async f => {      // all at once: one after another took a round trip for each file
     const r = await fetch(`engine/oes_engine/${f}?v=${version}`);
     if (!r.ok) throw new Error(`Could not load engine file ${f} (${r.status}).`);
     py.FS.writeFile(`/home/pyodide/oes_engine/${f}`, await r.text());
-  }
+  }));
   py.runPython("import sys; sys.path.insert(0, '/home/pyodide'); import oes_engine");
   return py.runPython("oes_engine.__version__");
 }
