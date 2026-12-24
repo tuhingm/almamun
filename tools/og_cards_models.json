@@ -1326,6 +1326,18 @@
   "sub": "Run it free in your browser, on example data or your own."
  },
  {
+  "out": "assets/og/oes/m/varsel.jpg",
+  "kicker": "Open Econometric Systems · Time series",
+  "title": "Automatic variable selection (GETS, stepwise, all subsets)",
+  "sub": "Run it free in your browser, on example data or your own."
+ },
+ {
+  "out": "assets/og/oes/m/saturation.jpg",
+  "kicker": "Open Econometric Systems · Time series",
+  "title": "Indicator saturation (outliers and shifts of unknown date)",
+  "sub": "Run it free in your browser, on example data or your own."
+ },
+ {
   "out": "assets/og/oes/m/opt_loss.jpg",
   "kicker": "Open Econometric Systems · Policy optimization",
   "title": "Unconstrained optimization: the central bank's loss function",
