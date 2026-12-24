@@ -26,7 +26,7 @@ const GOALS = [
 ];
 // other names researchers type for a model
 const ALSO = {did: "diff in diff difference in differences", staggered: "did diff in diff callaway", sdid: "did", did_stacked: "did", did_imputation: "did", eventstudy: "did event study", rdd: "rd discontinuity", scm: "scm abadie",
-  iv: "2sls tsls instrument", iv_gmm: "iv instrument tsls", diff_gmm: "arellano bond dynamic panel", sys_gmm: "blundell bond dynamic panel", fe: "within lsdv", re: "gls", ols: "linear regression", varsel: "stepwise general to specific autometrics best subset forward backward", saturation: "iis sis impulse step autometrics break dummy outlier detection", x11: "x12 x13 arima seats census deseasonalize seasonally adjusted trading day easter henderson", vecm: "johansen cointegration",
+  iv: "2sls tsls instrument", iv_gmm: "iv instrument tsls", diff_gmm: "arellano bond dynamic panel", sys_gmm: "blundell bond dynamic panel", fe: "within lsdv", re: "gls", ols: "linear regression", varsel: "stepwise general to specific autometrics best subset forward backward", saturation: "iis sis impulse step autometrics break dummy outlier detection", figarch: "long memory fractional garch igarch persistence volatility", prophet: "facebook holidays changepoint trend decomposition fourier", x11: "x12 x13 arima seats census deseasonalize seasonally adjusted trading day easter henderson", vecm: "johansen cointegration",
   ardl: "pesaran cointegration", pmg: "pooled mean group", garch: "volatility arch", bvar: "bear minnesota", svar: "cholesky irf impulse response", lp: "jorda irf impulse response", ms_ar: "regime", ms_reg: "regime",
   logit_probit: "binary", rf: "ml", xgb: "gradient boosting ml", lasso: "ml regularization", stat_pca: "principal components", unitroot: "stationarity adf kpss", punitroot: "stationarity", policy_rule: "taylor rule",
   dml_plr: "double machine learning chernozhukov", dml_irm: "double machine learning", dml_iv: "double machine learning", nkpc: "phillips curve", pvar: "panel vector autoregression"};
@@ -330,7 +330,7 @@ O.chartTools = chartButtons;
 // ---------------------------------------------------------------- paper report (report.js, loaded on first use)
 const repDlg = document.createElement("dialog"); repDlg.className = "repdlg"; repDlg.setAttribute("aria-label", "Paper report"); document.body.append(repDlg);
 let REP = null, repRun = null; const repKeep = read("oes-report-names", {});      // variable names are remembered in this browser
-const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224g"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224h"; s.onload = ok; s.onerror = no; document.head.append(s); });
 const pngOf = svg => new Promise((ok, no) => {
   const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 6; c.width = v.width * k; c.height = v.height * k;
   s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", REP.o.grey ? "'Times New Roman', Times, 'Liberation Serif', serif" : "Arial, sans-serif");

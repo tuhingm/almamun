@@ -1462,5 +1462,17 @@
   "kicker": "Open Econometric Systems · Time series",
   "title": "Seasonal adjustment (X-11 method with calendar effects)",
   "sub": "Run it free in your browser, on example data or your own."
+ },
+ {
+  "out": "assets/og/oes/m/figarch.jpg",
+  "kicker": "Open Econometric Systems · Time series",
+  "title": "FIGARCH: long memory in volatility",
+  "sub": "Run it free in your browser, on example data or your own."
+ },
+ {
+  "out": "assets/og/oes/m/prophet.jpg",
+  "kicker": "Open Econometric Systems · Time series",
+  "title": "Prophet-type forecasting (trend changes, seasonality, Easter)",
+  "sub": "Run it free in your browser, on example data or your own."
  }
 ]

@@ -3842,5 +3842,37 @@
    "label": "M7",
    "value": 0.205
   }
+ },
+ "figarch": {
+  "nobs": 2528,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "crsp",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 0.0007,
+  "rtol": 0.001,
+  "seconds": 11.5,
+  "summary": {
+   "label": "Memory parameter d",
+   "value": 0.357
+  }
+ },
+ "prophet": {
+  "nobs": 144,
+  "table_index": 0,
+  "table": "Step 1, pre-tests: Descriptive statistics",
+  "row": "passengers",
+  "row_index": 0,
+  "col": "Mean",
+  "col_index": 2,
+  "value": 280.2986,
+  "rtol": 0.001,
+  "seconds": 3.2,
+  "summary": {
+   "label": "Flexibility of the trend",
+   "value": 0.5
+  }
  }
 }
