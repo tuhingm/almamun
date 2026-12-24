@@ -1281,7 +1281,7 @@
   "col_index": 1,
   "value": -0.10365,
   "rtol": 0.001,
-  "seconds": 0.6,
+  "seconds": 0.9,
   "summary": {
    "label": "Log-likelihood",
    "value": -184.5067
