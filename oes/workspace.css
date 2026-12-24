@@ -93,3 +93,9 @@ kbd{font:700 11px/1 "DM Sans",sans-serif;border:1px solid #cdd7e8;border-bottom-
   .stepbar,.toast{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* chart readout and enlarged chart */
+.tip{position:fixed;z-index:95;pointer-events:none;background:#00205b;color:#fff;border-radius:7px;padding:7px 10px;font-size:12.5px;line-height:1.5;max-width:min(340px,calc(100vw - 16px));box-shadow:0 8px 22px rgba(0,20,61,.3)}
+.bigchart{width:min(1180px,calc(100vw - 24px));border:0;border-radius:14px;padding:16px 20px 20px;box-shadow:0 30px 80px rgba(0,20,61,.45)}
+.bigchart::backdrop{background:rgba(0,20,61,.55)}.bigchart header{display:flex;justify-content:space-between;align-items:center;gap:12px}.bigchart h3{margin:0 0 8px}
+.bigchart header button{border:0;background:#f0f4fb;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:700;color:var(--navy)}.bigchart svg{width:100%;height:auto;max-height:76dvh;display:block}

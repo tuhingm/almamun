@@ -190,7 +190,7 @@ function drawDsge() {
   const group = (xs, key) => [...new Set(xs.map(x => x[key]))].map(k => `<h3>${esc(k)}</h3>` + cards(xs.filter(x => x[key] === k))).join("");
   const rbc = {topic: "Growth and business cycles", name: "Real business cycle (RBC)", sub: "Households, firms, capital and a productivity shock. DSGE Guide.", url: "dsge/index.html#model=rbc"};
   const views = {
-    run: ["Models to run", LIB.models.length + 1, () => `<p class="sub">Each model opens in the DSGE Lab, ready to run in Dynare 6. Every one was solved there before it was listed.</p>` + group([rbc, ...LIB.models.map(m => ({topic: m.topic, name: m.name, sub: `${m.blurb} ${m.ref}.`, url: "dsge/index.html#model=" + m.id}))], "topic")],
+    run: ["Models to run", LIB.models.length + 1, () => `<p class="sub">Each model opens in the DSGE Lab, ready to run in your browser. Every one gives the same results as Dynare 6.</p>` + group([rbc, ...LIB.models.map(m => ({topic: m.topic, name: m.name, sub: `${m.blurb} ${m.ref}.`, url: "dsge/index.html#model=" + m.id}))], "topic")],
     guide: ["Research guide", LIB.guide.length, () => `<p class="sub">Worked models from raw data to a finished paper.</p>` + cards(LIB.guide.map(g => ({name: g.name, sub: "DSGE Guide", url: "../" + g.url})))],
     lec: ["Lectures", LIB.lectures.length + LIB.other.length, () => group(LIB.lectures.map(l => ({part: l.part.replace(" · ", ": "), name: l.name, sub: "Lecture " + l.n, url: "../" + l.url})), "part") + `<h3>In other courses</h3>` + cards(LIB.other.map(l => ({name: l.name, sub: l.part, url: "../" + l.url})))]
   };
@@ -213,6 +213,7 @@ function model() {
 // ---------------------------------------------------------------- data summary
 function data() {
   steps();
+  if (pendingSpec && O.model && O.model.id === pendingSpec.id) { const p = pendingSpec; pendingSpec = null; setTimeout(() => O.open({model: p.id, spec: p.spec, ops: p.ops, data: {name: O.data.name, text: O.data.text}}), 0); }
   const el = $("data-summary"), d = O.data; if (!d) return;
   el.innerHTML = `<details class="sumtable"><summary>Summary statistics for all ${d.cols.length} columns</summary><div></div></details>`;
   el.firstChild.ontoggle = ev => {
@@ -310,7 +311,7 @@ function chartButtons() {
   $("charts").querySelectorAll(".chart").forEach((c, i) => {
     const svg = c.querySelector("svg"); if (!svg || c.querySelector(".get")) return;
     const name = `oes_${O.result.model.id}_chart${i + 1}`, div = document.createElement("div"); div.className = "get";
-    div.innerHTML = `<button type="button">PNG</button><button type="button">SVG</button>`; c.append(div);
+    div.innerHTML = `<button type="button">PNG</button><button type="button" data-big>Enlarge</button><button type="button">SVG</button>`; c.append(div);
     const title = (c.querySelector("h4") || {}).textContent || "chart";
     div.firstChild.setAttribute("aria-label", `Download ${title} as PNG`); div.lastChild.setAttribute("aria-label", `Download ${title} as SVG`);
     const source = () => { const s = svg.cloneNode(true), v = svg.viewBox.baseVal; s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", "DM Sans, Arial, sans-serif"); s.removeAttribute("style"); return new XMLSerializer().serializeToString(s); };
@@ -323,13 +324,89 @@ function chartButtons() {
   });
 }
 
+// ---------------------------------------------------------------- charts: read values, enlarge
+// index.html draws charts on a 520 x 250 grid with the plot between x = 52 and x = 508; the data come from the result itself
+const BOX = {W: 520, L: 52, w: 456};
+function chartOf(svg) {
+  const title = svg.getAttribute("aria-label"), all = O.result ? O.result.out.charts.filter(c => c.title === title) : [];
+  const twins = [...$("charts").querySelectorAll("svg")].filter(x => x.getAttribute("aria-label") === title);
+  return all[Math.max(0, twins.indexOf(svg))] || all[0];
+}
+function readout(e) {
+  const svg = e.target.closest && e.target.closest(".chart svg, .bigchart svg"), old = document.querySelector(".tip");
+  if (!svg) { if (old) old.remove(); return; }
+  const c = svg._chart || chartOf(svg); if (!c || c.kind === "scatter") { if (old) old.remove(); return; }
+  const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * BOX.W, n = c.x.length, bar = c.kind === "bar";
+  const i = bar ? Math.floor((x - BOX.L) / BOX.w * n) : Math.round((x - BOX.L) / BOX.w * (n - 1));
+  if (i < 0 || i >= n) { if (old) old.remove(); return; }
+  const t = old || document.createElement("div"); t.className = "tip";
+  t.innerHTML = `${esc(c.xlabel ? c.xlabel + " " : "")}${esc(c.x[i])}` + c.series.map(s => s.y[i] == null ? "" : `<br>${esc(s.name)}: <b>${esc(O.num(s.y[i]))}</b>`).join("") +
+    (c.band && c.band.lo[i] != null ? `<br>Band: <b>${esc(O.num(c.band.lo[i]))}</b> to <b>${esc(O.num(c.band.hi[i]))}</b>` : "");
+  (svg.closest("dialog") || document.body).append(t);
+  t.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8)) + "px"; t.style.top = Math.max(8, e.clientY - t.offsetHeight - 14) + "px";
+}
+document.addEventListener("pointermove", readout, {passive: true});
+document.addEventListener("scroll", () => { const t = document.querySelector(".tip"); if (t) t.remove(); }, {passive: true, capture: true});
+const big = document.createElement("dialog"); big.className = "bigchart"; document.body.append(big);
+big.onclick = e => { if (e.target === big || e.target.closest("[data-shut]")) big.close(); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-big]"); if (!b) return;
+  const c = b.closest(".chart"), svg = c.querySelector("svg"), legend = c.querySelector(".legend");
+  big.innerHTML = `<header><h3>${esc((c.querySelector("h4") || {}).textContent)}</h3><button type="button" data-shut>Close</button></header>${legend ? legend.outerHTML : ""}`;
+  const copy = svg.cloneNode(true); copy._chart = chartOf(svg); big.append(copy); big.showModal();
+});
+
+// ---------------------------------------------------------------- links to a set-up, and work kept through a refresh
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)));
+const isExample = st => { const m = O.models.find(x => x.id === st.model); return !!(m && m.example.file && st.data && st.data.name === O.exampleName(m)); };
+$("run").insertAdjacentHTML("afterend", `<button class="btn2" id="setup-link" type="button">Copy link to this setup</button>`);
+$("setup-link").onclick = async () => {
+  const st = O.state(); if (!st.model) return toast("Choose a model first.");
+  const ex = isExample(st), url = location.href.split("#")[0] + "#setup=" + b64(JSON.stringify({m: st.model, s: st.spec, o: st.ops, x: ex ? 1 : 0}));
+  try { await navigator.clipboard.writeText(url); toast(ex || !st.data ? "Link copied. It opens this model with the same settings and example data." : "Link copied with the model and settings. Your data is not in the link; use Save project to include it."); }
+  catch (e) { prompt("Copy this link:", url); }
+};
+async function openSetup(code) {
+  try {
+    const d = JSON.parse(unb64(code)), m = O.models.find(x => x.id === d.m); if (!m) throw new Error();
+    let data = null;
+    if (d.x && m.example.file) { const r = await fetch("../" + m.example.file); if (r.ok) data = {name: O.exampleName(m), text: await r.text()}; }
+    O.open({model: m.id, spec: d.s, ops: d.o, data}); $("s-spec").scrollIntoView();
+    toast(data || m.nodata ? "Setup opened. Press Estimate to run it." : "Setup opened. Load the data, and the model is ready.");
+    if (!data && !m.nodata) pendingSpec = {id: m.id, spec: d.s, ops: d.o};
+  } catch (e) { toast("This setup link is incomplete. Copy it again from OES."); }
+}
+let pendingSpec = null, restoring = false;
+const KEEP = "oes-work";
+function keep() {      // this tab only (sessionStorage): gone when the tab is closed
+  if (restoring || !O.model || (!O.data && !O.model.nodata)) return;
+  const st = O.state(); if (st.data && st.data.text.length > 2e6) return;
+  try { sessionStorage.setItem(KEEP, JSON.stringify(st)); } catch (e) { /* storage full or blocked */ }
+}
+addEventListener("pagehide", keep);
+document.addEventListener("visibilitychange", () => { if (document.hidden) keep(); });
+function restore() {
+  let st; try { st = JSON.parse(sessionStorage.getItem(KEEP)); } catch (e) { return; }
+  if (!st || !O.models.some(m => m.id === st.model) || O.data) return;
+  const h = location.hash.slice(1); if (h && h !== st.model) return;     // the address asks for something else
+  restoring = true; O.open(st); restoring = false;
+  toast("Your last model, settings and data are back.");
+}
+let started = false;
+function begin() {
+  if (started || !O.models.length) return; started = true;
+  const s = location.hash.match(/^#setup=([\w-]+)/);
+  if (s) openSetup(s[1]); else setTimeout(restore, 500);                 // after a hand-over from the Data Cleaning Lab, which takes priority
+}
+
 // ---------------------------------------------------------------- start
 const on = (name, f) => document.addEventListener("oes:" + name, f);
 on("groups", groups); on("model", model); on("data", data); on("result", result);
-on("ready", () => { buildIndex(); groups(); });
+on("ready", () => { buildIndex(); groups(); begin(); });
 SMALL.addEventListener("change", groups);
 const lib = fetch("dsge/library.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { LIB = d; }).catch(() => {});
 lib.then(() => { buildIndex(); if (location.hash === "#dsge") { showDsge(); $("s-model").scrollIntoView(); } else groups(); });
-if (O.models.length) { buildIndex(); groups(); if (O.model) model(); }     // the catalogue may load before this script
+if (O.models.length) { buildIndex(); groups(); if (O.model) model(); begin(); }     // the catalogue may load before this script
 steps();
 })();
