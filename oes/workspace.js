@@ -308,10 +308,10 @@ $("x-doc").onclick = () => {
 };
 $("x-pdf").onclick = () => { document.body.classList.add("print-results"); window.print(); };
 addEventListener("afterprint", () => document.body.classList.remove("print-results"));
-function chartButtons() {
-  $("charts").querySelectorAll(".chart").forEach((c, i) => {
+function chartButtons(root = $("charts"), stem = `oes_${O.result.model.id}`) {
+  root.querySelectorAll(".chart").forEach((c, i) => {
     const svg = c.querySelector("svg"); if (!svg || c.querySelector(".get")) return;
-    const name = `oes_${O.result.model.id}_chart${i + 1}`, div = document.createElement("div"); div.className = "get";
+    const name = `${stem}_chart${i + 1}`, div = document.createElement("div"); div.className = "get";
     div.innerHTML = `<button type="button">PNG</button><button type="button" data-big>Enlarge</button><button type="button">SVG</button>`; c.append(div);
     const title = (c.querySelector("h4") || {}).textContent || "chart";
     div.firstChild.setAttribute("aria-label", `Download ${title} as PNG`); div.lastChild.setAttribute("aria-label", `Download ${title} as SVG`);
@@ -325,10 +325,12 @@ function chartButtons() {
   });
 }
 
+O.chartTools = chartButtons;
+
 // ---------------------------------------------------------------- paper report (report.js, loaded on first use)
 const repDlg = document.createElement("dialog"); repDlg.className = "repdlg"; repDlg.setAttribute("aria-label", "Paper report"); document.body.append(repDlg);
 let REP = null, repRun = null; const repKeep = read("oes-report-names", {});      // variable names are remembered in this browser
-const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224b"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224c"; s.onload = ok; s.onerror = no; document.head.append(s); });
 const pngOf = svg => new Promise((ok, no) => {
   const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 6; c.width = v.width * k; c.height = v.height * k;
   s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", REP.o.grey ? "'Times New Roman', Times, 'Liberation Serif', serif" : "Arial, sans-serif");
@@ -349,15 +351,26 @@ function greyed(s) {
     if (a >= 0) { e.setAttribute("stroke", INKS[a]); if (DASH[a] && e.tagName === "path") e.setAttribute("stroke-dasharray", DASH[a]); e.setAttribute("stroke-width", "1.3"); } else if (st && st !== "none") e.setAttribute("stroke", luma(st));
     if (b >= 0) e.setAttribute("fill", e.tagName === "circle" ? INKS[b] : FILLS[b]); else if (fi === "#9fd3f0") { e.setAttribute("fill", "#d9d9d9"); e.setAttribute("opacity", "1"); } else if (fi && fi !== "none") e.setAttribute("fill", luma(fi));
   });
-  if (s.getAttribute("viewBox") === "0 0 520 250") {      // axes with inward ticks at the labels
-    let t = '<path d="M52 12V216H508" fill="none" stroke="#000" stroke-width=".8"/>'; s.querySelectorAll("text").forEach(e => { const x = +e.getAttribute("x"), y = +e.getAttribute("y"); if (e.getAttribute("text-anchor") === "end") t += `<path d="M52 ${y - 3}h4" stroke="#000" stroke-width=".8"/>`; else if (y > 220 && y < 240) t += `<path d="M${x} 216v-4" stroke="#000" stroke-width=".8"/>`; });
+  const box = (s.dataset.box || "").split(" ").map(Number);
+  if (box.length === 4) {      // axes with inward ticks at the labels
+    const [l, top, r, b] = box; let t = `<path d="M${l} ${top}V${b}H${r}" fill="none" stroke="#000" stroke-width=".8"/>`; s.querySelectorAll("text").forEach(e => { const x = +e.getAttribute("x"), y = +e.getAttribute("y"); if (e.getAttribute("text-anchor") === "end") t += `<path d="M${l} ${y - 3}h4" stroke="#000" stroke-width=".8"/>`; else if (y > b + 4 && y < b + 22) t += `<path d="M${x} ${b}v-4" stroke="#000" stroke-width=".8"/>`; });
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.innerHTML = t; s.append(g);
   }
   return s;
 }
 function repFigures() {            // clones of the charts on the page, with the chosen variable names
   const names = Object.entries(REP.o.labels).filter(([k, v]) => v && v !== k).sort((a, b) => b[0].length - a[0].length);
-  return [...$("charts").querySelectorAll("svg")].map(svg => { const s = svg.cloneNode(true); s.querySelectorAll("text").forEach(t => names.forEach(([k, v]) => { if (t.textContent.trim() === k) t.textContent = v; })); return REP.o.grey ? greyed(s) : s; });
+  return [...$("charts").querySelectorAll("svg")].map(svg => { const s = svg.cloneNode(true); s.querySelectorAll("text").forEach(t => names.forEach(([k, v]) => { if (t.textContent.trim() === k) t.textContent = v; })); return REP.o.grey ? greyed(s) : s; }).concat(dataFigure() || []);
+}
+function dataFigure() {           // the variables in one figure, one panel each: A, B, C
+  const d = repRun.data1; if (!d || !REP.o.datafig || !d.charts.length) return null;
+  const n = d.charts.length, two = n > 1, pw = two ? 310 : 520, ph = two ? 205 : 250, top = two ? 20 : 0, g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); g.setAttribute("viewBox", `0 0 ${two ? 640 : 520} ${Math.ceil(n / 2) * (ph + top + 6)}`);
+  d.charts.forEach((c, i) => {
+    const t = document.createElement("div"); t.innerHTML = O.chart({...c, xlabel: c.xlabel ? REP.o.labels[c.xlabel] || c.xlabel : "", ...(two ? {W: pw, H: ph} : {})}); let s = t.querySelector("svg"); if (!s) return; if (REP.o.grey) s = greyed(s);
+    const x = (i % 2) * 330, y = Math.floor(i / 2) * (ph + top + 6); s.setAttribute("x", x); s.setAttribute("y", y + top); s.setAttribute("width", pw); s.setAttribute("height", ph); g.append(s);
+    if (two) { const l = document.createElementNS("http://www.w3.org/2000/svg", "text"); l.setAttribute("x", x + 52); l.setAttribute("y", y + 14); l.setAttribute("font-size", "12"); l.setAttribute("font-weight", "700"); l.setAttribute("fill", "#000"); l.textContent = `${String.fromCharCode(65 + i)}. ${REP.o.labels[c.v] || c.v}`; g.append(l); }
+  });
+  return [g];
 }
 function legendOf(i) { const c = $("charts").querySelectorAll("svg")[i]?.closest(".chart")?.querySelector(".legend"); return c ? [...c.querySelectorAll("span")].map(x => [(x.querySelector("i") || x).style.background, REP.o.labels[x.textContent.trim()] || x.textContent.trim()]) : []; }
 function withLegend(svg, i) {      // a chart outside its card needs its legend inside the picture
@@ -377,7 +390,7 @@ async function openReport() {
   if (!O.result) return;
   try { await loadReport(); } catch (e) { toast("The report builder could not be downloaded. Check the connection and try again."); return; }
   const r = O.result, m = O.models.find(x => x.id === r.model.id) || r.model;
-  repRun = {out: r.out, model: r.model, spec: r.spec, ops: r.spec.ops || [], data: r.data === "(no data)" ? "" : r.data, example: !!(m.example && m.example.file && r.data === O.exampleName(m)), cols: (r.cols || (O.data ? O.data.cols : []))};
+  repRun = {out: r.out, model: r.model, spec: r.spec, ops: r.spec.ops || [], data: r.data === "(no data)" ? "" : r.data, example: !!(m.example && m.example.file && r.data === O.exampleName(m)), cols: (r.cols || (O.data ? O.data.cols : [])), extra: (r.extra || []).filter(x => x.out), data1: r.data1, dataIndex: $("charts").querySelectorAll("svg").length};
   const keepText = REP ? {author: REP.o.author} : {}; if (!r.report) r.report = {o: {...window.OESReport.DEFAULT, ...keepText, labels: {}}, edits: {}};
   REP = r.report; const vars = repVariables(repRun); vars.forEach(v => { if (REP.o.labels[v] === undefined && repKeep[v]) REP.o.labels[v] = repKeep[v]; });
   const part = (k, t, has) => has ? `<label class="tick"><input type="checkbox" data-part="${k}" ${REP.o[k] ? "checked" : ""}>${t}</label>` : "", steps = n => r.out.tables.some(t => t.title.startsWith("Step " + n));
@@ -385,7 +398,7 @@ async function openReport() {
 <div class="cols"><form><p class="hint">Data, method, tests, estimates, figures and code from this estimation, reported in words and tables. The interpretation is yours to write.</p>
 <label>Title<input data-o="title" value="${esc(REP.o.title)}" placeholder="${esc(r.out.title)}"></label><label>Author<input data-o="author" value="${esc(REP.o.author)}" autocomplete="name"></label>
 <label>Research question (optional)<textarea data-o="question" rows="3">${esc(REP.o.question)}</textarea></label><label>Data source (optional)<input data-o="source" value="${esc(REP.o.source)}" placeholder="World Bank, World Development Indicators"></label>
-<fieldset><legend>Include</legend>${part("pre", "Pre-tests", steps(1))}${part("figures", "Figures", r.out.charts.length || r.out.forest)}${part("diag", "Diagnostics", true)}${part("robust", "Robustness", steps(5))}${part("replication", "Replication code", true)}</fieldset>
+<fieldset><legend>Include</legend>${part("pre", "Pre-tests", steps(1))}${part("datafig", "Graph of the variables", r.data1)}${part("extra", "Additional tests", (r.extra || []).some(x => x.out))}${part("figures", "Figures", r.out.charts.length || r.out.forest)}${part("diag", "Diagnostics", true)}${part("robust", "Robustness", steps(5))}${part("replication", "Replication code", true)}</fieldset>
 <fieldset><legend>Style</legend>${part("words", "Report the numbers in words", true)}${part("links", "Linking questions between sections", true)}${part("own", "Headings for the sections you write", true)}${part("grey", "Black and grey figures", r.out.charts.length || r.out.forest)}</fieldset>
 <label>Decimals<select data-o="digits">${[2, 3, 4].map(n => `<option ${n === REP.o.digits ? "selected" : ""}>${n}</option>`).join("")}</select></label>
 ${vars.length ? `<fieldset><legend>Variable names in the paper</legend>${vars.map(v => `<label class="var"><span>${esc(v)}</span><input data-v="${esc(v)}" value="${esc(REP.o.labels[v] || "")}" placeholder="${esc(v)}" aria-label="Name for ${esc(v)}"></label>`).join("")}</fieldset>` : ""}</form>
@@ -405,7 +418,7 @@ async function repGet(kind, b) {
     const old = document.title; document.title = d.title; addEventListener("afterprint", () => { area.remove(); document.body.classList.remove("print-paper"); document.title = old; }, {once: true}); return window.print(); }
   b.disabled = true;
   try {
-    const figs = REP.o.figures ? await Promise.all(repFigures().map(withLegend).map(pngOf)) : [], R = window.OESReport;
+    const figs = REP.o.figures || REP.o.datafig ? await Promise.all(repFigures().map(withLegend).map(pngOf)) : [], R = window.OESReport;
     if (kind === "docx") O.download(name + ".docx", R.docx(d, figs), "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     else O.download(name + ".zip", R.zip([["paper/main.tex", R.tex(d, figs)], ...d.blocks.filter(x => x.k === "fig" && figs[x.index]).map(x => [`paper/figures/figure${x.n}.png`, figs[x.index].png])]), "application/zip");
     toast(kind === "docx" ? "Word file downloaded." : "LaTeX folder downloaded. Compile main.tex.");
@@ -425,7 +438,7 @@ function chartOf(svg) {
 function readout(e) {
   const svg = e.target.closest && e.target.closest(".chart svg, .bigchart svg"), old = document.querySelector(".tip");
   if (!svg) { if (old) old.remove(); return; }
-  const c = svg._chart || chartOf(svg); if (!c || c.kind === "scatter") { if (old) old.remove(); return; }
+  const c = svg._chart || chartOf(svg); if (!c || ["scatter", "coef", "heat"].includes(c.kind)) { if (old) old.remove(); return; }
   const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * BOX.W, n = c.x.length, bar = c.kind === "bar";
   const i = bar ? Math.floor((x - BOX.L) / BOX.w * n) : Math.round((x - BOX.L) / BOX.w * (n - 1));
   if (i < 0 || i >= n) { if (old) old.remove(); return; }
@@ -443,7 +456,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-big]"); if (!b) return;
   const c = b.closest(".chart"), svg = c.querySelector("svg"), legend = c.querySelector(".legend");
   big.innerHTML = `<header><h3>${esc((c.querySelector("h4") || {}).textContent)}</h3><button type="button" data-shut>Close</button></header>${legend ? legend.outerHTML : ""}`;
-  const copy = svg.cloneNode(true); copy._chart = chartOf(svg); big.append(copy); big.showModal();
+  const copy = svg.cloneNode(true); copy._chart = svg._chart || chartOf(svg); big.append(copy); big.showModal();
 });
 
 // ---------------------------------------------------------------- links to a set-up, and work kept through a refresh
