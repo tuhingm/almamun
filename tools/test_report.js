@@ -8,7 +8,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith(".json"))) {
   try {
     if (run.out.error) { say("engine: " + run.out.error); continue; }
     const d = R.build(run, {labels: Object.fromEntries((run.cols || []).slice(0, 3).map(c => [c, "Label of " + c]))}), t = d.blocks.filter(b => b.k === "table");
-    if (t.length !== run.out.tables.filter(x => x.rows.length).length + (t.some(x => x.title === "Main quantities") ? 1 : 0) + (t.some(x => x.title === "Settings of the estimation") ? 1 : 0)) say("a table is missing: " + t.length);
+    if (t.filter(x => !["Main quantities", "Settings of the estimation", "Variables", "Further specification and residual tests"].includes(x.title)).length !== run.out.tables.filter(x => x.rows.length).length) say("a table is missing: " + t.length);
     t.forEach(x => x.rows.forEach(r => { if (r.length !== x.columns.length) say("row length in " + x.title); }));
     const all = JSON.stringify(d); const m = all.match(/undefined|NaN|\[object|Step \d+,/); if (m) say("text: " + all.slice(all.indexOf(m[0]) - 60, all.indexOf(m[0]) + 40));
     const figs = run.out.charts.map(() => ({png, w: 1040, h: 500})), h = R.html(d, () => ""), x = R.tex(d, figs), w = R.docx(d, figs);
