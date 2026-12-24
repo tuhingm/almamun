@@ -330,7 +330,7 @@ O.chartTools = chartButtons;
 // ---------------------------------------------------------------- paper report (report.js, loaded on first use)
 const repDlg = document.createElement("dialog"); repDlg.className = "repdlg"; repDlg.setAttribute("aria-label", "Paper report"); document.body.append(repDlg);
 let REP = null, repRun = null; const repKeep = read("oes-report-names", {});      // variable names are remembered in this browser
-const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224d"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224e"; s.onload = ok; s.onerror = no; document.head.append(s); });
 const pngOf = svg => new Promise((ok, no) => {
   const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 6; c.width = v.width * k; c.height = v.height * k;
   s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", REP.o.grey ? "'Times New Roman', Times, 'Liberation Serif', serif" : "Arial, sans-serif");
@@ -390,7 +390,7 @@ async function openReport() {
   if (!O.result) return;
   try { await loadReport(); } catch (e) { toast("The report builder could not be downloaded. Check the connection and try again."); return; }
   const r = O.result, m = O.models.find(x => x.id === r.model.id) || r.model;
-  repRun = {out: r.out, model: r.model, spec: r.spec, ops: r.spec.ops || [], data: r.data === "(no data)" ? "" : r.data, example: !!(m.example && m.example.file && r.data === O.exampleName(m)), cols: (r.cols || (O.data ? O.data.cols : [])), extra: (r.extra || []).filter(x => x.out), data1: r.data1, dataIndex: $("charts").querySelectorAll("svg").length};
+  repRun = {out: r.out, model: r.model, spec: r.spec, ops: r.spec.ops || [], data: r.data === "(no data)" ? "" : r.data, example: !!(m.example && m.example.file && r.data === O.exampleName(m)), cols: (r.cols || (O.data ? O.data.cols : [])), extra: (r.extra || []).filter(x => x.out), after: r.after || [], data1: r.data1, dataIndex: $("charts").querySelectorAll("svg").length};
   const keepText = REP ? {author: REP.o.author} : {}; if (!r.report) r.report = {o: {...window.OESReport.DEFAULT, ...keepText, labels: {}}, edits: {}};
   REP = r.report; const vars = repVariables(repRun); vars.forEach(v => { if (REP.o.labels[v] === undefined && repKeep[v]) REP.o.labels[v] = repKeep[v]; });
   const part = (k, t, has) => has ? `<label class="tick"><input type="checkbox" data-part="${k}" ${REP.o[k] ? "checked" : ""}>${t}</label>` : "", steps = n => r.out.tables.some(t => t.title.startsWith("Step " + n));
