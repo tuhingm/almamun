@@ -76,6 +76,8 @@ const REFS = [
   [/^staggered$|^did$/, 0, "Callaway, B., & Sant'Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. Journal of Econometrics, 225(2), 200–230."],
   [/^scm$|^gsc$/, 0, "Abadie, A., Diamond, A., & Hainmueller, J. (2010). Synthetic control methods for comparative case studies: Estimating the effect of California's tobacco control program. Journal of the American Statistical Association, 105(490), 493–505."],
   [/^dml_/, 0, "Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. The Econometrics Journal, 21(1), C1–C68."],
+  [/^x11$/, 0, "Findley, D. F., Monsell, B. C., Bell, W. R., Otto, M. C., & Chen, B.-C. (1998). New capabilities and methods of the X-12-ARIMA seasonal-adjustment program. Journal of Business & Economic Statistics, 16(2), 127–152."],
+  [/^x11$/, 0, "Ladiray, D., & Quenneville, B. (2001). Seasonal adjustment with the X-11 method. Springer."],
   [/^varsel$|^saturation$/, 0, "Pretis, F., Reade, J. J., & Sucarrat, G. (2018). Automated general-to-specific (GETS) regression modeling and indicator saturation for outliers and structural breaks. Journal of Statistical Software, 86(3), 1–44."],
   [/^saturation$/, 0, "Castle, J. L., Doornik, J. A., Hendry, D. F., & Pretis, F. (2015). Detecting location shifts during model selection by step-indicator saturation. Econometrics, 3(2), 240–264."],
   [/^saturation$/, 0, "Hendry, D. F., Johansen, S., & Santos, C. (2008). Automatic selection of indicators in a fully saturated regression. Computational Statistics, 23(2), 317–335."],
@@ -220,7 +222,7 @@ function build(run, options) {
   const name = t => { const s = stripStep(t.title).replace(/^For comparison: (.*)$/, "$1, for comparison").replace(/ \((?:H0|largest)[^)]*\)$/, ""), eq = /^Equation: (.+)$/.exec(s); return eq ? `the estimates of the equation for ${T(eq[1])}` : /^the /i.test(s) ? low(s) : /^(Choosing|Reading|Pooling|Which|Against|By|With|All|How|Several|What)\b/.test(s) && !/\?$/.test(s) ? `further results (${low(s)})` : cols.has(s.split(/[ :]/)[0]) || /^\S+'s /.test(s) ? T(s) : `the ${low(s)}`; };
   const put = (t, key, foot, extra) => { P(key, [/\?$/.test(t.title) ? `${next()} addresses the question: ${T(stripStep(t.title))}` : `${next()} reports ${name(t)}.`, facts(t), extra]); table(paper(t, foot)); };
 
-  const groups = {data: [], pre: [], method: [], results: [], diag: [], robust: []}; out.tables.filter(t => t.rows.length).forEach(t => groups[place(t)].push(t));
+  const groups = {data: [], pre: [], method: [], results: [], diag: [], robust: []}; out.tables.filter(t => t.rows.length && !/, all observations$/.test(t.title)).forEach(t => groups[place(t)].push(t));      // full series stay in the CSV file
   const loose = reports.filter(r => !r.from && !/^Step \d/.test(r.name)), hasDiag = o.diag && (groups.diag.length || loose.length), hasRob = o.robust && groups.robust.length > 0, link = (key, t) => { if (o.links) P(key, t); };
 
   // parts that only the author can write

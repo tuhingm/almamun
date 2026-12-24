@@ -1456,5 +1456,11 @@
   "kicker": "Open Econometric Systems · Policy optimization",
   "title": "Dynamic programming: a harvest rule for a renewable resource",
   "sub": "Run it free in your browser, on example data or your own."
+ },
+ {
+  "out": "assets/og/oes/m/x11.jpg",
+  "kicker": "Open Econometric Systems · Time series",
+  "title": "Seasonal adjustment (X-11 method with calendar effects)",
+  "sub": "Run it free in your browser, on example data or your own."
  }
 ]
