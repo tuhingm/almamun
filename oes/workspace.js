@@ -438,7 +438,7 @@ function chartOf(svg) {
 function readout(e) {
   const svg = e.target.closest && e.target.closest(".chart svg, .bigchart svg"), old = document.querySelector(".tip");
   if (!svg) { if (old) old.remove(); return; }
-  const c = svg._chart || chartOf(svg); if (!c || ["scatter", "coef", "heat"].includes(c.kind)) { if (old) old.remove(); return; }
+  const c = svg._chart || chartOf(svg); if (!c || (["scatter", "coef", "heat"].includes(c.kind) || !svg.dataset.box)) { if (old) old.remove(); return; }
   const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * BOX.W, n = c.x.length, bar = c.kind === "bar";
   const i = bar ? Math.floor((x - BOX.L) / BOX.w * n) : Math.round((x - BOX.L) / BOX.w * (n - 1));
   if (i < 0 || i >= n) { if (old) old.remove(); return; }
