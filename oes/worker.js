@@ -13,20 +13,35 @@ let py = null, booting = null;
 const loaded = new Set();
 const say = text => postMessage({type: "status", text});
 
+// a busy server often answers a moment later, so a failed download is tried four more times
+async function get(url) {
+  for (let i = 0; ; i++) {
+    let why;
+    try { const r = await fetch(url, i ? {cache: "reload"} : {}); if (r.ok) return r; why = `The server answered ${r.status}`; if (r.status === 404) i = 9; } catch (e) { why = "The connection failed"; }
+    if (i >= 4) throw new Error(`The OES engine could not be downloaded. ${why}. Wait a moment and press the button again.`);
+    await new Promise(ok => setTimeout(ok, 500 * 2 ** i));
+  }
+}
+
 async function boot(version) {
-  importScripts(PYODIDE + "pyodide.js");
   say("Starting Python in your browser…");
-  py = await loadPyodide({indexURL: PYODIDE});
+  if (!self.loadPyodide) importScripts(PYODIDE + "pyodide.js");
+  if (!py) py = await loadPyodide({indexURL: PYODIDE});
   say("Loading NumPy, pandas, SciPy and statsmodels…");
   await py.loadPackage(BASE);
   BASE.forEach(p => loaded.add(p));
   say("Loading the OES engine…");
   py.FS.mkdirTree("/home/pyodide/oes_engine");
-  await Promise.all(FILES.map(async f => {      // all at once: one after another took a round trip for each file
-    const r = await fetch(`engine/oes_engine/${f}?v=${version}`);
-    if (!r.ok) throw new Error(`Could not load engine file ${f} (${r.status}).`);
-    py.FS.writeFile(`/home/pyodide/oes_engine/${f}`, await r.text());
-  }));
+  let files = null;
+  try {                                         // the whole engine in one file, written by tools/oes_sync.py
+    const b = await (await get(`engine/engine.json?v=${version}`)).json();
+    if (b.version === version && FILES.every(f => typeof b.files[f] === "string")) files = b.files;
+  } catch (e) { /* the single files are used instead */ }
+  if (files) FILES.forEach(f => py.FS.writeFile(`/home/pyodide/oes_engine/${f}`, files[f]));
+  else {
+    const queue = FILES.slice();                // six at a time: a server may refuse many requests at once
+    await Promise.all(Array.from({length: 6}, async () => { while (queue.length) { const f = queue.shift(); py.FS.writeFile(`/home/pyodide/oes_engine/${f}`, await (await get(`engine/oes_engine/${f}?v=${version}`)).text()); } }));
+  }
   py.runPython("import sys; sys.path.insert(0, '/home/pyodide'); import oes_engine");
   return py.runPython("oes_engine.__version__");
 }
@@ -43,7 +58,7 @@ async function ensure(packages) {
 onmessage = async e => {
   const m = e.data;
   try {
-    if (!booting) booting = boot(m.version || "1");
+    if (!booting) booting = boot(m.version || "1").catch(err => { booting = null; throw err; });      // the next run starts again
     const version = await booting;
     if (m.cmd === "init") { postMessage({type: "ready", version}); return; }
     if (m.cmd === "run") {
