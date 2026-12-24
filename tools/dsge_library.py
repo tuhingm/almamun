@@ -46,19 +46,51 @@ MODELS = [
     ("Finance and housing", "fa_base", "The same economy without the accelerator", "The benchmark for the financial accelerator.", 15),
     ("Finance and housing", "gk_bank", "Banking sector (Gertler-Karadi type)", "Banks with a leverage limit and a capital-quality shock.", 16),
     ("Finance and housing", "gk_free", "The same economy without the banking friction", "Capital is priced at the deposit rate.", 16),
-    ("Fiscal, labor and climate", "fiscal", "Fiscal policy with public debt", "Government spending with hand-to-mouth households.", 18),
+    ("Fiscal, labor and climate", "fiscal", "Fiscal policy with public debt", "Government spending when 20% of households are hand-to-mouth (lam).", 18),
     ("Fiscal, labor and climate", "fiscal_static", "One-period fiscal multiplier", "The analytic benchmark for the multiplier.", 18),
     ("Fiscal, labor and climate", "dmp", "Search and matching in the labor market", "Diamond-Mortensen-Pissarides with wage bargaining.", 19),
     ("Fiscal, labor and climate", "climate", "Energy, carbon tax and climate damages", "RBC economy with fossil energy and emissions.", 21),
-    ("Households", "tank", "Two-agent New Keynesian model (TANK)", "Savers and hand-to-mouth households.", 20),
-    ("Households", "tank_lin", "TANK, log-linearized by hand", "A second derivation of the same model.", 20),
+    ("Households", "tank", "Two-agent New Keynesian model (TANK)", "Savers and 20% hand-to-mouth households (lam).", 20),
+    ("Households", "tank_lin", "TANK, log-linearized by hand", "A second derivation of the same model, with the same 20% share.", 20),
     ("Households", "rank_fg", "Representative-agent counterpart of HANK", "The benchmark for the heterogeneous-agent model.", 33),
 ]
 GUIDE_MODELS = [
+    ("New Keynesian", "medium/med_estimated.mod", "med", "Medium-scale New Keynesian model, estimated", "Habits, investment and six shocks at values estimated on US data.", "medium.html"),
+    ("New Keynesian", "estimation/as_estimated.mod", "as", "Small New Keynesian model, estimated", "An-Schorfheide model with three shocks at values estimated on US data.", "estimation.html"),
     ("New Keynesian", "nk/nk.mod", "nk", "Three-equation New Keynesian model (guide)", "Quarterly rates in percent, annualized in the guide.", "nk.html"),
     ("Optimal policy", "optimal/opt.mod", "opt", "Optimal monetary policy (guide)", "Commitment by default; set POL to 2 for discretion or 3 for a simple rule.", "optimal.html"),
     ("Open economy", "soe/soe.mod", "soe", "Galí-Monacelli small open economy (guide)", "Cole-Obstfeld case, rates in percent.", "soe.html"),
 ]
+# How far each model is meant to match real data, and which of its variables are output, consumption, investment, inflation and
+# the policy rate. Shown as a label in the Lab and used by its table "Model against US data".
+#   textbook    standard parameter values and round shock sizes       experiment  one special shock; not a model of the whole cycle
+#   estimated   parameters and shocks estimated on US data
+# unit: log = 0.01 is 1%, percent = 1 is 1%, level = compared with the steady state. gap: the model has an output gap, not output.
+T, X = "textbook", "experiment"
+POLICY = (X, "log", dict(y="x", pi="pi", R="i"), "a cost-push shock")
+SOE = (T, "log", dict(y="y", c="c", pi="pi", R="i"), "")
+TWO = (T, "log", dict(y="y", c="c", pi="pih", R="i"), "")
+CX = (X, "log", dict(y="y", c="c", pi="pi", R="i"), "commodity-revenue and risk-premium shocks")
+FA = (T, "log", dict(y="y", c="c", i="inv", pi="pih", R="i"), "")
+RBC = (T, "log", dict(y="y", c="c", i="i"), "")
+REALITY = {
+    "c-rbc": RBC, "c-rbc_adj": RBC, "c-rbc_util": RBC, "c-rbc_indiv": RBC, "c-ramsey": (T, "level", {}, ""),
+    "c-nk3": (T, "log", dict(y="y", pi="pi", R="i"), ""), "c-fg_base": (X, "log", dict(y="x", pi="pi", R="i"), "announced policy-rate changes"),
+    "c-est_hab_irf": (T, "percent", dict(y="x", pi="pi", R="i"), ""),
+    "c-cp_taylor": POLICY, "c-cp_commit": POLICY, "c-cp_disc": POLICY, "c-cp_strict": POLICY, "c-ramsey_commit": POLICY,
+    "c-soe_ditr": SOE, "c-soe_cpi": SOE, "c-soe_peg": SOE, "c-soe_prim": (T, "log", dict(y="y", c="c", pi="pi_h", R="i"), ""),
+    "c-tc_complete_gen": TWO, "c-tc_incomplete_gen": TWO, "c-tc_union_gen": TWO, "c-cx_float": CX, "c-cx_managed": CX, "c-cx_peg": CX,
+    "c-fa_bgg": FA, "c-fa_base": FA,
+    "c-gk_bank": (X, "level", dict(y="Y", c="C", i="I"), "a 5% capital-quality shock, the size of a financial crisis"),
+    "c-gk_free": (X, "level", dict(y="Y", c="C", i="I"), "a 5% capital-quality shock, the size of a financial crisis"),
+    "c-fiscal": (X, "level", dict(y="Y", c="c", i="i"), "a government-spending shock"), "c-fiscal_static": (X, "level", dict(y="Y", c="c"), "a government-spending shock"),
+    "c-dmp": (T, "level", {}, ""), "c-climate": (X, "level", dict(y="Y", c="C", i="I"), "a doubling of the carbon tax"),
+    "c-tank": (X, "level", dict(y="Y", c="c", pi="pi", R="R"), "a monetary policy shock"), "c-tank_lin": (X, "log", dict(y="Y", c="c", pi="pi", R="R"), "a monetary policy shock"),
+    "c-rank_fg": (X, "percent", dict(y="x", pi="pi", R="i"), "a monetary policy shock"),
+    "g-med": ("estimated", "percent", dict(y="y", c="c", i="i", pi="pi", R="R"), ""), "g-as": ("estimated", "percent", dict(y="ly", pi="pi", R="R"), ""),
+    "g-nk": (T, "percent", dict(y="x", pi="pi", R="i"), ""), "g-opt": (X, "percent", dict(y="x", pi="pi", R="i"), "cost-push and natural-rate shocks"),
+    "g-soe": (T, "percent", dict(y="y", pi="pi", R="i"), ""),
+}
 OTHER = [
     ("Advanced Macroeconomics", "teaching/advanced-macroeconomics/lectures/10-dsge-solution-methods.html"),
     ("Advanced Macroeconomics", "teaching/advanced-macroeconomics/lectures/11-dsge-estimation.html"),
@@ -80,13 +112,31 @@ models = [{"id": "c-" + f, "topic": t, "name": n, "blurb": b, "file": f"{C}code/
           for t, f, n, b, k in MODELS]
 models += [{"id": "g-" + i, "topic": t, "name": n, "blurb": b, "file": f"{G}models/{f}", "page": G + p, "ref": "DSGE Guide"}
            for t, f, i, n, b, p in GUIDE_MODELS]
+# The course files start without hand-to-mouth households and raise the share step by step; the Lab opens them with a share of 20%.
+SET = {"c-tank": {"lam": "0.2"}, "c-tank_lin": {"wcs": "5/6", "wch": "1/6"}, "c-fiscal": {"lam": "0.2"}}
+
+
+def mod_text(m):
+    """The model file as the Lab opens it."""
+    text = (ROOT / m["file"]).read_text(encoding="utf-8")
+    for k, v in m.get("set", {}).items():
+        text, n = re.subn(rf"(^|[;\n])(\s*{k}\s*=\s*)[^;=]+;", rf"\g<1>\g<2>{v};", text, count=1)
+        assert n == 1, (m["id"], k)
+    return text
+
+
+for m in models:
+    if m["id"] in SET:
+        m["set"] = SET[m["id"]]
+    kind, unit, match, shock = REALITY[m["id"]]
+    m.update(kind=kind, unit=unit, match=match, **({"shock": shock} if shock else {}), **({"gap": True} if match.get("y") == "x" else {}))
 if len(sys.argv) > 1:
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "oes-dynare"))
     import app  # noqa: E402
     good = []
     for m in models:
-        text = (ROOT / m["file"]).read_text(encoding="utf-8")
+        text = mod_text(m)
         app.check_mod(text)
         r = app.run_dynare(text)
         if r["ok"] and r.get("irfs") and (r.get("blanchard_kahn") or {}).get("satisfied"):

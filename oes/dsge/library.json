@@ -7,7 +7,14 @@
    "blurb": "Capital, hours and a productivity shock.",
    "file": "teaching/dsge-modelling/code/dynare/rbc.mod",
    "page": "teaching/dsge-modelling/lectures/05-the-real-business-cycle-model.html",
-   "ref": "Lecture 5"
+   "ref": "Lecture 5",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "i": "i"
+   }
   },
   {
    "id": "c-ramsey",
@@ -16,7 +23,10 @@
    "blurb": "Consumption and saving, without a labor choice.",
    "file": "teaching/dsge-modelling/code/dynare/ramsey.mod",
    "page": "teaching/dsge-modelling/lectures/04-the-ramsey-model.html",
-   "ref": "Lecture 4"
+   "ref": "Lecture 4",
+   "kind": "textbook",
+   "unit": "level",
+   "match": {}
   },
   {
    "id": "c-rbc_adj",
@@ -25,7 +35,14 @@
    "blurb": "Investment moves slowly after a shock.",
    "file": "teaching/dsge-modelling/code/dynare/rbc_adj.mod",
    "page": "teaching/dsge-modelling/lectures/06-frictions-in-the-real-model.html",
-   "ref": "Lecture 6"
+   "ref": "Lecture 6",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "i": "i"
+   }
   },
   {
    "id": "c-rbc_util",
@@ -34,7 +51,14 @@
    "blurb": "Firms choose how hard to use capital.",
    "file": "teaching/dsge-modelling/code/dynare/rbc_util.mod",
    "page": "teaching/dsge-modelling/lectures/06-frictions-in-the-real-model.html",
-   "ref": "Lecture 6"
+   "ref": "Lecture 6",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "i": "i"
+   }
   },
   {
    "id": "c-rbc_indiv",
@@ -43,7 +67,14 @@
    "blurb": "Hours respond more strongly to productivity.",
    "file": "teaching/dsge-modelling/code/dynare/rbc_indiv.mod",
    "page": "teaching/dsge-modelling/lectures/06-frictions-in-the-real-model.html",
-   "ref": "Lecture 6"
+   "ref": "Lecture 6",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "i": "i"
+   }
   },
   {
    "id": "c-nk3",
@@ -52,7 +83,14 @@
    "blurb": "Phillips curve, IS curve and a Taylor rule.",
    "file": "teaching/dsge-modelling/code/dynare/nk3.mod",
    "page": "teaching/dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html",
-   "ref": "Lecture 8"
+   "ref": "Lecture 8",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "pi": "pi",
+    "R": "i"
+   }
   },
   {
    "id": "c-fg_base",
@@ -61,7 +99,16 @@
    "blurb": "The central bank announces future rate cuts.",
    "file": "teaching/dsge-modelling/code/dynare/fg_base.mod",
    "page": "teaching/dsge-modelling/lectures/11-the-policy-frontier-and-forward-guidance.html",
-   "ref": "Lecture 11"
+   "ref": "Lecture 11",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "announced policy-rate changes",
+   "gap": true
   },
   {
    "id": "c-est_hab_irf",
@@ -70,7 +117,15 @@
    "blurb": "Persistent consumption and inflation.",
    "file": "teaching/dsge-modelling/code/dynare/est_hab_irf.mod",
    "page": "teaching/dsge-modelling/lectures/29-habit-and-indexation.html",
-   "ref": "Lecture 29"
+   "ref": "Lecture 29",
+   "kind": "textbook",
+   "unit": "percent",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "gap": true
   },
   {
    "id": "c-cp_taylor",
@@ -79,7 +134,16 @@
    "blurb": "The benchmark rule for the three policies below.",
    "file": "teaching/dsge-modelling/code/dynare/cp_taylor.mod",
    "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
-   "ref": "Lecture 10"
+   "ref": "Lecture 10",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "a cost-push shock",
+   "gap": true
   },
   {
    "id": "c-cp_commit",
@@ -88,7 +152,16 @@
    "blurb": "Optimal policy under commitment (timeless rule).",
    "file": "teaching/dsge-modelling/code/dynare/cp_commit.mod",
    "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
-   "ref": "Lecture 10"
+   "ref": "Lecture 10",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "a cost-push shock",
+   "gap": true
   },
   {
    "id": "c-cp_disc",
@@ -97,7 +170,16 @@
    "blurb": "Optimal policy chosen again in each period.",
    "file": "teaching/dsge-modelling/code/dynare/cp_disc.mod",
    "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
-   "ref": "Lecture 10"
+   "ref": "Lecture 10",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "a cost-push shock",
+   "gap": true
   },
   {
    "id": "c-cp_strict",
@@ -106,7 +188,16 @@
    "blurb": "Inflation is held at target at all times.",
    "file": "teaching/dsge-modelling/code/dynare/cp_strict.mod",
    "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
-   "ref": "Lecture 10"
+   "ref": "Lecture 10",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "a cost-push shock",
+   "gap": true
   },
   {
    "id": "c-ramsey_commit",
@@ -115,7 +206,16 @@
    "blurb": "The first-order conditions of the planner.",
    "file": "teaching/dsge-modelling/code/dynare/ramsey_commit.mod",
    "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
-   "ref": "Lecture 10"
+   "ref": "Lecture 10",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "a cost-push shock",
+   "gap": true
   },
   {
    "id": "c-soe_ditr",
@@ -124,7 +224,15 @@
    "blurb": "A Taylor rule on domestic inflation.",
    "file": "teaching/dsge-modelling/code/dynare/soe_ditr.mod",
    "page": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html",
-   "ref": "Lecture 12"
+   "ref": "Lecture 12",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pi",
+    "R": "i"
+   }
   },
   {
    "id": "c-soe_cpi",
@@ -133,7 +241,15 @@
    "blurb": "A Taylor rule on consumer price inflation.",
    "file": "teaching/dsge-modelling/code/dynare/soe_cpi.mod",
    "page": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html",
-   "ref": "Lecture 12"
+   "ref": "Lecture 12",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pi",
+    "R": "i"
+   }
   },
   {
    "id": "c-soe_peg",
@@ -142,7 +258,15 @@
    "blurb": "The nominal exchange rate is fixed.",
    "file": "teaching/dsge-modelling/code/dynare/soe_peg.mod",
    "page": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html",
-   "ref": "Lecture 12"
+   "ref": "Lecture 12",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pi",
+    "R": "i"
+   }
   },
   {
    "id": "c-soe_prim",
@@ -151,7 +275,15 @@
    "blurb": "The same economy without natural-rate algebra.",
    "file": "teaching/dsge-modelling/code/dynare/soe_prim.mod",
    "page": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html",
-   "ref": "Lecture 12"
+   "ref": "Lecture 12",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pi_h",
+    "R": "i"
+   }
   },
   {
    "id": "c-tc_complete_gen",
@@ -160,7 +292,15 @@
    "blurb": "Full risk sharing with floating rates.",
    "file": "teaching/dsge-modelling/code/dynare/tc_complete_gen.mod",
    "page": "teaching/dsge-modelling/lectures/13-two-countries.html",
-   "ref": "Lecture 13"
+   "ref": "Lecture 13",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pih",
+    "R": "i"
+   }
   },
   {
    "id": "c-tc_incomplete_gen",
@@ -169,7 +309,15 @@
    "blurb": "Incomplete markets with floating rates.",
    "file": "teaching/dsge-modelling/code/dynare/tc_incomplete_gen.mod",
    "page": "teaching/dsge-modelling/lectures/13-two-countries.html",
-   "ref": "Lecture 13"
+   "ref": "Lecture 13",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pih",
+    "R": "i"
+   }
   },
   {
    "id": "c-tc_union_gen",
@@ -178,7 +326,15 @@
    "blurb": "One interest rate for both countries.",
    "file": "teaching/dsge-modelling/code/dynare/tc_union_gen.mod",
    "page": "teaching/dsge-modelling/lectures/13-two-countries.html",
-   "ref": "Lecture 13"
+   "ref": "Lecture 13",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pih",
+    "R": "i"
+   }
   },
   {
    "id": "c-cx_float",
@@ -187,7 +343,16 @@
    "blurb": "Terms-of-trade shocks under a float.",
    "file": "teaching/dsge-modelling/code/dynare/cx_float.mod",
    "page": "teaching/dsge-modelling/lectures/14-commodity-exporters.html",
-   "ref": "Lecture 14"
+   "ref": "Lecture 14",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "commodity-revenue and risk-premium shocks"
   },
   {
    "id": "c-cx_managed",
@@ -196,7 +361,16 @@
    "blurb": "The policy rate also reacts to depreciation.",
    "file": "teaching/dsge-modelling/code/dynare/cx_managed.mod",
    "page": "teaching/dsge-modelling/lectures/14-commodity-exporters.html",
-   "ref": "Lecture 14"
+   "ref": "Lecture 14",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "commodity-revenue and risk-premium shocks"
   },
   {
    "id": "c-cx_peg",
@@ -205,7 +379,16 @@
    "blurb": "The same shocks with a fixed exchange rate.",
    "file": "teaching/dsge-modelling/code/dynare/cx_peg.mod",
    "page": "teaching/dsge-modelling/lectures/14-commodity-exporters.html",
-   "ref": "Lecture 14"
+   "ref": "Lecture 14",
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "commodity-revenue and risk-premium shocks"
   },
   {
    "id": "c-fa_bgg",
@@ -214,7 +397,16 @@
    "blurb": "Bernanke-Gertler-Gilchrist type, open economy.",
    "file": "teaching/dsge-modelling/code/dynare/fa_bgg.mod",
    "page": "teaching/dsge-modelling/lectures/15-the-financial-accelerator.html",
-   "ref": "Lecture 15"
+   "ref": "Lecture 15",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "i": "inv",
+    "pi": "pih",
+    "R": "i"
+   }
   },
   {
    "id": "c-fa_base",
@@ -223,7 +415,16 @@
    "blurb": "The benchmark for the financial accelerator.",
    "file": "teaching/dsge-modelling/code/dynare/fa_base.mod",
    "page": "teaching/dsge-modelling/lectures/15-the-financial-accelerator.html",
-   "ref": "Lecture 15"
+   "ref": "Lecture 15",
+   "kind": "textbook",
+   "unit": "log",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "i": "inv",
+    "pi": "pih",
+    "R": "i"
+   }
   },
   {
    "id": "c-gk_bank",
@@ -232,7 +433,15 @@
    "blurb": "Banks with a leverage limit and a capital-quality shock.",
    "file": "teaching/dsge-modelling/code/dynare/gk_bank.mod",
    "page": "teaching/dsge-modelling/lectures/16-banks.html",
-   "ref": "Lecture 16"
+   "ref": "Lecture 16",
+   "kind": "experiment",
+   "unit": "level",
+   "match": {
+    "y": "Y",
+    "c": "C",
+    "i": "I"
+   },
+   "shock": "a 5% capital-quality shock, the size of a financial crisis"
   },
   {
    "id": "c-gk_free",
@@ -241,16 +450,35 @@
    "blurb": "Capital is priced at the deposit rate.",
    "file": "teaching/dsge-modelling/code/dynare/gk_free.mod",
    "page": "teaching/dsge-modelling/lectures/16-banks.html",
-   "ref": "Lecture 16"
+   "ref": "Lecture 16",
+   "kind": "experiment",
+   "unit": "level",
+   "match": {
+    "y": "Y",
+    "c": "C",
+    "i": "I"
+   },
+   "shock": "a 5% capital-quality shock, the size of a financial crisis"
   },
   {
    "id": "c-fiscal",
    "topic": "Fiscal, labor and climate",
    "name": "Fiscal policy with public debt",
-   "blurb": "Government spending with hand-to-mouth households.",
+   "blurb": "Government spending when 20% of households are hand-to-mouth (lam).",
    "file": "teaching/dsge-modelling/code/dynare/fiscal.mod",
    "page": "teaching/dsge-modelling/lectures/18-fiscal-policy.html",
-   "ref": "Lecture 18"
+   "ref": "Lecture 18",
+   "set": {
+    "lam": "0.2"
+   },
+   "kind": "experiment",
+   "unit": "level",
+   "match": {
+    "y": "Y",
+    "c": "c",
+    "i": "i"
+   },
+   "shock": "a government-spending shock"
   },
   {
    "id": "c-fiscal_static",
@@ -259,7 +487,14 @@
    "blurb": "The analytic benchmark for the multiplier.",
    "file": "teaching/dsge-modelling/code/dynare/fiscal_static.mod",
    "page": "teaching/dsge-modelling/lectures/18-fiscal-policy.html",
-   "ref": "Lecture 18"
+   "ref": "Lecture 18",
+   "kind": "experiment",
+   "unit": "level",
+   "match": {
+    "y": "Y",
+    "c": "c"
+   },
+   "shock": "a government-spending shock"
   },
   {
    "id": "c-dmp",
@@ -268,7 +503,10 @@
    "blurb": "Diamond-Mortensen-Pissarides with wage bargaining.",
    "file": "teaching/dsge-modelling/code/dynare/dmp.mod",
    "page": "teaching/dsge-modelling/lectures/19-search-and-matching.html",
-   "ref": "Lecture 19"
+   "ref": "Lecture 19",
+   "kind": "textbook",
+   "unit": "level",
+   "match": {}
   },
   {
    "id": "c-climate",
@@ -277,25 +515,58 @@
    "blurb": "RBC economy with fossil energy and emissions.",
    "file": "teaching/dsge-modelling/code/dynare/climate.mod",
    "page": "teaching/dsge-modelling/lectures/21-energy-and-climate.html",
-   "ref": "Lecture 21"
+   "ref": "Lecture 21",
+   "kind": "experiment",
+   "unit": "level",
+   "match": {
+    "y": "Y",
+    "c": "C",
+    "i": "I"
+   },
+   "shock": "a doubling of the carbon tax"
   },
   {
    "id": "c-tank",
    "topic": "Households",
    "name": "Two-agent New Keynesian model (TANK)",
-   "blurb": "Savers and hand-to-mouth households.",
+   "blurb": "Savers and 20% hand-to-mouth households (lam).",
    "file": "teaching/dsge-modelling/code/dynare/tank.mod",
    "page": "teaching/dsge-modelling/lectures/20-two-kinds-of-households.html",
-   "ref": "Lecture 20"
+   "ref": "Lecture 20",
+   "set": {
+    "lam": "0.2"
+   },
+   "kind": "experiment",
+   "unit": "level",
+   "match": {
+    "y": "Y",
+    "c": "c",
+    "pi": "pi",
+    "R": "R"
+   },
+   "shock": "a monetary policy shock"
   },
   {
    "id": "c-tank_lin",
    "topic": "Households",
    "name": "TANK, log-linearized by hand",
-   "blurb": "A second derivation of the same model.",
+   "blurb": "A second derivation of the same model, with the same 20% share.",
    "file": "teaching/dsge-modelling/code/dynare/tank_lin.mod",
    "page": "teaching/dsge-modelling/lectures/20-two-kinds-of-households.html",
-   "ref": "Lecture 20"
+   "ref": "Lecture 20",
+   "set": {
+    "wcs": "5/6",
+    "wch": "1/6"
+   },
+   "kind": "experiment",
+   "unit": "log",
+   "match": {
+    "y": "Y",
+    "c": "c",
+    "pi": "pi",
+    "R": "R"
+   },
+   "shock": "a monetary policy shock"
   },
   {
    "id": "c-rank_fg",
@@ -304,7 +575,50 @@
    "blurb": "The benchmark for the heterogeneous-agent model.",
    "file": "teaching/dsge-modelling/code/dynare/rank_fg.mod",
    "page": "teaching/dsge-modelling/lectures/33-heterogeneous-households.html",
-   "ref": "Lecture 33"
+   "ref": "Lecture 33",
+   "kind": "experiment",
+   "unit": "percent",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "a monetary policy shock",
+   "gap": true
+  },
+  {
+   "id": "g-med",
+   "topic": "New Keynesian",
+   "name": "Medium-scale New Keynesian model, estimated",
+   "blurb": "Habits, investment and six shocks at values estimated on US data.",
+   "file": "dsge-guide/models/medium/med_estimated.mod",
+   "page": "dsge-guide/medium.html",
+   "ref": "DSGE Guide",
+   "kind": "estimated",
+   "unit": "percent",
+   "match": {
+    "y": "y",
+    "c": "c",
+    "i": "i",
+    "pi": "pi",
+    "R": "R"
+   }
+  },
+  {
+   "id": "g-as",
+   "topic": "New Keynesian",
+   "name": "Small New Keynesian model, estimated",
+   "blurb": "An-Schorfheide model with three shocks at values estimated on US data.",
+   "file": "dsge-guide/models/estimation/as_estimated.mod",
+   "page": "dsge-guide/estimation.html",
+   "ref": "DSGE Guide",
+   "kind": "estimated",
+   "unit": "percent",
+   "match": {
+    "y": "ly",
+    "pi": "pi",
+    "R": "R"
+   }
   },
   {
    "id": "g-nk",
@@ -313,7 +627,15 @@
    "blurb": "Quarterly rates in percent, annualized in the guide.",
    "file": "dsge-guide/models/nk/nk.mod",
    "page": "dsge-guide/nk.html",
-   "ref": "DSGE Guide"
+   "ref": "DSGE Guide",
+   "kind": "textbook",
+   "unit": "percent",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "gap": true
   },
   {
    "id": "g-opt",
@@ -322,7 +644,16 @@
    "blurb": "Commitment by default; set POL to 2 for discretion or 3 for a simple rule.",
    "file": "dsge-guide/models/optimal/opt.mod",
    "page": "dsge-guide/optimal.html",
-   "ref": "DSGE Guide"
+   "ref": "DSGE Guide",
+   "kind": "experiment",
+   "unit": "percent",
+   "match": {
+    "y": "x",
+    "pi": "pi",
+    "R": "i"
+   },
+   "shock": "cost-push and natural-rate shocks",
+   "gap": true
   },
   {
    "id": "g-soe",
@@ -331,7 +662,14 @@
    "blurb": "Cole-Obstfeld case, rates in percent.",
    "file": "dsge-guide/models/soe/soe.mod",
    "page": "dsge-guide/soe.html",
-   "ref": "DSGE Guide"
+   "ref": "DSGE Guide",
+   "kind": "textbook",
+   "unit": "percent",
+   "match": {
+    "y": "y",
+    "pi": "pi",
+    "R": "i"
+   }
   }
  ],
  "guide": [
