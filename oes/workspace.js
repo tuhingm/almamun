@@ -328,10 +328,10 @@ function chartButtons() {
 // ---------------------------------------------------------------- paper report (report.js, loaded on first use)
 const repDlg = document.createElement("dialog"); repDlg.className = "repdlg"; repDlg.setAttribute("aria-label", "Paper report"); document.body.append(repDlg);
 let REP = null, repRun = null; const repKeep = read("oes-report-names", {});      // variable names are remembered in this browser
-const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224b"; s.onload = ok; s.onerror = no; document.head.append(s); });
 const pngOf = svg => new Promise((ok, no) => {
-  const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 4; c.width = v.width * k; c.height = v.height * k;
-  s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", "Arial, sans-serif");
+  const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 6; c.width = v.width * k; c.height = v.height * k;
+  s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", REP.o.grey ? "'Times New Roman', Times, 'Liberation Serif', serif" : "Arial, sans-serif");
   img.onload = () => { const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); c.toBlob(async b => ok({png: new Uint8Array(await b.arrayBuffer()), w: v.width, h: v.height}), "image/png"); };
   img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(s));
 });
@@ -339,16 +339,33 @@ function repVariables(run) {       // columns that this result mentions, in the 
   const text = JSON.stringify([run.spec, run.out.header, run.out.tables.map(t => [t.columns, t.rows.map(r => r[0])])]), cols = new Set([...(run.cols || []), ...Object.values(run.spec).flat().filter(v => typeof v === "string" && /^[\p{L}_][\p{L}\p{N}_.]*$/u.test(v) && (run.cols || []).some(c => v.includes(c)))]);
   return [...cols].filter(c => c && new RegExp("(?<![\\p{L}\\p{N}_])" + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}_])", "u").test(text)).slice(0, 40);
 }
+// journal figures: black and grey, series told apart by line type, no background grid, thin axes
+const INKS = ["#000000", "#6b6b6b", "#000000", "#9a9a9a", "#444444", "#7f7f7f"], DASH = ["", "7 3", "1.5 3", "", "8 3 1.5 3", "3 3"], FILLS = ["#4d4d4d", "#b5b5b5", "#1a1a1a", "#8a8a8a", "#d2d2d2", "#6b6b6b"], HUES = ["#0033a0", "#d9822b", "#0f7a4f", "#a12a2a", "#6e4bb5", "#2a8fbd"];
+function greyed(s) {
+  const at = (e, k) => (e.getAttribute(k) || "").toLowerCase(), luma = c => { const m = /^#([0-9a-f]{6})$/.exec(c); if (!m) return c; const n = parseInt(m[1], 16), v = Math.round(0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)).toString(16).padStart(2, "0"); return "#" + v + v + v; };
+  s.querySelectorAll("*").forEach(e => {
+    const st = at(e, "stroke"), fi = at(e, "fill"), a = HUES.indexOf(st), b = HUES.indexOf(fi);
+    if (st === "#e6ebf3") return e.remove(); if (e.tagName === "text") return e.setAttribute("fill", "#000");
+    if (a >= 0) { e.setAttribute("stroke", INKS[a]); if (DASH[a] && e.tagName === "path") e.setAttribute("stroke-dasharray", DASH[a]); e.setAttribute("stroke-width", "1.3"); } else if (st && st !== "none") e.setAttribute("stroke", luma(st));
+    if (b >= 0) e.setAttribute("fill", e.tagName === "circle" ? INKS[b] : FILLS[b]); else if (fi === "#9fd3f0") { e.setAttribute("fill", "#d9d9d9"); e.setAttribute("opacity", "1"); } else if (fi && fi !== "none") e.setAttribute("fill", luma(fi));
+  });
+  if (s.getAttribute("viewBox") === "0 0 520 250") {      // axes with inward ticks at the labels
+    let t = '<path d="M52 12V216H508" fill="none" stroke="#000" stroke-width=".8"/>'; s.querySelectorAll("text").forEach(e => { const x = +e.getAttribute("x"), y = +e.getAttribute("y"); if (e.getAttribute("text-anchor") === "end") t += `<path d="M52 ${y - 3}h4" stroke="#000" stroke-width=".8"/>`; else if (y > 220 && y < 240) t += `<path d="M${x} 216v-4" stroke="#000" stroke-width=".8"/>`; });
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.innerHTML = t; s.append(g);
+  }
+  return s;
+}
 function repFigures() {            // clones of the charts on the page, with the chosen variable names
   const names = Object.entries(REP.o.labels).filter(([k, v]) => v && v !== k).sort((a, b) => b[0].length - a[0].length);
-  return [...$("charts").querySelectorAll("svg")].map(svg => { const s = svg.cloneNode(true); s.querySelectorAll("text").forEach(t => names.forEach(([k, v]) => { if (t.textContent.trim() === k) t.textContent = v; })); return s; });
+  return [...$("charts").querySelectorAll("svg")].map(svg => { const s = svg.cloneNode(true); s.querySelectorAll("text").forEach(t => names.forEach(([k, v]) => { if (t.textContent.trim() === k) t.textContent = v; })); return REP.o.grey ? greyed(s) : s; });
 }
-function legendOf(i) { const c = $("charts").querySelectorAll("svg")[i]?.closest(".chart")?.querySelector(".legend"); return c ? [...c.querySelectorAll("span")].map(x => [getComputedStyle(x.querySelector("i") || x).backgroundColor, REP.o.labels[x.textContent.trim()] || x.textContent.trim()]) : []; }
+function legendOf(i) { const c = $("charts").querySelectorAll("svg")[i]?.closest(".chart")?.querySelector(".legend"); return c ? [...c.querySelectorAll("span")].map(x => [(x.querySelector("i") || x).style.background, REP.o.labels[x.textContent.trim()] || x.textContent.trim()]) : []; }
 function withLegend(svg, i) {      // a chart outside its card needs its legend inside the picture
   const items = legendOf(i); if (items.length < 2) return svg;
   const v = svg.viewBox.baseVal, W = v.width, H = v.height, g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); let x = 52; const row = 20;
   g.setAttribute("viewBox", `0 0 ${W} ${H + row}`); svg.setAttribute("y", row); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.removeAttribute("style");
-  g.innerHTML = items.map(([c, t]) => { const o = `<rect x="${x}" y="7" width="16" height="3" fill="${esc(c)}"/><text x="${x + 21}" y="12.5" font-size="10.5" fill="#1b2437">${esc(t)}</text>`; x += 40 + t.length * 5.8; return o; }).join(""); g.append(svg); return g;
+  g.innerHTML = items.map(([c, t]) => { const rgb = (c.match(/\d+/g) || []).slice(0, 3).map(v => (+v).toString(16).padStart(2, "0")).join(""), h = HUES.indexOf(c[0] === "#" ? c.toLowerCase() : "#" + rgb), bars = svg.querySelector("rect") && !svg.querySelector('path[stroke-width="1.3"]'), grey = REP.o.grey && h >= 0;
+    const o = (grey && !bars ? `<path d="M${x} 8.5h18" stroke="${INKS[h]}" stroke-width="1.5" ${DASH[h] ? `stroke-dasharray="${DASH[h]}"` : ""}/>` : `<rect x="${x}" y="7" width="16" height="${bars ? 6 : 3}" fill="${esc(grey ? FILLS[h] : c)}"/>`) + `<text x="${x + 21}" y="12.5" font-size="10.5" fill="${REP.o.grey ? "#000" : "#1b2437"}">${esc(t)}</text>`; x += 40 + t.length * 5.8; return o; }).join(""); g.append(svg); return g;
 }
 function repDoc() { const d = window.OESReport.build(repRun, REP.o); d.blocks.forEach(b => { if (b.k === "p" && REP.edits[b.id] !== undefined) b.text = REP.edits[b.id]; }); d.blocks = d.blocks.filter(b => b.k !== "p" || b.text.trim()); return d; }
 function repDraw() {
@@ -365,10 +382,11 @@ async function openReport() {
   REP = r.report; const vars = repVariables(repRun); vars.forEach(v => { if (REP.o.labels[v] === undefined && repKeep[v]) REP.o.labels[v] = repKeep[v]; });
   const part = (k, t, has) => has ? `<label class="tick"><input type="checkbox" data-part="${k}" ${REP.o[k] ? "checked" : ""}>${t}</label>` : "", steps = n => r.out.tables.some(t => t.title.startsWith("Step " + n));
   repDlg.innerHTML = `<header><h2>Paper report</h2><div class="get"><button class="btn" type="button" data-get="docx">Word (.docx)</button><button class="btn2" type="button" data-get="tex">LaTeX (.zip)</button><button class="btn2" type="button" data-get="pdf">Print or PDF</button><button class="x" type="button" data-get="close">Close</button></div></header>
-<div class="cols"><form><p class="hint">Data, method, tables, figures and code from this estimation. The interpretation is yours to write.</p>
+<div class="cols"><form><p class="hint">Data, method, tests, estimates, figures and code from this estimation, reported in words and tables. The interpretation is yours to write.</p>
 <label>Title<input data-o="title" value="${esc(REP.o.title)}" placeholder="${esc(r.out.title)}"></label><label>Author<input data-o="author" value="${esc(REP.o.author)}" autocomplete="name"></label>
 <label>Research question (optional)<textarea data-o="question" rows="3">${esc(REP.o.question)}</textarea></label><label>Data source (optional)<input data-o="source" value="${esc(REP.o.source)}" placeholder="World Bank, World Development Indicators"></label>
 <fieldset><legend>Include</legend>${part("pre", "Pre-tests", steps(1))}${part("figures", "Figures", r.out.charts.length || r.out.forest)}${part("diag", "Diagnostics", true)}${part("robust", "Robustness", steps(5))}${part("replication", "Replication code", true)}</fieldset>
+<fieldset><legend>Style</legend>${part("words", "Report the numbers in words", true)}${part("links", "Linking questions between sections", true)}${part("own", "Headings for the sections you write", true)}${part("grey", "Black and grey figures", r.out.charts.length || r.out.forest)}</fieldset>
 <label>Decimals<select data-o="digits">${[2, 3, 4].map(n => `<option ${n === REP.o.digits ? "selected" : ""}>${n}</option>`).join("")}</select></label>
 ${vars.length ? `<fieldset><legend>Variable names in the paper</legend>${vars.map(v => `<label class="var"><span>${esc(v)}</span><input data-v="${esc(v)}" value="${esc(REP.o.labels[v] || "")}" placeholder="${esc(v)}" aria-label="Name for ${esc(v)}"></label>`).join("")}</fieldset>` : ""}</form>
 <div class="paper" tabindex="0" role="region" aria-label="Preview. Paragraphs can be edited."></div></div>`;
