@@ -573,7 +573,7 @@ $("run").onclick = run;
 // a hint when a designed model has no unique solution
 function advise(j) {
   const b = j.blanchard_kahn; if (!b || b.satisfied || !current || !current.designer) return; const m = $("mod").value, tips = [];
-  if (/^lam = /m.test(m)) tips.push("lower the share of hand-to-mouth households, or use sticky wages"); if (/^phipi = /m.test(m) && b.n_unstable < b.n_forward) tips.push("raise the reaction to inflation above 1"); if (/^phib = /m.test(m)) tips.push("raise the reaction of taxes to debt");
+  if (/^lam = /m.test(m)) tips.push("lower the share of hand-to-mouth households, or use sticky wages"); if (/^phipi = /m.test(m) && b.n_unstable < b.n_forward) tips.push("raise the reaction to inflation above 1"); if (/^phib = /m.test(m)) tips.push("raise the reaction of taxes to debt"); if (/Balanced trade|no trade in assets/i.test(m) && /^kappam = /m.test(m)) tips.push("without trade in assets, turn off the slow change of imports, because trade must balance in every quarter");
   $("res-notes").innerHTML += `<p style="margin:3px 0"><b>What to try:</b> ${tips.join("; ") || "change the policy rule or the shares of sticky prices and wages"}. The stability map below shows which values work.</p>`; $("res-notes").hidden = false;
 }
 const HEARD = [];
