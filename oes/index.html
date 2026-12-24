@@ -658,7 +658,7 @@ function rowChart(c) {      // estimates with intervals, one row each, with the 
   for (let k = 0; k <= 3; k++) { const z = a + (b - a) * k / 3; g += `<line x1="${X(z)}" x2="${X(z)}" y1="${T}" y2="${T + n * rh}" stroke="#e6ebf3"/><text x="${X(z)}" y="${T + n * rh + 15}" text-anchor="middle" font-size="10" fill="#5b6880">${f(z)}</text>`; }
   const mark = c.ref != null ? c.ref : 0; if (mark > a && mark < b && !c.free) g += `<line x1="${X(mark)}" x2="${X(mark)}" y1="${T}" y2="${T + n * rh}" stroke="#7c889f" stroke-dasharray="3 3"/>`;
   y.forEach((z, i) => { if (z == null) return; const at = T + i * rh + rh / 2, iv = lo[i] != null && hi[i] != null;
-    g += `<text x="${L - 10}" y="${at + 3.5}" text-anchor="end" font-size="10.5" fill="#1b2437">${esc(names[i].length > 28 ? names[i].slice(0, 27) + "…" : names[i])}</text>` + (iv ? `<line x1="${X(lo[i])}" x2="${X(hi[i])}" y1="${at}" y2="${at}" stroke="#41506a" stroke-width="1.6"/>` : "") + `<circle cx="${X(z)}" cy="${at}" r="4" fill="#0033a0"><title>${esc(names[i])}: ${NUM(z)}</title></circle><text x="${W - R + 10}" y="${at + 3.5}" font-size="10" fill="#41506a">${f(z)}${iv ? ` [${f(lo[i])}, ${f(hi[i])}]` : ""}</text>`; });
+    g += `<text x="${L - 10}" y="${at + 3.5}" text-anchor="end" font-size="10.5" fill="#1b2437">${esc(names[i].length > 28 ? names[i].slice(0, 27) + "…" : names[i])}</text>` + (iv ? `<line x1="${X(lo[i])}" x2="${X(hi[i])}" y1="${at}" y2="${at}" stroke="#41506a" stroke-width="1.6"/>` : "") + `${c.bars ? `<rect x="${Math.min(X(0), X(z))}" y="${at - 7}" width="${Math.max(1, Math.abs(X(z) - X(0)))}" height="14" rx="2" fill="#0033a0">` : `<circle cx="${X(z)}" cy="${at}" r="4" fill="#0033a0">`}<title>${esc(names[i])}: ${NUM(z)}</title></${c.bars ? "rect" : "circle"}><text x="${W - R + 10}" y="${at + 3.5}" font-size="10" fill="#41506a">${f(z)}${iv ? ` [${f(lo[i])}, ${f(hi[i])}]` : ""}</text>`; });
   return `<div class="chart"><h4>${esc(c.title)}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${g}</svg></div>`;
 }
 function heatChart(c) {     // correlations: blue for positive, orange for negative, the number in every cell
@@ -669,7 +669,8 @@ function heatChart(c) {     // correlations: blue for positive, orange for negat
   return `<div class="chart"><h4>${esc(c.title)}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${g}</svg></div>`;
 }
 function svgChart(c) {
-  if (c.kind === "coef") return rowChart(c); if (c.kind === "heat") return heatChart(c);
+  if (c.kind === "coef") return rowChart(c);
+  if (c.kind === "bar" && !c.labels && c.series.length === 1 && c.x.length > 7 && c.x.length <= 30 && c.x.some(v => !/^[-−]?[\d.]+$/.test(String(v)))) return rowChart({...c, bars: true, band: {lo: c.x.map(() => null), hi: c.x.map(() => null)}});      // many named bars: one row each, so every name can be read if (c.kind === "heat") return heatChart(c);
   const W = c.W || 520, H = c.H || 250, L = 52, R = 12, T = 12, B = 34, w = W - L - R, h = H - T - B;
   const ys = c.series.flatMap(s => s.y).concat(c.band ? c.band.lo.concat(c.band.hi) : [], c.rules || []).filter(v => typeof v === "number");
   if (!ys.length) return "";
@@ -780,7 +781,7 @@ Promise.all([fetch("engine/catalog.json", {cache: "no-cache"}).then(r => r.json(
 }).catch(() => showErr("Could not load the model catalogue. Please reload the page."));
 })();
 </script>
-<script src="workspace.js?v=20261224k" defer></script>
+<script src="workspace.js?v=20261224l" defer></script>
 <script src="setup.js?v=20261224b" defer></script>
 <script src="graphs.js?v=20261224a" defer></script>
 <script src="after.js?v=20261224a" defer></script>
