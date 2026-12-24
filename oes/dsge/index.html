@@ -36,6 +36,17 @@ h2{font:800 22px/1.25 Manrope;letter-spacing:-.4px;margin:0 0 6px}h3{font:800 15
 .models button em{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.4;font-style:normal;margin-top:7px;padding:2px 8px;border-radius:5px;background:#eef1f7;color:#41506a}.models button em.estimated{background:#e1f4ea;color:#0b5c3b}.models button em.experiment{background:#fdf0dc;color:#7a4a08}
 .reality{margin:12px 0 0;padding:11px 14px;border-radius:8px;background:#f5f7fc;border:1px solid #e1e7f1;font-size:13.5px;line-height:1.6;color:#34425c}.reality.estimated{background:#eef9f3;border-color:#bfe3d0}.reality.experiment{background:#fef7ea;border-color:#efd9b0}
 #t-us th,#t-us td:first-child{white-space:normal}@media(max-width:600px){#t-us th,#t-us td{padding-left:7px;padding-right:7px}#t-us td:first-child{min-width:120px}}
+[hidden]{display:none!important}.linkish{border:0;background:none;color:var(--navy);font:inherit;font-weight:700;text-decoration:underline;padding:4px;cursor:pointer}
+.dz-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;margin:8px 0 20px}.dz-presets button,.dz-get button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:12px 14px;color:var(--ink);font:inherit}.dz-presets b,.dz-get b{display:block;font-size:14px}.dz-presets small,.dz-get small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:3px}.dz-presets button[aria-pressed=true]{border-color:var(--navy);background:#f5f8ff;box-shadow:0 0 0 2px #0033a033}
+.dz-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}.dz-group{border-top:1px solid var(--line)}.dz-group:last-child{border-bottom:1px solid var(--line)}.dz-group>summary{padding:14px 2px;font-size:16px;font-weight:700;cursor:pointer}.dz-group>summary .hint{font-weight:500;margin-left:8px}
+.dz-f{display:block;border:0;margin:0 0 18px;padding:0;min-width:0}.dz-f legend,.dz-f b{font-size:14px;font-weight:700;padding:0}.dz-f p,.dz-f small{display:block;margin:2px 0 7px;font-size:13px;line-height:1.5;color:var(--muted)}.dz-on{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.dz-on input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--navy)}.dz-on small{margin-bottom:0}
+.dz-seg{display:flex;flex-wrap:wrap;gap:7px}.dz-seg label{position:relative;cursor:pointer}.dz-seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.dz-seg span{display:block;border:1px solid #ccd6e5;border-radius:7px;padding:8px 12px;font-size:13.5px;background:#fff}.dz-seg input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}.dz-seg input:focus-visible+span{outline:3px solid #0033a055;outline-offset:2px}
+.dz-side{position:sticky;top:16px;display:grid;gap:11px;background:#f7f9fd;border:1px solid #dfe6f2;border-radius:10px;padding:16px}.dz-name{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:#34425c}.dz-n{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#34425c}.dz-n b{font-size:19px;color:var(--ink);display:block}.dz-notes{font-size:13px;line-height:1.5;background:#fef7ea;border:1px solid #efd9b0;border-radius:8px;padding:10px 12px}.dz-notes ul{margin:4px 0 0;padding-left:18px}.dz-cmp{display:grid;gap:7px;border-top:1px solid #dfe6f2;padding-top:11px;font-size:12.5px;font-weight:700;color:#34425c}
+.dz-side input,.dz-side select,.dz-f input[type=text],.dz-p input,.dz-shocks input[type=text],.matchform select,.matchform input:not([type=checkbox]){min-height:38px;padding:7px 10px;border:1px solid #ccd6e5;border-radius:7px;background:#fff;color:var(--ink);font:500 14px/1.3 "DM Sans",sans-serif;box-sizing:border-box}.dz-side input,.dz-side select,.dz-f input[type=text]{width:100%}
+#dz-tabs{margin-top:24px}.dz-paper{max-width:900px}.dz-paper h4{font-size:18px;margin:22px 0 6px}.dz-paper h5{font-size:15px;margin:20px 0 4px}.dz-paper p{font-size:14.5px;line-height:1.65;margin:6px 0}.meq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;margin:8px 0;padding:8px 0}.mnote{grid-column:1/-1;font-size:12.5px;color:var(--muted)}.mscroll{overflow-x:auto;overflow-y:hidden;padding:4px 0}.mscroll math{font-size:17px}.mnum{font-size:13px;color:var(--muted)}.dz-paper .mref{padding-left:22px;text-indent:-22px;font-size:13.5px}
+.dz-pars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 26px;margin:10px 0}.dz-p{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:13.5px;border-bottom:1px solid #eef1f7;padding:5px 0}.dz-p input,.dz-shocks input[type=text]{text-align:right;min-width:0;width:100%}.dz-p input[aria-invalid]{border-color:#c0392b}.dz-shocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 26px;margin:10px 0}.dz-shocks>div{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:8px;font-size:14px}.dz-get{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
+.br-par{grid-column:1/-1;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px}.br-par legend{font-size:12.5px;font-weight:700;color:#34425c;margin-bottom:4px}.matchform .br-par label{display:flex;gap:6px;align-items:center}.matchform input:not([type=checkbox]){width:100%;min-width:0}.mpt td{text-align:center;padding:6px 8px}.mpt th{font-size:11.5px;text-transform:none;letter-spacing:0;position:static}.mpt .one{background:#d8efe3;color:#0b5c3b}.mpt .many{background:#fdecc9;color:#7a4a08}.mpt .none,.mpt .bad{background:#f6d9d9;color:#7d1f1f}
+@media(max-width:860px){.dz-grid{grid-template-columns:minmax(0,1fr)}.dz-side{position:static}}@media(max-width:600px){.dz-presets{grid-template-columns:1fr 1fr}.dz-presets small{display:none}.dz-pars{grid-template-columns:minmax(0,1fr)}.dz-f input[type=text],.dz-side input,.dz-side select,.dz-p input,.dz-shocks input{font-size:16px}}
 .matchform{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}.matchform label{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:#34425c}.matchform select{width:100%;min-width:0}
 .libbar input{width:100%;min-height:42px;padding:9px 12px;border:1px solid #ccd6e5;border-radius:9px;background:#fff;color:var(--ink);font-size:14px;margin:2px 0 8px}.libbar input:focus-visible{outline:3px solid #6ec1e4;outline-offset:1px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tabs button{border:1px solid var(--line);background:#f5f7fc;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:700;color:#41506a}.tabs button[aria-pressed=true]{background:#0033a0;border-color:#0033a0;color:#fff}.tabs button[aria-pressed=true] .hint{color:#dbe9ff}
@@ -118,7 +129,9 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="models" id="m-mine"></div></div>
 </section>
 
-<section class="step" id="builder"><span class="stepno">01b · Model builder</span><h2>Model builder</h2>
+<section class="step" id="designer" style="display:none"></section>
+
+<section class="step" id="builder"><span class="stepno">01b · Equation form</span><h2>Write your own equations</h2>
 <p class="sub">Fill in the pieces of your model; the builder writes the Dynare file below as you type. No Dynare syntax needed except for the equations.</p>
 <div class="howto"><b>Writing equations:</b> one equation per line, with <code>=</code>. Use <code>x(-1)</code> for last period, <code>x(+1)</code> for the expected value next period, and <code>exp()</code>, <code>log()</code>, <code>^</code> as usual. You need one equation per endogenous variable. <button class="btn2" id="b-example" type="button" style="margin-left:8px;padding:6px 10px">Fill with an example (New Keynesian)</button> <button class="btn2" id="b-clear" type="button" style="padding:6px 10px">Clear</button></div>
 <div class="bgrid">
@@ -198,6 +211,8 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <details class="rx" id="us-form" style="margin:10px 0"><summary>Which variables are compared</summary>
 <div class="matchform" id="us-match"></div></details></div>
 
+<div id="tools" hidden></div>
+
 <h3>Blanchard-Kahn conditions</h3>
 <p class="hint" id="bk-text"></p>
 <div class="table-wrap"><table id="t-eig"></table></div>
@@ -240,7 +255,8 @@ const GUIDE = [
 let LIB = [], TOPIC = "";
 const HOME = "../../";
 const OWN = [
-  { id: "builder", name: "Model builder", blurb: "Type your variables, parameters and equations in a form; the builder writes the Dynare file for you." },
+  { id: "designer", name: "Model designer", blurb: "Choose features such as sticky prices, banks or trade. OES writes the equations and the Dynare file." },
+  { id: "builder", name: "Equation form", blurb: "Type your own variables, parameters and equations; the form writes the Dynare file for you." },
   { id: "blank", name: "Blank Dynare file", blurb: "An empty editor: write your whole model in Dynare code yourself." },
   { id: "open", name: "Open a .mod file", blurb: "Load a Dynare model file from your computer and run it here." }
 ];
@@ -341,12 +357,13 @@ function setContext(m) {
   $("tips").style.display = m.tips ? "block" : "none";
   $("reality").innerHTML = reality(m); $("reality").className = "reality " + (m.kind || ""); $("reality").hidden = !m.kind;
   $("units").value = m.units || "raw";
-  $("builder").style.display = m.builder ? "block" : "none";
-  $("sync-note").textContent = m.builder ? "This file is written by the builder above: changes typed here are replaced when you edit the builder." : "";
+  $("builder").style.display = m.builder ? "block" : "none"; if (LAB.designer && !m.designer) LAB.designer.show(false);
+  $("sync-note").textContent = m.builder || m.designer ? `This file is written by the ${m.designer ? "designer" : "form"} above: changes typed here are replaced when you change something there.` : "";
 }
 let LOADING = null;       // the model file being fetched; Run waits for it
 async function choose(id) {
   if (id === "open") { $("file").click(); return; }
+  if (id === "designer") { if (LAB.designer) { LAB.designer.show(true); $("designer").scrollIntoView({ behavior: "smooth" }); } return; }
   const g = ALL().find(m => m.id === id), o = OWN.find(m => m.id === id), my = mine().find(m => m.id === id);
   if (g) {
     current = { ...g }; setContext(current); drawModels();
@@ -511,7 +528,7 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker("solver-worker.js?v=20261224r");
+  worker = new Worker("solver-worker.js?v=20261224s");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
@@ -523,6 +540,7 @@ function getWorker() {
   worker.postMessage({ cmd: "init" });
   return worker;
 }
+const ask = m => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ ...m, job }); });
 const solveHere = mod => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ cmd: "run", job, mod }); });
 async function solve(mod) {
   const j = await solveHere(mod);
@@ -547,10 +565,23 @@ const run = () => busy("Starting the solver…", async () => {
     $("err").innerHTML = `<div class="error"><b>${j.needs_dynare ? "This file needs Dynare on your computer." : "The model was not solved."}</b> ${esc(j.error || "See the output below.")}${j.needs_dynare ? " Use Download .mod above and run it there." : ""}</div>`;
     $("err").scrollIntoView({ block: "center" }); return;
   }
-  last = j; SWEEP = null; show(j); drawSweepForm();
+  last = j; SWEEP = null; show(j); drawSweepForm(); advise(j);
   $("results").scrollIntoView({ behavior: "smooth" });
 });
 $("run").onclick = run;
+// a hint when a designed model has no unique solution
+function advise(j) {
+  const b = j.blanchard_kahn; if (!b || b.satisfied || !current || !current.designer) return; const m = $("mod").value, tips = [];
+  if (/^lam = /m.test(m)) tips.push("lower the share of hand-to-mouth households, or use sticky wages"); if (/^phipi = /m.test(m) && b.n_unstable < b.n_forward) tips.push("raise the reaction to inflation above 1"); if (/^phib = /m.test(m)) tips.push("raise the reaction of taxes to debt");
+  $("res-notes").innerHTML += `<p style="margin:3px 0"><b>What to try:</b> ${tips.join("; ") || "change the policy rule or the shares of sticky prices and wages"}. The stability map below shows which values work.</p>`; $("res-notes").hidden = false;
+}
+const HEARD = [];
+const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, quick: mods => ask({ cmd: "quick", mods }), designer: null, onResult: null,
+  open(m, text) { current = { ...m, original: text }; setContext(current); $("mod").value = text; editedByHand = false; drawModels(); },
+  keepAs(name) { if (last && (last.irfs || []).length) PIN = { name, irfs: last.irfs, from: last }; },
+  async compare(name, other) { let o = null; await busy("Solving both models…", async () => { o = await solve(other); if (!o.ok) throw new Error(`${name}: ${o.error}`); if (!(o.irfs || []).length) throw new Error(`${name} has no unique stable solution, so there is nothing to compare.`); }); if (!o || !o.ok || !(o.irfs || []).length) return; await run(); PIN = { name, irfs: o.irfs, from: o }; drawIrfs(); },
+  ready(linked) { if (linked) { LAB.designer.show(true); return; } if (START) { START = false; LAB.designer.show(true); } } };
+let START = false;
 
 // ---------- results ----------
 function table(id, head, rows, numFrom = 1) {
@@ -587,7 +618,7 @@ function show(j) {
       M.variables.map((v, i) => [v, fmt(M.std[i]), fmt(M.variance[i], 6), rel(M.std[i]), M.autocorrelation ? fmt(M.autocorrelation[i][0], 3) : "–"]));
     table("t-corr", ["", ...M.variables], M.variables.map((v, i) => [v, ...M.correlation[i].map(c => fmt(c, 3))]));
   }
-  drawMatch(j); drawIrfs();
+  drawMatch(j); drawIrfs(); if (LAB.onResult) { j.mod = $("mod").value; LAB.onResult(j); }
 }
 
 // ---------- model against US data ----------
@@ -741,16 +772,19 @@ $("dl-irf").onclick = () => {
 drawModels();
 const want = () => (location.hash.match(/^#model=([\w-]+)/) || [])[1];
 const first = want(), shared = loadShared();
-if (!shared && !first) choose("builder");
+const linked = /^#design=/.test(location.hash); if (!shared && !first && !linked) START = true;
 fetch("library.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { models: [] }).then(d => {
   LIB = d.models.map(m => ({ ...m, file: HOME + m.file, guide: HOME + m.page, units: "raw" })); drawModels();
 }).catch(() => { /* the builder and the RBC model still work */ }).finally(() => {
-  if (first && !shared) { ALL().some(m => m.id === first) ? choose(first).then(() => $("s-edit").scrollIntoView()) : choose("builder"); }
+  if (first && !shared) { ALL().some(m => m.id === first) ? choose(first).then(() => $("s-edit").scrollIntoView()) : LAB.designer && LAB.designer.show(true); }
 });
 addEventListener("hashchange", () => { const id = want(); if (id && ALL().some(m => m.id === id) && (!current || current.id !== id)) choose(id); });
 wake();
 })();
 </script>
+<script src="designer.js?v=20261224a" defer></script>
+<script src="modelmath.js?v=20261224a" defer></script>
+<script src="designer-page.js?v=20261224a" defer></script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
 <script src="../../assets/js/nav-dropdown.js" defer></script>
 </body>

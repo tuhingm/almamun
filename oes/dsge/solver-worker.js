@@ -1,5 +1,5 @@
 /* DSGE Lab: runs solver.py in Python (Pyodide) in a background thread, so the page stays responsive.
-   In: {cmd:"init"} | {cmd:"run", job, mod}   Out: {type:"status", text} | {type:"ready"} | {type:"result", job, result} | {type:"error", job, error} */
+   In: {cmd:"init"} | {cmd:"run", job, mod} | {cmd:"quick", job, mods}   Out: {type:"status", text} | {type:"ready"} | {type:"result", job, result} | {type:"error", job, error} */
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
 let py = null, booting = null;
 const say = text => postMessage({type: "status", text});
@@ -21,6 +21,7 @@ onmessage = async e => {
     await booting;
     if (m.cmd === "init") { postMessage({type: "ready"}); return; }
     say("Solving the model…");
+    if (m.cmd === "quick") { py.globals.set("mod_texts", JSON.stringify(m.mods)); postMessage({type: "result", job: m.job, result: JSON.parse(py.runPython("oes_dsge_solver.quick_json(mod_texts)"))}); return; }
     py.globals.set("mod_text", m.mod);
     postMessage({type: "result", job: m.job, result: JSON.parse(py.runPython("oes_dsge_solver.run_json(mod_text)"))});
   } catch (err) { postMessage({type: "error", job: m.job, error: String(err && err.message || err).split("\n").slice(-3).join(" ")}); }
