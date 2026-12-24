@@ -274,6 +274,7 @@ function drawRuns() {
   steps();
 }
 function result() {
+  if (!O.result.cols && O.data) O.result.cols = O.data.cols;      // the report needs the variable names of this run later
   if (!reopening) { RUNS.push({n: ++nrun, run: O.result, coef: coefficients(O.result.out), on: true}); RUNS.forEach(r => { if (r.run.data !== O.result.data || depvar(r.run) !== depvar(O.result)) r.on = false; }); if (RUNS.length > 12) RUNS.shift(); }
   if (O.model) write("oes-recent", recent);
   drawRuns(); chartButtons();
@@ -299,7 +300,7 @@ function texComparison(c) {
 const tablesOf = out => (out.estimation_output || []).concat(out.tables);
 const texResults = r => `% ${r.out.title}. Open Econometric Systems, engine ${r.out.engine}\n\n` + tablesOf(r.out).map(t => texTable(t.title, t.columns.length, t.columns.map(tex).join(" & ") + " \\\\", t.rows.map(x => x.map(v => typeof v === "number" ? texNum(O.num(v)) : tex(v == null ? "" : v)).join(" & ") + " \\\\").join("\n"), t.note)).join("\n");
 const word = (title, body) => `\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:11pt "Times New Roman",serif}h1{font-size:15pt}h2{font-size:12pt;margin:14pt 0 4pt}table{border-collapse:collapse;border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;font-size:10pt}th{border-bottom:.75pt solid #000;text-align:left}th,td{padding:2pt 7pt}p{font-size:10pt}</style></head><body><h1>${esc(title)}</h1>${body}</body></html>`;
-$("export-row").innerHTML = `<button class="btn2" type="button" id="x-tex">Download LaTeX tables</button><button class="btn2" type="button" id="x-doc">Download for Word (.doc)</button><button class="btn2" type="button" id="x-pdf">Print or save as PDF</button>`;
+$("export-row").innerHTML = `<button class="btn" type="button" id="x-report">Build paper report</button><button class="btn2" type="button" id="x-tex">Download LaTeX tables</button><button class="btn2" type="button" id="x-doc">Download for Word (.doc)</button><button class="btn2" type="button" id="x-pdf">Print or save as PDF</button>`;
 $("x-tex").onclick = () => { const r = O.result; if (r) O.download(`oes_${r.model.id}.tex`, texResults(r), "text/plain"); };
 $("x-doc").onclick = () => {
   const r = O.result; if (!r) return;
@@ -323,6 +324,77 @@ function chartButtons() {
     };
   });
 }
+
+// ---------------------------------------------------------------- paper report (report.js, loaded on first use)
+const repDlg = document.createElement("dialog"); repDlg.className = "repdlg"; repDlg.setAttribute("aria-label", "Paper report"); document.body.append(repDlg);
+let REP = null, repRun = null; const repKeep = read("oes-report-names", {});      // variable names are remembered in this browser
+const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const pngOf = svg => new Promise((ok, no) => {
+  const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 4; c.width = v.width * k; c.height = v.height * k;
+  s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", "Arial, sans-serif");
+  img.onload = () => { const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); c.toBlob(async b => ok({png: new Uint8Array(await b.arrayBuffer()), w: v.width, h: v.height}), "image/png"); };
+  img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(s));
+});
+function repVariables(run) {       // columns that this result mentions, in the order of the settings
+  const text = JSON.stringify([run.spec, run.out.header, run.out.tables.map(t => [t.columns, t.rows.map(r => r[0])])]), cols = new Set([...(run.cols || []), ...Object.values(run.spec).flat().filter(v => typeof v === "string" && /^[\p{L}_][\p{L}\p{N}_.]*$/u.test(v) && (run.cols || []).some(c => v.includes(c)))]);
+  return [...cols].filter(c => c && new RegExp("(?<![\\p{L}\\p{N}_])" + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}_])", "u").test(text)).slice(0, 40);
+}
+function repFigures() {            // clones of the charts on the page, with the chosen variable names
+  const names = Object.entries(REP.o.labels).filter(([k, v]) => v && v !== k).sort((a, b) => b[0].length - a[0].length);
+  return [...$("charts").querySelectorAll("svg")].map(svg => { const s = svg.cloneNode(true); s.querySelectorAll("text").forEach(t => names.forEach(([k, v]) => { if (t.textContent.trim() === k) t.textContent = v; })); return s; });
+}
+function legendOf(i) { const c = $("charts").querySelectorAll("svg")[i]?.closest(".chart")?.querySelector(".legend"); return c ? [...c.querySelectorAll("span")].map(x => [getComputedStyle(x.querySelector("i") || x).backgroundColor, REP.o.labels[x.textContent.trim()] || x.textContent.trim()]) : []; }
+function withLegend(svg, i) {      // a chart outside its card needs its legend inside the picture
+  const items = legendOf(i); if (items.length < 2) return svg;
+  const v = svg.viewBox.baseVal, W = v.width, H = v.height, g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); let x = 52; const row = 20;
+  g.setAttribute("viewBox", `0 0 ${W} ${H + row}`); svg.setAttribute("y", row); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.removeAttribute("style");
+  g.innerHTML = items.map(([c, t]) => { const o = `<rect x="${x}" y="7" width="16" height="3" fill="${esc(c)}"/><text x="${x + 21}" y="12.5" font-size="10.5" fill="#1b2437">${esc(t)}</text>`; x += 40 + t.length * 5.8; return o; }).join(""); g.append(svg); return g;
+}
+function repDoc() { const d = window.OESReport.build(repRun, REP.o); d.blocks.forEach(b => { if (b.k === "p" && REP.edits[b.id] !== undefined) b.text = REP.edits[b.id]; }); d.blocks = d.blocks.filter(b => b.k !== "p" || b.text.trim()); return d; }
+function repDraw() {
+  const page = repDlg.querySelector(".paper"), figs = repFigures().map(withLegend), y = page.scrollTop;
+  page.innerHTML = window.OESReport.html(repDoc(), b => figs[b.index] ? figs[b.index].outerHTML : "", true); page.scrollTop = y;
+  page.querySelectorAll("[data-id]").forEach(p => { p.oninput = () => { REP.edits[p.dataset.id] = p.innerText.replace(/\s*\n\s*/g, " "); }; });
+}
+async function openReport() {
+  if (!O.result) return;
+  try { await loadReport(); } catch (e) { toast("The report builder could not be downloaded. Check the connection and try again."); return; }
+  const r = O.result, m = O.models.find(x => x.id === r.model.id) || r.model;
+  repRun = {out: r.out, model: r.model, spec: r.spec, ops: r.spec.ops || [], data: r.data === "(no data)" ? "" : r.data, example: !!(m.example && m.example.file && r.data === O.exampleName(m)), cols: (r.cols || (O.data ? O.data.cols : []))};
+  const keepText = REP ? {author: REP.o.author} : {}; if (!r.report) r.report = {o: {...window.OESReport.DEFAULT, ...keepText, labels: {}}, edits: {}};
+  REP = r.report; const vars = repVariables(repRun); vars.forEach(v => { if (REP.o.labels[v] === undefined && repKeep[v]) REP.o.labels[v] = repKeep[v]; });
+  const part = (k, t, has) => has ? `<label class="tick"><input type="checkbox" data-part="${k}" ${REP.o[k] ? "checked" : ""}>${t}</label>` : "", steps = n => r.out.tables.some(t => t.title.startsWith("Step " + n));
+  repDlg.innerHTML = `<header><h2>Paper report</h2><div class="get"><button class="btn" type="button" data-get="docx">Word (.docx)</button><button class="btn2" type="button" data-get="tex">LaTeX (.zip)</button><button class="btn2" type="button" data-get="pdf">Print or PDF</button><button class="x" type="button" data-get="close">Close</button></div></header>
+<div class="cols"><form><p class="hint">Data, method, tables, figures and code from this estimation. The interpretation is yours to write.</p>
+<label>Title<input data-o="title" value="${esc(REP.o.title)}" placeholder="${esc(r.out.title)}"></label><label>Author<input data-o="author" value="${esc(REP.o.author)}" autocomplete="name"></label>
+<label>Research question (optional)<textarea data-o="question" rows="3">${esc(REP.o.question)}</textarea></label><label>Data source (optional)<input data-o="source" value="${esc(REP.o.source)}" placeholder="World Bank, World Development Indicators"></label>
+<fieldset><legend>Include</legend>${part("pre", "Pre-tests", steps(1))}${part("figures", "Figures", r.out.charts.length || r.out.forest)}${part("diag", "Diagnostics", true)}${part("robust", "Robustness", steps(5))}${part("replication", "Replication code", true)}</fieldset>
+<label>Decimals<select data-o="digits">${[2, 3, 4].map(n => `<option ${n === REP.o.digits ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+${vars.length ? `<fieldset><legend>Variable names in the paper</legend>${vars.map(v => `<label class="var"><span>${esc(v)}</span><input data-v="${esc(v)}" value="${esc(REP.o.labels[v] || "")}" placeholder="${esc(v)}" aria-label="Name for ${esc(v)}"></label>`).join("")}</fieldset>` : ""}</form>
+<div class="paper" tabindex="0" role="region" aria-label="Preview. Paragraphs can be edited."></div></div>`;
+  let wait; const later = () => { clearTimeout(wait); wait = setTimeout(repDraw, 220); };
+  repDlg.querySelector("form").onsubmit = e => e.preventDefault();
+  repDlg.querySelectorAll("[data-o]").forEach(i => i.oninput = () => { REP.o[i.dataset.o] = i.dataset.o === "digits" ? +i.value : i.value; if (i.dataset.o === "question") delete REP.edits.question; if (i.dataset.o === "source") delete REP.edits.data; later(); });
+  repDlg.querySelectorAll("[data-part]").forEach(i => i.onchange = () => { REP.o[i.dataset.part] = i.checked; later(); });
+  repDlg.querySelectorAll("[data-v]").forEach(i => i.oninput = () => { const v = i.value.trim(); REP.o.labels[i.dataset.v] = v; if (v) repKeep[i.dataset.v] = v; else delete repKeep[i.dataset.v]; write("oes-report-names", repKeep); later(); });
+  repDlg.querySelectorAll("[data-get]").forEach(b => b.onclick = () => repGet(b.dataset.get, b));
+  repDraw(); repDlg.showModal();
+}
+async function repGet(kind, b) {
+  if (kind === "close") return repDlg.close();
+  const d = repDoc(), name = "oes_" + repRun.model.id + "_paper";
+  if (kind === "pdf") { const area = document.createElement("div"); area.className = "paper printpaper"; area.innerHTML = repDlg.querySelector(".paper").innerHTML; area.querySelectorAll("[contenteditable]").forEach(x => x.removeAttribute("contenteditable")); repDlg.close(); document.body.append(area); document.body.classList.add("print-paper");
+    const old = document.title; document.title = d.title; addEventListener("afterprint", () => { area.remove(); document.body.classList.remove("print-paper"); document.title = old; }, {once: true}); return window.print(); }
+  b.disabled = true;
+  try {
+    const figs = REP.o.figures ? await Promise.all(repFigures().map(withLegend).map(pngOf)) : [], R = window.OESReport;
+    if (kind === "docx") O.download(name + ".docx", R.docx(d, figs), "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+    else O.download(name + ".zip", R.zip([["paper/main.tex", R.tex(d, figs)], ...d.blocks.filter(x => x.k === "fig" && figs[x.index]).map(x => [`paper/figures/figure${x.n}.png`, figs[x.index].png])]), "application/zip");
+    toast(kind === "docx" ? "Word file downloaded." : "LaTeX folder downloaded. Compile main.tex.");
+  } catch (e) { toast("The file could not be made. Close other tabs and try again."); }
+  b.disabled = false;
+}
+$("x-report").onclick = openReport;
 
 // ---------------------------------------------------------------- charts: read values, enlarge
 // index.html draws charts on a 520 x 250 grid with the plot between x = 52 and x = 508; the data come from the result itself
