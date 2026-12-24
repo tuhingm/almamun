@@ -767,6 +767,18 @@ def _moments(G, H, P, S, keep, hp, lags):
     return out
 
 
+def _decompose(G, H, P, S, keep, hp):
+    """Share of the variance of each variable that comes from each shock (HP-filtered); needs uncorrelated shocks."""
+    nP = len(P); T, Hs = G[P], H[P]; N = 512
+    V = np.zeros((len(keep), S.shape[0]))
+    for w in 2 * math.pi * np.arange(1, N // 2 + 1) / N:
+        k = 4 * hp * (1 - math.cos(w)) ** 2
+        x = G[keep] @ np.linalg.solve(np.eye(nP) * np.exp(1j * w) - T, Hs.astype(complex)) + H[keep] if nP else H[keep]
+        V += (1 if w > math.pi - 1e-9 else 2) * (k / (1 + k)) ** 2 * np.abs(x) ** 2 * np.diag(S)
+    t = V.sum(1, keepdims=True)
+    return np.where(t > 1e-20, V / np.where(t > 1e-20, t, 1), 0)
+
+
 def _n(v):
     v = float(v)
     return v if math.isfinite(v) else None
@@ -839,12 +851,18 @@ def solve(text):
                               "correlation": [[_n(v) for v in r] for r in corr], "autocorrelation": [[_n(v) for v in r] for r in auto]}
             log += ["", "THEORETICAL MOMENTS" + (f" (HP filter, lambda = {hp:g})" if hp else ""), f"{'VARIABLE':<14}{'STD. DEV.':>14}{'VARIANCE':>14}",
                     *[f"{names[i]:<14}{sd[k]:>14.6f}{v0[k]:>14.6g}" for k, i in enumerate(keep)]]
-        if m.exo and len(show) <= 80:          # HP-filtered (1600) moments of every variable, for the comparison with data
+        if len(m.exo) > 1 and np.allclose(S, np.diag(np.diag(S))) and len(keep) <= 80:
+            vd = _decompose(G, H, P, S, keep, 1600)
+            res["variance_decomposition"] = {"variables": [names[i] for i in keep], "shocks": list(m.exo), "share": [[_n(v) for v in r] for r in vd]}
+        if m.exo and (len(show) <= 80 or len(keep) <= 80):          # HP-filtered (1600) moments, for the comparison with data
+            show_ = show
+            show = show if len(show) <= 80 else keep
             ac = _moments(G, H, P, S, show, 1600, 1)
             v0 = np.maximum(np.diag(ac[0]), 0); v0 = np.where(v0 < 1e-24, 0, v0); sd = np.sqrt(v0)
             with np.errstate(divide="ignore", invalid="ignore"):
                 res["hp_moments"] = {"variables": [names[i] for i in show], "std": [_n(v) for v in sd], "loglinear": "loglinear" in opt,
                                      "autocorrelation": [_n(v) for v in np.diag(ac[1]) / v0], "correlation": [[_n(v) for v in r] for r in ac[0] / np.outer(sd, sd)]}
+            show = show_
         states = [names[j] + "(-1)" for j in P] + m.exo
         log += ["", "POLICY AND TRANSITION FUNCTIONS", f"{'':<14}" + "".join(f"{names[i][:12]:>13}" for i in keep),
                 *[f"{s[:13]:<14}" + "".join(f"{(G[i, k] if k < len(P) else H[i, k - len(P)]):>13.6f}" for i in keep) for k, s in enumerate(states)]]
@@ -864,3 +882,23 @@ def run_json(text):
         return json.dumps({"ok": False, "error": str(e), "log": ""})
     except RecursionError:
         return json.dumps({"ok": False, "error": "An expression in the model is nested too deeply.", "log": ""})
+
+
+def quick(text):
+    """Only stability and standard deviations, for maps over parameters and the search for a policy rule."""
+    try:
+        m = Model(text)
+        sol = m.solve()
+        out = {"ok": True, "unstable": sol["unstable"], "forward": sol["forward"], "satisfied": "G" in sol}
+        if "G" in sol:
+            keep = [m.endo.index(v) for v in m.varlist] or list(range(len(m.endo)))
+            v = np.diag(_moments(sol["G"], sol["H"], sol["P"], _sigma(m), keep, 0, 0)[0])
+            out["std"] = {m.names[i]: _n(math.sqrt(max(x, 0)) if x == x else math.nan) for i, x in zip(keep, v)}
+        return out
+    except (ModError, NeedsDynare, np.linalg.LinAlgError, ZeroDivisionError, OverflowError, ValueError) as e:
+        return {"ok": False, "error": str(e)}
+
+
+def quick_json(texts):
+    import json
+    return json.dumps([quick(t) for t in json.loads(texts)])

@@ -380,6 +380,7 @@ function docx(doc, figs) {      // figs[index] = {png: Uint8Array, w, h}
     if (b.k === "p") return Pp("BodyText", R(b.text));
     if (b.k === "ref") return Pp("Reference", R(b.text));
     if (b.k === "code") return b.text.split("\n").map(l => Pp("Code", R(l))).join("");
+    if (b.k === "eq" && b.omml) return b.omml.map((l, i) => Pp("Equation", `<w:r><w:tab/></w:r><m:oMath>${l}</m:oMath>${b.n && i === b.omml.length - 1 ? `<w:r><w:tab/></w:r>${R(`(${b.n})`)}` : ""}`)).join("");
     if (b.k === "eq") { const lines = split(b.tokens); return lines.map((l, i) => Pp("Equation", `<w:r><w:tab/></w:r><m:oMath>${l.map(M).join("")}</m:oMath>${i === lines.length - 1 ? `<w:r><w:tab/></w:r>${R(`(${b.n})`)}` : ""}`)).join(""); }
     if (b.k === "fig") {
       const f = figs[b.index]; if (!f) return ""; media.push(f); const n = media.length, cx = Math.round(5.2 * 914400), cy = Math.round(cx * f.h / f.w);
