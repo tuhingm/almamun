@@ -524,7 +524,26 @@ class Model:
         if n != m and not (self.ramsey is not None and m < n):
             raise ModError(f"The model has {m} equation{'s' * (m != 1)} for {n} endogenous variable{'s' * (n != 1)}. They must be equal.")
         self.f = _func("l,y,f,e,p,s", codes + extra_eq)
+        # which numbers each equation uses: columns that share no equation are differentiated together
+        self.uses = [{(w, int(j)) for w, j in re.findall(r"\b([lyfse])\[(\d+)\]", c)} for c in codes + extra_eq]
         self.lagged = sorted({i for i, k in uses if k < 0}); self.leading = sorted({i for i, k in uses if k > 0})
+
+    def groups(self, kinds, n):
+        """Columns (numbers of the kinds) in groups whose members never meet in one equation; with the rows of each column."""
+        rows = {}
+        for r, u in enumerate(self.uses):
+            for w, j in u:
+                if w in kinds:
+                    rows.setdefault(j, set()).add(r)
+        out = []
+        for j in sorted(rows, key=lambda k: -len(rows[k])):
+            for g in out:
+                if not g[1] & rows[j]:
+                    g[0].append(j); g[1] |= rows[j]
+                    break
+            else:
+                out.append([[j], set(rows[j])])
+        return [[(j, sorted(rows[j])) for j in g[0]] for g in out]
 
     # -------------------------------------------------------------- steady state
     def params(self):
@@ -560,11 +579,17 @@ class Model:
                 return np.full(len(self.eqs) + n - len(self.endo), np.nan)
 
         def J(x):
-            out = np.empty((n, n))
-            for j in range(n):
-                c = [complex(v) for v in x]; c[j] += 1e-20j
-                out[:, j] = [v.imag / 1e-20 for v in self.f(c, c, c, e0, p, c)]
+            out = np.zeros((len(self.uses), n))
+            for g in together:
+                c = [complex(v) for v in x]
+                for j, _ in g:
+                    c[j] += 1e-20j
+                v = self.f(c, c, c, e0, p, c)
+                for j, rows in g:
+                    for r in rows:
+                        out[r, j] = v[r].imag / 1e-20
             return out
+        together = self.groups("lyfs", n)
         r = F(z)
         good = lambda r: np.all(np.isfinite(r)) and np.max(np.abs(r)) < 1e-9
         if self.ramsey is not None:
@@ -613,20 +638,21 @@ class Model:
         n, ne, p = len(self.names), len(self.exo), self.params()
         base = [complex(v) for v in z]
 
-        def col(which, j):
-            a = {"l": list(base), "y": list(base), "f": list(base), "e": [0j] * ne}
-            a[which][j] += 1e-20j
-            return [v.imag / 1e-20 for v in self.f(a["l"], a["y"], a["f"], a["e"], p, base)]
-        m = len(self.f(base, base, base, [0j] * ne, p, base))
-        C, B, A, D = np.zeros((m, n)), np.zeros((m, n)), np.zeros((m, n)), np.zeros((m, ne))
-        for j in range(n):
-            B[:, j] = col("y", j)
-        for j in self.lagged:
-            C[:, j] = col("l", j)
-        for j in self.leading:
-            A[:, j] = col("f", j)
-        for j in range(ne):
-            D[:, j] = col("e", j)
+        m = len(self.uses)
+
+        def block(which, k):
+            out = np.zeros((m, k))
+            for g in self.groups(which, k):
+                a = {"l": list(base), "y": list(base), "f": list(base), "e": [0j] * ne}
+                for j, _ in g:
+                    a[which][j] += 1e-20j
+                v = self.f(a["l"], a["y"], a["f"], a["e"], p, base)
+                for j, rows in g:
+                    for r in rows:
+                        out[r, j] = v[r].imag / 1e-20
+            return out
+        self.f(base, base, base, [0j] * ne, p, base)
+        C, B, A, D = block("l", n), block("y", n), block("f", n), block("e", ne)
         if not all(np.all(np.isfinite(x)) for x in (A, B, C, D)):
             raise ModError("The derivatives are not finite at the steady state. Is a variable zero inside log() or a denominator?")
         return A, B, C, D
