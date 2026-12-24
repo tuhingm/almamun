@@ -268,6 +268,11 @@ function build(run, options) {
   if (parts > 1 || figs.length) H2("Estimates");
   if (!main && fit.length) { P("lead", [`${next()} reports the main quantities.`, o.words && fit.length < 13 ? `They are: ${fit.map(([a, b]) => `${low(a)}, ${b}`).join("; ")}.` : ""]); table({title: "Main quantities", columns: ["Quantity", "Value"], rows: fit, note: sampleNote, foot: [], text: true}); }
   groups.results.forEach(t => put(t, "lead", t === main ? fit : [], t === main ? fitLine : ""));
+  if ((run.after || []).length) {
+    H2("Tests of restrictions"); const A = run.after, W = A.filter(a => a.kind === "test"), S = A.filter(a => a.kind !== "test"), many = new Set(A.map(a => a.eq)).size > 1, on = a => many ? ` (equation for ${T(a.eq)})` : "";
+    if (W.length) { P("wald", [`${next()} reports Wald tests of restrictions on the coefficients.`, o.words ? W.map(a => `The null hypothesis that ${T(a.text).replace(/\s*,\s*/g, " and ")}${on(a)} is ${a.p < 0.1 ? "" : "not "}rejected at the ${level(a.p) || "10%"} level (${tellOne(0, a)}).`).join(" ") : ""]); table({title: "Tests of restrictions on the coefficients", columns: ["Null hypothesis", "Statistic", "Distribution", "p-value"], rows: W.map(a => [T(a.text) + on(a), f(a.stat), a.dist, pval(a.p)]), note: "Wald tests with the covariance matrix of the estimates.", foot: []}); }
+    if (S.length) { P("combo", [`${next()} reports estimates computed from the coefficients.`, o.words ? S.map(a => `The estimate of ${T(a.text).replace(/^Expected/, "expected")}${on(a)} is ${f(a.est)} (standard error = ${f(a.se)}; 95% confidence interval [${f(a.lo)}, ${f(a.hi)}]).`).join(" ") : ""]); table({title: "Estimates computed from the coefficients", columns: ["Expression", "Estimate", "Std. error", "p-value", "95% confidence interval"], rows: S.map(a => [T(a.text) + on(a), f(a.est) + stars(a.p), f(a.se), pval(a.p), `[${f(a.lo)}, ${f(a.hi)}]`]), note: `Standard errors from the covariance matrix of the estimates${S.some(a => a.nl) ? ", by the delta method for nonlinear expressions" : ""}. * p < 0.10, ** p < 0.05, *** p < 0.01.`, foot: []}); }
+  }
   if (figs.length) {
     H2("Figures"); const from = nf + 1, at = blocks.length;
     figs.forEach((c, i) => { nf++; blocks.push({k: "fig", id: id("f"), n: nf, index: i, title: T(c.title)}); });
