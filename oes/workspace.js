@@ -22,7 +22,8 @@ const GOALS = [
   ["Trace the effect of a shock", ["svar", "lp", "lp_iv", "proxy_svar", "sign_bvar", "var", "bvar", "plp", "favar", "svar_hist"]],
   ["Forecast a series", ["arima", "forecast_eval", "bvar", "dfm_nowcast", "midas", "forecast_race", "forecast_comb", "bsts", "mfbvar"]],
   ["Find an optimal policy", ["opt_loss", "opt_lqr", "opt_control", "opt_newton", "opt_frontier", "opt_zlb", "policy_rule", "policy_tree"]],
-  ["Work with a DSGE model", "dsge"]
+  ["Work with a DSGE model", "dsge"],
+  ["Write commands or a script", "cmd"]
 ];
 // other names researchers type for a model
 const ALSO = {did: "diff in diff difference in differences", staggered: "did diff in diff callaway", sdid: "did", did_stacked: "did", did_imputation: "did", eventstudy: "did event study", rdd: "rd discontinuity", scm: "scm abadie",
@@ -107,7 +108,7 @@ $("find-row").innerHTML = findButton("Search all models");
 document.addEventListener("click", e => {
   if (e.target.closest("[data-find]")) openFinder();
   const g = e.target.closest("[data-goal]");
-  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
+  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "cmd") $("s-cmd").scrollIntoView({behavior: "smooth"}); else if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
 });
 document.addEventListener("keydown", e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
@@ -116,7 +117,7 @@ document.addEventListener("keydown", e => {
 });
 
 // ---------------------------------------------------------------- step bar
-const STEPS = [["s-model", "Model"], ["s-data", "Data"], ["s-ops", "Variables"], ["s-spec", "Specification"], ["s-results", "Results"], ["s-runs", "Compare"]];
+const STEPS = [["s-model", "Model"], ["s-data", "Data"], ["s-ops", "Variables"], ["s-spec", "Specification"], ["s-results", "Results"], ["s-runs", "Compare"], ["s-cmd", "Commands"]];
 const bar = document.createElement("div");
 bar.className = "stepbar";
 bar.innerHTML = `<div class="wrap"><nav aria-label="Steps">${STEPS.map(s => `<a href="#${s[0]}" data-s="${s[0]}">${s[1]}</a>`).join("")}</nav><span class="now" id="now"></span><span class="acts"><button type="button" id="proj-save" disabled aria-label="Save project">Save<span> project</span></button><button type="button" id="proj-open" aria-label="Open a saved project">Open</button><input type="file" id="proj-file" accept=".json,application/json" hidden></span></div>`;

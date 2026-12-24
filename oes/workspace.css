@@ -167,3 +167,12 @@ kbd{font:700 11px/1 "DM Sans",sans-serif;border:1px solid #cdd7e8;border-bottom-
 .apred{margin:4px 0 10px}.apred summary{cursor:pointer;color:var(--navy);font-size:13px;font-weight:700;padding:7px 0}.aout td{white-space:normal}.aout td:first-child{min-width:150px;font-weight:700}.aout td small{display:block;font-weight:500;color:#5b6880}.aout td button{border:0;background:none;color:var(--navy);font-size:12px;font-weight:700;text-decoration:underline;padding:6px}
 #after :is(button,input,select,summary):focus-visible{outline:3px solid var(--sky2);outline-offset:1px}
 @media print{#after{display:none}}
+
+/* command window */
+.cmdbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:4px 0 10px}.cmdex{display:grid;gap:5px;font-size:13px;font-weight:700;color:#34425c;flex:1 1 240px;max-width:360px}
+.cmdtext{display:block;width:100%;box-sizing:border-box;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px 16px;border:1px solid #ccd6e5;border-radius:9px;background:#fbfcfe;color:#1b2437;resize:vertical;min-height:180px;white-space:pre;overflow:auto;tab-size:2}.cmdtext:focus{outline:3px solid #0033a033;border-color:var(--navy)}
+.cmdrun{margin:12px 0;align-items:center}.cmdout{border-top:1px solid var(--line);margin:18px 0;padding-top:6px}.co-cmd{margin:18px 0 6px}.co-cmd code{display:inline-block;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;font-size:13px;color:var(--navy);background:#eef3fc;border-radius:6px;padding:4px 9px}.co-text{font-size:14px;color:#34425c;margin:4px 0}.co-run h3{margin-top:10px}.co-run h4{margin:14px 0 6px;font-size:14px}
+.co-sum{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13.5px;color:#34425c;margin:6px 0}.co-error{border:1px solid #f1cccc;background:#fff4f4;color:#7d1f1f;border-radius:8px;padding:11px 14px;margin:8px 0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}.co-error b{margin-right:6px}.linkish{border:0;background:none;color:var(--navy);font:inherit;font-weight:700;text-decoration:underline;padding:4px;cursor:pointer}#cmd-help code{font-size:12.5px;white-space:pre-wrap}#cmd-help td{white-space:normal}
+@media(max-width:700px){.cmdtext{font-size:16px;line-height:1.6;padding:12px}.cmdrun .btn,.cmdrun .btn2{flex:1 1 auto}}
+.cmdout th{text-transform:none;letter-spacing:0;font-size:11.5px}
+.cmdrun [hidden]{display:none}.cmdex select{width:100%;min-height:42px;padding:8px 12px;border:1px solid #ccd6e5;border-radius:8px;background:#fff;font:600 14px/1.3 "DM Sans",sans-serif;color:#1b2437}
