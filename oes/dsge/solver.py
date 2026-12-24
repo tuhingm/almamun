@@ -2,7 +2,7 @@
 
     solve(text) -> dict with the same fields as the Dynare service (oes-dynare/app.py)
 
-Covers: var / varexo / parameters, macro @#define and @#if, model blocks (linear or nonlinear, local # variables, any
+Covers: var / varexo / parameters, predetermined_variables, the macro language (@#define, @#if, @#for, lists and ranges), model blocks (linear or nonlinear, local # variables, any
 leads and lags, STEADY_STATE), initval, steady_state_model, shocks (stderr, variances, covariances, correlations),
 steady, check, stoch_simul (first order; irf, hp_filter, ar, loglinear) and ramsey_model for linear-quadratic problems.
 Anything else raises NeedsDynare with a plain explanation. Expressions go through the small parser below, never through
@@ -35,15 +35,36 @@ def _blank(m):
     return re.sub(r"[^\n]", " ", m.group(0))
 
 
+_MACRO_FUNCS = {"max": max, "min": min, "mod": lambda a, b: a % b, "abs": abs, "floor": math.floor, "ceil": math.ceil, "round": round, "sqrt": math.sqrt,
+                "exp": math.exp, "log": math.log, "ln": math.log, "power": pow, "sum": lambda a: math.fsum(a), "length": len, "isempty": lambda a: not a}
+
+
 def _macro_value(expr, defs):
+    """Value of a macro expression: number, text, array (list) or tuple."""
     expr = re.sub(r"defined\s*\(\s*(\w+)\s*\)", lambda m: "1" if m.group(1) in defs else "0", expr.strip())
-    toks = re.findall(r'"[^"]*"|\d+\.?\d*(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|&&|\|\||[=!<>]=|[<>!+\-*/()]', expr)
-    if "".join(toks) != re.sub(r"\s+", "", expr):
+    toks = re.findall(r'"[^"]*"|\d+\.?\d*(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|&&|\|\||[=!<>]=|[<>!+\-*/^()\[\],:|&]', expr)
+    if "".join(toks).replace(" ", "") != re.sub(r"\s+", "", expr):
         raise NeedsDynare(f"The macro expression '{expr}' needs full Dynare.")
     pos = 0
+    number = lambda x: isinstance(x, (int, float))
 
     def peek():
         return toks[pos] if pos < len(toks) else None
+
+    def need(t):
+        nonlocal pos
+        if peek() != t:
+            raise ModError(f"The macro expression '{expr}' is not complete: '{t}' is missing.")
+        pos += 1
+
+    def plus(a, b):
+        return a + b
+
+    def minus(a, b):
+        return [x for x in a if x not in b] if isinstance(a, list) else a - b
+
+    def times(a, b):
+        return [(x, y) for x in a for y in b] if isinstance(a, list) else a * b
 
     def level(ops, below):
         def run():
@@ -53,10 +74,23 @@ def _macro_value(expr, defs):
                 o = toks[pos]; pos += 1
                 b = below()
                 a = {"||": lambda: float(bool(a) or bool(b)), "&&": lambda: float(bool(a) and bool(b)), "==": lambda: float(a == b), "!=": lambda: float(a != b),
-                     "<": lambda: float(a < b), ">": lambda: float(a > b), "<=": lambda: float(a <= b), ">=": lambda: float(a >= b),
-                     "+": lambda: a + b, "-": lambda: a - b, "*": lambda: a * b, "/": lambda: a / b}[o]()
+                     "<": lambda: float(a < b), ">": lambda: float(a > b), "<=": lambda: float(a <= b), ">=": lambda: float(a >= b), "in": lambda: float(a in b),
+                     "|": lambda: a + [x for x in b if x not in a], "&": lambda: [x for x in a if x in b],
+                     "+": lambda: plus(a, b), "-": lambda: minus(a, b), "*": lambda: times(a, b), "/": lambda: a / b}[o]()
             return a
         return run
+
+    def items(close):
+        nonlocal pos
+        out = []
+        while peek() != close:
+            out.append(top())
+            if peek() == ",":
+                pos += 1
+            elif peek() != close:
+                raise NeedsDynare(f"The macro expression '{expr}' needs full Dynare.")
+        pos += 1
+        return out
 
     def atom():
         nonlocal pos
@@ -65,68 +99,161 @@ def _macro_value(expr, defs):
             raise ModError(f"Incomplete macro expression: {expr}")
         pos += 1
         if t == "(":
-            v = top(); pos += 1
-            return v
-        if t == "!":
-            return float(not atom())
-        if t == "-":
-            return -atom()
-        if t[0] == '"':
-            return t[1:-1]
-        if t[0].isdigit():
-            return float(t)
-        if t in defs:
-            return defs[t]
-        if t in ("true", "false"):
-            return float(t == "true")
-        raise ModError(f"The macro variable {t} is not defined.")
-    top = level(("||",), level(("&&",), level(("==", "!=", "<", ">", "<=", ">="), level(("+", "-"), level(("*", "/"), atom)))))
-    return top()
+            v = items(")")
+            v = v[0] if len(v) == 1 else tuple(v)
+        elif t == "[":
+            v = items("]")
+        elif t == "!":
+            return float(not power())
+        elif t in "+-":
+            return power() if t == "+" else -power()
+        elif t[0] == '"':
+            v = t[1:-1]
+        elif t[0].isdigit():
+            v = float(t)
+        elif peek() == "(" and t in _MACRO_FUNCS:
+            pos += 1
+            v = _MACRO_FUNCS[t](*items(")"))
+            v = float(v)
+        elif t in defs:
+            v = defs[t]
+        elif t in ("true", "false"):
+            v = float(t == "true")
+        else:
+            raise ModError(f"The macro variable {t} is not defined.")
+        while peek() == "[" and isinstance(v, (list, str)):
+            pos += 1
+            k = items("]")[0]
+            try:
+                v = [v[int(q) - 1] for q in k] if isinstance(k, list) else v[int(k) - 1]
+            except IndexError:
+                raise ModError(f"The macro expression '{expr}' asks for an element that does not exist.")
+        return v
+
+    def power():
+        nonlocal pos
+        a = atom()
+        if peek() == "^":
+            pos += 1
+            return a ** power()
+        return a
+
+    def span():
+        nonlocal pos
+        a = add()
+        if peek() != ":":
+            return a
+        ends = [a]
+        while peek() == ":":
+            pos += 1
+            ends.append(add())
+        lo, step, hi = (ends[0], 1.0, ends[1]) if len(ends) == 2 else ends[:3]
+        if step == 0:
+            raise ModError(f"The step of the macro range '{expr}' is zero.")
+        return [lo + step * k for k in range(max(0, int(math.floor((hi - lo) / step + 1e-9)) + 1))]
+    add = level(("+", "-"), level(("*", "/"), power))
+    top = level(("||",), level(("&&",), level(("==", "!="), level(("<", ">", "<=", ">="), level(("in",), level(("|",), level(("&",), span)))))))
+    try:
+        v = top()
+    except (TypeError, ValueError, ZeroDivisionError, OverflowError):
+        raise ModError(f"The macro expression '{expr}' mixes values that do not fit together.")
+    if pos < len(toks):
+        raise NeedsDynare(f"The macro expression '{expr}' needs full Dynare.")
+    return v
 
 
 def _preprocess(text):
+    """Text after the macro commands. The number of lines stays the same: a loop is written out on its first line."""
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = re.sub(r"/\*.*?\*/", _blank, text, flags=re.S)
     text = re.sub(r"//[^\n]*|%[^\n]*", _blank, text)
-    defs, out, stack = {}, [], []          # stack: [active now, some branch already taken, parent active]
-    for line in text.split("\n"):
-        m = re.match(r"\s*@#\s*(\w+)\s*(.*?)\s*$", line)
-        live = all(s[0] for s in stack)
-        if not m:
-            if live:
-                line = re.sub(r"@\{\s*(\w+)\s*\}", lambda k: _show(defs, k.group(1)), line)
-            out.append(line if live else "")
-            continue
-        out.append("")
-        cmd, arg = m.groups()
-        if cmd in ("if", "ifdef", "ifndef"):
-            ok = live and bool(_macro_value(arg, defs) if cmd == "if" else (arg in defs) == (cmd == "ifdef"))
-            stack.append([ok, ok, live])
-        elif cmd in ("elseif", "else", "endif"):
-            if not stack:
-                raise ModError(f"@#{cmd} without @#if.")
-            if cmd == "endif":
-                stack.pop()
+    lines, defs, size = text.split("\n"), {}, 0
+    for i, t in enumerate(lines):                  # a command goes on after a backslash at the end of the line
+        while re.match(r"\s*@#", lines[i]) and lines[i].rstrip().endswith("\\") and i + 1 < len(lines):
+            k = next((q for q in range(i + 1, len(lines)) if lines[q].strip()), None)
+            if k is None:
+                break
+            lines[i] = lines[i].rstrip()[:-1] + " " + lines[k].strip(); lines[k] = ""
+    command = [re.match(r"\s*@#\s*(\w+)\s*(.*?)\s*$", t) for t in lines]
+
+    def close(i, end):
+        """The lines of the branches and of the end of the @#if or @#for on line i."""
+        kind, depth, parts = ("for", 0, []) if command[i].group(1) == "for" else ("if", 0, [])
+        opens = ("for",) if kind == "for" else ("if", "ifdef", "ifndef")
+        for k in range(i + 1, end):
+            c = command[k].group(1) if command[k] else ""
+            if c in opens:
+                depth += 1
+            elif c == "end" + kind:
+                if depth == 0:
+                    return parts, k
+                depth -= 1
+            elif depth == 0 and kind == "if" and c in ("else", "elseif"):
+                parts.append(k)
+        raise ModError(f"Line {i + 1}: @#{command[i].group(1)} has no @#end{kind}.")
+
+    def fill(t):
+        return re.sub(r"@\{([^{}]*)\}", lambda k: _show(_macro_value(k.group(1), defs), k.group(1)), t)
+
+    def go(i, end):
+        nonlocal size
+        out = {}
+        while i < end:
+            m = command[i]
+            if not m:
+                out[i] = fill(lines[i]); size += len(out[i]); i += 1
+                if size > 3_000_000:
+                    raise ModError("The macro loops make the file too long.")
+                continue
+            cmd, arg = m.groups()
+            if cmd in ("if", "ifdef", "ifndef"):
+                parts, last = close(i, end)
+                edges = [i] + parts + [last]
+                for a, b in zip(edges, edges[1:]):
+                    c, x = command[a].groups()
+                    if c == "else" or (c in ("ifdef", "ifndef") and (x in defs) == (c == "ifdef")) or (c in ("if", "elseif") and bool(_macro_value(x, defs))):
+                        out.update(go(a + 1, b))
+                        break
+                i = last + 1
+            elif cmd == "for":
+                _, last = close(i, end)
+                f = re.match(r"\(?\s*(\w+(?:\s*,\s*\w+)*)\s*\)?\s+in\s+(.+?)(?:\s+when\s+(.+))?$", arg)
+                if not f:
+                    raise ModError(f"Line {i + 1}: write a macro loop as '@#for x in list'.")
+                names, over, text = re.findall(r"\w+", f.group(1)), _macro_value(f.group(2), defs), []
+                if not isinstance(over, list):
+                    raise ModError(f"Line {i + 1}: '{f.group(2)}' is not a list, so the loop cannot run over it.")
+                for v in over:
+                    if len(names) > 1 and not (isinstance(v, tuple) and len(v) == len(names)):
+                        raise ModError(f"Line {i + 1}: the loop has {len(names)} names, but the list does not have that many values in each element.")
+                    defs.update(zip(names, v if len(names) > 1 else (v,)))
+                    if not f.group(3) or _macro_value(f.group(3), defs):
+                        body = go(i + 1, last)
+                        text += [body[k].strip() for k in sorted(body) if body[k].strip()]
+                out[i] = " ".join(text)
+                i = last + 1
+            elif cmd == "define":
+                d = re.match(r"(\w+)\s*(?:=\s*(.+))?$", arg)
+                if not d:
+                    raise NeedsDynare(f"The macro '@#define {arg}' needs full Dynare.")
+                defs[d.group(1)] = _macro_value(d.group(2), defs) if d.group(2) else 1.0
+                i += 1
+            elif cmd == "error":
+                raise ModError(f"The file stops itself with this message: {arg.strip(chr(34))}")
+            elif cmd in ("echo", "echomacrovars"):
+                i += 1
+            elif cmd in ("else", "elseif", "endif", "endfor"):
+                raise ModError(f"Line {i + 1}: @#{cmd} without @#{'for' if cmd == 'endfor' else 'if'}.")
             else:
-                s = stack[-1]
-                s[0] = s[2] and not s[1] and (cmd == "else" or bool(_macro_value(arg, defs)))
-                s[1] = s[1] or s[0]
-        elif cmd == "define" and live:
-            d = re.match(r"(\w+)\s*(?:=\s*(.+))?$", arg)
-            if not d:
-                raise NeedsDynare(f"The macro '@#define {arg}' needs full Dynare.")
-            defs[d.group(1)] = _macro_value(d.group(2), defs) if d.group(2) else 1.0
-        elif live:
-            raise NeedsDynare(f"The macro command @#{cmd} needs full Dynare.")
-    if stack:
-        raise ModError("An @#if has no @#endif.")
-    return "\n".join(out)
+                raise NeedsDynare(f"The macro command @#{cmd} needs full Dynare.")
+        return out
+    done = go(0, len(lines))
+    return "\n".join(done.get(k, "") for k in range(len(lines)))
 
 
-def _show(defs, k):
-    if k not in defs:
-        raise ModError(f"The macro variable {k} is not defined.")
-    v = defs[k]
+def _show(v, k):
+    if isinstance(v, (list, tuple)):
+        raise ModError(f"The macro @{{{k}}} is a list; use one element of it.")
     return v if isinstance(v, str) else repr(int(v) if v == int(v) else v)
 
 
@@ -309,7 +436,7 @@ DYNARE_ONLY = {"estimation": "Bayesian or maximum-likelihood estimation", "simul
                "osr": "optimal simple rules", "osr_params": "optimal simple rules", "optim_weights": "optimal simple rules", "discretionary_policy": "discretionary policy", "ramsey_policy": "ramsey_policy (use ramsey_model with stoch_simul)",
                "identification": "identification analysis", "dynare_sensitivity": "sensitivity analysis", "sensitivity": "sensitivity analysis", "method_of_moments": "the method of moments", "extended_path": "the extended path method",
                "markov_switching": "Markov switching", "ms_estimation": "Markov switching", "varexo_det": "deterministic exogenous variables", "forecast": "forecasts", "conditional_forecast": "conditional forecasts", "shock_decomposition": "a shock decomposition",
-               "evaluate_planner_objective": "planner welfare", "homotopy_setup": "homotopy", "predetermined_variables": "predetermined_variables", "change_type": "change_type", "trend_var": "trend variables", "bvar_density": "BVARs"}
+               "evaluate_planner_objective": "planner welfare", "homotopy_setup": "homotopy", "change_type": "change_type", "trend_var": "trend variables", "bvar_density": "BVARs"}
 IGNORED = {"varobs", "resid", "model_info", "model_diagnostics", "write_latex_dynamic_model", "write_latex_static_model", "write_latex_original_model", "write_latex_definitions", "write_latex_parameter_table",
            "close", "clc", "clear", "warning", "disp", "save_params_and_steady_state", "print_bytecode_dynamic_model", "collect_latex_files", "figure", "histval", "dynatype", "dynasave"}
 
@@ -319,8 +446,8 @@ class Model:
         self.endo, self.exo, self.par, self.tex = [], [], {}, {}
         self.eqs, self.init, self.ssm, self.cov = [], [], [], {}
         self.linear, self.locals, self.sim, self.varlist, self.ramsey, self.objective = False, {}, None, [], None, None
-        self.check, self.notes = False, []
-        st = _statements(_preprocess(text))
+        self.check, self.notes, self.predetermined = False, [], set()
+        st, early = _statements(_preprocess(text)), []
         i = 0
         while i < len(st):
             line, s = st[i]; i += 1
@@ -338,6 +465,8 @@ class Model:
                 self.block(head, rest, body, line)
             elif head in ("var", "varexo", "parameters") and not rest.startswith("="):
                 self.declare(head, rest, line)
+            elif head == "predetermined_variables":
+                early.append((line, re.findall(r"[A-Za-z_]\w*", rest)))
             elif re.match(r"=(?!=)", rest):
                 self.assign(head, rest[1:], line)
             elif head in ("stoch_simul", "ramsey_model", "steady", "check"):
@@ -366,6 +495,11 @@ class Model:
             raise ModError("No endogenous variables: the file needs a 'var' statement.")
         if not self.eqs:
             raise ModError("No model block found: the file needs 'model; ... end;'.")
+        for line, names in early:
+            for n in names:
+                if n not in self.endo:
+                    raise ModError(f"Line {line}: {n} in predetermined_variables is not declared in var.")
+                self.predetermined.add(n)
         self.parse_equations()
 
     def declare(self, kind, rest, line):
@@ -470,15 +604,17 @@ class Model:
 
         def resolve(n, k, ln, seen=()):
             if n in self.locals:
-                if k == "ss" or k != 0:
-                    raise NeedsDynare(f"Line {ln}: leads, lags or STEADY_STATE of the local variable {n} need full Dynare.")
+                if k not in (0, "ss"):
+                    raise ModError(f"Line {ln}: the local variable {n} cannot have a lead or lag. Dynare does not allow it: write the expression out, or declare {n} in var and give it an equation.")
                 if n in seen:
                     raise ModError(f"Line {ln}: the local variable {n} is defined by itself.")
                 l2, e = self.locals[n]
-                return Expr(e, lambda a, b, c: resolve(a, b, c, seen + (n,)), l2).code
+                return Expr(e, lambda a, b, c: resolve(a, k if k == "ss" and a not in p else b, c, seen + (n,)), l2).code
             if n in idx and n not in self.aux:
                 if k == "ss":
                     return f"s[{idx[n]}]"
+                if n in self.predetermined:
+                    k -= 1                                  # its date is the end of the quarter before
                 step, cur = (1 if k > 0 else -1), n
                 for j in range(1, abs(k)):
                     nm = f"AUX_{n}_{'lead' if step > 0 else 'lag'}_{j}"
