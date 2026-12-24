@@ -299,12 +299,12 @@ function texComparison(c) {
 }
 const tablesOf = out => (out.estimation_output || []).concat(out.tables);
 const texResults = r => `% ${r.out.title}. Open Econometric Systems, engine ${r.out.engine}\n\n` + tablesOf(r.out).map(t => texTable(t.title, t.columns.length, t.columns.map(tex).join(" & ") + " \\\\", t.rows.map(x => x.map(v => typeof v === "number" ? texNum(O.num(v)) : tex(v == null ? "" : v)).join(" & ") + " \\\\").join("\n"), t.note)).join("\n");
-const word = (title, body) => `\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:11pt "Times New Roman",serif}h1{font-size:15pt}h2{font-size:12pt;margin:14pt 0 4pt}table{border-collapse:collapse;border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;font-size:10pt}th{border-bottom:.75pt solid #000;text-align:left}th,td{padding:2pt 7pt}p{font-size:10pt}</style></head><body><h1>${esc(title)}</h1>${body}</body></html>`;
+const word = (title, body) => `\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:11pt "Times New Roman",serif}h1{font-size:15pt}h2{font-size:12pt;margin:14pt 0 4pt}table{border-collapse:collapse;font-size:10pt}th{text-align:left}th,td{padding:2pt 6pt;border:.5pt solid #000}.n{white-space:nowrap}p{font-size:10pt}</style></head><body><h1>${esc(title)}</h1>${body.replace(/<table(?=[ >])/g, '<table border="1" cellspacing="0" cellpadding="4"')}</body></html>`;
 $("export-row").innerHTML = `<button class="btn" type="button" id="x-report">Build paper report</button><button class="btn2" type="button" id="x-tex">Download LaTeX tables</button><button class="btn2" type="button" id="x-doc">Download for Word (.doc)</button><button class="btn2" type="button" id="x-pdf">Print or save as PDF</button>`;
 $("x-tex").onclick = () => { const r = O.result; if (r) O.download(`oes_${r.model.id}.tex`, texResults(r), "text/plain"); };
 $("x-doc").onclick = () => {
   const r = O.result; if (!r) return;
-  O.download(`oes_${r.model.id}.doc`, word(r.out.title, `<p>${esc($("res-sub").textContent)}</p>` + tablesOf(r.out).map(t => `<h2>${esc(t.title)}</h2><table><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${t.rows.map(x => `<tr>${x.map(v => `<td>${esc(O.num(v))}</td>`).join("")}</tr>`).join("")}</table>${t.note ? `<p>${esc(t.note)}</p>` : ""}`).join("") + r.out.notes.map(n => `<p>${esc(n)}</p>`).join("")), "application/msword");
+  O.download(`oes_${r.model.id}.doc`, word(r.out.title, `<p>${esc($("res-sub").textContent)}</p>` + tablesOf(r.out).map(t => `<h2>${esc(t.title)}</h2><table><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${t.rows.map(x => `<tr>${x.map(v => `<td${typeof v === "number" ? ' class="n"' : ""}>${esc(typeof v === "number" ? O.num(v).replace(/^-/, "\u2212") : O.num(v))}</td>`).join("")}</tr>`).join("")}</table>${t.note ? `<p>${esc(t.note)}</p>` : ""}`).join("") + r.out.notes.map(n => `<p>${esc(n)}</p>`).join("")), "application/msword");
 };
 $("x-pdf").onclick = () => { document.body.classList.add("print-results"); window.print(); };
 addEventListener("afterprint", () => document.body.classList.remove("print-results"));
@@ -330,7 +330,7 @@ O.chartTools = chartButtons;
 // ---------------------------------------------------------------- paper report (report.js, loaded on first use)
 const repDlg = document.createElement("dialog"); repDlg.className = "repdlg"; repDlg.setAttribute("aria-label", "Paper report"); document.body.append(repDlg);
 let REP = null, repRun = null; const repKeep = read("oes-report-names", {});      // variable names are remembered in this browser
-const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224c"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261224d"; s.onload = ok; s.onerror = no; document.head.append(s); });
 const pngOf = svg => new Promise((ok, no) => {
   const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 6; c.width = v.width * k; c.height = v.height * k;
   s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", REP.o.grey ? "'Times New Roman', Times, 'Liberation Serif', serif" : "Arial, sans-serif");
