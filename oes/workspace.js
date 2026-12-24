@@ -459,17 +459,8 @@ document.addEventListener("click", e => {
   const copy = svg.cloneNode(true); copy._chart = svg._chart || chartOf(svg); big.append(copy); big.showModal();
 });
 
-// ---------------------------------------------------------------- links to a set-up, and work kept through a refresh
-const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+// ---------------------------------------------------------------- set-up links shared earlier still open; work is kept through a refresh
 const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)));
-const isExample = st => { const m = O.models.find(x => x.id === st.model); return !!(m && m.example.file && st.data && st.data.name === O.exampleName(m)); };
-$("run").insertAdjacentHTML("afterend", `<button class="btn2" id="setup-link" type="button">Copy link to this setup</button>`);
-$("setup-link").onclick = async () => {
-  const st = O.state(); if (!st.model) return toast("Choose a model first.");
-  const ex = isExample(st), url = location.href.split("#")[0] + "#setup=" + b64(JSON.stringify({m: st.model, s: st.spec, o: st.ops, x: ex ? 1 : 0}));
-  try { await navigator.clipboard.writeText(url); toast(ex || !st.data ? "Link copied. It opens this model with the same settings and example data." : "Link copied with the model and settings. Your data is not in the link; use Save project to include it."); }
-  catch (e) { prompt("Copy this link:", url); }
-};
 async function openSetup(code) {
   try {
     const d = JSON.parse(unb64(code)), m = O.models.find(x => x.id === d.m); if (!m) throw new Error();
