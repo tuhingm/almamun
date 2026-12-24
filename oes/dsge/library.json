@@ -1,0 +1,620 @@
+{
+ "models": [
+  {
+   "id": "c-rbc",
+   "topic": "Growth and business cycles",
+   "name": "RBC model with labor choice",
+   "blurb": "Capital, hours and a productivity shock.",
+   "file": "teaching/dsge-modelling/code/dynare/rbc.mod",
+   "page": "teaching/dsge-modelling/lectures/05-the-real-business-cycle-model.html",
+   "ref": "Lecture 5"
+  },
+  {
+   "id": "c-ramsey",
+   "topic": "Growth and business cycles",
+   "name": "Ramsey growth model",
+   "blurb": "Consumption and saving, without a labor choice.",
+   "file": "teaching/dsge-modelling/code/dynare/ramsey.mod",
+   "page": "teaching/dsge-modelling/lectures/04-the-ramsey-model.html",
+   "ref": "Lecture 4"
+  },
+  {
+   "id": "c-rbc_adj",
+   "topic": "Growth and business cycles",
+   "name": "RBC with investment adjustment costs",
+   "blurb": "Investment moves slowly after a shock.",
+   "file": "teaching/dsge-modelling/code/dynare/rbc_adj.mod",
+   "page": "teaching/dsge-modelling/lectures/06-frictions-in-the-real-model.html",
+   "ref": "Lecture 6"
+  },
+  {
+   "id": "c-rbc_util",
+   "topic": "Growth and business cycles",
+   "name": "RBC with variable capital utilization",
+   "blurb": "Firms choose how hard to use capital.",
+   "file": "teaching/dsge-modelling/code/dynare/rbc_util.mod",
+   "page": "teaching/dsge-modelling/lectures/06-frictions-in-the-real-model.html",
+   "ref": "Lecture 6"
+  },
+  {
+   "id": "c-rbc_indiv",
+   "topic": "Growth and business cycles",
+   "name": "RBC with indivisible labor",
+   "blurb": "Hours respond more strongly to productivity.",
+   "file": "teaching/dsge-modelling/code/dynare/rbc_indiv.mod",
+   "page": "teaching/dsge-modelling/lectures/06-frictions-in-the-real-model.html",
+   "ref": "Lecture 6"
+  },
+  {
+   "id": "c-nk3",
+   "topic": "New Keynesian",
+   "name": "Three-equation New Keynesian model",
+   "blurb": "Phillips curve, IS curve and a Taylor rule.",
+   "file": "teaching/dsge-modelling/code/dynare/nk3.mod",
+   "page": "teaching/dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html",
+   "ref": "Lecture 8"
+  },
+  {
+   "id": "c-fg_base",
+   "topic": "New Keynesian",
+   "name": "Forward guidance with news shocks",
+   "blurb": "The central bank announces future rate cuts.",
+   "file": "teaching/dsge-modelling/code/dynare/fg_base.mod",
+   "page": "teaching/dsge-modelling/lectures/11-the-policy-frontier-and-forward-guidance.html",
+   "ref": "Lecture 11"
+  },
+  {
+   "id": "c-est_hab_irf",
+   "topic": "New Keynesian",
+   "name": "New Keynesian model with habit and indexation",
+   "blurb": "Persistent consumption and inflation.",
+   "file": "teaching/dsge-modelling/code/dynare/est_hab_irf.mod",
+   "page": "teaching/dsge-modelling/lectures/29-habit-and-indexation.html",
+   "ref": "Lecture 29"
+  },
+  {
+   "id": "c-cp_taylor",
+   "topic": "Optimal policy",
+   "name": "Policy comparison: Taylor rule",
+   "blurb": "The benchmark rule for the three policies below.",
+   "file": "teaching/dsge-modelling/code/dynare/cp_taylor.mod",
+   "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
+   "ref": "Lecture 10"
+  },
+  {
+   "id": "c-cp_commit",
+   "topic": "Optimal policy",
+   "name": "Policy comparison: commitment",
+   "blurb": "Optimal policy under commitment (timeless rule).",
+   "file": "teaching/dsge-modelling/code/dynare/cp_commit.mod",
+   "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
+   "ref": "Lecture 10"
+  },
+  {
+   "id": "c-cp_disc",
+   "topic": "Optimal policy",
+   "name": "Policy comparison: discretion",
+   "blurb": "Optimal policy chosen again in each period.",
+   "file": "teaching/dsge-modelling/code/dynare/cp_disc.mod",
+   "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
+   "ref": "Lecture 10"
+  },
+  {
+   "id": "c-cp_strict",
+   "topic": "Optimal policy",
+   "name": "Policy comparison: strict inflation targeting",
+   "blurb": "Inflation is held at target at all times.",
+   "file": "teaching/dsge-modelling/code/dynare/cp_strict.mod",
+   "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
+   "ref": "Lecture 10"
+  },
+  {
+   "id": "c-ramsey_commit",
+   "topic": "Optimal policy",
+   "name": "Optimal monetary policy under commitment",
+   "blurb": "The first-order conditions of the planner.",
+   "file": "teaching/dsge-modelling/code/dynare/ramsey_commit.mod",
+   "page": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html",
+   "ref": "Lecture 10"
+  },
+  {
+   "id": "c-soe_ditr",
+   "topic": "Open economy",
+   "name": "Small open economy: domestic inflation rule",
+   "blurb": "A Taylor rule on domestic inflation.",
+   "file": "teaching/dsge-modelling/code/dynare/soe_ditr.mod",
+   "page": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html",
+   "ref": "Lecture 12"
+  },
+  {
+   "id": "c-soe_cpi",
+   "topic": "Open economy",
+   "name": "Small open economy: CPI inflation rule",
+   "blurb": "A Taylor rule on consumer price inflation.",
+   "file": "teaching/dsge-modelling/code/dynare/soe_cpi.mod",
+   "page": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html",
+   "ref": "Lecture 12"
+  },
+  {
+   "id": "c-soe_peg",
+   "topic": "Open economy",
+   "name": "Small open economy: exchange-rate peg",
+   "blurb": "The nominal exchange rate is fixed.",
+   "file": "teaching/dsge-modelling/code/dynare/soe_peg.mod",
+   "page": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html",
+   "ref": "Lecture 12"
+  },
+  {
+   "id": "c-soe_prim",
+   "topic": "Open economy",
+   "name": "Small open economy from primitive equations",
+   "blurb": "The same economy without natural-rate algebra.",
+   "file": "teaching/dsge-modelling/code/dynare/soe_prim.mod",
+   "page": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html",
+   "ref": "Lecture 12"
+  },
+  {
+   "id": "c-tc_complete_gen",
+   "topic": "Open economy",
+   "name": "Two countries: complete markets",
+   "blurb": "Full risk sharing with floating rates.",
+   "file": "teaching/dsge-modelling/code/dynare/tc_complete_gen.mod",
+   "page": "teaching/dsge-modelling/lectures/13-two-countries.html",
+   "ref": "Lecture 13"
+  },
+  {
+   "id": "c-tc_incomplete_gen",
+   "topic": "Open economy",
+   "name": "Two countries: one traded bond",
+   "blurb": "Incomplete markets with floating rates.",
+   "file": "teaching/dsge-modelling/code/dynare/tc_incomplete_gen.mod",
+   "page": "teaching/dsge-modelling/lectures/13-two-countries.html",
+   "ref": "Lecture 13"
+  },
+  {
+   "id": "c-tc_union_gen",
+   "topic": "Open economy",
+   "name": "Two countries: currency union",
+   "blurb": "One interest rate for both countries.",
+   "file": "teaching/dsge-modelling/code/dynare/tc_union_gen.mod",
+   "page": "teaching/dsge-modelling/lectures/13-two-countries.html",
+   "ref": "Lecture 13"
+  },
+  {
+   "id": "c-cx_float",
+   "topic": "Open economy",
+   "name": "Commodity exporter: floating rate",
+   "blurb": "Terms-of-trade shocks under a float.",
+   "file": "teaching/dsge-modelling/code/dynare/cx_float.mod",
+   "page": "teaching/dsge-modelling/lectures/14-commodity-exporters.html",
+   "ref": "Lecture 14"
+  },
+  {
+   "id": "c-cx_managed",
+   "topic": "Open economy",
+   "name": "Commodity exporter: managed float",
+   "blurb": "The policy rate also reacts to depreciation.",
+   "file": "teaching/dsge-modelling/code/dynare/cx_managed.mod",
+   "page": "teaching/dsge-modelling/lectures/14-commodity-exporters.html",
+   "ref": "Lecture 14"
+  },
+  {
+   "id": "c-cx_peg",
+   "topic": "Open economy",
+   "name": "Commodity exporter: peg",
+   "blurb": "The same shocks with a fixed exchange rate.",
+   "file": "teaching/dsge-modelling/code/dynare/cx_peg.mod",
+   "page": "teaching/dsge-modelling/lectures/14-commodity-exporters.html",
+   "ref": "Lecture 14"
+  },
+  {
+   "id": "c-fa_bgg",
+   "topic": "Finance and housing",
+   "name": "Financial accelerator with foreign-currency debt",
+   "blurb": "Bernanke-Gertler-Gilchrist type, open economy.",
+   "file": "teaching/dsge-modelling/code/dynare/fa_bgg.mod",
+   "page": "teaching/dsge-modelling/lectures/15-the-financial-accelerator.html",
+   "ref": "Lecture 15"
+  },
+  {
+   "id": "c-fa_base",
+   "topic": "Finance and housing",
+   "name": "The same economy without the accelerator",
+   "blurb": "The benchmark for the financial accelerator.",
+   "file": "teaching/dsge-modelling/code/dynare/fa_base.mod",
+   "page": "teaching/dsge-modelling/lectures/15-the-financial-accelerator.html",
+   "ref": "Lecture 15"
+  },
+  {
+   "id": "c-gk_bank",
+   "topic": "Finance and housing",
+   "name": "Banking sector (Gertler-Karadi type)",
+   "blurb": "Banks with a leverage limit and a capital-quality shock.",
+   "file": "teaching/dsge-modelling/code/dynare/gk_bank.mod",
+   "page": "teaching/dsge-modelling/lectures/16-banks.html",
+   "ref": "Lecture 16"
+  },
+  {
+   "id": "c-gk_free",
+   "topic": "Finance and housing",
+   "name": "The same economy without the banking friction",
+   "blurb": "Capital is priced at the deposit rate.",
+   "file": "teaching/dsge-modelling/code/dynare/gk_free.mod",
+   "page": "teaching/dsge-modelling/lectures/16-banks.html",
+   "ref": "Lecture 16"
+  },
+  {
+   "id": "c-fiscal",
+   "topic": "Fiscal, labor and climate",
+   "name": "Fiscal policy with public debt",
+   "blurb": "Government spending with hand-to-mouth households.",
+   "file": "teaching/dsge-modelling/code/dynare/fiscal.mod",
+   "page": "teaching/dsge-modelling/lectures/18-fiscal-policy.html",
+   "ref": "Lecture 18"
+  },
+  {
+   "id": "c-fiscal_static",
+   "topic": "Fiscal, labor and climate",
+   "name": "One-period fiscal multiplier",
+   "blurb": "The analytic benchmark for the multiplier.",
+   "file": "teaching/dsge-modelling/code/dynare/fiscal_static.mod",
+   "page": "teaching/dsge-modelling/lectures/18-fiscal-policy.html",
+   "ref": "Lecture 18"
+  },
+  {
+   "id": "c-dmp",
+   "topic": "Fiscal, labor and climate",
+   "name": "Search and matching in the labor market",
+   "blurb": "Diamond-Mortensen-Pissarides with wage bargaining.",
+   "file": "teaching/dsge-modelling/code/dynare/dmp.mod",
+   "page": "teaching/dsge-modelling/lectures/19-search-and-matching.html",
+   "ref": "Lecture 19"
+  },
+  {
+   "id": "c-climate",
+   "topic": "Fiscal, labor and climate",
+   "name": "Energy, carbon tax and climate damages",
+   "blurb": "RBC economy with fossil energy and emissions.",
+   "file": "teaching/dsge-modelling/code/dynare/climate.mod",
+   "page": "teaching/dsge-modelling/lectures/21-energy-and-climate.html",
+   "ref": "Lecture 21"
+  },
+  {
+   "id": "c-tank",
+   "topic": "Households",
+   "name": "Two-agent New Keynesian model (TANK)",
+   "blurb": "Savers and hand-to-mouth households.",
+   "file": "teaching/dsge-modelling/code/dynare/tank.mod",
+   "page": "teaching/dsge-modelling/lectures/20-two-kinds-of-households.html",
+   "ref": "Lecture 20"
+  },
+  {
+   "id": "c-tank_lin",
+   "topic": "Households",
+   "name": "TANK, log-linearized by hand",
+   "blurb": "A second derivation of the same model.",
+   "file": "teaching/dsge-modelling/code/dynare/tank_lin.mod",
+   "page": "teaching/dsge-modelling/lectures/20-two-kinds-of-households.html",
+   "ref": "Lecture 20"
+  },
+  {
+   "id": "c-rank_fg",
+   "topic": "Households",
+   "name": "Representative-agent counterpart of HANK",
+   "blurb": "The benchmark for the heterogeneous-agent model.",
+   "file": "teaching/dsge-modelling/code/dynare/rank_fg.mod",
+   "page": "teaching/dsge-modelling/lectures/33-heterogeneous-households.html",
+   "ref": "Lecture 33"
+  },
+  {
+   "id": "g-nk",
+   "topic": "New Keynesian",
+   "name": "Three-equation New Keynesian model (guide)",
+   "blurb": "Quarterly rates in percent, annualized in the guide.",
+   "file": "dsge-guide/models/nk/nk.mod",
+   "page": "dsge-guide/nk.html",
+   "ref": "DSGE Guide"
+  },
+  {
+   "id": "g-opt",
+   "topic": "Optimal policy",
+   "name": "Optimal monetary policy (guide)",
+   "blurb": "Commitment by default; set POL to 2 for discretion or 3 for a simple rule.",
+   "file": "dsge-guide/models/optimal/opt.mod",
+   "page": "dsge-guide/optimal.html",
+   "ref": "DSGE Guide"
+  },
+  {
+   "id": "g-soe",
+   "topic": "Open economy",
+   "name": "Galí-Monacelli small open economy (guide)",
+   "blurb": "Cole-Obstfeld case, rates in percent.",
+   "file": "dsge-guide/models/soe/soe.mod",
+   "page": "dsge-guide/soe.html",
+   "ref": "DSGE Guide"
+  }
+ ],
+ "guide": [
+  {
+   "name": "Bayesian Estimation of a New Keynesian Model",
+   "url": "dsge-guide/estimation.html"
+  },
+  {
+   "name": "Higher-Order Solutions and Welfare",
+   "url": "dsge-guide/higher.html"
+  },
+  {
+   "name": "Identification Before Estimation",
+   "url": "dsge-guide/identification.html"
+  },
+  {
+   "name": "Medium-Scale New Keynesian Model",
+   "url": "dsge-guide/medium.html"
+  },
+  {
+   "name": "Three-Equation New Keynesian Model",
+   "url": "dsge-guide/nk.html"
+  },
+  {
+   "name": "Optimal Monetary Policy",
+   "url": "dsge-guide/optimal.html"
+  },
+  {
+   "name": "Real Business Cycle Model",
+   "url": "dsge-guide/rbc.html"
+  },
+  {
+   "name": "Small Open-Economy New Keynesian Model",
+   "url": "dsge-guide/soe.html"
+  },
+  {
+   "name": "The Zero Lower Bound with OccBin",
+   "url": "dsge-guide/zlb.html"
+  }
+ ],
+ "lectures": [
+  {
+   "n": 1,
+   "name": "What Is a DSGE Model",
+   "part": "Part I · Foundations",
+   "url": "teaching/dsge-modelling/lectures/01-what-is-a-dsge-model.html"
+  },
+  {
+   "n": 2,
+   "name": "The Toolkit",
+   "part": "Part I · Foundations",
+   "url": "teaching/dsge-modelling/lectures/02-the-toolkit.html"
+  },
+  {
+   "n": 3,
+   "name": "Dynare from Zero",
+   "part": "Part I · Foundations",
+   "url": "teaching/dsge-modelling/lectures/03-dynare-from-zero.html"
+  },
+  {
+   "n": 4,
+   "name": "The Ramsey Model",
+   "part": "Part I · Foundations",
+   "url": "teaching/dsge-modelling/lectures/04-the-ramsey-model.html"
+  },
+  {
+   "n": 5,
+   "name": "The Real Business Cycle Model",
+   "part": "Part II · The real business cycle model",
+   "url": "teaching/dsge-modelling/lectures/05-the-real-business-cycle-model.html"
+  },
+  {
+   "n": 6,
+   "name": "Frictions in the Real Model",
+   "part": "Part II · The real business cycle model",
+   "url": "teaching/dsge-modelling/lectures/06-frictions-in-the-real-model.html"
+  },
+  {
+   "n": 7,
+   "name": "Calibration, Filtering and Matching Moments",
+   "part": "Part II · The real business cycle model",
+   "url": "teaching/dsge-modelling/lectures/07-calibration-filtering-and-matching-moments.html"
+  },
+  {
+   "n": 8,
+   "name": "The Three-Equation New Keynesian Model",
+   "part": "Part III · The New Keynesian core",
+   "url": "teaching/dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html"
+  },
+  {
+   "n": 9,
+   "name": "Taylor Rules and Determinacy",
+   "part": "Part III · The New Keynesian core",
+   "url": "teaching/dsge-modelling/lectures/09-taylor-rules-and-determinacy.html"
+  },
+  {
+   "n": 10,
+   "name": "Optimal Monetary Policy",
+   "part": "Part III · The New Keynesian core",
+   "url": "teaching/dsge-modelling/lectures/10-optimal-monetary-policy.html"
+  },
+  {
+   "n": 11,
+   "name": "The Policy Frontier and Forward Guidance",
+   "part": "Part III · The New Keynesian core",
+   "url": "teaching/dsge-modelling/lectures/11-the-policy-frontier-and-forward-guidance.html"
+  },
+  {
+   "n": 12,
+   "name": "The Small Open Economy",
+   "part": "Part IV · The open economy",
+   "url": "teaching/dsge-modelling/lectures/12-the-small-open-economy.html"
+  },
+  {
+   "n": 13,
+   "name": "Two Countries",
+   "part": "Part IV · The open economy",
+   "url": "teaching/dsge-modelling/lectures/13-two-countries.html"
+  },
+  {
+   "n": 14,
+   "name": "Commodity Exporters",
+   "part": "Part IV · The open economy",
+   "url": "teaching/dsge-modelling/lectures/14-commodity-exporters.html"
+  },
+  {
+   "n": 15,
+   "name": "The Financial Accelerator",
+   "part": "Part V · Frictions and sectors",
+   "url": "teaching/dsge-modelling/lectures/15-the-financial-accelerator.html"
+  },
+  {
+   "n": 16,
+   "name": "Banks",
+   "part": "Part V · Frictions and sectors",
+   "url": "teaching/dsge-modelling/lectures/16-banks.html"
+  },
+  {
+   "n": 17,
+   "name": "Houses",
+   "part": "Part V · Frictions and sectors",
+   "url": "teaching/dsge-modelling/lectures/17-houses.html"
+  },
+  {
+   "n": 18,
+   "name": "Fiscal Policy",
+   "part": "Part V · Frictions and sectors",
+   "url": "teaching/dsge-modelling/lectures/18-fiscal-policy.html"
+  },
+  {
+   "n": 19,
+   "name": "Search and Matching",
+   "part": "Part V · Frictions and sectors",
+   "url": "teaching/dsge-modelling/lectures/19-search-and-matching.html"
+  },
+  {
+   "n": 20,
+   "name": "Two Kinds of Households",
+   "part": "Part V · Frictions and sectors",
+   "url": "teaching/dsge-modelling/lectures/20-two-kinds-of-households.html"
+  },
+  {
+   "n": 21,
+   "name": "Energy and Climate",
+   "part": "Part V · Frictions and sectors",
+   "url": "teaching/dsge-modelling/lectures/21-energy-and-climate.html"
+  },
+  {
+   "n": 22,
+   "name": "Perturbation Beyond First Order",
+   "part": "Part VI · Solving the model well",
+   "url": "teaching/dsge-modelling/lectures/22-perturbation-beyond-first-order.html"
+  },
+  {
+   "n": 23,
+   "name": "Welfare and Rules",
+   "part": "Part VI · Solving the model well",
+   "url": "teaching/dsge-modelling/lectures/23-welfare-and-rules.html"
+  },
+  {
+   "n": 24,
+   "name": "The Zero Lower Bound",
+   "part": "Part VI · Solving the model well",
+   "url": "teaching/dsge-modelling/lectures/24-the-zero-lower-bound.html"
+  },
+  {
+   "n": 25,
+   "name": "Global Methods",
+   "part": "Part VI · Solving the model well",
+   "url": "teaching/dsge-modelling/lectures/25-global-methods.html"
+  },
+  {
+   "n": 26,
+   "name": "Identification",
+   "part": "Part VII · Estimating the model",
+   "url": "teaching/dsge-modelling/lectures/26-identification.html"
+  },
+  {
+   "n": 27,
+   "name": "The Kalman Filter",
+   "part": "Part VII · Estimating the model",
+   "url": "teaching/dsge-modelling/lectures/27-the-kalman-filter.html"
+  },
+  {
+   "n": 28,
+   "name": "Bayesian Estimation",
+   "part": "Part VII · Estimating the model",
+   "url": "teaching/dsge-modelling/lectures/28-bayesian-estimation.html"
+  },
+  {
+   "n": 29,
+   "name": "Habit and Indexation",
+   "part": "Part VII · Estimating the model",
+   "url": "teaching/dsge-modelling/lectures/29-habit-and-indexation.html"
+  },
+  {
+   "n": 30,
+   "name": "Comparing Models",
+   "part": "Part VII · Estimating the model",
+   "url": "teaching/dsge-modelling/lectures/30-comparing-models.html"
+  },
+  {
+   "n": 31,
+   "name": "Smoothing and Shock Decomposition",
+   "part": "Part VII · Estimating the model",
+   "url": "teaching/dsge-modelling/lectures/31-smoothing-and-shock-decomposition.html"
+  },
+  {
+   "n": 32,
+   "name": "When the Model Is Wrong",
+   "part": "Part VII · Estimating the model",
+   "url": "teaching/dsge-modelling/lectures/32-when-the-model-is-wrong.html"
+  },
+  {
+   "n": 33,
+   "name": "Heterogeneous Households",
+   "part": "Part VIII · Beyond the basic model",
+   "url": "teaching/dsge-modelling/lectures/33-heterogeneous-households.html"
+  },
+  {
+   "n": 34,
+   "name": "Regimes and Changing Variance",
+   "part": "Part VIII · Beyond the basic model",
+   "url": "teaching/dsge-modelling/lectures/34-regimes-and-changing-variance.html"
+  },
+  {
+   "n": 35,
+   "name": "A Neural-Network Solver",
+   "part": "Part VIII · Beyond the basic model",
+   "url": "teaching/dsge-modelling/lectures/35-a-neural-network-solver.html"
+  },
+  {
+   "n": 36,
+   "name": "Writing It Up",
+   "part": "Part VIII · Beyond the basic model",
+   "url": "teaching/dsge-modelling/lectures/36-writing-it-up.html"
+  }
+ ],
+ "other": [
+  {
+   "name": "DSGE Solution Methods: Linearization, Perturbation, and QZ",
+   "part": "Advanced Macroeconomics",
+   "url": "teaching/advanced-macroeconomics/lectures/10-dsge-solution-methods.html"
+  },
+  {
+   "name": "DSGE Estimation: Likelihood, Bayesian Inference, and Model Evaluation",
+   "part": "Advanced Macroeconomics",
+   "url": "teaching/advanced-macroeconomics/lectures/11-dsge-estimation.html"
+  },
+  {
+   "name": "HANK Models: Distribution Dynamics and Aggregate Transmission",
+   "part": "Advanced Macroeconomics",
+   "url": "teaching/advanced-macroeconomics/lectures/13-hank-distribution.html"
+  },
+  {
+   "name": "HANK and Monetary Transmission",
+   "part": "Monetary Economics",
+   "url": "teaching/monetary-economics/lectures/12-hank-monetary-transmission.html"
+  },
+  {
+   "name": "Bayesian Estimation of Monetary DSGE Models",
+   "part": "Monetary Economics",
+   "url": "teaching/monetary-economics/lectures/13-bayesian-estimation.html"
+  }
+ ]
+}

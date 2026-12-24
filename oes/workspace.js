@@ -1,0 +1,335 @@
+/* OES workspace tools. Works on top of the page script in index.html through window.OES and the "oes:…" events:
+   model finder, favorites and recent models, step bar, DSGE library, data summary, project files, comparison of runs,
+   LaTeX / Word / PDF export and chart downloads. It never changes estimates: it only reads the results the engine returns. */
+(() => {
+"use strict";
+const $ = id => document.getElementById(id), O = window.OES, esc = O.esc;
+const SMALL = matchMedia("(max-width:700px)");
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: works for this visit only */ } };
+let favs = read("oes-favorites", []), recent = read("oes-recent", []), LIB = null, wantDsge = false;
+let toastTimer;
+function toast(text) {
+  let t = document.querySelector(".toast");
+  if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.textContent = text; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3600);
+}
+
+// ---------------------------------------------------------------- finder
+const GOALS = [
+  ["Measure the effect of a policy", ["did", "staggered", "eventstudy", "sdid", "scm", "rdd", "iv", "matching", "its", "lpdid"]],
+  ["Test a long-run relationship", ["ardl", "ardl_boot", "nardl", "vecm", "cointegration", "pmg", "csardl", "pcoint", "qardl", "tar_coint"]],
+  ["Trace the effect of a shock", ["svar", "lp", "lp_iv", "proxy_svar", "sign_bvar", "var", "bvar", "plp", "favar", "svar_hist"]],
+  ["Forecast a series", ["arima", "forecast_eval", "bvar", "dfm_nowcast", "midas", "forecast_race", "forecast_comb", "bsts", "mfbvar"]],
+  ["Find an optimal policy", ["opt_loss", "opt_lqr", "opt_control", "opt_newton", "opt_frontier", "opt_zlb", "policy_rule", "policy_tree"]],
+  ["Work with a DSGE model", "dsge"]
+];
+// other names researchers type for a model
+const ALSO = {did: "diff in diff difference in differences", staggered: "did diff in diff callaway", sdid: "did", did_stacked: "did", did_imputation: "did", eventstudy: "did event study", rdd: "rd discontinuity", scm: "scm abadie",
+  iv: "2sls tsls instrument", iv_gmm: "iv instrument tsls", diff_gmm: "arellano bond dynamic panel", sys_gmm: "blundell bond dynamic panel", fe: "within lsdv", re: "gls", ols: "linear regression", vecm: "johansen cointegration",
+  ardl: "pesaran cointegration", pmg: "pooled mean group", garch: "volatility arch", bvar: "bear minnesota", svar: "cholesky irf impulse response", lp: "jorda irf impulse response", ms_ar: "regime", ms_reg: "regime",
+  logit_probit: "binary", rf: "ml", xgb: "gradient boosting ml", lasso: "ml regularization", stat_pca: "principal components", unitroot: "stationarity adf kpss", punitroot: "stationarity", policy_rule: "taylor rule",
+  dml_plr: "double machine learning chernozhukov", dml_irm: "double machine learning", dml_iv: "double machine learning", nkpc: "phillips curve", pvar: "panel vector autoregression"};
+const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[-–/,.()]/g, " ");
+let INDEX = [];
+function buildIndex() {
+  INDEX = O.models.map(m => ({kind: "model", id: m.id, name: m.name, tag: m.group, text: plain(`${m.name} ${m.group} ${m.id.replace(/_/g, " ")} ${ALSO[m.id] || ""}`)}));
+  if (!LIB) return;
+  const add = (name, tag, url, more) => INDEX.push({kind: "link", id: url, url, name, tag, text: plain(`${name} ${tag} dsge dynare ${more || ""}`)});
+  add("DSGE Lab: build and run your own model", "DSGE", "dsge/index.html", "mod builder");
+  LIB.models.forEach(m => add(m.name, "DSGE Lab", "dsge/index.html#model=" + m.id, `${m.topic} ${m.blurb}`));
+  LIB.guide.forEach(g => add(g.name, "DSGE Guide", "../" + g.url));
+  LIB.lectures.forEach(l => add(l.name, "DSGE lecture " + l.n, "../" + l.url, l.part));
+  LIB.other.forEach(l => add(l.name, l.part, "../" + l.url));
+  add("From Decision to Dynamics (book)", "DSGE book", "../dsge-book/index.html");
+}
+function search(q) {
+  const words = plain(q).split(/\s+/).filter(Boolean), whole = words.join(" ");
+  if (!words.length) return [];
+  return INDEX.map(x => {
+    let s = 0; const name = plain(x.name);
+    for (const w of words) {
+      const at = x.text.indexOf(w); if (at < 0) return null;
+      s += new RegExp("(^|\\s)" + w.replace(/[^\p{L}\p{N}]/gu, "\\$&") + "(\\s|$)", "u").test(x.text) ? 4 : new RegExp("(^|\\s)" + w.replace(/[^\p{L}\p{N}]/gu, "\\$&"), "u").test(x.text) ? 2 : 0;
+      if (name.includes(w)) s += 2;
+    }
+    if (x.id === whole.replace(/ /g, "_")) s += 8;
+    if (name.startsWith(whole)) s += 4;
+    if (x.kind === "model") s += 1;
+    return {x, s: s - name.length / 200};
+  }).filter(Boolean).sort((a, b) => b.s - a.s).map(r => r.x);
+}
+const dlg = document.createElement("dialog");
+dlg.className = "finddlg"; dlg.setAttribute("aria-label", "Find a model");
+dlg.innerHTML = `<header><input type="text" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search models" placeholder="Model, method or question" autocomplete="off" spellcheck="false" enterkeyhint="go"><button class="x" type="button">Close</button></header><div class="list" id="find-list" role="listbox"></div>`;
+document.body.append(dlg);
+const box = dlg.querySelector("input"), list = dlg.querySelector(".list");
+let hits = [], at = 0;
+function draw(preset, title) {
+  const q = box.value.trim(), find = id => INDEX.find(x => x.id === id);
+  let sets;
+  if (q) { const r = search(q); sets = [[r.length ? `${r.length} result${r.length > 1 ? "s" : ""}` : "", r.slice(0, 60)]]; }
+  else if (preset) sets = [[title, preset.map(find).filter(Boolean)]];
+  else sets = [["Favorites", favs.map(find).filter(Boolean)], ["Recent", recent.map(find).filter(Boolean)],
+    ["Common starting points", ["ols", "fe", "ardl", "var", "lp", "did", "iv", "garch", "logit_probit", "bvar"].map(find).filter(Boolean)]];
+  hits = sets.flatMap(s => s[1]); at = 0;
+  const words = q ? q.split(/\s+/).filter(w => w.length > 1) : [];
+  const mark = n => { let h = esc(n); if (words.length) h = h.replace(new RegExp("(" + words.map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi"), "<mark>$1</mark>"); return h; };
+  let i = 0;
+  list.innerHTML = sets.filter(s => s[1].length).map(([t, xs]) => (t ? `<h4>${esc(t)}</h4>` : "") + xs.map(x => `<button type="button" class="hit" role="option" id="hit-${i}" data-i="${i}" aria-selected="${i++ === 0}"><span>${mark(x.name)}</span><small>${esc(x.tag)}</small></button>`).join("")).join("")
+    || `<p class="none">No model matches “${esc(q)}”. Try a shorter word, such as “panel”, “threshold” or “forecast”.</p>`;
+  list.scrollTop = 0; box.setAttribute("aria-activedescendant", hits.length ? "hit-0" : "");
+}
+function move(d) {
+  if (!hits.length) return;
+  at = (at + d + hits.length) % hits.length;
+  list.querySelectorAll(".hit").forEach((b, i) => b.setAttribute("aria-selected", i === at));
+  $("hit-" + at).scrollIntoView({block: "nearest"}); box.setAttribute("aria-activedescendant", "hit-" + at);
+}
+function go(x) {
+  if (!x) return;
+  dlg.close();
+  if (x.kind === "link") { location.href = x.url; return; }
+  wantDsge = false; O.choose(x.id, true);
+}
+function openFinder(preset, title) { box.value = ""; draw(preset, title); if (!dlg.open) dlg.showModal(); box.focus(); }
+box.oninput = () => draw();
+box.onkeydown = e => {
+  if (e.key === "ArrowDown") { e.preventDefault(); move(1); } else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+  else if (e.key === "Enter") { e.preventDefault(); go(hits[at]); }
+};
+list.onclick = e => { const b = e.target.closest(".hit"); if (b) go(hits[+b.dataset.i]); };
+dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+dlg.querySelector(".x").onclick = () => dlg.close();
+const findButton = label => `<button type="button" class="findbtn" data-find><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m12 12 4.5 4.5"/></svg>${label}<kbd>/</kbd></button>`;
+$("finder").innerHTML = `<h2>What do you want to do?</h2>${findButton("Search every model")}<div class="goals">${GOALS.map((g, i) => `<button type="button" data-goal="${i}">${esc(g[0])}<span aria-hidden="true">›</span></button>`).join("")}</div>`;
+$("find-row").innerHTML = findButton("Search all models");
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-find]")) openFinder();
+  const g = e.target.closest("[data-goal]");
+  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
+});
+document.addEventListener("keydown", e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+  if (((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey)) { e.preventDefault(); if (!dlg.open) openFinder(); }
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !dlg.open && !$("run").disabled && $("s-spec").contains(e.target)) { e.preventDefault(); $("run").click(); }
+});
+
+// ---------------------------------------------------------------- step bar
+const STEPS = [["s-model", "Model"], ["s-data", "Data"], ["s-ops", "Variables"], ["s-spec", "Specification"], ["s-results", "Results"], ["s-runs", "Compare"]];
+const bar = document.createElement("div");
+bar.className = "stepbar";
+bar.innerHTML = `<div class="wrap"><nav aria-label="Steps">${STEPS.map(s => `<a href="#${s[0]}" data-s="${s[0]}">${s[1]}</a>`).join("")}</nav><span class="now" id="now"></span><span class="acts"><button type="button" id="proj-save" disabled aria-label="Save project">Save<span> project</span></button><button type="button" id="proj-open" aria-label="Open a saved project">Open</button><input type="file" id="proj-file" accept=".json,application/json" hidden></span></div>`;
+document.querySelector("section.hero").after(bar);
+bar.querySelector("nav").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); $(a.dataset.s).scrollIntoView({behavior: "smooth"}); };   // keeps #model in the address
+function steps() {
+  const m = O.model, d = O.data, done = {"s-model": m, "s-data": d || (m && m.nodata), "s-spec": !$("s-results").hidden && O.result, "s-results": false};
+  bar.querySelectorAll("nav a").forEach(a => {
+    const el = $(a.dataset.s), off = el.hidden;
+    a.classList.toggle("done", !!done[a.dataset.s]);
+    if (a.dataset.s === "s-results") a.setAttribute("aria-disabled", off); else a.hidden = off, a.style.display = off ? "none" : "";
+  });
+  $("now").textContent = m ? m.name + (d && !m.nodata ? " with " + d.name : "") : "No model chosen yet";
+  $("proj-save").disabled = !m;
+}
+let ticking = false;
+addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+  ticking = false; let here = null;
+  STEPS.forEach(([id]) => { const el = $(id); if (!el.hidden && el.getBoundingClientRect().top < 220) here = id; });
+  bar.querySelectorAll("nav a").forEach(a => { const on = a.dataset.s === here; if (on !== a.classList.contains("here")) { a.classList.toggle("here", on); if (on) { const n = a.parentElement; n.scrollTo({left: a.offsetLeft - n.offsetLeft - 40, behavior: "smooth"}); } } });
+}); }, {passive: true});
+new MutationObserver(steps).observe($("s-results"), {attributes: true, attributeFilter: ["hidden"]});
+
+// ---------------------------------------------------------------- project files
+$("proj-save").onclick = () => {
+  const st = O.state();
+  O.download(`oes_${st.model}_project.json`, JSON.stringify({format: "oes-project", version: 1, saved: new Date().toISOString(), ...st}), "application/json");
+  toast(st.data ? "Project saved with its model, settings and data." : "Project saved. No data was loaded.");
+};
+$("proj-open").onclick = () => { $("proj-file").value = ""; $("proj-file").click(); };
+$("proj-file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const st = JSON.parse(await f.text());
+    if (st.format !== "oes-project" || !O.models.some(m => m.id === st.model)) throw new Error();
+    wantDsge = false; O.open(st); toast("Project opened. Press Estimate to run it."); $("s-spec").scrollIntoView({behavior: "smooth"});
+  } catch (err) { toast("This is not an OES project file. Choose a file made with Save project."); }
+};
+
+// ---------------------------------------------------------------- models step: DSGE tab, favorites, long lists on phones
+let topic = null;
+function showDsge() { wantDsge = true; groups(); }
+function groups() {
+  const divs = $("divs"); if (!divs.children.length) return;
+  let b = divs.querySelector("[data-d=dsge]");
+  if (!b) {
+    b = document.createElement("button"); b.type = "button"; b.dataset.d = "dsge"; divs.append(b);
+    b.onclick = showDsge;
+    divs.querySelectorAll("button:not([data-d=dsge])").forEach(x => x.addEventListener("click", () => { wantDsge = false; }, true));
+  }
+  b.innerHTML = `DSGE <span class="hint">${LIB ? LIB.models.length + 1 : ""}</span>`;
+  b.setAttribute("aria-pressed", wantDsge); divs.classList.toggle("is-dsge", wantDsge);
+  if (wantDsge) divs.querySelectorAll("button:not([data-d=dsge])").forEach(x => x.setAttribute("aria-pressed", "false"));
+  $("groups").hidden = $("models").hidden = wantDsge; $("groups").style.display = $("models").style.display = wantDsge ? "none" : "";
+  $("dsge-panel").hidden = !wantDsge;
+  $("chosen").hidden = wantDsge || !O.model;
+  if (wantDsge) drawDsge(); else shorten();
+}
+function shorten() {      // phones: the first 10 models of a long group, the rest on request
+  const box = $("models"), all = [...box.children].filter(x => x.dataset.id), old = document.querySelector(".moremodels"); if (old) old.remove();
+  if (!SMALL.matches || all.length <= 12) return;
+  const extra = all.slice(10).filter(x => x.getAttribute("aria-pressed") !== "true");
+  extra.forEach(x => x.style.display = "none");
+  const b = document.createElement("button"); b.type = "button"; b.className = "btn2 moremodels"; b.textContent = `Show all ${all.length} models`;
+  b.onclick = () => { extra.forEach(x => x.style.display = ""); b.remove(); }; box.after(b);
+}
+function drawDsge() {
+  const p = $("dsge-panel");
+  if (!LIB) { p.innerHTML = `<p class="hint">The DSGE library could not be loaded. <a href="dsge/index.html" style="text-decoration:underline">Open the DSGE Lab</a> instead.</p>`; return; }
+  const cards = xs => `<div class="models">${xs.map(x => `<a href="${esc(x.url)}">${esc(x.name)}<small>${esc(x.sub)}</small></a>`).join("")}</div>`;
+  const group = (xs, key) => [...new Set(xs.map(x => x[key]))].map(k => `<h3>${esc(k)}</h3>` + cards(xs.filter(x => x[key] === k))).join("");
+  const rbc = {topic: "Growth and business cycles", name: "Real business cycle (RBC)", sub: "Households, firms, capital and a productivity shock. DSGE Guide.", url: "dsge/index.html#model=rbc"};
+  const views = {
+    run: ["Models to run", LIB.models.length + 1, () => `<p class="sub">Each model opens in the DSGE Lab, ready to run in Dynare 6. Every one was solved there before it was listed.</p>` + group([rbc, ...LIB.models.map(m => ({topic: m.topic, name: m.name, sub: `${m.blurb} ${m.ref}.`, url: "dsge/index.html#model=" + m.id}))], "topic")],
+    guide: ["Research guide", LIB.guide.length, () => `<p class="sub">Worked models from raw data to a finished paper.</p>` + cards(LIB.guide.map(g => ({name: g.name, sub: "DSGE Guide", url: "../" + g.url})))],
+    lec: ["Lectures", LIB.lectures.length + LIB.other.length, () => group(LIB.lectures.map(l => ({part: l.part.replace(" · ", ": "), name: l.name, sub: "Lecture " + l.n, url: "../" + l.url})), "part") + `<h3>In other courses</h3>` + cards(LIB.other.map(l => ({name: l.name, sub: l.part, url: "../" + l.url})))]
+  };
+  const v = views[topic] ? topic : "run";
+  p.innerHTML = `<div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
+    `<div class="chosen"><span><b>Build your own model</b> with the form or in Dynare code, or read the whole course as a book.</span><a href="dsge/index.html">Open the DSGE Lab</a><a href="../dsge-book/index.html">Read the book</a></div>`;
+  p.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { topic = b.dataset.v; drawDsge(); });
+}
+function model() {
+  const m = O.model; if (!m) return;
+  recent = [m.id, ...recent.filter(x => x !== m.id)].slice(0, 6);
+  const b = document.createElement("button"); b.type = "button"; b.className = "btn2";
+  const label = () => { const on = favs.includes(m.id); b.textContent = on ? "Remove from favorites" : "Add to favorites"; b.setAttribute("aria-pressed", on); };
+  b.onclick = () => { favs = favs.includes(m.id) ? favs.filter(x => x !== m.id) : [m.id, ...favs]; write("oes-favorites", favs); label(); };
+  label(); $("chosen").append(b);
+  if (!wantDsge) $("chosen").hidden = false;
+  steps();
+}
+
+// ---------------------------------------------------------------- data summary
+function data() {
+  steps();
+  const el = $("data-summary"), d = O.data; if (!d) return;
+  el.innerHTML = `<details class="sumtable"><summary>Summary statistics for all ${d.cols.length} columns</summary><div></div></details>`;
+  el.firstChild.ontoggle = ev => {
+    const out = ev.target.lastElementChild; if (out.innerHTML) return;
+    const p = O.parse(d.text), n = v => O.esc(O.num(+v.toPrecision(5)));
+    out.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Obs.</th><th>Missing</th><th>Mean</th><th>Std. dev.</th><th>Min</th><th>Median</th><th>Max</th></tr></thead><tbody>${p.cols.map((c, j) => {
+      const raw = p.body.map(r => (r[j] || "").trim()).filter(v => v !== ""), miss = p.body.length - raw.length, x = raw.map(Number);
+      const head = `<tr><td>${esc(c)}</td><td>${raw.length}</td><td>${miss}</td>`;
+      if (!x.length || x.some(v => !isFinite(v))) return head + `<td colspan="5">text or date, ${new Set(raw).size} different values</td></tr>`;
+      const mean = x.reduce((a, b) => a + b, 0) / x.length, sd = x.length > 1 ? Math.sqrt(x.reduce((a, b) => a + (b - mean) ** 2, 0) / (x.length - 1)) : NaN;
+      x.sort((a, b) => a - b); const k = x.length >> 1, med = x.length % 2 ? x[k] : (x[k - 1] + x[k]) / 2;
+      return head + `<td>${n(mean)}</td><td>${isNaN(sd) ? "" : n(sd)}</td><td>${n(x[0])}</td><td>${n(med)}</td><td>${n(x[x.length - 1])}</td></tr>`;
+    }).join("")}</tbody></table></div>`;
+  };
+}
+
+// ---------------------------------------------------------------- runs of this session and the comparison table
+let RUNS = [], nrun = 0, reopening = false;
+function coefficients(out) {   // the main coefficient table(s): the first one, or every equation of a system
+  const isCoef = t => /^(Variable|Parameter|Coefficient)$/.test(t.columns[0]) && !/^Step 1|OLS for comparison/.test(t.title) && !t.columns.includes("Obs.") && t.columns.some(c => /^(Coef\.|Mean|Estimate)$/.test(c)) && t.columns.some(c => /^(Std\. err\.|Std\. dev\.)$/.test(c));
+  const all = out.tables.filter(isCoef); if (!all.length) return null;
+  const eq = all.filter(t => /^Equation: /.test(t.title)), use = eq.length > 1 ? eq : [all[0]];
+  const rows = [];
+  use.forEach(t => {
+    const c = t.columns.findIndex(x => /^(Coef\.|Mean|Estimate)$/.test(x)), s = t.columns.findIndex(x => /^(Std\. err\.|Std\. dev\.)$/.test(x)), p = t.columns.indexOf("p-value");
+    t.rows.forEach(r => { if (typeof r[c] === "number") rows.push({name: (eq.length > 1 ? t.title.slice(10) + ": " : "") + r[0], b: r[c], se: r[s], p: p < 0 ? null : r[p]}); });
+  });
+  return {rows, title: use.length > 1 ? "All equations" : use[0].title, posterior: use[0].columns.includes("Mean")};
+}
+const three = v => typeof v !== "number" ? "" : v === 0 ? "0.000" : Math.abs(v) < 0.001 || Math.abs(v) >= 1e6 ? v.toExponential(2) : v.toFixed(3);
+const stars = p => typeof p !== "number" ? "" : p < 0.01 ? "***" : p < 0.05 ? "**" : p < 0.1 ? "*" : "";
+const depvar = r => (((r.out.header || []).find(h => h.label === "Dependent variable") || {}).value) || r.spec.y || r.spec.outcome || "";
+const pick = (r, re) => { const s = r.out.summary.find(x => re.test(x.label)); return s ? O.num(s.value) : ""; };
+function comparison() {
+  const use = RUNS.filter(r => r.on && r.coef); if (use.length < 2) return null;
+  const names = [...new Set(use.flatMap(r => r.coef.rows.map(x => x.name)))], const0 = names.filter(n => /^(const|constant|intercept)$/i.test(n));
+  const rows = names.filter(n => !const0.includes(n)).concat(const0).map(n => [n, ...use.map(r => { const c = r.coef.rows.find(x => x.name === n); return c ? {b: three(c.b) + stars(c.p), se: typeof c.se === "number" ? `(${three(c.se)})` : ""} : null; })]);
+  const foot = [["Observations", ...use.map(r => r.run.out.nobs.toLocaleString("en-US"))], ["R-squared", ...use.map(r => pick(r.run, /^(R-squared|Within R-squared|R-squared \(within\)|Pseudo R-squared.*)$/i))], ["Data", ...use.map(r => r.run.data)], ["Estimates from", ...use.map(r => r.coef.title)]].filter(f => f.slice(1).some(Boolean));
+  const post = use.some(r => r.coef.posterior);
+  return {heads: use.map(r => ({n: `(${r.n})`, y: depvar(r.run), m: r.run.model.name})), rows, foot, note: `Standard errors in parentheses. * p < 0.10, ** p < 0.05, *** p < 0.01.${post ? " Bayesian columns show posterior means with posterior standard deviations and no stars." : ""}`};
+}
+function drawRuns() {
+  const box = $("s-runs"); box.hidden = !RUNS.length; if (!RUNS.length) { steps(); return; }
+  const c = comparison(), able = RUNS.filter(r => r.coef).length;
+  box.innerHTML = `<span class="stepno">This session</span><h2>Compare your runs</h2><p class="sub">Every estimation in this visit is kept here until you close the page. Tick two or more to put their coefficients side by side.</p>
+<div class="runs">${RUNS.map(r => `<div class="run"><label><input type="checkbox" data-on="${r.n}" ${r.on && r.coef ? "checked" : ""} ${r.coef ? "" : "disabled"}><span><b>(${r.n}) ${esc(r.run.model.name)}</b><small>${esc([depvar(r.run), r.run.data, r.run.out.nobs.toLocaleString("en-US") + " observations"].filter(Boolean).join(", "))}${r.coef ? "" : ". No coefficient table to compare"}</small></span></label><button type="button" data-show="${r.n}">Open</button><button type="button" data-del="${r.n}" aria-label="Remove run ${r.n}">Remove</button></div>`).join("")}</div>` +
+    (c ? `<div class="table-wrap" style="max-height:none"><table class="cmp"><thead><tr><th></th>${c.heads.map(h => `<th>${esc(h.n)} ${esc(h.y)}<br><span style="font-weight:500">${esc(h.m)}</span></th>`).join("")}</tr></thead><tbody>${c.rows.map(r => `<tr><td>${esc(r[0])}</td>${r.slice(1).map(x => `<td>${x ? `${esc(x.b)}<span>${esc(x.se)}</span>` : ""}</td>`).join("")}</tr>`).join("")}${c.foot.map((f, i) => `<tr${i ? "" : ' class="rule"'}>${f.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="tnote">${esc(c.note)}</p>
+<div class="row"><button class="btn2" type="button" id="cmp-tex">Copy LaTeX table</button><button class="btn2" type="button" id="cmp-doc">Download for Word (.doc)</button><button class="btn2" type="button" id="cmp-csv">Download table (CSV)</button></div>`
+      : `<p class="hint">${able < 2 ? "Run another model, or the same model with a different specification, to compare." : "Tick at least two runs."}</p>`);
+  box.querySelectorAll("[data-on]").forEach(i => i.onchange = () => { RUNS.find(r => r.n === +i.dataset.on).on = i.checked; drawRuns(); });
+  box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { RUNS = RUNS.filter(r => r.n !== +b.dataset.del); drawRuns(); });
+  box.querySelectorAll("[data-show]").forEach(b => b.onclick = () => { reopening = true; O.show(RUNS.find(r => r.n === +b.dataset.show).run); reopening = false; });
+  if (c) {
+    $("cmp-tex").onclick = () => copy(texComparison(c), "LaTeX table copied.");
+    $("cmp-doc").onclick = () => O.download("oes_comparison.doc", word("Comparison of estimates", box.querySelector(".cmp").outerHTML + `<p>${esc(c.note)}</p>`), "application/msword");
+    $("cmp-csv").onclick = () => O.download("oes_comparison.csv", "\ufeff" + [["", ...c.heads.map(h => `${h.n} ${h.y} ${h.m}`)], ...c.rows.flatMap(r => [[r[0], ...r.slice(1).map(x => x ? x.b : "")], ["", ...r.slice(1).map(x => x ? x.se.replace("(", "[").replace(")", "]") : "")]]), ...c.foot].map(r => r.map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(",")).join("\n"), "text/csv");
+  }
+  steps();
+}
+function result() {
+  if (!reopening) { RUNS.push({n: ++nrun, run: O.result, coef: coefficients(O.result.out), on: true}); RUNS.forEach(r => { if (r.run.data !== O.result.data || depvar(r.run) !== depvar(O.result)) r.on = false; }); if (RUNS.length > 12) RUNS.shift(); }
+  if (O.model) write("oes-recent", recent);
+  drawRuns(); chartButtons();
+  setTimeout(() => $("s-results").scrollIntoView({behavior: "smooth"}), 90);     // the status line above has closed by now, so the title lands below the step bar
+}
+
+// ---------------------------------------------------------------- exports
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); }
+  catch (e) { O.download("oes_table.tex", text, "text/plain"); toast("Copying is blocked in this browser, so the table was downloaded."); }
+}
+const tex = v => String(v).replace(/[\\&%$#_{}~^<>]/g, c => ({"\\": "\\textbackslash{}", "~": "\\textasciitilde{}", "^": "\\textasciicircum{}", "<": "$<$", ">": "$>$"}[c] || "\\" + c)).replace(/→/g, "$\\rightarrow$").replace(/[−–]/g, "--").replace(/λ/g, "$\\lambda$");
+const texNum = v => tex(v).replace(/(\*+)$/, "$^{$1}$").replace(/^(\(?)-(?=\d)/, "$1$-$");
+function texTable(caption, cols, head, body, note) {
+  return `% needs \\usepackage{booktabs}\n\\begin{table}[htbp]\n\\centering\n\\caption{${tex(caption)}}\n\\begin{tabular}{l${"c".repeat(cols - 1)}}\n\\toprule\n${head}\n\\midrule\n${body}\n\\bottomrule\n\\end{tabular}${note ? `\n\n\\smallskip\n{\\footnotesize ${tex(note)}}` : ""}\n\\end{table}\n`;
+}
+function texComparison(c) {
+  const row = r => r.join(" & ") + " \\\\";
+  return texTable("Comparison of estimates", c.heads.length + 1, row(["", ...c.heads.map(h => tex(h.n))]) + "\n" + row(["", ...c.heads.map(h => tex(h.y))]),
+    c.rows.map(r => row([tex(r[0]), ...r.slice(1).map(x => x ? texNum(x.b) : "")]) + "\n" + row(["", ...r.slice(1).map(x => x ? texNum(x.se) : "")])).join("\n") + "\n\\midrule\n" +
+    c.foot.filter(f => /^(Obs|R-)/.test(f[0])).map(f => row(f.map(tex))).join("\n"), c.heads.map(h => `${h.n} ${h.m}`).join("; ") + ". " + c.note);
+}
+const tablesOf = out => (out.estimation_output || []).concat(out.tables);
+const texResults = r => `% ${r.out.title}. Open Econometric Systems, engine ${r.out.engine}\n\n` + tablesOf(r.out).map(t => texTable(t.title, t.columns.length, t.columns.map(tex).join(" & ") + " \\\\", t.rows.map(x => x.map(v => typeof v === "number" ? texNum(O.num(v)) : tex(v == null ? "" : v)).join(" & ") + " \\\\").join("\n"), t.note)).join("\n");
+const word = (title, body) => `\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:11pt "Times New Roman",serif}h1{font-size:15pt}h2{font-size:12pt;margin:14pt 0 4pt}table{border-collapse:collapse;border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;font-size:10pt}th{border-bottom:.75pt solid #000;text-align:left}th,td{padding:2pt 7pt}p{font-size:10pt}</style></head><body><h1>${esc(title)}</h1>${body}</body></html>`;
+$("export-row").innerHTML = `<button class="btn2" type="button" id="x-tex">Download LaTeX tables</button><button class="btn2" type="button" id="x-doc">Download for Word (.doc)</button><button class="btn2" type="button" id="x-pdf">Print or save as PDF</button>`;
+$("x-tex").onclick = () => { const r = O.result; if (r) O.download(`oes_${r.model.id}.tex`, texResults(r), "text/plain"); };
+$("x-doc").onclick = () => {
+  const r = O.result; if (!r) return;
+  O.download(`oes_${r.model.id}.doc`, word(r.out.title, `<p>${esc($("res-sub").textContent)}</p>` + tablesOf(r.out).map(t => `<h2>${esc(t.title)}</h2><table><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${t.rows.map(x => `<tr>${x.map(v => `<td>${esc(O.num(v))}</td>`).join("")}</tr>`).join("")}</table>${t.note ? `<p>${esc(t.note)}</p>` : ""}`).join("") + r.out.notes.map(n => `<p>${esc(n)}</p>`).join("")), "application/msword");
+};
+$("x-pdf").onclick = () => { document.body.classList.add("print-results"); window.print(); };
+addEventListener("afterprint", () => document.body.classList.remove("print-results"));
+function chartButtons() {
+  $("charts").querySelectorAll(".chart").forEach((c, i) => {
+    const svg = c.querySelector("svg"); if (!svg || c.querySelector(".get")) return;
+    const name = `oes_${O.result.model.id}_chart${i + 1}`, div = document.createElement("div"); div.className = "get";
+    div.innerHTML = `<button type="button">PNG</button><button type="button">SVG</button>`; c.append(div);
+    const title = (c.querySelector("h4") || {}).textContent || "chart";
+    div.firstChild.setAttribute("aria-label", `Download ${title} as PNG`); div.lastChild.setAttribute("aria-label", `Download ${title} as SVG`);
+    const source = () => { const s = svg.cloneNode(true), v = svg.viewBox.baseVal; s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", "DM Sans, Arial, sans-serif"); s.removeAttribute("style"); return new XMLSerializer().serializeToString(s); };
+    div.lastChild.onclick = () => O.download(name + ".svg", source(), "image/svg+xml");
+    div.firstChild.onclick = () => {
+      const v = svg.viewBox.baseVal, img = new Image(), cv = document.createElement("canvas"); cv.width = v.width * 4; cv.height = v.height * 4;
+      img.onload = () => { const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height); cv.toBlob(b => O.download(name + ".png", b, "image/png")); };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source());
+    };
+  });
+}
+
+// ---------------------------------------------------------------- start
+const on = (name, f) => document.addEventListener("oes:" + name, f);
+on("groups", groups); on("model", model); on("data", data); on("result", result);
+on("ready", () => { buildIndex(); groups(); });
+SMALL.addEventListener("change", groups);
+const lib = fetch("dsge/library.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { LIB = d; }).catch(() => {});
+lib.then(() => { buildIndex(); if (location.hash === "#dsge") { showDsge(); $("s-model").scrollIntoView(); } else groups(); });
+if (O.models.length) { buildIndex(); groups(); if (O.model) model(); }     // the catalogue may load before this script
+steps();
+})();

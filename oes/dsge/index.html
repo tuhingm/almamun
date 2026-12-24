@@ -33,6 +33,8 @@ h2{font:800 22px/1.25 Manrope;letter-spacing:-.4px;margin:0 0 6px}h3{font:800 15
 .models button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:13px 15px;color:var(--ink)}
 .models button b{display:block;font:800 14px Manrope}.models button small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:3px}
 .models button[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 2px #0033a033;background:#f5f8ff}
+.libbar input{width:100%;min-height:42px;padding:9px 12px;border:1px solid #ccd6e5;border-radius:9px;background:#fff;color:var(--ink);font-size:14px;margin:2px 0 8px}.libbar input:focus-visible{outline:3px solid #6ec1e4;outline-offset:1px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tabs button{border:1px solid var(--line);background:#f5f7fc;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:700;color:#41506a}.tabs button[aria-pressed=true]{background:#0033a0;border-color:#0033a0;color:#fff}.tabs button[aria-pressed=true] .hint{color:#dbe9ff}
 .models .soon{border-style:dashed;color:#8a96ad;cursor:default;background:#fafbfe}
 .btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .btn{background:var(--navy);color:#fff}.btn:hover{background:var(--navy2)}.btn:disabled{opacity:.55;cursor:wait}
@@ -98,10 +100,12 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 
 <main class="wrap">
 <section class="step" id="s-model"><span class="stepno">01 · Model</span><h2>Build a model or start from one</h2>
-<p class="sub">Write your own DSGE model with the builder or straight in Dynare code, or open a model from the DSGE Guide and change it. Your models are saved in this browser and can be shared as a link.</p>
+<p class="sub">Write your own DSGE model with the builder or straight in Dynare code, or open a ready model from the DSGE Guide and the DSGE Modelling course and change it. Your models are saved in this browser and can be shared as a link.</p>
 <div class="group">Build your own</div>
 <div class="models" id="m-own"></div>
-<div class="group">Start from a guide model</div>
+<div class="group">Start from a ready model <span id="lib-count" style="text-transform:none;letter-spacing:0;font-weight:600"></span></div>
+<div class="libbar"><input type="search" id="lib-q" placeholder="Search models, e.g. peg, banks, carbon tax" aria-label="Search ready models" autocomplete="off"></div>
+<div class="tabs" id="lib-topics" role="group" aria-label="Model topics"></div>
 <div class="models" id="m-guide"></div>
 <div id="m-mine-wrap" style="display:none"><div class="group">My models <span style="text-transform:none;letter-spacing:0;font-weight:600">(saved in this browser)</span></div>
 <div class="models" id="m-mine"></div></div>
@@ -162,6 +166,8 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <option value="pss">% of steady state (for models written in levels)</option>
 <option value="raw">As Dynare reports (deviation from steady state)</option>
 </select><span class="hint">Horizontal axis: quarters after a one-standard-deviation shock.</span></div>
+<div class="bar"><button class="btn2" id="pin" type="button">Keep for comparison</button><button class="btn2" id="unpin" type="button" hidden>Clear comparison</button><button class="btn2" id="dl-irf" type="button">Download responses (CSV)</button></div>
+<p class="hint" id="pin-note">Keep these responses, then change a parameter or open another model and run again: both lines appear in the same charts.</p>
 <div id="irfs"></div>
 
 <div class="two">
@@ -207,9 +213,10 @@ const GUIDE = [
       "Raise the capital share: <code>alpha = 0.40;</code>. Watch the steady state and the persistence of output.",
       "Look at the raw responses: delete <code>hp_filter=1600</code> to get moments of the unfiltered series."
     ] },
-  { id: "nk", name: "New Keynesian (guide version)", soon: true, blurb: "Coming next from the DSGE Guide. Meanwhile, the builder has a 3-equation NK example." },
-  { id: "soe", name: "Small open economy", soon: true, blurb: "Coming later." }
 ];
+// The other models come from library.json (written by tools/dsge_library.py): course and guide models that solve in this service.
+let LIB = [], TOPIC = "";
+const HOME = "../../";
 const OWN = [
   { id: "builder", name: "Model builder", blurb: "Type your variables, parameters and equations in a form; the builder writes the Dynare file for you." },
   { id: "blank", name: "Blank Dynare file", blurb: "An empty editor: write your whole model in Dynare code yourself." },
@@ -260,7 +267,7 @@ const EMPTY_B = { name: "", vars: "", exo: "", pars: [["", ""]], eqs: "", ssMode
 const FUNCS = new Set(["exp", "log", "ln", "log10", "sqrt", "abs", "sign", "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh",
   "min", "max", "normcdf", "normpdf", "erf", "erfc", "steady_state", "expectation", "diff", "adl", "STEADY_STATE"]);
 const SAMPLE = {};
-let current = null, last = null, wokeUp = false, B = JSON.parse(JSON.stringify(EMPTY_B)), editedByHand = false;
+let current = null, last = null, PIN = null, wokeUp = false, B = JSON.parse(JSON.stringify(EMPTY_B)), editedByHand = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (v, d = 4) => (v === null || v === undefined || !isFinite(v)) ? "–" :
@@ -280,7 +287,7 @@ const card = (m, cls = "") => m.soon
   : `<button type="button" class="${cls}" data-id="${esc(m.id)}" aria-pressed="${!!(current && current.id === m.id)}"><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></button>`;
 function drawModels() {
   $("m-own").innerHTML = OWN.map(m => card(m, "own")).join("");
-  $("m-guide").innerHTML = GUIDE.map(m => card(m)).join("");
+  drawLibrary();
   const my = mine();
   $("m-mine-wrap").style.display = my.length ? "block" : "none";
   $("m-mine").innerHTML = my.map(m => `<div class="mine">${card({ id: m.id, name: m.name, blurb: (m.builder ? "Builder model · " : "Dynare file · ") + "saved " + new Date(m.saved).toLocaleDateString() }, "own")}<button type="button" class="del" data-del="${esc(m.id)}" title="Delete from My models" aria-label="Delete ${esc(m.name)}">×</button></div>`).join("");
@@ -290,8 +297,19 @@ function drawModels() {
     if (m && confirm(`Delete "${m.name}" from My models? This cannot be undone.`)) { setMine(mine().filter(x => x.id !== m.id)); if (current && current.id === m.id) current = null; drawModels(); }
   });
 }
+const ALL = () => GUIDE.map(m => ({ topic: "Growth and business cycles", ref: "DSGE Guide", ...m })).concat(LIB);
+function drawLibrary() {
+  const all = ALL(), topics = [...new Set(all.map(m => m.topic))], q = $("lib-q").value.trim().toLowerCase();
+  const show = all.filter(m => q ? q.split(/\s+/).every(w => (m.name + " " + m.blurb + " " + m.topic + " " + m.ref).toLowerCase().includes(w)) : !TOPIC || m.topic === TOPIC);
+  $("lib-count").textContent = all.length > 1 ? `(${all.length} models, all checked in Dynare 6)` : "";
+  $("lib-topics").innerHTML = topics.length < 2 ? "" : [["", "All"], ...topics.map(t => [t, t])].map(([v, n]) =>
+    `<button type="button" data-t="${esc(v)}" aria-pressed="${!q && TOPIC === v}">${esc(n)} <span class="hint">${v ? all.filter(m => m.topic === v).length : all.length}</span></button>`).join("");
+  $("lib-topics").querySelectorAll("button").forEach(b => b.onclick = () => { TOPIC = b.dataset.t; $("lib-q").value = ""; drawModels(); });
+  $("m-guide").innerHTML = show.map(m => card({ ...m, blurb: m.blurb + " " + m.ref + "." })).join("") || `<p class="hint">No ready model matches. Try another word, or write the model with the builder.</p>`;
+}
+$("lib-q").oninput = drawModels;
 function setContext(m) {
-  $("guide-link").innerHTML = m.guide ? `Explained in the guide: <a href="${m.guide}" style="color:var(--navy);font-weight:700">${esc(m.name)} →</a>` : "";
+  $("guide-link").innerHTML = m.guide ? `Explained in ${m.ref && m.ref !== "DSGE Guide" ? esc(m.ref) + " of the course" : "the guide"}: <a href="${m.guide}" style="color:var(--navy);font-weight:700">${esc(m.name)} →</a>` : "";
   $("tips").innerHTML = m.tips ? `<b>Try this</b><ul>${m.tips.map(t => `<li>${t}</li>`).join("")}</ul>` : "";
   $("tips").style.display = m.tips ? "block" : "none";
   $("units").value = m.units || "raw";
@@ -300,7 +318,7 @@ function setContext(m) {
 }
 async function choose(id) {
   if (id === "open") { $("file").click(); return; }
-  const g = GUIDE.find(m => m.id === id), o = OWN.find(m => m.id === id), my = mine().find(m => m.id === id);
+  const g = ALL().find(m => m.id === id), o = OWN.find(m => m.id === id), my = mine().find(m => m.id === id);
   if (g) {
     current = { ...g }; setContext(current); drawModels();
     if (!SAMPLE[id]) {
@@ -309,6 +327,7 @@ async function choose(id) {
       catch (e) { SAMPLE[id] = "// Could not load the model file (" + e.message + ")."; }
     }
     $("mod").value = SAMPLE[id];
+    if (/^#model=/.test(location.hash) || g.file.startsWith(HOME + "teaching")) history.replaceState(null, "", "#model=" + id);
   } else if (id === "blank") {
     current = { id: "blank", name: "My model", units: "raw", original: "" }; setContext(current); drawModels(); $("mod").value = ""; $("mod").focus();
   } else if (id === "builder") {
@@ -511,15 +530,17 @@ function show(j) {
   $("mom-block").style.display = M ? "block" : "none";
   if (M) {
     const hp = /hp_filter\s*=/.test($("mod").value);
-    $("mom-note").textContent = (hp ? "Theoretical moments of HP-filtered series (λ = 1600). " : "Theoretical moments. ") + "Relative std = std of the variable / std of the first variable.";
-    const s0 = M.std[0] || 1;
+    $("mom-note").textContent = (hp ? "Theoretical moments of HP-filtered series (λ = 1600). " : "Theoretical moments. ") + "Relative std = std of the variable / std of the first variable." + (M.std.includes(null) ? " A dash means the variable has a unit root, so its variance is not finite." : "");
+    const s0 = M.std[0], rel = v => v === null || !s0 ? "–" : fmt(v / s0, 3);
     table("t-mom", ["Variable", "Std. dev.", "Variance", "Relative std", "Autocorr. lag 1"],
-      M.variables.map((v, i) => [v, fmt(M.std[i]), fmt(M.variance[i], 6), fmt(M.std[i] / s0, 3), M.autocorrelation ? fmt(M.autocorrelation[i][0], 3) : "–"]));
+      M.variables.map((v, i) => [v, fmt(M.std[i]), fmt(M.variance[i], 6), rel(M.std[i]), M.autocorrelation ? fmt(M.autocorrelation[i][0], 3) : "–"]));
     table("t-corr", ["", ...M.variables], M.variables.map((v, i) => [v, ...M.correlation[i].map(c => fmt(c, 3))]));
   }
   drawIrfs();
 }
 function scale(d) {
+  // rounding noise (a variable that does not respond) is zero; drawn as it is, it would give an axis of 1e-19
+  if (d.values.every(v => v === null || Math.abs(v) < 1e-12)) return d.values.map(() => 0);
   const u = $("units").value;
   if (u === "x100") return d.values.map(v => 100 * v);
   if (u === "pss" && d.steady_state) return d.values.map(v => 100 * v / Math.abs(d.steady_state));
@@ -529,12 +550,12 @@ function niceTicks(lo, hi, n = 4) {
   if (lo === hi) { lo -= 1; hi += 1; }
   const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), r = step0 / mag;
   const step = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag, t = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-12; v += step) t.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-6; v += step) t.push(Math.abs(v) < step * 1e-9 ? 0 : v);
   return { t, lo: Math.min(lo, t[0]), hi: Math.max(hi, t[t.length - 1]) };
 }
-function svgChart(y) {
-  const W = 320, H = 190, L = 46, R = 10, T = 10, B = 28, n = y.length;
-  let lo = Math.min(0, ...y), hi = Math.max(0, ...y); const pad = (hi - lo) * 0.08 || 0.1; lo -= lo < 0 ? pad : 0; hi += pad;
+function svgChart(y, old) {
+  const W = 320, H = 190, L = 46, R = 10, T = 10, B = 28, n = Math.max(y.length, old ? old.length : 0), every = old ? y.concat(old) : y;
+  let lo = Math.min(0, ...every), hi = Math.max(0, ...every); const pad = (hi - lo) * 0.08 || 0.1; lo -= lo < 0 ? pad : 0; hi += pad;
   const tk = niceTicks(lo, hi); lo = tk.lo; hi = tk.hi;
   const X = i => L + (W - L - R) * i / Math.max(n - 1, 1), Y = v => T + (H - T - B) * (hi - v) / (hi - lo);
   let g = "";
@@ -542,20 +563,44 @@ function svgChart(y) {
   for (let q = 0; q < n; q += 10) g += `<text x="${X(q)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#6b7891">${q}</text>`;
   g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9aa6bd" stroke-dasharray="3 3"/>`;
   const pts = y.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
-  g += `<polygon points="${X(0)},${Y(0)} ${pts} ${X(n - 1)},${Y(0)}" fill="#0033a014"/><polyline points="${pts}" fill="none" stroke="#0033a0" stroke-width="2"/>`;
+  g += `<polygon points="${X(0)},${Y(0)} ${pts} ${X(y.length - 1)},${Y(0)}" fill="#0033a014"/>${old ? `<polyline points="${old.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 3"/>` : ""}<polyline points="${pts}" fill="none" stroke="#0033a0" stroke-width="2"/>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
 }
 function drawIrfs() {
   if (!last || !(last.irfs || []).length) { $("irfs").innerHTML = '<p class="hint">No impulse responses. Use stoch_simul with irf&gt;0.</p>'; return; }
-  const by = {};
+  const by = {}, kept = d => { const o = PIN && PIN.irfs.find(x => x.variable === d.variable && x.shock === d.shock); return o ? scale(o) : null; };
+  $("unpin").hidden = !PIN;
+  if (PIN) {
+    const hits = last.irfs.filter(d => kept(d)).length;
+    $("pin-note").innerHTML = PIN.from === last ? `Kept: <b>${esc(PIN.name)}</b>. Change the model and run it again to compare.`
+      : hits ? `<b style="color:#0033a0">Solid: this run.</b> <b style="color:#b5651d">Dashed: ${esc(PIN.name)}.</b> ${hits} of ${last.irfs.length} responses have the same variable and shock names.`
+      : `No response of this run has the same variable and shock names as ${esc(PIN.name)}, so nothing can be compared.`;
+  }
   last.irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d));
   $("irfs").innerHTML = Object.entries(by).map(([s, ds]) =>
     `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(s)}</b></p><div class="charts">` +
-    ds.map(d => `<div class="chart"><h4>${esc(d.variable)} <span class="hint">· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart(scale(d))}</div>`).join("") + "</div>").join("");
+    ds.map(d => `<div class="chart"><h4>${esc(d.variable)} <span class="hint">· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart(scale(d), PIN && PIN.from !== last ? kept(d) : null)}</div>`).join("") + "</div>").join("");
 }
 $("units").onchange = drawIrfs;
+$("pin").onclick = () => { if (!last || !(last.irfs || []).length) return; PIN = { name: (current && current.name) || "Earlier run", irfs: last.irfs, from: last }; drawIrfs(); };
+$("unpin").onclick = () => { PIN = null; $("pin-note").textContent = "Comparison cleared."; drawIrfs(); };
+$("dl-irf").onclick = () => {
+  if (!last || !(last.irfs || []).length) return;
+  const n = Math.max(...last.irfs.map(d => d.values.length));
+  save(["quarter," + last.irfs.map(d => `${d.variable}_${d.shock}`).join(",")].concat(Array.from({ length: n }, (_, i) => [i, ...last.irfs.map(d => d.values[i] ?? "")].join(","))).join("\n") + "\n", slug(current && current.name) + "_irf.csv");
+};
 
-drawModels(); if (!loadShared()) choose("builder"); wake();
+drawModels();
+const want = () => (location.hash.match(/^#model=([\w-]+)/) || [])[1];
+const first = want(), shared = loadShared();
+if (!shared && !first) choose("builder");
+fetch("library.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { models: [] }).then(d => {
+  LIB = d.models.map(m => ({ ...m, file: HOME + m.file, guide: HOME + m.page, units: "raw" })); drawModels();
+}).catch(() => { /* the builder and the RBC model still work */ }).finally(() => {
+  if (first && !shared) { ALL().some(m => m.id === first) ? choose(first).then(() => $("s-edit").scrollIntoView()) : choose("builder"); }
+});
+addEventListener("hashchange", () => { const id = want(); if (id && ALL().some(m => m.id === id) && (!current || current.id !== id)) choose(id); });
+wake();
 })();
 </script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
