@@ -529,7 +529,7 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker("solver-worker.js?v=20261225a");
+  worker = new Worker("solver-worker.js?v=20261225b");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
@@ -563,13 +563,22 @@ const run = () => busy("Starting the solver…", async () => {
   while (LOADING) { await LOADING.catch(() => {}); await new Promise(r => setTimeout(r)); }
   const j = await solve($("mod").value);
   if (!j.ok) {
-    $("err").innerHTML = `<div class="error"><b>${j.needs_dynare ? "This file needs Dynare on your computer." : "The model was not solved."}</b> ${esc(j.error || "See the output below.")}${j.needs_dynare ? " Use Download .mod above and run it there." : ""}</div>`;
+    $("err").innerHTML = `<div class="error"><b>${j.needs_dynare ? "This file needs Dynare on your computer." : "The model was not solved."}</b> ${esc(j.error || "See the output below.")}${j.needs_dynare ? " Use Download .mod above and run it there." : ""}${showLine(j.error)}</div>`;
+    $("results").style.display = "none";                    // these belong to the model that was solved before
     $("err").scrollIntoView({ block: "center" }); return;
   }
   last = j; SWEEP = null; show(j); drawSweepForm(); advise(j);
   $("results").scrollIntoView({ behavior: "smooth" });
 });
 $("run").onclick = run;
+// an error with a line number gets a button that marks the line in the editor
+function showLine(t) { const m = /\bline (\d+)/i.exec(t || ""); return m ? ` <button type="button" class="btn2" data-line="${m[1]}" style="margin-left:6px">Show line ${m[1]}</button>` : ""; }
+$("err").addEventListener("click", e => {
+  const b = e.target.closest("[data-line]"); if (!b) return;
+  const ed = $("mod"), rows = ed.value.split("\n"), k = Math.min(+b.dataset.line, rows.length) - 1, from = rows.slice(0, k).join("\n").length + (k ? 1 : 0);
+  ed.scrollIntoView({ block: "center" }); ed.focus({ preventScroll: true }); ed.setSelectionRange(from, from + rows[k].length);
+  ed.scrollTop = Math.max(0, ed.scrollHeight * k / rows.length - ed.clientHeight / 2);
+});
 // a hint when a designed model has no unique solution
 function advise(j) {
   const b = j.blanchard_kahn; if (!b || b.satisfied || !current || !current.designer) return; const m = $("mod").value, tips = [];
@@ -783,9 +792,9 @@ addEventListener("hashchange", () => { const id = want(); if (id && ALL().some(m
 wake();
 })();
 </script>
-<script src="designer.js?v=20261225a" defer></script>
-<script src="modelmath.js?v=20261225a" defer></script>
-<script src="designer-page.js?v=20261225a" defer></script>
+<script src="designer.js?v=20261225b" defer></script>
+<script src="modelmath.js?v=20261225b" defer></script>
+<script src="designer-page.js?v=20261225b" defer></script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
 <script src="../../assets/js/nav-dropdown.js" defer></script>
 </body>
