@@ -1,0 +1,860 @@
+"""OES DSGE solver: reads a Dynare .mod file and solves it to first order with NumPy and SciPy, in the browser (Pyodide).
+
+    solve(text) -> dict with the same fields as the Dynare service (oes-dynare/app.py)
+
+Covers: var / varexo / parameters, macro @#define and @#if, model blocks (linear or nonlinear, local # variables, any
+leads and lags, STEADY_STATE), initval, steady_state_model, shocks (stderr, variances, covariances, correlations),
+steady, check, stoch_simul (first order; irf, hp_filter, ar, loglinear) and ramsey_model for linear-quadratic problems.
+Anything else raises NeedsDynare with a plain explanation. Expressions go through the small parser below, never through
+eval of the user's text, so a model file received as a link cannot run other code.
+
+Method: complex-step Jacobian, static variables removed by QR, ordered generalized Schur (QZ) decomposition and the
+Blanchard-Kahn rank conditions as in Klein (2000) and Dynare; moments from the Lyapunov equation, or the spectral density
+for the HP filter. tools/test_dsge_solver.py compares every model of the library with Dynare 6."""
+import cmath
+import math
+import re
+
+import numpy as np
+from scipy import linalg
+from scipy.special import erf as _erf, ndtr as _ndtr
+
+QZ = 1 + 1e-6            # Dynare's qz_criterium
+
+
+class ModError(Exception):
+    """Something to correct in the model file."""
+
+
+class NeedsDynare(Exception):
+    """Valid Dynare code that this solver does not cover."""
+
+
+# ------------------------------------------------------------------ text: comments, macro, statements
+def _blank(m):
+    return re.sub(r"[^\n]", " ", m.group(0))
+
+
+def _macro_value(expr, defs):
+    expr = re.sub(r"defined\s*\(\s*(\w+)\s*\)", lambda m: "1" if m.group(1) in defs else "0", expr.strip())
+    toks = re.findall(r'"[^"]*"|\d+\.?\d*(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|&&|\|\||[=!<>]=|[<>!+\-*/()]', expr)
+    if "".join(toks) != re.sub(r"\s+", "", expr):
+        raise NeedsDynare(f"The macro expression '{expr}' needs full Dynare.")
+    pos = 0
+
+    def peek():
+        return toks[pos] if pos < len(toks) else None
+
+    def level(ops, below):
+        def run():
+            nonlocal pos
+            a = below()
+            while peek() in ops:
+                o = toks[pos]; pos += 1
+                b = below()
+                a = {"||": lambda: float(bool(a) or bool(b)), "&&": lambda: float(bool(a) and bool(b)), "==": lambda: float(a == b), "!=": lambda: float(a != b),
+                     "<": lambda: float(a < b), ">": lambda: float(a > b), "<=": lambda: float(a <= b), ">=": lambda: float(a >= b),
+                     "+": lambda: a + b, "-": lambda: a - b, "*": lambda: a * b, "/": lambda: a / b}[o]()
+            return a
+        return run
+
+    def atom():
+        nonlocal pos
+        t = peek()
+        if t is None:
+            raise ModError(f"Incomplete macro expression: {expr}")
+        pos += 1
+        if t == "(":
+            v = top(); pos += 1
+            return v
+        if t == "!":
+            return float(not atom())
+        if t == "-":
+            return -atom()
+        if t[0] == '"':
+            return t[1:-1]
+        if t[0].isdigit():
+            return float(t)
+        if t in defs:
+            return defs[t]
+        if t in ("true", "false"):
+            return float(t == "true")
+        raise ModError(f"The macro variable {t} is not defined.")
+    top = level(("||",), level(("&&",), level(("==", "!=", "<", ">", "<=", ">="), level(("+", "-"), level(("*", "/"), atom)))))
+    return top()
+
+
+def _preprocess(text):
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"/\*.*?\*/", _blank, text, flags=re.S)
+    text = re.sub(r"//[^\n]*|%[^\n]*", _blank, text)
+    defs, out, stack = {}, [], []          # stack: [active now, some branch already taken, parent active]
+    for line in text.split("\n"):
+        m = re.match(r"\s*@#\s*(\w+)\s*(.*?)\s*$", line)
+        live = all(s[0] for s in stack)
+        if not m:
+            if live:
+                line = re.sub(r"@\{\s*(\w+)\s*\}", lambda k: _show(defs, k.group(1)), line)
+            out.append(line if live else "")
+            continue
+        out.append("")
+        cmd, arg = m.groups()
+        if cmd in ("if", "ifdef", "ifndef"):
+            ok = live and bool(_macro_value(arg, defs) if cmd == "if" else (arg in defs) == (cmd == "ifdef"))
+            stack.append([ok, ok, live])
+        elif cmd in ("elseif", "else", "endif"):
+            if not stack:
+                raise ModError(f"@#{cmd} without @#if.")
+            if cmd == "endif":
+                stack.pop()
+            else:
+                s = stack[-1]
+                s[0] = s[2] and not s[1] and (cmd == "else" or bool(_macro_value(arg, defs)))
+                s[1] = s[1] or s[0]
+        elif cmd == "define" and live:
+            d = re.match(r"(\w+)\s*(?:=\s*(.+))?$", arg)
+            if not d:
+                raise NeedsDynare(f"The macro '@#define {arg}' needs full Dynare.")
+            defs[d.group(1)] = _macro_value(d.group(2), defs) if d.group(2) else 1.0
+        elif live:
+            raise NeedsDynare(f"The macro command @#{cmd} needs full Dynare.")
+    if stack:
+        raise ModError("An @#if has no @#endif.")
+    return "\n".join(out)
+
+
+def _show(defs, k):
+    if k not in defs:
+        raise ModError(f"The macro variable {k} is not defined.")
+    v = defs[k]
+    return v if isinstance(v, str) else repr(int(v) if v == int(v) else v)
+
+
+def _statements(text):
+    """(line, statement) pairs, split at semicolons outside quotes and TeX names."""
+    out, start, q = [], 0, None
+    for i, c in enumerate(text):
+        if q:
+            q = None if c == q else q
+        elif c == "$" or (c in "'\"" and not re.match(r"[\w)\]']", text[i - 1:i] or " ")):
+            q = c
+        elif c == ";":
+            out.append((start, text[start:i])); start = i + 1
+    if text[start:].strip():
+        out.append((start, text[start:]))
+    return [(text.count("\n", 0, s + len(t) - len(t.lstrip())) + 1, t.strip()) for s, t in out if t.strip()]
+
+
+def _options(s):
+    """'order=1, irf=40, nograph' -> dict"""
+    parts, depth, cur = [], 0, ""
+    for c in s:
+        depth += (c in "([") - (c in ")]")
+        if c == "," and depth == 0:
+            parts.append(cur); cur = ""
+        else:
+            cur += c
+    parts.append(cur)
+    return {k.strip(): (v.strip() if e else True) for k, e, v in (p.partition("=") for p in parts) if k.strip()}
+
+
+# ------------------------------------------------------------------ expressions
+TOK = re.compile(r"\s*(?:(\d+\.?\d*(?:[eEdD][+-]?\d+)?|\.\d+(?:[eEdD][+-]?\d+)?)|([A-Za-z_]\w*)|(==|!=|<=|>=|[-+*/^()<>,]))")
+
+
+def _pow(a, b):
+    a, b = complex(a), complex(b)
+    if b.imag == 0 and b.real == int(b.real) and abs(b.real) <= 100:
+        return a ** int(b.real)
+    if a == 0:
+        return 0j if b.real > 0 else complex(math.nan)
+    if a.real < 0:
+        return complex(math.nan)
+    return cmath.exp(b * cmath.log(a))
+
+
+def _log(a):
+    a = complex(a)
+    return cmath.log(a) if a.real > 0 else complex(math.nan)
+
+
+_C = lambda f: (lambda a: complex(f(complex(a))))
+FUN = {"exp": _C(cmath.exp), "log": _log, "ln": _log, "log10": lambda a: _log(a) / math.log(10), "log2": lambda a: _log(a) / math.log(2),
+       "sqrt": lambda a: _pow(a, 0.5), "cbrt": lambda a: _pow(a, 1 / 3), "abs": lambda a: a if complex(a).real >= 0 else -a,
+       "sign": lambda a: complex(np.sign(complex(a).real)), "sin": _C(cmath.sin), "cos": _C(cmath.cos), "tan": _C(cmath.tan),
+       "asin": _C(cmath.asin), "acos": _C(cmath.acos), "atan": _C(cmath.atan), "sinh": _C(cmath.sinh), "cosh": _C(cmath.cosh), "tanh": _C(cmath.tanh),
+       "asinh": _C(cmath.asinh), "acosh": _C(cmath.acosh), "atanh": _C(cmath.atanh),
+       "max": lambda a, b: a if complex(a).real >= complex(b).real else b, "min": lambda a, b: a if complex(a).real <= complex(b).real else b,
+       "normcdf": lambda x, m=0, s=1: complex(_ndtr(complex((x - m) / s))), "normpdf": lambda x, m=0, s=1: cmath.exp(-((x - m) / s) ** 2 / 2) / (s * math.sqrt(2 * math.pi)),
+       "erf": lambda a: complex(_erf(complex(a)))}
+
+
+class Expr:
+    """Recursive-descent parser that writes Python source built only from numbers, FUN and the names given by resolve()."""
+
+    def __init__(self, text, resolve, line):
+        self.toks, pos = [], 0
+        text = text.rstrip()
+        while pos < len(text):
+            m = TOK.match(text, pos)
+            if not m:
+                raise ModError(f"Line {line}: cannot read '{text[pos:pos + 20].strip()}'.")
+            self.toks.append(m.group(1) and ("n", m.group(1)) or m.group(2) and ("id", m.group(2)) or ("op", m.group(3)))
+            pos = m.end()
+        self.i, self.resolve, self.line, self.text = 0, resolve, line, " ".join(text.split())
+        self.code = self.compare()
+        if self.i < len(self.toks):
+            self.fail(self.toks[self.i][1])
+
+    def fail(self, near):
+        raise ModError(f"Line {self.line}: unexpected '{near}' in: {self.text[:90]}")
+
+    def peek(self):
+        return self.toks[self.i][1] if self.i < len(self.toks) else None
+
+    def take(self):
+        if self.i >= len(self.toks):
+            self.fail("end of expression")
+        self.i += 1
+        return self.toks[self.i - 1]
+
+    def compare(self):
+        a = self.sum()
+        while self.peek() in ("==", "!=", "<=", ">=", "<", ">"):
+            o = self.take()[1]
+            a = f"complex(({a}).real{o}({self.sum()}).real)"
+        return a
+
+    def sum(self):
+        a = self.term()
+        while self.peek() in ("+", "-"):
+            o = self.take()[1]
+            a = f"({a}{o}{self.term()})"
+        return a
+
+    def term(self):
+        a = self.unary()
+        while self.peek() in ("*", "/"):
+            o = self.take()[1]
+            a = f"({a}{o}{self.unary()})"
+        return a
+
+    def unary(self):
+        if self.peek() in ("+", "-"):
+            o = self.take()[1]
+            return f"({o}{self.unary()})"
+        return self.power()
+
+    def power(self):
+        a = self.atom()
+        while self.peek() == "^":
+            self.take()
+            sign = ""
+            while self.peek() in ("+", "-"):
+                sign += self.take()[1]
+            a = f"_pow({a},{sign}{self.atom()})"
+        return a
+
+    def atom(self):
+        kind, t = self.take()
+        if kind == "n":
+            return f"complex({float(re.sub('[dD]', 'e', t))!r})"
+        if t == "(":
+            a = self.compare()
+            if self.take()[1] != ")":
+                self.fail("missing )")
+            return a
+        if kind == "op":
+            self.fail(t)
+        if self.peek() != "(":
+            return self.resolve(t, 0, self.line)
+        self.take()
+        if t in FUN:
+            args = [self.compare()]
+            while self.peek() == ",":
+                self.take(); args.append(self.compare())
+            if self.take()[1] != ")":
+                self.fail("missing )")
+            return f"_f_{t}({','.join(args)})"
+        if t.lower() == "steady_state":
+            name = self.take()[1]
+            if self.take()[1] != ")":
+                raise NeedsDynare(f"Line {self.line}: STEADY_STATE of an expression needs full Dynare; use it on one variable.")
+            return self.resolve(name, "ss", self.line)
+        if t.lower() in ("expectation", "diff", "adl", "pac_expectation", "var_expectation"):
+            raise NeedsDynare(f"Line {self.line}: the operator {t} needs full Dynare.")
+        sign, k = 1, self.take()                       # x(-1), x(+1)
+        while k[1] in ("+", "-"):
+            sign *= -1 if k[1] == "-" else 1
+            k = self.take()
+        if k[0] != "n" or "." in k[1] or self.take()[1] != ")":
+            raise ModError(f"Line {self.line}: '{t}(' is neither a known function nor a lead or lag such as {t}(-1).")
+        return self.resolve(t, sign * int(k[1]), self.line)
+
+
+def _func(args, codes):
+    env = {"_f_" + k: v for k, v in FUN.items()}
+    env.update(_pow=_pow, complex=complex, __builtins__={})
+    exec(compile(f"def f({args}):\n return [{','.join(codes)}]", "<model>", "exec"), env)       # codes are written by Expr only
+    return env["f"]
+
+
+# ------------------------------------------------------------------ the model file
+BLOCKS = {"model", "initval", "endval", "histval", "steady_state_model", "shocks", "estimated_params", "estimated_params_init", "estimated_params_bounds", "homotopy_setup",
+          "mshocks", "optim_weights", "osr_params_bounds", "occbin_constraints", "moment_calibration", "irf_calibration", "verbatim", "epilogue", "ramsey_constraints", "matched_moments",
+          "shock_groups", "conditional_forecast_paths", "heteroskedastic_shocks", "generate_irfs", "perfect_foresight_controlled_paths"}
+DYNARE_ONLY = {"estimation": "Bayesian or maximum-likelihood estimation", "simul": "a deterministic simulation", "perfect_foresight_setup": "a perfect-foresight simulation",
+               "perfect_foresight_solver": "a perfect-foresight simulation", "perfect_foresight_with_expectation_errors_setup": "a perfect-foresight simulation", "endval": "a perfect-foresight simulation",
+               "occbin_constraints": "an occasionally binding constraint (OccBin)", "occbin_setup": "OccBin", "occbin_solver": "OccBin",
+               "osr": "optimal simple rules", "osr_params": "optimal simple rules", "optim_weights": "optimal simple rules", "discretionary_policy": "discretionary policy", "ramsey_policy": "ramsey_policy (use ramsey_model with stoch_simul)",
+               "identification": "identification analysis", "dynare_sensitivity": "sensitivity analysis", "sensitivity": "sensitivity analysis", "method_of_moments": "the method of moments", "extended_path": "the extended path method",
+               "markov_switching": "Markov switching", "ms_estimation": "Markov switching", "varexo_det": "deterministic exogenous variables", "forecast": "forecasts", "conditional_forecast": "conditional forecasts", "shock_decomposition": "a shock decomposition",
+               "evaluate_planner_objective": "planner welfare", "homotopy_setup": "homotopy", "predetermined_variables": "predetermined_variables", "change_type": "change_type", "trend_var": "trend variables", "bvar_density": "BVARs"}
+IGNORED = {"varobs", "resid", "model_info", "model_diagnostics", "write_latex_dynamic_model", "write_latex_static_model", "write_latex_original_model", "write_latex_definitions", "write_latex_parameter_table",
+           "close", "clc", "clear", "warning", "disp", "save_params_and_steady_state", "print_bytecode_dynamic_model", "collect_latex_files", "figure", "histval", "dynatype", "dynasave"}
+
+
+class Model:
+    def __init__(self, text):
+        self.endo, self.exo, self.par, self.tex = [], [], {}, {}
+        self.eqs, self.init, self.ssm, self.cov = [], [], [], {}
+        self.linear, self.locals, self.sim, self.varlist, self.ramsey, self.objective = False, {}, None, [], None, None
+        self.check, self.notes = False, []
+        st = _statements(_preprocess(text))
+        i = 0
+        while i < len(st):
+            line, s = st[i]; i += 1
+            head = (re.match(r"[A-Za-z_]\w*", s) or [""])[0]
+            rest = s[len(head):].strip()
+            if head in BLOCKS and not rest.startswith("="):
+                body = []
+                while i < len(st) and st[i][1] != "end":
+                    body.append(st[i]); i += 1
+                if i >= len(st):
+                    raise ModError(f"Line {line}: the {head} block has no 'end;'.")
+                i += 1
+                if head in DYNARE_ONLY:
+                    raise NeedsDynare(f"Line {line}: this file uses {DYNARE_ONLY[head]}, which needs full Dynare.")
+                self.block(head, rest, body, line)
+            elif head in ("var", "varexo", "parameters") and not rest.startswith("="):
+                self.declare(head, rest, line)
+            elif re.match(r"=(?!=)", rest):
+                self.assign(head, rest[1:], line)
+            elif head in ("stoch_simul", "ramsey_model", "steady", "check"):
+                m = re.match(r"(?:\((.*)\))?\s*(.*)$", rest, re.S)
+                opt = _options(m.group(1) or "")
+                if head == "stoch_simul":
+                    self.sim, self.varlist = opt, re.findall(r"[A-Za-z_]\w*", re.sub(r"\$[^$]*\$", " ", m.group(2)))
+                elif head == "ramsey_model":
+                    self.ramsey = opt
+                elif head == "check":
+                    self.check = True
+            elif head == "planner_objective":
+                self.objective = (line, rest)
+            elif head in DYNARE_ONLY:
+                raise NeedsDynare(f"Line {line}: this file uses {DYNARE_ONLY[head]}, which needs full Dynare.")
+            elif head in IGNORED or s.startswith("options_.") or s.startswith("["):
+                continue
+            elif self.sim is not None or self.check:
+                self.notes.append(f"Line {line}: MATLAB code after the model was solved is not run here.")
+                break
+            elif not self.eqs and re.match(r"(for|while|if|function|load|set_param_value)\b", s):
+                raise NeedsDynare(f"Line {line}: MATLAB code ('{s.split(chr(10))[0][:40]}') before the model needs full Dynare.")
+            else:
+                raise ModError(f"Line {line}: cannot read '{s.split(chr(10))[0][:60]}'. Is a semicolon missing on the line before?")
+        if not self.endo:
+            raise ModError("No endogenous variables: the file needs a 'var' statement.")
+        if not self.eqs:
+            raise ModError("No model block found: the file needs 'model; ... end;'.")
+        self.parse_equations()
+
+    def declare(self, kind, rest, line):
+        rest = re.sub(r"\$[^$]*\$|\([^()]*\)", " ", rest)
+        for n in re.findall(r"[^\s,]+", rest):
+            if not re.fullmatch(r"[A-Za-z_]\w*", n):
+                raise ModError(f"Line {line}: '{n}' is not a valid name in the {kind} statement.")
+            if n in self.endo or n in self.exo or n in self.par:
+                raise ModError(f"Line {line}: {n} is declared twice.")
+            if kind == "parameters":
+                self.par[n] = math.nan
+            else:
+                (self.endo if kind == "var" else self.exo).append(n)
+
+    def number(self, text, line, extra=None):
+        extra = extra or {}
+
+        def resolve(n, k, ln):
+            if k not in (0, "ss"):
+                raise ModError(f"Line {ln}: leads and lags are not allowed here ({n}).")
+            v = extra.get(n, self.par.get(n))
+            if v is None and n in ("pi", "Inf", "inf", "NaN", "nan"):
+                v = {"pi": math.pi}.get(n, math.inf if n.lower() == "inf" else math.nan)
+            if v is None:
+                raise ModError(f"Line {ln}: {n} has no value yet.")
+            if isinstance(v, float) and math.isnan(v) and n in self.par and n not in extra:
+                raise ModError(f"Line {ln}: parameter {n} is used before it has a value.")
+            return f"complex({float(v)!r})" if math.isfinite(v) else f"complex('{v}')"
+        try:
+            v = _func("", [Expr(text, resolve, line).code])()[0]
+        except (OverflowError, ZeroDivisionError):
+            return math.nan
+        return v.real
+
+    def assign(self, name, text, line):
+        if name in self.endo or name in self.exo:
+            raise ModError(f"Line {line}: {name} is a variable; give starting values inside initval.")
+        if "[" in text or "'" in text:
+            raise NeedsDynare(f"Line {line}: MATLAB matrices or text need full Dynare.")
+        self.par_extra = getattr(self, "par_extra", {})
+        v = self.number(text, line, self.par_extra)
+        (self.par if name in self.par else self.par_extra)[name] = v
+
+    def block(self, head, rest, body, line):
+        opt = _options(rest.strip("()")) if rest else {}
+        if head == "model":
+            if "block" in opt or "bytecode" in opt:
+                pass
+            self.linear = "linear" in opt
+            for ln, s in body:
+                s = re.sub(r"^\s*\[[^\]]*\]", "", s).strip()
+                if s.startswith("#"):
+                    n, _, e = s[1:].partition("=")
+                    self.locals[n.strip()] = (ln, e)
+                else:
+                    self.eqs.append((ln, s))
+        elif head in ("initval", "steady_state_model"):
+            for ln, s in body:
+                n, eq, e = s.partition("=")
+                if not eq or not re.fullmatch(r"\s*[A-Za-z_]\w*\s*", n):
+                    raise NeedsDynare(f"Line {ln}: a steady state found by a MATLAB function needs full Dynare.")
+                (self.init if head == "initval" else self.ssm).append((ln, n.strip(), e))
+        elif head == "shocks":
+            self.shocks(body)
+        elif head == "verbatim":
+            raise NeedsDynare(f"Line {line}: a verbatim block needs full Dynare.")
+
+    def shocks(self, body):
+        cur = None
+        val = lambda t, ln: self.number(t, ln, getattr(self, "par_extra", {}))
+        for ln, s in body:
+            c = re.match(r"(var|corr)\s+(\w+)\s*(?:,\s*(\w+)\s*)?(?:=\s*(.+))?$", s, re.S)
+            if c:
+                k, a, b, v = c.groups()
+                for x in (a, b):
+                    if x and x not in self.exo:
+                        raise ModError(f"Line {ln}: {x} in the shocks block is not declared in varexo.")
+                cur = a
+                if v is not None:
+                    self.cov[(k, a, b or a)] = val(v, ln)
+            elif s.startswith("stderr") and cur:
+                self.cov[("var", cur, cur)] = val(s[6:], ln) ** 2
+            elif s.startswith("periods") or s.startswith("values"):
+                raise NeedsDynare(f"Line {ln}: shocks with 'periods' and 'values' are a perfect-foresight simulation, which needs full Dynare.")
+            else:
+                raise ModError(f"Line {ln}: cannot read '{s[:40]}' in the shocks block.")
+
+    def parse_equations(self):
+        """Python functions for the residuals; auxiliary variables carry leads and lags longer than one period."""
+        self.names, self.aux = list(self.endo), {}
+        extra_eq, uses = [], set()
+        idx = {n: i for i, n in enumerate(self.names)}
+        p = {n: i for i, n in enumerate(self.par)}
+
+        def add(name, base, code):
+            idx[name] = len(self.names); self.names.append(name); self.aux[name] = base
+            extra_eq.append(code(idx[name]))
+
+        def ref(i, k):
+            uses.add((i, k))
+            return f"{'l' if k < 0 else 'f' if k > 0 else 'y'}[{i}]"
+
+        def resolve(n, k, ln, seen=()):
+            if n in self.locals:
+                if k == "ss" or k != 0:
+                    raise NeedsDynare(f"Line {ln}: leads, lags or STEADY_STATE of the local variable {n} need full Dynare.")
+                if n in seen:
+                    raise ModError(f"Line {ln}: the local variable {n} is defined by itself.")
+                l2, e = self.locals[n]
+                return Expr(e, lambda a, b, c: resolve(a, b, c, seen + (n,)), l2).code
+            if n in idx and n not in self.aux:
+                if k == "ss":
+                    return f"s[{idx[n]}]"
+                step, cur = (1 if k > 0 else -1), n
+                for j in range(1, abs(k)):
+                    nm = f"AUX_{n}_{'lead' if step > 0 else 'lag'}_{j}"
+                    if nm not in idx:
+                        prev = idx[cur]
+                        add(nm, n, lambda me, prev=prev: f"({ref(me, 0)}-{ref(prev, step)})")
+                    cur = nm
+                return ref(idx[cur], 0 if k == 0 else step)
+            if n in self.exo:
+                if k == "ss":
+                    return "complex(0.0)"
+                j = self.exo.index(n)
+                if k == 0:
+                    return f"e[{j}]"
+                if k > 0:
+                    raise NeedsDynare(f"Line {ln}: a lead on the shock {n} needs full Dynare.")
+                cur = f"AUX_{n}_0"
+                if cur not in idx:
+                    add(cur, None, lambda me: f"({ref(me, 0)}-e[{j}])")
+                for m in range(1, -k):
+                    nm = f"AUX_{n}_{m}"
+                    if nm not in idx:
+                        prev = idx[cur]
+                        add(nm, None, lambda me, prev=prev: f"({ref(me, 0)}-{ref(prev, -1)})")
+                    cur = nm
+                return ref(idx[cur], -1)
+            if k != 0 and k != "ss" and n in p:
+                raise ModError(f"Line {ln}: the parameter {n} cannot have a lead or lag.")
+            if n in p:
+                return f"p[{p[n]}]"
+            if n == "pi":
+                return f"complex({math.pi!r})"
+            raise ModError(f"Line {ln}: {n} is not declared as a variable, shock or parameter.")
+
+        codes = []
+        for ln, s in self.eqs:
+            sides = re.split(r"(?<![=<>!])=(?!=)", s)
+            if len(sides) > 2:
+                raise ModError(f"Line {ln}: this equation has two '=' signs. Is a semicolon missing?  {' '.join(s.split())[:80]}")
+            c = [Expr(x, resolve, ln).code for x in sides]
+            codes.append(f"({c[0]}-{c[1]})" if len(c) == 2 else c[0])
+        n, m = len(self.endo), len(codes)
+        if n != m and not (self.ramsey is not None and m < n):
+            raise ModError(f"The model has {m} equation{'s' * (m != 1)} for {n} endogenous variable{'s' * (n != 1)}. They must be equal.")
+        self.f = _func("l,y,f,e,p,s", codes + extra_eq)
+        self.lagged = sorted({i for i, k in uses if k < 0}); self.leading = sorted({i for i, k in uses if k > 0})
+
+    # -------------------------------------------------------------- steady state
+    def params(self):
+        return [complex(v) for v in self.par.values()]
+
+    def steady(self):
+        n, ne = len(self.names), len(self.exo)
+        idx = {k: i for i, k in enumerate(self.names)}
+        z = np.zeros(n)
+        vals = dict(getattr(self, "par_extra", {}))
+        vals.update({v: 0.0 for v in self.exo})
+        if self.ssm:
+            for ln, name, e in self.ssm:
+                v = self.number(e, ln, vals)
+                if name in self.par:
+                    self.par[name] = v
+                vals[name] = v
+        else:
+            for ln, name, e in self.init:
+                vals[name] = self.number(e, ln, vals)
+        for i, name in enumerate(self.names):
+            z[i] = vals.get(self.aux.get(name, name) or "", 0.0)
+        missing = [k for k, v in self.par.items() if math.isnan(v)]
+        if missing:
+            raise ModError("These parameters have no value: " + ", ".join(missing) + ".")
+        p, e0 = self.params(), [0j] * ne
+
+        def F(x):
+            c = [complex(v) for v in x]
+            try:
+                return np.array([v.real for v in self.f(c, c, c, e0, p, c)])
+            except (OverflowError, ZeroDivisionError):
+                return np.full(len(self.eqs) + n - len(self.endo), np.nan)
+
+        def J(x):
+            out = np.empty((n, n))
+            for j in range(n):
+                c = [complex(v) for v in x]; c[j] += 1e-20j
+                out[:, j] = [v.imag / 1e-20 for v in self.f(c, c, c, e0, p, c)]
+            return out
+        r = F(z)
+        good = lambda r: np.all(np.isfinite(r)) and np.max(np.abs(r)) < 1e-9
+        if self.ramsey is not None:
+            if not good(r):
+                raise NeedsDynare("Optimal policy is solved here only for models whose steady state is zero.")
+            return z
+        if not good(r):
+            if self.ssm:
+                k = int(np.nanargmax(np.abs(r))) if np.any(np.isfinite(r)) else 0
+                if not (np.all(np.isfinite(r)) and np.max(np.abs(r)) < 1e-5):
+                    ln, s = self.eqs[min(k, len(self.eqs) - 1)]
+                    raise ModError(f"The steady_state_model block does not solve the model. The equation on line {ln} has residual {r[k]:.4g}: {' '.join(s.split())[:80]}")
+                return z
+            z = self.newton(F, J, z, good)
+        z[np.abs(z) < 1e-15] = 0.0
+        return z
+
+    def newton(self, F, J, z, good):
+        starts = [z] + [np.where(z == 0, s, z) for s in (0.1, 1.0)]
+        for x in starts:
+            r = F(x)
+            if not np.all(np.isfinite(r)):
+                continue
+            for _ in range(400):
+                if good(r):
+                    return x
+                try:
+                    d = np.linalg.lstsq(J(x), -r, rcond=None)[0]
+                except (np.linalg.LinAlgError, OverflowError, ZeroDivisionError):
+                    break
+                t, best = 1.0, np.sum(r * r)
+                while t > 1e-10:
+                    r2 = F(x + t * d)
+                    if np.all(np.isfinite(r2)) and np.sum(r2 * r2) < best * (1 - 1e-4 * t) or (np.all(np.isfinite(r2)) and good(r2)):
+                        break
+                    t /= 2
+                else:
+                    break
+                x, r = x + t * d, r2
+            if good(r):
+                return x
+        raise ModError("The steady state was not found from the starting values. Give closer values in initval, or write a steady_state_model block.")
+
+    # -------------------------------------------------------------- first-order solution
+    def jacobian(self, z):
+        n, ne, p = len(self.names), len(self.exo), self.params()
+        base = [complex(v) for v in z]
+
+        def col(which, j):
+            a = {"l": list(base), "y": list(base), "f": list(base), "e": [0j] * ne}
+            a[which][j] += 1e-20j
+            return [v.imag / 1e-20 for v in self.f(a["l"], a["y"], a["f"], a["e"], p, base)]
+        m = len(self.f(base, base, base, [0j] * ne, p, base))
+        C, B, A, D = np.zeros((m, n)), np.zeros((m, n)), np.zeros((m, n)), np.zeros((m, ne))
+        for j in range(n):
+            B[:, j] = col("y", j)
+        for j in self.lagged:
+            C[:, j] = col("l", j)
+        for j in self.leading:
+            A[:, j] = col("f", j)
+        for j in range(ne):
+            D[:, j] = col("e", j)
+        if not all(np.all(np.isfinite(x)) for x in (A, B, C, D)):
+            raise ModError("The derivatives are not finite at the steady state. Is a variable zero inside log() or a denominator?")
+        return A, B, C, D
+
+    def planner(self, A, B, C, D):
+        far, pv = np.linspace(0.5, 1.5, B.shape[1]), self.params()          # is the model linear? test it away from the steady state
+        c, e1 = [complex(v) for v in far], [0.7 + 0j] * len(self.exo)
+        try:
+            gap = np.max(np.abs(np.real(self.f(c, c, c, e1, pv, [0j] * len(c))) - (A + B + C) @ far - D @ np.full(len(e1), 0.7)))
+        except (OverflowError, ZeroDivisionError):
+            gap = math.inf
+        if self.objective is None or not gap < 1e-9:
+            raise NeedsDynare("Optimal policy (ramsey_model) is solved here for linear models with a quadratic planner_objective.")
+        ln, text = self.objective
+        n, p, idx = len(self.names), list(self.par), {k: i for i, k in enumerate(self.endo)}
+
+        def resolve(v, k, line):
+            if v in idx and k == 0:
+                return f"y[{idx[v]}]"
+            if v in self.par:
+                return f"p[{p.index(v)}]"
+            raise NeedsDynare(f"Line {line}: this planner_objective needs full Dynare.")
+        u = _func("y,p", [Expr(text, resolve, ln).code])
+        pv, W = self.params(), np.zeros((n, n))
+
+        def grad(x):
+            g = np.zeros(n)
+            for j in range(len(self.endo)):
+                c = [complex(v) for v in x]; c[j] += 1e-20j
+                g[j] = u(c, pv)[0].imag / 1e-20
+            return g
+        g0 = grad(np.zeros(n))
+        for j in range(len(self.endo)):
+            W[:, j] = grad(np.eye(n)[j]) - g0
+        t = np.linspace(1, 2, n)
+        if np.max(np.abs(g0)) > 1e-10 or np.max(np.abs(grad(t) - W @ t)) > 1e-8:
+            raise NeedsDynare("The planner_objective must be quadratic without linear terms to be solved here.")
+        b = self.ramsey.get("planner_discount", "1")
+        beta = self.number(b, ln, getattr(self, "par_extra", {}))
+        m = A.shape[0]
+        Z, Zm, W = np.zeros((m, m)), np.zeros((n, n)), (W + W.T) / 2
+        self.multipliers = m
+        return (np.block([[A, Z], [Zm, beta * C.T]]), np.block([[B, Z], [W, B.T]]), np.block([[C, Z], [Zm, A.T / beta]]), np.vstack([D, np.zeros((n, D.shape[1]))]))
+
+    def solve(self):
+        z = self.steady()
+        A, B, C, D = self.jacobian(z)
+        self.multipliers = 0
+        if self.ramsey is not None:
+            A, B, C, D = self.planner(A, B, C, D)
+            z = np.concatenate([z, np.zeros(self.multipliers)])
+        n = B.shape[0]
+        P = [j for j in range(n) if np.any(C[:, j] != 0) or j in self.lagged and self.ramsey is None]
+        F = [j for j in range(n) if np.any(A[:, j] != 0) or j in self.leading and self.ramsey is None]
+        S = [j for j in range(n) if j not in P and j not in F]
+        q = np.linalg.qr(B[:, S], mode="complete")[0].T[len(S):] if S else np.eye(n)
+        a, b, c = q @ A, q @ B, q @ C
+        nP, nF, nd = len(P), len(F), n - len(S)
+        L, R = np.zeros((nP + nF, nP + nF)), np.zeros((nP + nF, nP + nF))      # L [P(t); F(t+1)] = R [P(t-1); F(t)]
+        L[:nd, :nP], L[:nd, nP:] = b[:, P], a[:, F]
+        R[:nd, :nP] = -c[:, P]
+        for k, j in enumerate(F):
+            if j not in P:
+                R[:nd, nP + k] = -b[:, j]
+        row = nd
+        for k, j in enumerate(F):
+            if j in P:
+                L[row, P.index(j)] = 1; R[row, nP + k] = 1; row += 1
+        out = {"z": z}
+        if nP + nF:
+            stable = lambda al, be: np.abs(al) < QZ * np.abs(be)
+            aa, bb, al, be, _, Zq = linalg.ordqz(R, L, sort=stable, output="complex")
+            if np.any((np.abs(al) < 1e-12) & (np.abs(be) < 1e-12)):
+                raise ModError("The model equations are not independent: one follows from the others, or a variable is not determined.")
+            with np.errstate(divide="ignore", invalid="ignore"):
+                mod = np.where(np.abs(be) < 1e-13 * np.maximum(1, np.abs(al)), np.inf, np.abs(al) / np.abs(be))
+            ns = int(np.sum(stable(al, be)))
+            out.update(moduli=np.sort(mod), unstable=len(mod) - ns, forward=nF)
+            if ns != nP:
+                return out
+            Z11, Z21 = Zq[:nP, :nP], Zq[nP:, :nP]
+            if nP and np.linalg.cond(Z11) > 1e13:
+                out["rank"] = False
+                return out
+            gF = np.real(Z21 @ np.linalg.inv(Z11)) if nP else np.zeros((nF, 0))      # F(t) = gF P(t-1)
+        else:
+            gF = np.zeros((0, 0)); out.update(moduli=np.array([]), unstable=0, forward=0)
+        M = B.copy()
+        if nF:
+            M[:, P] += A[:, F] @ gF
+        try:
+            G, H = -np.linalg.solve(M, C[:, P]), -np.linalg.solve(M, D)
+        except np.linalg.LinAlgError:
+            raise ModError("The model equations are not independent: one follows from the others, or a variable is not determined.")
+        out.update(G=G, H=H, P=P)
+        return out
+
+
+# ------------------------------------------------------------------ results
+def _sigma(m):
+    k = len(m.exo); S = np.zeros((k, k))
+    at = m.exo.index
+    for (kind, a, b), v in m.cov.items():
+        if kind == "var":
+            S[at(a), at(b)] = S[at(b), at(a)] = v
+    for (kind, a, b), v in m.cov.items():
+        if kind == "corr":
+            S[at(a), at(b)] = S[at(b), at(a)] = v * math.sqrt(S[at(a), at(a)] * S[at(b), at(b)])
+    return S
+
+
+def _moments(G, H, P, S, keep, hp, lags):
+    """Autocovariances of the variables in keep; NaN for variables that inherit a unit root."""
+    nP = len(P); T, Hs = G[P], H[P]
+    g, h = G[keep], H[keep]
+    if hp:
+        N, acc = 512, [np.zeros((len(keep), len(keep))) for _ in range(lags + 1)]
+        for w in 2 * math.pi * np.arange(1, N) / N:
+            k = 4 * hp * (1 - math.cos(w)) ** 2
+            x = g @ np.linalg.solve(np.eye(nP) * np.exp(1j * w) - T, Hs.astype(complex)) + h
+            s = (k / (1 + k)) ** 2 * (x @ S @ x.conj().T)
+            for i in range(lags + 1):
+                acc[i] += np.real(s * np.exp(1j * w * i)) / N
+        return acc
+    if nP == 0:
+        return [h @ S @ h.T] + [np.zeros((len(keep),) * 2)] * lags
+    Tr, U, nu = linalg.schur(T, output="real", sort=lambda a, b=0.0: abs(complex(a) + 1j * b) > 1 - 1e-6)
+    U2, T22, Hu = U[:, nu:], Tr[nu:, nu:], (U.T @ Hs)[nu:]
+    Q = Hu @ S @ Hu.T
+    V = linalg.solve_discrete_lyapunov(T22, Q) if len(T22) else np.zeros((0, 0))
+    gu, unit = g @ U2, np.max(np.abs(g @ U[:, :nu]), axis=1, initial=0) > 1e-6
+    out = [gu @ V @ gu.T + h @ S @ h.T]
+    cross = T22 @ V @ gu.T + Hu @ S @ h.T            # cov of the stable states with the variables, one step on
+    for _ in range(lags):
+        out.append(gu @ cross); cross = T22 @ cross
+    for x in out:
+        x[unit, :] = np.nan; x[:, unit] = np.nan
+    return out
+
+
+def _n(v):
+    v = float(v)
+    return v if math.isfinite(v) else None
+
+
+def solve(text):
+    m = Model(text)
+    sol = m.solve()
+    z, names = sol["z"], m.names + [f"MULT_{i + 1}" for i in range(m.multipliers)]
+    show = list(range(len(m.endo)))
+    opt = m.sim or {}
+    num = lambda k, d: int(float(m.number(str(opt[k]), 0, getattr(m, "par_extra", {})))) if k in opt and opt[k] is not True else d
+    res = {"ok": True, "solver": "browser", "notes": list(m.notes)}
+    res["steady_state"] = [{"name": names[i], "value": _n(z[i])} for i in show]
+    res["parameters"] = [{"name": k, "value": _n(v)} for k, v in m.par.items()]
+    res["shocks"] = list(m.exo)
+    good = "G" in sol
+    mod = sol["moduli"]
+    res["blanchard_kahn"] = {"eigenvalue_moduli": [_n(v) for v in mod], "n_unstable": sol["unstable"], "n_forward": sol["forward"], "satisfied": good}
+    res["irfs"] = []
+    log = ["OES browser solver (first-order perturbation, method of Klein 2000)", "", "STEADY STATE", *[f"{names[i]:<14}{z[i]:>16.6f}" for i in show], "",
+           "EIGENVALUES (modulus)", *[f"{v:>16.6g}" for v in mod], "", f"There are {sol['unstable']} eigenvalue(s) larger than 1 in modulus for {sol['forward']} forward-looking variable(s).",
+           "The rank condition is " + ("verified." if good else "NOT verified.")]
+    if not good:
+        why = "no stable solution" if sol["unstable"] > sol["forward"] else "many stable solutions (indeterminacy)" if sol["unstable"] < sol["forward"] else "no unique stable solution"
+        res["notes"].append(f"Blanchard-Kahn conditions are not satisfied: {why}. Impulse responses exist only for a unique stable solution.")
+    if good and m.sim is not None:
+        G, H, P, S = sol["G"], sol["H"], sol["P"], _sigma(m)
+        if opt.get("order", "2") not in ("1", True) and not m.linear:
+            res["notes"].append("Solved to first order. The file asks for order " + str(opt.get("order", "2 (Dynare's default when order is not given)")) + "; higher orders need full Dynare.")
+        if num("periods", 0) > 0:
+            res["notes"].append("Moments are theoretical; the file asks for a random simulation (periods), which is not run here.")
+        if "loglinear" in opt:
+            zz = np.concatenate([z])
+            if np.any(zz <= 0):
+                raise ModError("The loglinear option needs a positive steady state for every variable: " + ", ".join(names[i] for i in range(len(zz)) if zz[i] <= 0) + ".")
+            G = G / zz[:, None] * zz[P][None, :]; H = H / zz[:, None]
+        for f in ("bandpass_filter", "one_sided_hp_filter"):
+            if f in opt:
+                raise NeedsDynare(f"The option {f} needs full Dynare.")
+        bad = [v for v in m.varlist if v not in m.endo]
+        if bad:
+            raise ModError(f"{', '.join(bad)} in stoch_simul is not an endogenous variable.")
+        keep = [m.endo.index(v) for v in m.varlist] or show
+        T = num("irf", 40)
+        if T > 0 and m.exo:
+            lam = np.linalg.eigvalsh(S)
+            if lam.min(initial=0) < -1e-12 * max(1, lam.max(initial=0)):
+                raise ModError("The covariance matrix of the shocks is not positive semi-definite. Check the correlations.")
+            act = [j for j in range(len(m.exo)) if S[j, j] > 0]
+            K = np.zeros_like(S)
+            if act:
+                K[np.ix_(act, act)] = np.linalg.cholesky(S[np.ix_(act, act)] + 1e-14 * np.eye(len(act)) * (0 if np.allclose(S, np.diag(np.diag(S))) else S.max()))
+            for j in act:
+                x = H @ K[:, j]; path = [x]
+                for _ in range(T - 1):
+                    x = G @ x[P]; path.append(x)
+                path = np.array(path)
+                for i in keep:
+                    res["irfs"].append({"variable": names[i], "shock": m.exo[j], "values": [float(v) for v in path[:, i]], "steady_state": _n(z[i])})
+        if "nomoments" not in opt:
+            lags = min(max(num("ar", 5), 1), 20)
+            hp = float(m.number(str(opt["hp_filter"]), 0)) if "hp_filter" in opt else 0
+            ac = _moments(G, H, P, S, keep, hp, lags)
+            v0 = np.diag(ac[0]); v0 = np.where(np.abs(v0) < 1e-24, 0, v0); sd = np.sqrt(np.maximum(v0, 0))
+            with np.errstate(divide="ignore", invalid="ignore"):
+                corr = ac[0] / np.outer(sd, sd)
+                auto = np.array([np.diag(a) / v0 for a in ac[1:]]).T
+            res["moments"] = {"variables": [names[i] for i in keep], "std": [_n(v) for v in sd], "variance": [_n(v) for v in v0],
+                              "correlation": [[_n(v) for v in r] for r in corr], "autocorrelation": [[_n(v) for v in r] for r in auto]}
+            log += ["", "THEORETICAL MOMENTS" + (f" (HP filter, lambda = {hp:g})" if hp else ""), f"{'VARIABLE':<14}{'STD. DEV.':>14}{'VARIANCE':>14}",
+                    *[f"{names[i]:<14}{sd[k]:>14.6f}{v0[k]:>14.6g}" for k, i in enumerate(keep)]]
+        states = [names[j] + "(-1)" for j in P] + m.exo
+        log += ["", "POLICY AND TRANSITION FUNCTIONS", f"{'':<14}" + "".join(f"{names[i][:12]:>13}" for i in keep),
+                *[f"{s[:13]:<14}" + "".join(f"{(G[i, k] if k < len(P) else H[i, k - len(P)]):>13.6f}" for i in keep) for k, s in enumerate(states)]]
+    if m.sim is None:
+        res["notes"].append("Add stoch_simul(order=1, irf=40); to get impulse responses and moments.")
+    res["log"] = "\n".join(log + ([""] + res["notes"] if res["notes"] else []))
+    return res
+
+
+def run_json(text):
+    import json
+    try:
+        return json.dumps(solve(text))
+    except NeedsDynare as e:
+        return json.dumps({"ok": False, "needs_dynare": True, "error": str(e), "log": ""})
+    except ModError as e:
+        return json.dumps({"ok": False, "error": str(e), "log": ""})
+    except RecursionError:
+        return json.dumps({"ok": False, "error": "An expression in the model is nested too deeply.", "log": ""})
