@@ -119,7 +119,7 @@ const level = p => p < 0.01 ? "1%" : p < 0.05 ? "5%" : p < 0.1 ? "10%" : "";
 const clause = h => /\b(is|are|does|do|has|have|equals|follows?|cannot|holds?)\b/i.test(h) ? ` that ${h}` : /^(none|not)\b/i.test(h) ? ` (${h})` : /^(no|equal|normal|a unit|unit|stationar|homo|zero|constant|linear|independen|exogen|common|slope|correct|parallel)/i.test(h) ? ` of ${h}` : ` (${h})`;
 
 // ---------------------------------------------------------------- the report
-const DEFAULT = {title: "", author: "", question: "", source: "", labels: {}, digits: 3, words: true, links: true, own: false, grey: true, pre: true, figures: true, diag: true, robust: true, replication: true};
+const DEFAULT = {title: "", author: "", question: "", source: "", labels: {}, digits: 3, words: true, links: true, own: false, grey: true, pre: true, datafig: true, extra: true, figures: true, diag: true, robust: true, replication: true};
 
 /* run: {out, model, spec, ops, data, example}; returns {title, author, blocks}. Block kinds: h (l: level), p, eq, table, fig, code, ref. */
 function build(run, options) {
@@ -154,7 +154,9 @@ function build(run, options) {
   }
 
   // ---- facts of one table in words
-  const reports = (out.test_reports || []).map(r => ({...r, from: (r.extra.find(e => e[0] === "Reported in") || [])[1] || (/^Step \d+,|^Panel unit-root/.test(r.name) ? r.name.slice(0, r.name.lastIndexOf(": ")) : "")}));
+  const reports = (out.test_reports || []).map(r => ({...r, from: (r.extra.find(e => e[0] === "Reported in") || [])[1] || (/^Step \d+,|^Panel unit-root/.test(r.name) ? r.name.slice(0, r.name.lastIndexOf(": ")) : "")})), src = new Map();
+  if (o.extra) (run.extra || []).forEach(x => x.out.tables.forEach(t => src.set(t, x)));
+  const own1 = t => { const x = src.get(t); if (!x) return reports.filter(r => r.from === t.title); return (x.out.test_reports || []).filter(r => (r.extra.find(e => e[0] === "Reported in") || [])[1] === t.title); };
   const tellOne = (r, x) => `${isNum(x.stat) ? `statistic = ${f(x.stat)}, ` : ""}p ${pval(x.p).startsWith("<") ? "< 0.001" : "= " + pval(x.p)}`;
   function tests(rs, title, note) {          // decisions grouped by null hypothesis
     const bare = s => { let x = String(s); if (title && x.startsWith(title + ": ")) x = x.slice(title.length + 2); return stripStep(x).trim(); }, h0n = [...plain(note).matchAll(/H0: ([^.;(]+)/g)], common = h0n.length === 1 ? h0n[0][1].trim() : "";
@@ -210,8 +212,8 @@ function build(run, options) {
     });
     return out.join(" ");
   }
-  const isTests = t => reports.some(r => r.from === t.title);
-  const facts = t => { if (!o.words) return ""; if (/unit-root tests$/i.test(t.title) && t.columns.includes("Order of integration")) return units(t); if (/^Descriptive statistics$/.test(stripStep(t.title))) return describe(t); return coefTable(t) && !isTests(t) || coefTable(t) && coefTable(t).p > 0 && /^(Variable|Coefficient|Parameter)$/.test(t.columns[0]) ? coefs(t) : isTests(t) ? tests(reports.filter(r => r.from === t.title), t.title, t.note) : decomposition(t); };
+  const isTests = t => own1(t).length > 0;
+  const facts = t => { if (!o.words) return ""; if (/unit-root tests$/i.test(t.title) && t.columns.includes("Order of integration")) return units(t); if (/^Descriptive statistics$/.test(stripStep(t.title))) return describe(t); return coefTable(t) && !isTests(t) || coefTable(t) && coefTable(t).p > 0 && /^(Variable|Coefficient|Parameter)$/.test(t.columns[0]) ? coefs(t) : isTests(t) ? tests(own1(t), t.title, t.note) : decomposition(t); };
   const name = t => { const s = stripStep(t.title).replace(/^For comparison: (.*)$/, "$1, for comparison").replace(/ \((?:H0|largest)[^)]*\)$/, ""), eq = /^Equation: (.+)$/.exec(s); return eq ? `the estimates of the equation for ${T(eq[1])}` : /^the /i.test(s) ? low(s) : /^(Choosing|Reading|Pooling|Which|Against|By|With|All|How|Several|What)\b/.test(s) && !/\?$/.test(s) ? `further results (${low(s)})` : cols.has(s.split(/[ :]/)[0]) || /^\S+'s /.test(s) ? T(s) : `the ${low(s)}`; };
   const put = (t, key, foot, extra) => { P(key, [/\?$/.test(t.title) ? `${next()} addresses the question: ${T(stripStep(t.title))}` : `${next()} reports ${name(t)}.`, facts(t), extra]); table(paper(t, foot)); };
 
@@ -236,14 +238,19 @@ function build(run, options) {
   const rank = k => k === spec.y || k === y ? -1 : xs.includes(k) ? xs.indexOf(k) : 99, shown = names.filter(k => xs.includes(k) || k === spec.y || k === y || k === spec.unit || k === spec.time).sort((a, b) => rank(a) - rank(b));
   if (shown.length) { P("vars", `${next()} matches the variable names of this paper to the columns of the data file.`); table({title: "Variables", columns: ["Variable", "Column in the data file", "Role"], rows: shown.map(k => [o.labels[k], k, k === spec.y || k === y ? "Dependent variable" : xs.includes(k) ? "Explanatory variable" : k === spec.unit ? "Unit identifier" : "Time variable"]), note: "", foot: [], text: true}); }
   if (groups.data.length) { H2("Descriptive statistics"); groups.data.forEach(t => put(t, "desc")); }
+  if (o.datafig && run.data1 && run.data1.charts.length) {
+    const d = run.data1, C = d.charts; nf++; const say = c => { const y1 = c.series[0].y, k = y1.map((v, i) => i).filter(i => isNum(y1[i])); if (k.length < 3) return ""; const a = k[0], b = k[k.length - 1], hi = k.reduce((m, i) => y1[i] > y1[m] ? i : m, a), lo = k.reduce((m, i) => y1[i] < y1[m] ? i : m, a); return `${T(c.v)} is ${f(y1[a])} in ${c.x[a]} and ${f(y1[b])} in ${c.x[b]}, with a minimum of ${f(y1[lo])} in ${c.x[lo]} and a maximum of ${f(y1[hi])} in ${c.x[hi]}.`; };
+    P("datafig", [`Figure ${nf} plots ${d.kind === "time" ? `the ${C.length > 1 ? "variables" : "variable"} over time${d.many ? ", as the average across units in each period" + (C.some(c => c.band) ? ", with the range between the 25th and 75th percentiles shaded" : "") : ""}` : `the distribution of the ${C.length > 1 ? "variables" : "variable"}`}.`, o.words && d.kind === "time" ? C.slice(0, 5).map(say).filter(Boolean).join(" ") : ""]);
+    blocks.push({k: "fig", id: id("f"), n: nf, index: run.dataIndex, title: d.kind === "time" ? (C.length > 1 ? "The variables over time" : `${T(C[0].v)} over time`) : C.length > 1 ? "Distribution of the variables" : `Distribution of ${T(C[0].v)}`});
+  }
   if (o.pre && groups.pre.length) { H2("Preliminary tests"); groups.pre.forEach(t => put(t, "pre")); }
   link("link", `${model.nodata && !run.data ? "With the inputs described" : "With the data described"}, which specification${seText ? " and which standard errors are" : " is"} used for estimation?`);
 
   // method
   H("Method"); H2("Specification");
   const eq = equation(model.id, spec), named = model.name.replace(/ with diagnostics$/, "").replace(/ workflow\b/, "");
-  const text = [JSON.stringify(out.tables.map(t => [t.title, t.columns, t.rows.map(r => r[0])])), JSON.stringify(reports.map(r => r.name)), hdr["Standard errors"] || ""].join(" ");
-  const own = REFS.filter(r => r[0] && r[0].test(model.id)).map(r => r[2]).sort(), tested = REFS.filter(r => !(r[0] && r[0].test(model.id)) && r[1] && r[1].test(text)).map(r => r[2]).sort();
+  const xs1 = o.extra ? run.extra || [] : [], text = [JSON.stringify(out.tables.concat(...xs1.map(x => x.out.tables)).map(t => [t.title, t.columns, t.rows.map(r => r[0])])), JSON.stringify(reports.concat(...xs1.map(x => x.out.test_reports || [])).map(r => r.name)), hdr["Standard errors"] || ""].join(" ");
+  const own = REFS.filter(r => r[0] && r[0].test(model.id)).map(r => r[2]).sort(), tested = REFS.filter(r => !(r[0] && r[0].test(model.id)) && (r[1] && r[1].test(text) || r[0] && xs1.some(x => r[0].test(x.model.id)))).map(r => r[2]).sort();
   P("method", [`The method is ${/ (test|model|filter|estimator)$/.test(named) ? "the " : ""}${low(named)}${seText ? `, with ${seText}` : ""}.`, own.length ? `The estimator follows ${list(own.map(cite))}.` : "", eq ? "The estimated equation is" : ""]);
   if (eq) { eq.forEach((e, i) => blocks.push({k: "eq", id: id("eq"), n: i + 1, tokens: e.map(t => t.v ? {...t, v: L(t.v)} : t)})); P("eqwords", EQ_WORDS[model.id.replace("ardl_boot", "ardl").replace("granger_ty", "var")]); }
   const skip = /^(Model|Group|Dependent variable|Outcome|Observations used|Sample|Units in data|Standard errors|Time variable|Unit identifier)$/, set = (out.header || []).filter(h => !skip.test(h.label) && String(h.value).trim());
@@ -278,6 +285,9 @@ function build(run, options) {
     if (hasRob) link("link", "Do the estimates change when the specification changes?");
   }
   if (hasRob) { H("Robustness"); groups.robust.forEach(t => { P("robust", [`${next()} repeats the estimation with other choices.`, o.words ? robustness(t) || (isTests(t) ? "" : facts(t)) : ""]); table(paper(t)); }); }
+  if (o.extra && (run.extra || []).length) {
+    H("Additional tests"); let last = ""; run.extra.forEach(x => { if (x.label !== last) H2(american(x.label)); last = x.label; x.out.tables.filter(t => t.rows.some(r => r.slice(1).some(v => v != null && v !== "")) && !/^Step \d/.test(t.title)).forEach(t => { P("extra", [`${next()} reports ${name(t)}${x.sub && !t.title.includes(x.sub) ? ` for ${T(x.sub)}` : ""}.`, facts(t)]); const q = paper(t); table({...q, title: x.sub && !t.title.includes(x.sub) ? `${q.title}: ${T(x.sub)}` : q.title, note: q.note.replace(sampleNote + " ", "").replace(/(Robust|Clustered|Standard errors are clustered)[^.]*\.\s*(?=\* p)/i, "")}); }); });
+  }
   if (o.own) { H("Conclusion"); P("own", "[TO WRITE: answer to the opening question, contribution, strengths and limitations, what is missing, future research and policy implications]"); }
   if (o.replication) {
     H("Replication"); P("rep", `The call below repeats the estimation with the data file ${run.data ? run.data : "used here"}. The platform is available at https://tuhingm.github.io/almamun/oes/.`);

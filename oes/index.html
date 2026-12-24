@@ -84,7 +84,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <link rel="stylesheet" href="../assets/css/site-header.css">
 <link rel="stylesheet" href="../assets/css/share.css">
 <link rel="stylesheet" href="../assets/css/author-note.css">
-<link rel="stylesheet" href="workspace.css?v=20261224e">
+<link rel="stylesheet" href="workspace.css?v=20261224f">
 <script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tuhingm.github.io/almamun/oes/#webpage","url":"https://tuhingm.github.io/almamun/oes/","name":"OES: Free Online Econometrics Software, 273 Models","description":"Open Econometric Systems: run 273 models free in your browser: time series, panel, causal, Bayesian, ML, statistics and policy optimization.","isPartOf":{"@id":"https://tuhingm.github.io/almamun/#website"},"inLanguage":"en","author":{"@id":"https://tuhingm.github.io/almamun/#person"},"copyrightHolder":{"@id":"https://tuhingm.github.io/almamun/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://tuhingm.github.io/almamun/assets/og/oes/index.jpg"},"mainEntity":{"@id":"https://tuhingm.github.io/almamun/oes/#app"},"breadcrumb":{"@id":"https://tuhingm.github.io/almamun/oes/#breadcrumb"}},{"@type":"Person","@id":"https://tuhingm.github.io/almamun/#person","name":"Tuhin G. M. Al Mamun","alternateName":["Tuhin Al Mamun","Tuhin","Tuhin G M Al Mamun","Tuhin G.M. Al Mamun","Tuhin GM Al Mamun","T. G. M. Al Mamun","TGM Al Mamun","Al Mamun Tuhin","Tuhin Al Mamun, Ph.D.","Dr. Tuhin Al Mamun"],"givenName":"Tuhin","familyName":"Al Mamun","honorificSuffix":"Ph.D.","url":"https://tuhingm.github.io/almamun/","image":"https://tuhingm.github.io/almamun/assets/og-image.jpg","jobTitle":"Economist and Quantitative Researcher","description":"Economist and quantitative researcher working on monetary and fiscal policy, DSGE and HANK models, environmental economics and econometrics.","alumniOf":{"@type":"CollegeOrUniversity","name":"Hannam University","address":"Daejeon, South Korea"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Ph.D. in Economics","recognizedBy":{"@type":"CollegeOrUniversity","name":"Hannam University"}},"nationality":{"@type":"Country","name":"Bangladesh"},"knowsAbout":["Monetary policy","Fiscal policy","Macroeconomics","DSGE models","Heterogeneous Agent New Keynesian (HANK) models","Bayesian estimation","Econometrics","Time-series econometrics","Panel data econometrics","Causal inference","Environmental economics","Climate economics","Statistics"],"sameAs":["https://orcid.org/0009-0005-0275-6922","https://scholar.google.com/citations?user=CMV8R_0AAAAJ&hl=en","https://www.scopus.com/authid/detail.uri?authorId=59544050900","https://www.linkedin.com/in/tuhinecon/","https://sites.google.com/view/tuhin2022/profile","https://www.researchgate.net/profile/Tuhin-G-M-Al-Mamun","https://github.com/tuhingm"]},{"@type":"WebSite","@id":"https://tuhingm.github.io/almamun/#website","url":"https://tuhingm.github.io/almamun/","name":"Tuhin G. M. Al Mamun, Ph.D.","alternateName":["Tuhin Al Mamun","TGM Al Mamun"],"publisher":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":["WebApplication","SoftwareApplication"],"@id":"https://tuhingm.github.io/almamun/oes/#app","name":"Open Econometric Systems (OES)","url":"https://tuhingm.github.io/almamun/oes/","applicationCategory":"EducationalApplication","applicationSubCategory":"Econometrics and statistics","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Run 273 econometric and statistical models on your own data in the browser: time series, panel data, causal inference, machine learning, bayesian, markov switching, microeconometrics, finance, productivity and spatial, nonparametric and robust, policy optimization, analysis of variance, nonparametric statistics, multivariate analysis, survival analysis, mixed-effects and longitudinal, resampling and simulation, meta-analysis.","featureList":["Time series","Panel data","Causal inference","Machine learning","Bayesian","Markov switching","Microeconometrics","Finance","Productivity and spatial","Nonparametric and robust","Policy optimization","Analysis of variance","Nonparametric statistics","Multivariate analysis","Survival analysis","Mixed-effects and longitudinal","Resampling and simulation","Meta-analysis"],"author":{"@id":"https://tuhingm.github.io/almamun/#person"},"creator":{"@id":"https://tuhingm.github.io/almamun/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://tuhingm.github.io/almamun/oes/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tuhingm.github.io/almamun/"},{"@type":"ListItem","position":2,"name":"Open Econometric Systems","item":"https://tuhingm.github.io/almamun/oes/"}]}]}</script>
 </head>
 <body>
@@ -587,6 +587,7 @@ $("run").onclick = async () => {
     const m = await estimate(MODEL, DATA ? DATA.text : "", spec);
     if (m.result.error) throw new Error(m.result.error);
     RESULT = {model: MODEL, spec, data: DATA ? DATA.name : "(no data)", out: m.result, seconds: m.seconds};
+    const now = RESULT; if (window.OESGraphs) await OESGraphs.after(now, t => t && status.text(t)); RESULT = now;
     renderResult();
   } catch (e) { showErr(e.message); }
   finally { status.off(); $("run").disabled = false; }
@@ -594,6 +595,7 @@ $("run").onclick = async () => {
 
 // ----------------------------------------------------------------------------- results
 function renderResult() {
+  if (window.OESGraphs) OESGraphs.extend(RESULT);
   const {out, model, spec, seconds} = RESULT;
   $("s-results").hidden = false;
   $("res-title").textContent = out.title;
@@ -649,9 +651,27 @@ function forestPlot(F) {
   return `<div class="chart" style="grid-column:1/-1;overflow:auto"><h4>Forest plot (${esc(F.measure)})</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Forest plot" style="min-width:560px">${g}${ax}</svg></div>`;
 }
 const COLORS = ["#0033a0", "#d9822b", "#0f7a4f", "#a12a2a", "#6e4bb5", "#2a8fbd"];
+function rowChart(c) {      // estimates with intervals, one row each, with the numbers beside them
+  const n = c.x.length, W = 520, rh = 24, T = 8, H = T + n * rh + 30, names = c.x.map(String), L = Math.min(190, 24 + 5.6 * Math.max(...names.map(v => Math.min(v.length, 28)))), R = 158, w = W - L - R, y = c.series[0].y, lo = c.band.lo, hi = c.band.hi;
+  const v = y.concat(lo, hi).filter(z => typeof z === "number"); if (!v.length) return ""; let a = Math.min(...v), b = Math.max(...v); if (!c.free) { const pad0 = c.ref == null; if (pad0) { a = Math.min(a, 0); b = Math.max(b, 0); } } if (a === b) { a -= 1; b += 1; } const pad = (b - a) * 0.05; a -= pad; b += pad;
+  const X = z => L + (z - a) / (b - a) * w, f = z => NUM(+z.toPrecision(3)); let g = "";
+  for (let k = 0; k <= 3; k++) { const z = a + (b - a) * k / 3; g += `<line x1="${X(z)}" x2="${X(z)}" y1="${T}" y2="${T + n * rh}" stroke="#e6ebf3"/><text x="${X(z)}" y="${T + n * rh + 15}" text-anchor="middle" font-size="10" fill="#5b6880">${f(z)}</text>`; }
+  const mark = c.ref != null ? c.ref : 0; if (mark > a && mark < b && !c.free) g += `<line x1="${X(mark)}" x2="${X(mark)}" y1="${T}" y2="${T + n * rh}" stroke="#7c889f" stroke-dasharray="3 3"/>`;
+  y.forEach((z, i) => { if (z == null) return; const at = T + i * rh + rh / 2, iv = lo[i] != null && hi[i] != null;
+    g += `<text x="${L - 10}" y="${at + 3.5}" text-anchor="end" font-size="10.5" fill="#1b2437">${esc(names[i].length > 28 ? names[i].slice(0, 27) + "…" : names[i])}</text>` + (iv ? `<line x1="${X(lo[i])}" x2="${X(hi[i])}" y1="${at}" y2="${at}" stroke="#41506a" stroke-width="1.6"/>` : "") + `<circle cx="${X(z)}" cy="${at}" r="4" fill="#0033a0"><title>${esc(names[i])}: ${NUM(z)}</title></circle><text x="${W - R + 10}" y="${at + 3.5}" font-size="10" fill="#41506a">${f(z)}${iv ? ` [${f(lo[i])}, ${f(hi[i])}]` : ""}</text>`; });
+  return `<div class="chart"><h4>${esc(c.title)}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${g}</svg></div>`;
+}
+function heatChart(c) {     // correlations: blue for positive, orange for negative, the number in every cell
+  const n = c.x.length, W = 520, L = 110, cw = (W - L - 6) / n, rh = Math.min(34, Math.max(24, cw * 0.6)), T = 58, H = T + n * rh + 6; let g = "";
+  const tint = r => { const k = Math.min(1, Math.abs(r)) * 0.6, to = r > 0 ? [0, 51, 160] : [217, 130, 43]; return "#" + to.map(z => Math.round(255 + (z - 255) * k).toString(16).padStart(2, "0")).join(""); }, cut = (v, m) => v.length > m ? v.slice(0, m - 1) + "…" : v;
+  c.x.forEach((v, j) => { g += `<text transform="translate(${L + cw * (j + .5)},${T - 7}) rotate(-30)" font-size="10" fill="#1b2437">${esc(cut(v, 11))}</text><text x="${L - 7}" y="${T + rh * (j + .5) + 3.5}" text-anchor="end" font-size="10.5" fill="#1b2437">${esc(cut(v, 17))}</text>`; });
+  c.series.forEach((s, i) => s.y.forEach((r, j) => { if (r == null) return; const x = L + cw * j, y = T + rh * i; g += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${rh - 2}" rx="3" fill="${tint(r)}"><title>${esc(s.name)} and ${esc(c.x[j])}: ${r.toFixed(3)}</title></rect><text x="${x + cw / 2}" y="${y + rh / 2 + 3.5}" text-anchor="middle" font-size="${n > 9 ? 9 : 10.5}" fill="#101828">${r.toFixed(2).replace("-0.00", "0.00")}</text>`; }));
+  return `<div class="chart"><h4>${esc(c.title)}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${g}</svg></div>`;
+}
 function svgChart(c) {
-  const W = 520, H = 250, L = 52, R = 12, T = 12, B = 34, w = W - L - R, h = H - T - B;
-  const ys = c.series.flatMap(s => s.y).concat(c.band ? c.band.lo.concat(c.band.hi) : []).filter(v => typeof v === "number");
+  if (c.kind === "coef") return rowChart(c); if (c.kind === "heat") return heatChart(c);
+  const W = c.W || 520, H = c.H || 250, L = 52, R = 12, T = 12, B = 34, w = W - L - R, h = H - T - B;
+  const ys = c.series.flatMap(s => s.y).concat(c.band ? c.band.lo.concat(c.band.hi) : [], c.rules || []).filter(v => typeof v === "number");
   if (!ys.length) return "";
   let lo = Math.min(...ys), hi = Math.max(...ys);
   if (c.kind === "bar") lo = Math.min(0, lo), hi = Math.max(0, hi);
@@ -661,8 +681,9 @@ function svgChart(c) {
   let g = "";
   for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#e6ebf3"/><text x="${L - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#5b6880">${NUM(+v.toPrecision(3))}</text>`; }
   if (lo < 0 && hi > 0) g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9aa6bd"/>`;
-  const step = Math.max(1, Math.ceil(n / 7));
-  if (c.kind === "bar" && n > 7) { /* long category labels: show none on the axis, in tooltips instead */ }
+  const step = Math.max(1, Math.ceil(n / (W < 400 ? 4 : 7)));
+  if (c.kind === "scatter" && c.x.every(v => typeof v === "number")) { const a = Math.min(...c.x), b = Math.max(...c.x); for (let k = 0; k <= 4; k++) g += `<text x="${L + w * k / 4}" y="${H - B + 14}" text-anchor="middle" font-size="10" fill="#5b6880">${NUM(+(a + (b - a) * k / 4).toPrecision(3))}</text>`; }
+  else if (c.kind === "bar" && n > 7 && !c.labels) { /* long category labels: show none on the axis, in tooltips instead */ }
   else for (let i = 0; i < n; i += step) g += `<text x="${X(i)}" y="${H - B + 14}" text-anchor="middle" font-size="10" fill="#5b6880">${esc(String(c.x[i]).slice(0, 12))}</text>`;
   if (c.band) {
     const up = c.band.hi.map((v, i) => v == null ? null : `${X(i)},${Y(v)}`).filter(Boolean), dn = c.band.lo.map((v, i) => v == null ? null : `${X(i)},${Y(v)}`).filter(Boolean).reverse();
@@ -670,12 +691,14 @@ function svgChart(c) {
   }
   c.series.forEach((s, k) => {
     const col = COLORS[k % COLORS.length];
-    if (c.kind === "bar") { const bw = Math.max(1, w / n * 0.7); s.y.forEach((v, i) => { if (v == null) return; const y0 = Y(0), y1 = Y(v); g += `<rect x="${X(i) - bw / 2}" y="${Math.min(y0, y1)}" width="${bw}" height="${Math.abs(y1 - y0)}" fill="${col}"><title>${esc(c.x[i])}: ${NUM(v)}</title></rect>`; }); }
+    if (c.kind === "bar") { const ns = c.series.length, full = Math.max(1, w / n * 0.7), bw = ns > 1 ? full / ns - Math.min(2, full / ns * 0.15) : full, off = ns > 1 ? (k - (ns - 1) / 2) * full / ns : 0; s.y.forEach((v, i) => { if (v == null) return; const y0 = Y(0), y1 = Y(v); g += `<rect x="${X(i) + off - bw / 2}" y="${Math.min(y0, y1)}" width="${bw}" height="${Math.abs(y1 - y0)}" fill="${col}"><title>${esc(c.x[i])}: ${NUM(v)}</title></rect>`; }); }
     else if (c.kind === "scatter") s.y.forEach((v, i) => { if (v != null && typeof c.x[i] === "number") g += `<circle cx="${L + (c.x[i] - Math.min(...c.x)) / ((Math.max(...c.x) - Math.min(...c.x)) || 1) * w}" cy="${Y(v)}" r="2.6" fill="${col}" opacity=".8"/>`; });
     else { let d = "", pen = false; s.y.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; }); g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="1.7"/>`; }
   });
+  if (c.fit) { const a = Math.min(...c.x), b = Math.max(...c.x), P = (x, y) => `${L + (x - a) / ((b - a) || 1) * w},${Math.max(T, Math.min(T + h, Y(y)))}`; g += `<path d="M${P(c.fit[0], c.fit[1])}L${P(c.fit[2], c.fit[3])}" fill="none" stroke="#d9822b" stroke-width="2"/>`; }
+  (c.rules || []).forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#5b6880" stroke-dasharray="4 3"/>`; });
   const legend = c.series.length > 1 ? `<div class="legend">${c.series.map((s, k) => `<span><i style="background:${COLORS[k % COLORS.length]}"></i>${esc(s.name)}</span>`).join("")}</div>` : "";
-  return `<div class="chart"><h4>${esc(c.title)}</h4>${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${g}<text x="${L + w / 2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#5b6880">${esc(c.xlabel || "")}</text></svg></div>`;
+  return `<div class="chart"><h4>${esc(c.title)}</h4>${legend}<svg viewBox="0 0 ${W} ${H}" data-box="${L} ${T} ${W - R} ${H - B}" role="img" aria-label="${esc(c.title)}">${g}<text x="${L + w / 2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#5b6880">${esc(c.xlabel || "")}</text></svg></div>`;
 }
 function download(name, text, type) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -722,7 +745,7 @@ $("test-run").onclick = async () => {
 // ----------------------------------------------------------------------------- what workspace.js may use
 window.OES = {
   get models() { return CAT ? CAT.models : []; }, get model() { return MODEL; }, get data() { return DATA; }, get result() { return RESULT; },
-  choose: chooseModel, parse: text => parseCSV(text, true), num: NUM, esc, download, exampleName: exName,
+  chart: svgChart, table: t => tableHTML(t), estimate, chartTools() {}, choose: chooseModel, parse: text => parseCSV(text, true), num: NUM, esc, download, exampleName: exName,
   state: () => ({model: MODEL && MODEL.id, spec: readSpec(), ops: OPS, data: DATA && {name: DATA.name, text: DATA.text}}),
   open(st) {                                                              // put a saved project back on the page
     PREP = null; LAST = null; renderPrep(); hideErr();
@@ -757,8 +780,9 @@ Promise.all([fetch("engine/catalog.json", {cache: "no-cache"}).then(r => r.json(
 }).catch(() => showErr("Could not load the model catalogue. Please reload the page."));
 })();
 </script>
-<script src="workspace.js?v=20261224e" defer></script>
-<script src="setup.js?v=20261224a" defer></script>
+<script src="workspace.js?v=20261224g" defer></script>
+<script src="setup.js?v=20261224b" defer></script>
+<script src="graphs.js?v=20261224a" defer></script>
 <script src="../assets/js/mobile-nav.js" defer></script>
 <script src="../assets/js/share.js" defer></script>
 <script defer src="../assets/ai/ask.js" data-site-ask></script>
