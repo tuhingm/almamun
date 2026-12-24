@@ -36,6 +36,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(dst.parent))
 import oes_engine as E  # noqa: E402
 
+# the engine in one file: the page then needs one request instead of one for each module
+(ROOT / "oes/engine/engine.json").write_text(json.dumps({"version": E.__version__, "files": {f.name: f.read_text(encoding="utf-8") for f in sorted(dst.glob("*.py"))}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (ROOT / "oes/engine/catalog.json").write_text(json.dumps({"version": E.__version__, "models": E.catalog()}, separators=(",", ":")))
 (ROOT / "oes/engine/stat_catalog.json").write_text(json.dumps({"version": E.__version__, "models": E.catalog("statistics")}, separators=(",", ":")))
 

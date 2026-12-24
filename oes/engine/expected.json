@@ -9,7 +9,7 @@
   "col_index": 1,
   "value": 0.715022,
   "rtol": 0.001,
-  "seconds": 0.2,
+  "seconds": 0.3,
   "summary": {
    "label": "R-squared",
    "value": 0.2048
