@@ -326,6 +326,7 @@ function setContext(m) {
   $("builder").style.display = m.builder ? "block" : "none";
   $("sync-note").textContent = m.builder ? "This file is written by the builder above: changes typed here are replaced when you edit the builder." : "";
 }
+let LOADING = null;       // the model file being fetched; Run waits for it
 async function choose(id) {
   if (id === "open") { $("file").click(); return; }
   const g = ALL().find(m => m.id === id), o = OWN.find(m => m.id === id), my = mine().find(m => m.id === id);
@@ -333,8 +334,11 @@ async function choose(id) {
     current = { ...g }; setContext(current); drawModels();
     if (!SAMPLE[id]) {
       $("mod").value = "Loading…";
-      try { const r = await fetch(g.file, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); SAMPLE[id] = await r.text(); }
-      catch (e) { SAMPLE[id] = "// Could not load the model file (" + e.message + ")."; }
+      const mine = current, job = LOADING = fetch(g.file, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+      let text; try { text = SAMPLE[id] = await job; } catch (e) { text = "// Could not load the model file (" + e.message + "). Check the connection and choose the model again."; }
+      if (LOADING === job) LOADING = null;
+      if (current !== mine) return;                       // another model was chosen in the meantime
+      if (!SAMPLE[id]) { $("mod").value = text; return; }
     }
     $("mod").value = SAMPLE[id];
     if (/^#model=/.test(location.hash) || g.file.startsWith(HOME + "teaching")) history.replaceState(null, "", "#model=" + id);
@@ -518,6 +522,7 @@ async function busy(text, work) {
   finally { $("run").disabled = $("sw-run").disabled = false; $("status").classList.remove("on"); }
 }
 const run = () => busy("Starting the solver…", async () => {
+  while (LOADING) { await LOADING.catch(() => {}); await new Promise(r => setTimeout(r)); }
   const j = await solve($("mod").value);
   if (!j.ok) {
     $("err").innerHTML = `<div class="error"><b>${j.needs_dynare ? "This file needs Dynare on your computer." : "The model was not solved."}</b> ${esc(j.error || "See the output below.")}${j.needs_dynare ? " Use Download .mod above and run it there." : ""}</div>`;
