@@ -6,7 +6,7 @@
 Runs every model of the DSGE Lab (with --all, every .mod file of the course and the guide) through the Dynare service
 code and through the browser solver, and reports the largest difference in the steady state, the eigenvalues, the impulse
 responses and the moments. Needs Octave and Dynare 6. Exits with an error if a Lab model differs by more than 1e-6."""
-import json, math, pathlib, sys
+import json, math, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(pathlib.Path(sys.argv[1]) / "oes-dynare"), str(ROOT / "oes/dsge")]
@@ -21,9 +21,12 @@ def gap(a, b):            # relative where values are large, absolute where they
     return abs(a - b) / max(1, abs(a), abs(b))
 
 
+SET = {m["file"]: m["set"] for m in json.loads((ROOT / "oes/dsge/library.json").read_text())["models"] if m.get("set")}
 fails = 0
 for f in files:
     text = (ROOT / f).read_text(encoding="utf-8")
+    for k, v in SET.get(f, {}).items():           # the values the Lab opens this file with
+        text = re.sub(rf"(^|[;\n])(\s*{k}\s*=\s*)[^;=]+;", rf"\g<1>\g<2>{v};", text, count=1)
     try:
         app.check_mod(text); d = app.run_dynare(text)
     except app.HTTPException as e:

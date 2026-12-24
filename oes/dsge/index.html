@@ -33,6 +33,10 @@ h2{font:800 22px/1.25 Manrope;letter-spacing:-.4px;margin:0 0 6px}h3{font:800 15
 .models button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:13px 15px;color:var(--ink)}
 .models button b{display:block;font:800 14px Manrope}.models button small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:3px}
 .models button[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 2px #0033a033;background:#f5f8ff}
+.models button em{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.4;font-style:normal;margin-top:7px;padding:2px 8px;border-radius:5px;background:#eef1f7;color:#41506a}.models button em.estimated{background:#e1f4ea;color:#0b5c3b}.models button em.experiment{background:#fdf0dc;color:#7a4a08}
+.reality{margin:12px 0 0;padding:11px 14px;border-radius:8px;background:#f5f7fc;border:1px solid #e1e7f1;font-size:13.5px;line-height:1.6;color:#34425c}.reality.estimated{background:#eef9f3;border-color:#bfe3d0}.reality.experiment{background:#fef7ea;border-color:#efd9b0}
+#t-us th,#t-us td:first-child{white-space:normal}@media(max-width:600px){#t-us th,#t-us td{padding-left:7px;padding-right:7px}#t-us td:first-child{min-width:120px}}
+.matchform{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}.matchform label{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:#34425c}.matchform select{width:100%;min-width:0}
 .libbar input{width:100%;min-height:42px;padding:9px 12px;border:1px solid #ccd6e5;border-radius:9px;background:#fff;color:var(--ink);font-size:14px;margin:2px 0 8px}.libbar input:focus-visible{outline:3px solid #6ec1e4;outline-offset:1px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tabs button{border:1px solid var(--line);background:#f5f7fc;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:700;color:#41506a}.tabs button[aria-pressed=true]{background:#0033a0;border-color:#0033a0;color:#fff}.tabs button[aria-pressed=true] .hint{color:#dbe9ff}
 .sweepform{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.sweepform label{display:grid;gap:4px;font-size:12px;font-weight:700;color:#41506a}.sweepform label:nth-child(2){flex:1;min-width:210px}.sweepform select,.sweepform input{min-height:42px;padding:8px 10px;border:1px solid #ccd6e5;border-radius:8px;background:#fff;color:var(--ink);font-size:16px;width:100%}
@@ -98,7 +102,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="kicker">OES · DSGE practice</div>
 <h1>DSGE Lab: Dynare online</h1>
 <p class="lead">Build your own model, or start from a guide model and change its equations or parameters, and <b>solve it in your browser</b>. You write an ordinary Dynare file and get the steady state, the Blanchard-Kahn check, impulse responses and moments, with the same numbers as Dynare 6. Each model links to its page in the <a href="../../dsge-guide/index.html">DSGE Guide</a>. The <a href="../../teaching/dsge-modelling/index.html">DSGE Modelling course</a> and the <a href="../../dsge-book/index.html">book</a> teach the same models, lecture by lecture.</p>
-<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>38 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
+<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>40 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
 </div></section>
 
 <main class="wrap">
@@ -153,6 +157,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 </div>
 <textarea class="editor" id="mod" spellcheck="false" aria-label="Dynare model file"></textarea>
 <p class="hint" id="empty-hint" style="display:none">The editor is empty. Write your model here, or use the model builder above. <button class="btn2" id="ins-template" type="button" style="padding:5px 10px">Insert a short template</button></p>
+<div class="reality" id="reality" hidden></div>
 <div class="tips" id="tips"></div>
 <div class="bar" style="margin-top:14px"><button class="btn" id="run" type="button">▶ Run model</button><span class="hint" id="server-note"></span></div>
 <div class="status" id="status" role="status"><span class="spin"></span><span id="status-text">Running…</span></div>
@@ -187,6 +192,12 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="table-wrap"><table id="t-mom"></table></div>
 <h3>Correlations</h3><div class="table-wrap"><table id="t-corr"></table></div></div>
 
+<div id="us-block" hidden><h3>Model against US data</h3><p class="hint" id="us-note"></p>
+<div class="table-wrap"><table id="t-us"></table></div>
+<p class="hint" id="us-foot"></p>
+<details class="rx" id="us-form" style="margin:10px 0"><summary>Which variables are compared</summary>
+<div class="matchform" id="us-match"></div></details></div>
+
 <h3>Blanchard-Kahn conditions</h3>
 <p class="hint" id="bk-text"></p>
 <div class="table-wrap"><table id="t-eig"></table></div>
@@ -198,7 +209,8 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 
 <section class="step"><span class="stepno">About</span><h2>How the lab works</h2>
 <p class="sub">The lab reads your Dynare file and solves it with Python inside your browser. It takes a first-order approximation around the steady state, checks the Blanchard-Kahn conditions with the generalized Schur (QZ) decomposition, and computes impulse responses and theoretical moments. The first run downloads Python once (about 20 MB); later runs take about a second. Your model never leaves your computer.</p>
-<p class="sub">Every ready model was solved both here and in Dynare 6 on GNU Octave: the steady states, eigenvalues, impulse responses and moments agree to at least six digits. The <a href="solver.py" style="text-decoration:underline">solver</a> and the <a href="https://github.com/tuhingm/almamun/blob/main/tools/test_dsge_solver.py" target="_blank" rel="noopener" style="text-decoration:underline">comparison script</a> are open.</p>
+<p class="sub">Every ready model was solved both here and in Dynare 6 on GNU Octave: the steady states, eigenvalues, impulse responses and moments agree to at least six digits. This shows that the mathematics is right. It does not show that a model matches a real economy. The <a href="solver.py" style="text-decoration:underline">solver</a> and the <a href="https://github.com/tuhingm/almamun/blob/main/tools/test_dsge_solver.py" target="_blank" rel="noopener" style="text-decoration:underline">comparison script</a> are open.</p>
+<p class="sub">Each ready model has a label. <b>Textbook calibration</b>: standard parameter values and round shock sizes, chosen to show a mechanism. <b>Experiment</b>: one special shock, so its moments do not describe a whole business cycle. <b>Estimated on US data</b>: parameters and shock sizes are the posterior means of the DSGE Guide. After a run, the table "Model against US data" puts the model next to HP-filtered US data for 1966–2007.</p>
 <div class="notes"><b>What needs Dynare on your own computer:</b> estimation, higher-order approximation, perfect foresight, OccBin, optimal simple rules, discretionary policy and MATLAB code in the file. The lab tells you when a file uses one of these. Download the file and run it in Dynare: see <a href="https://www.dynare.org/download/" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">dynare.org</a>.</div>
 </section>
 </main>
@@ -215,7 +227,7 @@ const API = (new URLSearchParams(location.search).get("api") || "").replace(/\/$
 // Guide models of the lab. Add one: put its .mod file in dsge-guide/models/<id>/ and add a line here.
 const GUIDE = [
   { id: "rbc", name: "Real business cycle (RBC)", file: "../../dsge-guide/models/rbc/rbc.mod",
-    guide: "../../dsge-guide/rbc.html", units: "x100",
+    guide: "../../dsge-guide/rbc.html", units: "x100", kind: "textbook", unit: "log", match: { y: "y", c: "c", i: "i" },
     blurb: "Households, firms, capital and a productivity shock. The starting point of every DSGE course.",
     tips: [
       "Make the shock die out faster: set <code>rho = 0.5;</code> and compare output and investment.",
@@ -291,10 +303,15 @@ const KEY = "oes-dsge-mine";
 function mine() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
 function setMine(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
 
+// ---------- how far a model is meant to match real data ----------
+const KIND = { textbook: "Textbook calibration", experiment: "Experiment", estimated: "Estimated on US data" };
+const reality = m => !m || !m.kind ? "" : m.kind === "estimated" ? "<b>Estimated on US data.</b> The parameters and shock sizes are posterior means from US data for 1966–2007."
+  : m.kind === "experiment" ? `<b>Experiment.</b> It shows the effect of ${esc(m.shock)}. Its moments do not describe a whole business cycle.`
+  : "<b>Textbook calibration.</b> It uses standard parameter values and round shock sizes to show a mechanism. It is not fitted to the data of a country.";
 // ---------- model picker ----------
 const card = (m, cls = "") => m.soon
   ? `<button type="button" class="soon" disabled><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></button>`
-  : `<button type="button" class="${cls}" data-id="${esc(m.id)}" aria-pressed="${!!(current && current.id === m.id)}"><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></button>`;
+  : `<button type="button" class="${cls}" data-id="${esc(m.id)}" aria-pressed="${!!(current && current.id === m.id)}"><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small>${m.kind ? `<em class="${m.kind}">${KIND[m.kind]}</em>` : ""}</button>`;
 function drawModels() {
   $("m-own").innerHTML = OWN.map(m => card(m, "own")).join("");
   drawLibrary();
@@ -322,6 +339,7 @@ function setContext(m) {
   $("guide-link").innerHTML = m.guide ? `Explained in ${m.ref && m.ref !== "DSGE Guide" ? esc(m.ref) + " of the course" : "the guide"}: <a href="${m.guide}" style="color:var(--navy);font-weight:700">${esc(m.name)} →</a>` : "";
   $("tips").innerHTML = m.tips ? `<b>Try this</b><ul>${m.tips.map(t => `<li>${t}</li>`).join("")}</ul>` : "";
   $("tips").style.display = m.tips ? "block" : "none";
+  $("reality").innerHTML = reality(m); $("reality").className = "reality " + (m.kind || ""); $("reality").hidden = !m.kind;
   $("units").value = m.units || "raw";
   $("builder").style.display = m.builder ? "block" : "none";
   $("sync-note").textContent = m.builder ? "This file is written by the builder above: changes typed here are replaced when you edit the builder." : "";
@@ -334,7 +352,8 @@ async function choose(id) {
     current = { ...g }; setContext(current); drawModels();
     if (!SAMPLE[id]) {
       $("mod").value = "Loading…";
-      const mine = current, job = LOADING = fetch(g.file, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+      const mine = current, job = LOADING = fetch(g.file, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(t => { for (const [k, v] of Object.entries(g.set || {})) { const a = assignment(t, k); if (a) t = t.slice(0, a.from) + " " + v + t.slice(a.to); } return t; });      // values the Lab opens this file with
       let text; try { text = SAMPLE[id] = await job; } catch (e) { text = "// Could not load the model file (" + e.message + "). Check the connection and choose the model again."; }
       if (LOADING === job) LOADING = null;
       if (current !== mine) return;                       // another model was chosen in the meantime
@@ -492,7 +511,7 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker("solver-worker.js?v=20261224");
+  worker = new Worker("solver-worker.js?v=20261224r");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
@@ -568,7 +587,42 @@ function show(j) {
       M.variables.map((v, i) => [v, fmt(M.std[i]), fmt(M.variance[i], 6), rel(M.std[i]), M.autocorrelation ? fmt(M.autocorrelation[i][0], 3) : "–"]));
     table("t-corr", ["", ...M.variables], M.variables.map((v, i) => [v, ...M.correlation[i].map(c => fmt(c, 3))]));
   }
-  drawIrfs();
+  drawMatch(j); drawIrfs();
+}
+
+// ---------- model against US data ----------
+let US = null; const PAIR = {};        // PAIR: the choice of variables, kept per model while the page is open
+const WHAT = { y: "Output", c: "Consumption", i: "Investment", pi: "Inflation", R: "Policy rate" };
+const usData = fetch("us-moments.json").then(r => r.ok ? r.json() : null).then(d => { US = d; }).catch(() => {});
+function guess(names, mod, ss) {       // for the user's own files: only names that leave no doubt
+  const find = (...l) => l.map(n => names.find(v => v.toLowerCase() === n)).find(Boolean) || "";
+  const y = find("y", "gdp", "output", "yhat", "y_hat"), c = find("c", "consumption", "chat", "c_hat"), i = find("inv", "invest", "investment", "ihat", "i_hat"), at = ss[y || c];
+  return { y, c, i, pi: find("pi", "infl", "inflation", "pihat", "pi_hat"), R: find("r_nom", "rnom", "ffr", "nominal_rate", "int_rate"),
+    unit: y && new RegExp("exp\\(\\s*" + y + "\\b").test(mod) ? "log" : at && Math.abs(at) > 1e-8 ? "level" : "log" };
+}
+async function drawMatch(j, chosen) {
+  await usData;
+  const H = j.hp_moments, box = $("us-block"); box.hidden = !US || !H; if (box.hidden || last !== j) return;
+  const ss = Object.fromEntries(j.steady_state.map(d => [d.name, d.value])), key = (current && current.id) || "", lib = current && current.match ? { y: "", c: "", i: "", pi: "", R: "", ...current.match, unit: current.unit } : null;
+  let P = PAIR[key] || lib || guess(H.variables, $("mod").value, ss);
+  P = { ...P }; Object.keys(WHAT).forEach(k => { if (P[k] && !H.variables.includes(P[k])) P[k] = ""; });
+  $("us-match").innerHTML = Object.entries(WHAT).map(([k, t]) => `<label>${t}<select data-k="${k}"><option value="">Not in the model</option>${H.variables.map(v => `<option${v === P[k] ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`).join("") +
+    `<label>Units of the model<select data-k="unit">${[["log", "Logs: 0.01 is 1%"], ["percent", "Percent: 1 is 1%"], ["level", "Levels"]].map(([v, t]) => `<option value="${v}"${v === P.unit ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
+  $("us-match").querySelectorAll("select").forEach(el => el.onchange = () => { PAIR[key] = { ...P, [el.dataset.k]: el.value }; drawMatch(j, true); });
+  const at = k => H.variables.indexOf(P[k]), has = k => at(k) >= 0 && H.std[at(k)] !== null;
+  // percent deviations; inflation and the policy rate as annual rates
+  const sd = k => { const s = H.std[at(k)], z = Math.abs(ss[P[k]] || 0), u = H.loglinear ? "log" : P.unit; return k === "pi" || k === "R" ? 4 * s * (u === "percent" ? 1 : 100 / (z > 0.5 ? z : 1)) : s * (u === "percent" ? 1 : u === "log" ? 100 : z > 1e-8 ? 100 / z : NaN); };
+  const cor = (a, b) => H.correlation[at(a)][at(b)], rows = [], gap = current && current.gap && P.y === (current.match || {}).y, out = gap ? "output gap" : "output";
+  const row = (t, m, d, dig = 2, ratio = true) => { if (m !== null && isFinite(m)) rows.push([t, fmt(m, dig), fmt(d, dig), ratio && d ? fmt(m / d, 2) : "–"]); };
+  if (has("y")) row(`Std. dev. of ${out}, %`, sd("y"), US.std.y);
+  ["c", "i"].forEach(k => { if (!has(k)) return; has("y") && sd("y") > 0 ? row(`Std. dev. of ${WHAT[k].toLowerCase()} relative to ${out}`, sd(k) / sd("y"), US.std[k] / US.std.y) : row(`Std. dev. of ${WHAT[k].toLowerCase()}, %`, sd(k), US.std[k]); });
+  ["pi", "R"].forEach(k => { if (has(k)) row(`Std. dev. of ${k === "pi" ? "inflation" : "the policy rate"}, annual %`, sd(k), US.std[k]); });
+  if (has("y")) ["c", "i", "pi", "R"].forEach(k => { if (has(k)) row(`Correlation of ${k === "R" ? "the policy rate" : WHAT[k].toLowerCase()} with ${out}`, cor(k, "y"), US.corr_y[k], 2, false); });
+  if (has("y")) row(`Autocorrelation of ${out}, one quarter`, H.autocorrelation[at("y")], US.ac1.y, 2, false);
+  $("t-us").parentElement.hidden = !rows.length; if (!chosen) $("us-form").open = !rows.length;
+  $("us-note").innerHTML = (current && current.kind ? reality(current) + " " : "") + (rows.length ? "" : "Choose below which model variables are output, consumption, investment, inflation and the policy rate.");
+  if (rows.length) table("t-us", ["Moment", "Model", "US data", "Model / data"], rows);
+  $("us-foot").textContent = `${US.source}, ${US.first} to ${US.last}. Model and data are both HP-filtered (λ = 1600).` + (gap ? " The model has an output gap; the data column uses HP-filtered output." : "") + (current && current.topic === "Open economy" ? " US data are only a reference point for an open-economy model." : "");
 }
 function scale(d) {
   // rounding noise (a variable that does not respond) is zero; drawn as it is, it would give an axis of 1e-19

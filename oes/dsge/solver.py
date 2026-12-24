@@ -839,6 +839,12 @@ def solve(text):
                               "correlation": [[_n(v) for v in r] for r in corr], "autocorrelation": [[_n(v) for v in r] for r in auto]}
             log += ["", "THEORETICAL MOMENTS" + (f" (HP filter, lambda = {hp:g})" if hp else ""), f"{'VARIABLE':<14}{'STD. DEV.':>14}{'VARIANCE':>14}",
                     *[f"{names[i]:<14}{sd[k]:>14.6f}{v0[k]:>14.6g}" for k, i in enumerate(keep)]]
+        if m.exo and len(show) <= 80:          # HP-filtered (1600) moments of every variable, for the comparison with data
+            ac = _moments(G, H, P, S, show, 1600, 1)
+            v0 = np.maximum(np.diag(ac[0]), 0); v0 = np.where(v0 < 1e-24, 0, v0); sd = np.sqrt(v0)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                res["hp_moments"] = {"variables": [names[i] for i in show], "std": [_n(v) for v in sd], "loglinear": "loglinear" in opt,
+                                     "autocorrelation": [_n(v) for v in np.diag(ac[1]) / v0], "correlation": [[_n(v) for v in r] for r in ac[0] / np.outer(sd, sd)]}
         states = [names[j] + "(-1)" for j in P] + m.exo
         log += ["", "POLICY AND TRANSITION FUNCTIONS", f"{'':<14}" + "".join(f"{names[i][:12]:>13}" for i in keep),
                 *[f"{s[:13]:<14}" + "".join(f"{(G[i, k] if k < len(P) else H[i, k - len(P)]):>13.6f}" for i in keep) for k, s in enumerate(states)]]
