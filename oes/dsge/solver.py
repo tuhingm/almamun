@@ -525,6 +525,7 @@ class Model:
             raise ModError(f"The model has {m} equation{'s' * (m != 1)} for {n} endogenous variable{'s' * (n != 1)}. They must be equal.")
         self.f = _func("l,y,f,e,p,s", codes + extra_eq)
         # which numbers each equation uses: columns that share no equation are differentiated together
+        self.powers = sorted({int(j) for c in codes + extra_eq for j in re.findall(r"[lyfs]\[(\d+)\]\s*\)?\s*\*\*|/\(?[lyfs]\[(\d+)\]|log\([lyfs]\[(\d+)\]", c) for j in j if j})
         self.uses = [{(w, int(j)) for w, j in re.findall(r"\b([lyfse])\[(\d+)\]", c)} for c in codes + extra_eq]
         self.lagged = sorted({i for i, k in uses if k < 0}); self.leading = sorted({i for i, k in uses if k > 0})
 
@@ -608,29 +609,69 @@ class Model:
         return z
 
     def newton(self, F, J, z, good):
-        starts = [z] + [np.where(z == 0, s, z) for s in (0.1, 1.0)]
-        for x in starts:
-            r = F(x)
+        """Newton steps with a line search. When they stall, the starting residuals are removed little by little (homotopy)."""
+        P = np.array([j for j in self.powers if z[j] > 0], dtype=int)      # divided by or raised to a power: kept positive
+
+        def move(x, d):
+            y = x + d
+            y[P] = x[P] * np.exp(np.clip(d[P] / x[P], -2, 2))
+            return y
+
+        def run(G, x, ok, most):
+            r, slow = G(x), 0
             if not np.all(np.isfinite(r)):
-                continue
-            for _ in range(400):
-                if good(r):
+                return None
+            for _ in range(most):
+                if ok(r):
                     return x
                 try:
                     d = np.linalg.lstsq(J(x), -r, rcond=None)[0]
                 except (np.linalg.LinAlgError, OverflowError, ZeroDivisionError):
-                    break
+                    return None
                 t, best = 1.0, np.sum(r * r)
                 while t > 1e-10:
-                    r2 = F(x + t * d)
-                    if np.all(np.isfinite(r2)) and np.sum(r2 * r2) < best * (1 - 1e-4 * t) or (np.all(np.isfinite(r2)) and good(r2)):
+                    y = move(x, t * d); r2 = G(y)
+                    if np.all(np.isfinite(r2)) and np.sum(r2 * r2) < best * (1 - 1e-4 * t) or (np.all(np.isfinite(r2)) and ok(r2)):
                         break
                     t /= 2
                 else:
-                    break
-                x, r = x + t * d, r2
-            if good(r):
+                    return None
+                x, r = y, r2
+                slow = slow + 1 if t < 0.02 else 0
+                if slow > 25:
+                    return None
+            return x if ok(r) else None
+        r0 = F(z)
+        first = run(F, z, good, 400)
+        if first is not None:
+            return first
+        if np.all(np.isfinite(r0)):
+            x, at, step = z, 0.0, 0.1
+            while at < 1 and step > 1e-3:
+                to, y, done = min(1.0, at + step), x, False
+                for _ in range(20):
+                    r = F(y) - (1 - to) * r0
+                    if not np.all(np.isfinite(r)):
+                        break
+                    if good(r) if to == 1 else np.max(np.abs(r)) < 1e-7:
+                        done = True
+                        break
+                    try:
+                        y = move(y, np.linalg.solve(J(y), -r))
+                    except (np.linalg.LinAlgError, OverflowError, ZeroDivisionError, ValueError):
+                        break
+                if done:
+                    x, at, step = y, to, step * 1.7
+                else:
+                    step /= 2
+            if at == 1:
                 return x
+        for start in (0.1, 1.0):
+            x = run(F, np.where(z == 0, start, z), good, 400) if len(z) < 150 else None
+            if x is not None:
+                return x
+        if any(re.match(r"tw_|ft|sz_", k) for k in self.par):
+            raise ModError("The steady state was not found. The trade shares, sizes, productivity or foreign assets of the countries are probably too unequal for trade to balance: bring them closer together.")
         raise ModError("The steady state was not found from the starting values. Give closer values in initval, or write a steady_state_model block.")
 
     # -------------------------------------------------------------- first-order solution
@@ -724,7 +765,7 @@ class Model:
         out = {"z": z}
         if nP + nF:
             stable = lambda al, be: np.abs(al) < QZ * np.abs(be)
-            aa, bb, al, be, _, Zq = linalg.ordqz(R, L, sort=stable, output="complex")
+            aa, bb, al, be, _, Zq = linalg.ordqz(R, L, sort=stable, output="real")
             if np.any((np.abs(al) < 1e-12) & (np.abs(be) < 1e-12)):
                 raise ModError("The model equations are not independent: one follows from the others, or a variable is not determined.")
             with np.errstate(divide="ignore", invalid="ignore"):
@@ -764,16 +805,25 @@ def _sigma(m):
     return S
 
 
+def _filter(T, Hs, g, h):
+    """The response at a frequency w, as a function: g (exp(iw) - T)^-1 Hs + h. One Schur form serves all frequencies."""
+    if not len(T):
+        return lambda w: h.astype(complex)
+    Tr, Z = linalg.schur(T, output="complex"); B, gz, eye = Z.conj().T @ Hs, g @ Z, np.eye(len(T))
+    return lambda w: gz @ linalg.solve_triangular(np.exp(1j * w) * eye - Tr, B, check_finite=False) + h
+
+
 def _moments(G, H, P, S, keep, hp, lags):
     """Autocovariances of the variables in keep; NaN for variables that inherit a unit root."""
     nP = len(P); T, Hs = G[P], H[P]
     g, h = G[keep], H[keep]
     if hp:
         N, acc = 512, [np.zeros((len(keep), len(keep))) for _ in range(lags + 1)]
-        for w in 2 * math.pi * np.arange(1, N) / N:
+        at = _filter(T, Hs, g, h)
+        for w in 2 * math.pi * np.arange(1, N // 2 + 1) / N:      # the other half of the circle is the mirror image
             k = 4 * hp * (1 - math.cos(w)) ** 2
-            x = g @ np.linalg.solve(np.eye(nP) * np.exp(1j * w) - T, Hs.astype(complex)) + h
-            s = (k / (1 + k)) ** 2 * (x @ S @ x.conj().T)
+            x = at(w)
+            s = (1 if w > math.pi - 1e-9 else 2) * (k / (1 + k)) ** 2 * (x @ S @ x.conj().T)
             for i in range(lags + 1):
                 acc[i] += np.real(s * np.exp(1j * w * i)) / N
         return acc
@@ -796,11 +846,10 @@ def _moments(G, H, P, S, keep, hp, lags):
 def _decompose(G, H, P, S, keep, hp):
     """Share of the variance of each variable that comes from each shock (HP-filtered); needs uncorrelated shocks."""
     nP = len(P); T, Hs = G[P], H[P]; N = 512
-    V = np.zeros((len(keep), S.shape[0]))
+    V, at = np.zeros((len(keep), S.shape[0])), _filter(T, Hs, G[keep], H[keep])
     for w in 2 * math.pi * np.arange(1, N // 2 + 1) / N:
         k = 4 * hp * (1 - math.cos(w)) ** 2
-        x = G[keep] @ np.linalg.solve(np.eye(nP) * np.exp(1j * w) - T, Hs.astype(complex)) + H[keep] if nP else H[keep]
-        V += (1 if w > math.pi - 1e-9 else 2) * (k / (1 + k)) ** 2 * np.abs(x) ** 2 * np.diag(S)
+        V += (1 if w > math.pi - 1e-9 else 2) * (k / (1 + k)) ** 2 * np.abs(at(w)) ** 2 * np.diag(S)
     t = V.sum(1, keepdims=True)
     return np.where(t > 1e-20, V / np.where(t > 1e-20, t, 1), 0)
 
