@@ -1,0 +1,9 @@
+// A small quarterly model of the US economy (billions of 2005 dollars; rates in percent)
+Consumption: dlog(realcons) = c(1) + c(2)*dlog(realdpi) + c(3)*dlog(realcons(-1)) + c(4)*log(realcons(-1)/realdpi(-1)) + c(5)*d(tbilrate(-1))
+Investment: dlog(realinv) = c(1) + c(2)*dlog(realcons) + c(3)*dlog(realgdp(-1)) + c(4)*log(realinv(-1)/realgdp(-1)) + c(5)*tbilrate(-1)
+Income: dlog(realdpi) = c(1) + c(2)*dlog(realgdp) + c(3)*log(realdpi(-1)/realgdp(-1))
+Unemployment: d(unemp) = c(1) + c(2)*dlog(realgdp) + c(3)*d(unemp(-1)) + c(4)*unemp(-1)
+Inflation: infl = c(1) + c(2)*infl(-1) + c(3)*infl(-2) + c(4)*infl(-3) + c(5)*unemp(-1)
+Interest rate: tbilrate = c(1) + c(2)*tbilrate(-1) + c(3)*infl + c(4)*unemp
+Price level: cpi = cpi(-1)*exp(infl/400)
+GDP: realgdp = realcons + realinv + realgovt + other
