@@ -246,6 +246,12 @@ The output equals the lecture's numbers. The maximization starts from the truth,
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-est_hab_irf">New Keynesian model with habit and indexation</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=medium">Build your own: medium-scale New Keynesian</a> (Model Maker)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Fuhrer, J. (2000), "Habit Formation in Consumption and Its Implications for Monetary-Policy Models," *American Economic Review*.
 - Christiano, L., M. Eichenbaum and C. Evans (2005), "Nominal Rigidities and the Dynamic Effects of a Shock to Monetary Policy," *Journal of Political Economy*.

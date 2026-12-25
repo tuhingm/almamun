@@ -244,7 +244,7 @@ monetary policy with only moderate price stickiness.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/05-nominal-rigidities.html">Advanced Macroeconomics, Lecture 5: Nominal Rigidities, Calvo Pricing, and the New Keynesian Phillips Curve</a> · <a href="../../dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html">DSGE Modelling, Lecture 8: The Three-Equation New Keynesian Model</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>More models to run online:</strong> <a href="../../../oes/index.html#nkpc">Hybrid New Keynesian Phillips curve (GMM) workflow</a></p><p><strong>Work with it online:</strong> <a href="../../../oes/model-maker.html#preset=nk">Build your own: basic New Keynesian</a> (Model Maker)</p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/05-nominal-rigidities.html">Advanced Macroeconomics, Lecture 5: Nominal Rigidities, Calvo Pricing, and the New Keynesian Phillips Curve</a> · <a href="../../dsge-modelling/lectures/08-the-three-equation-new-keynesian-model.html">DSGE Modelling, Lecture 8: The Three-Equation New Keynesian Model</a></p></div>
 
 <!--/course-links-->
 

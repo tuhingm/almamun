@@ -242,6 +242,12 @@ The first quarters are excluded (three quarters here). The lab does not compute 
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=m-as">Bayesian estimation: small New Keynesian model</a> (DSGE Lab)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Durbin, J. and S. J. Koopman (2012), *Time Series Analysis by State Space Methods*, Oxford University Press, ch. 4.
 - Rauch, H., F. Tung and C. Striebel (1965), "Maximum Likelihood Estimates of Linear Dynamic Systems," *AIAA Journal*.

@@ -143,6 +143,12 @@ share of zeros: data 0.363, Poisson 0.217
 
 **Reading the output.** Zero inflation beats Poisson although the data contain no structural zeros: it is picking up overdispersion. Negative binomial fits best. Many zeros alone do not justify a zero-inflated model.
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../microeconometrics-guide/count-models.html">Poisson and negative-binomial regression (counts)</a> (<a href="../../../oes/index.html#count">run online</a>) · <a href="../../../microeconometrics-guide/zero-inflated-hurdle.html">Zero-inflated and hurdle count models</a> (<a href="../../../oes/index.html#zero_count">run online</a>) · <a href="../../../microeconometrics-guide/tobit.html">Tobit (censored outcome)</a> (<a href="../../../oes/index.html#tobit">run online</a>) · <a href="../../../microeconometrics-guide/heckman.html">Heckman sample-selection model</a> (<a href="../../../oes/index.html#heckman">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/09-regression-glm.html">Statistics, Lecture 9: Linear Regression and Generalized Linear Models</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 - Heckman (1979), *Econometrica* 47, 153–161.
 - Wooldridge, *Econometric Analysis of Cross Section and Panel Data*, chapters 17 and 19.

@@ -201,7 +201,7 @@ steady-state real variables would not depend on \(\mu\) (Sidrauski superneutrali
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/01-dynamic-household.html">Advanced Macroeconomics, Lecture 1: The Dynamic Household: Intertemporal Choice and Euler Equations</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/model-maker.html#preset=cash">Build your own: money</a> (Model Maker)</p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/01-dynamic-household.html">Advanced Macroeconomics, Lecture 1: The Dynamic Household: Intertemporal Choice and Euler Equations</a></p></div>
 
 <!--/course-links-->
 

@@ -272,7 +272,7 @@ The solver and the inequality agree at every grid point, which includes the boun
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../calculus/lectures/14-difference-equations-discrete-dynamics.html">Calculus, Lecture 14: Difference Equations and Discrete-Time Dynamics</a> · <a href="../../advanced-macroeconomics/lectures/06-three-equation-nk.html">Advanced Macroeconomics, Lecture 6: The Three-Equation New Keynesian Model</a> · <a href="../../monetary-economics/lectures/05-basic-new-keynesian.html">Monetary Economics, Lecture 5: The Basic New Keynesian Model</a> · <a href="../../monetary-economics/lectures/07-policy-rules-frameworks.html">Monetary Economics, Lecture 7: Policy Rules and Frameworks</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/model-maker.html#preset=nk">Build your own: basic New Keynesian</a> (Model Maker)</p><p><strong>Lectures:</strong> <a href="../../calculus/lectures/14-difference-equations-discrete-dynamics.html">Calculus, Lecture 14: Difference Equations and Discrete-Time Dynamics</a> · <a href="../../advanced-macroeconomics/lectures/06-three-equation-nk.html">Advanced Macroeconomics, Lecture 6: The Three-Equation New Keynesian Model</a> · <a href="../../monetary-economics/lectures/05-basic-new-keynesian.html">Monetary Economics, Lecture 5: The Basic New Keynesian Model</a> · <a href="../../monetary-economics/lectures/07-policy-rules-frameworks.html">Monetary Economics, Lecture 7: Policy Rules and Frameworks</a></p></div>
 
 <!--/course-links-->
 

@@ -397,7 +397,7 @@ The static benchmark gives 0.5556 in both Dynare and the formula. Balanced and d
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/08-fiscal-debt.html">Advanced Macroeconomics, Lecture 8: Fiscal Policy, Public Debt, and Monetary-Fiscal Interactions</a> · <a href="../../monetary-economics/lectures/11-monetary-fiscal-interactions.html">Monetary Economics, Lecture 11: Monetary–Fiscal Interactions</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-fiscal">Fiscal policy with public debt</a> (DSGE Lab) · <a href="../../../oes/dsge/index.html#model=c-fiscal_static">One-period fiscal multiplier</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=medium">Build your own: medium-scale New Keynesian</a> (Model Maker)</p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/08-fiscal-debt.html">Advanced Macroeconomics, Lecture 8: Fiscal Policy, Public Debt, and Monetary-Fiscal Interactions</a> · <a href="../../monetary-economics/lectures/11-monetary-fiscal-interactions.html">Monetary Economics, Lecture 11: Monetary–Fiscal Interactions</a></p></div>
 
 <!--/course-links-->
 

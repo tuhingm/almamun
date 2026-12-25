@@ -155,7 +155,7 @@ algorithm) to every printed digit.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/01-probability-regression.html">Econometrics, Lecture 1: From Probability to the Linear Regression Model</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Further reading in the guides:</strong> <a href="../../../optimization-guide/newton.html">Newton&#x27;s method: optimal Taylor-rule coefficients</a> · <a href="../../../optimization-guide/gd.html">Gradient descent: optimizing a policy rule</a> · <a href="../../../optimization-guide/bfgs.html">Quasi-Newton (BFGS): a rule with interest-rate smoothing</a> · <a href="../../../optimization-guide/nm.html">Nelder-Mead: policy with a floor on the interest rate (simulated loss)</a></p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/01-probability-regression.html">Econometrics, Lecture 1: From Probability to the Linear Regression Model</a></p></div>
 
 <!--/course-links-->
 

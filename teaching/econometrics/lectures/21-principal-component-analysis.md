@@ -70,6 +70,12 @@ R2 with 2 components 0.709; with all 10 indicators 0.712
 
 **Reading the output.** Two components summarise ten indicators with little loss of fit. The first is a common level and the second a contrast between the two blocks.
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/factor-models.html">Factor model (principal components, Bai-Ng number of factors)</a> (<a href="../../../oes/index.html#factors">run online</a>)</p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/pca.html">Principal component analysis (PCA)</a> · <a href="../../../stat-guide/efa.html">Exploratory factor analysis (EFA)</a></p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/13-multivariate.html">Statistics, Lecture 13: Multivariate Analysis: PCA, Covariance, and Dimension Reduction</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 - Bai and Ng (2002), *Econometrica* 70, 191–221.
 - Stock and Watson (2002), *Journal of the American Statistical Association* 97, 1167–1179.

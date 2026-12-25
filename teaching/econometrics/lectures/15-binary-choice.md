@@ -228,6 +228,12 @@ P(both) 0.297   P(ebank | internet) 0.466   P(ebank) 0.336
 
 **Reading the output.** Unobserved tastes for the two services are positively correlated, so knowing that someone uses the internet raises the probability of e-banking.
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../microeconometrics-guide/logit-probit.html">Logit and probit (binary outcome)</a> (<a href="../../../oes/index.html#logit_probit">run online</a>) · <a href="../../../microeconometrics-guide/iv-probit.html">IV probit and control function (endogenous regressors in a binary model)</a> (<a href="../../../oes/index.html#ivprobit">run online</a>) · <a href="../../../microeconometrics-guide/panel-logit-probit.html">Panel logit and probit (pooled, random effects, fixed effects)</a> (<a href="../../../oes/index.html#paneldiscrete">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/09-regression-glm.html">Statistics, Lecture 9: Linear Regression and Generalized Linear Models</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 - Wooldridge, *Introductory Econometrics*, chapter 17.
 - Ai and Norton (2003), *Economics Letters* 80, 123–129.

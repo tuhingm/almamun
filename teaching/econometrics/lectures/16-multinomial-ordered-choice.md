@@ -145,6 +145,12 @@ binary logit at each cut (proportional-odds check)
 
 **Reading the output.** The slopes are similar at every cut, as they should be. Marginal effects are negative for low ratings and positive for high ones.
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../microeconometrics-guide/multinomial-logit.html">Multinomial logit (unordered outcome)</a> (<a href="../../../oes/index.html#multinomial">run online</a>) · <a href="../../../microeconometrics-guide/ordered-logit-probit.html">Ordered logit and probit (ordinal outcome)</a> (<a href="../../../oes/index.html#ordered">run online</a>) · <a href="../../../microeconometrics-guide/conditional-mixed-logit.html">Conditional and mixed logit (discrete choice among alternatives)</a> (<a href="../../../oes/index.html#choice">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/09-regression-glm.html">Statistics, Lecture 9: Linear Regression and Generalized Linear Models</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 - Train, *Discrete Choice Methods with Simulation*, chapters 3 and 5.
 - Greene and Hensher, *Modeling Ordered Choices*.

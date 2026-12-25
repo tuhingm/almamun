@@ -46,6 +46,13 @@ MAP = {
         12: dict(oes="cointegration vecm ardl ardl_boot", rel=[(F_, 15)]),
         13: dict(oes="did staggered eventstudy scm rdd matching", rel=[(S_, 7)]),
         14: dict(oes="wildboot fdr experiment", rel=[(S_, 14), (S_, 3)]),
+        15: dict(oes="logit_probit ivprobit paneldiscrete", rel=[(S_, 9)]),
+        16: dict(oes="multinomial ordered choice", rel=[(S_, 9)]),
+        17: dict(oes="count zero_count tobit heckman", rel=[(S_, 9)]),
+        18: dict(stat="kaplan-meier cox-ph aft parametric-survival fine-gray"),
+        19: dict(oes="spatial spatial_cs", rel=[(E_, 7)]),
+        20: dict(oes="quantile pquant", rel=[(E_, 2)]),
+        21: dict(oes="factors", stat="pca efa", rel=[(S_, 13)]),
     },
     S_: {
         3: dict(stat="bootstrap"),
@@ -117,15 +124,15 @@ MAP = {
 MORE = {
     E_: {
         3: ("kernreg pspline", ""),
-        5: ("ivprobit bartik bayes_iv", ""),
+        5: ("ivprobit bartik bayes_iv sensitivity", ""),
         7: ("fd fedk pcse fgls ife pquant paneldiscrete spatial spatial_cs", ""),
         8: ("pmg mg amg csardl dpthresh", ""),
-        9: ("seasonal spectral longmemory wavelet midas dfm_nowcast", ""),
-        10: ("tar str pstr pthresh changepoint bayes_ms bayes_mc punitroot", ""),
-        11: ("pvar gvar qvar plp granger_ty dh_causality tvar tvar_copula msvar mspvar", ""),
+        9: ("unobserved bn_filter bsts forecast_comb forecast_race mcs seasonal spectral longmemory wavelet midas dfm_nowcast", ""),
+        10: ("ms_reg ms_ar persistence tar str pstr pthresh changepoint bayes_ms bayes_mc punitroot", ""),
+        11: ("svar_het svar_ica svar_hist pvar gvar qvar plp granger_ty dh_causality tvar tvar_copula msvar mspvar", ""),
         12: ("nardl qardl fourier_coint tar_coint pcoint pfmols panel_nardl asym_causality", ""),
-        13: ("its gsc sdid bayes_scm mediation leebounds qte hetero", ""),
-        14: ("rf xgb svr krls stacking interpret classify dml_plr dml_irm dml_iv causal_forest", ""),
+        13: ("did_imputation did_switching did_continuous lpdid diff_disc rkd bunching mte its gsc sdid bayes_scm mediation leebounds qte hetero", ""),
+        14: ("spec_curve nnet rf xgb svr krls stacking interpret classify dml_plr dml_irm dml_iv causal_forest", ""),
     },
     S_: {
         6: ("bma bayes_qr bayes_binary bayes_count changepoint", ""),
@@ -135,24 +142,85 @@ MORE = {
         13: ("cluster classify", "correspondence-analysis sem"),
         14: ("", "meta-fixed meta-random"),
     },
+    C_: {
+        4: ("opt_soc opt_golden opt_newton", ""),
+        8: ("opt_newton opt_gd opt_bfgs opt_nm", ""),
+        9: ("opt_lagrange opt_envelope", ""),
+        10: ("opt_nlp opt_qp opt_barrier opt_dual opt_lp", ""),
+        13: ("opt_control", ""),
+        14: ("opt_dp opt_lqr", ""),
+    },
     A_: {
-        2: ("sfa dea", ""),
-        3: ("malmquist", ""),
-        4: ("ms_dfm", ""),
+        2: ("sfa dea prodfn markup", ""),
+        3: ("malmquist dev_accounting convergence_clubs", ""),
+        4: ("ms_dfm okun", ""),
+        5: ("nkpc", ""),
+        7: ("policy_rule opt_loss opt_frontier opt_zlb opt_lqr", ""),
+        8: ("fiscal_reaction", ""),
+        9: ("uip saving_investment", ""),
+        10: ("opt_dp opt_lqr", ""),
+        12: ("inequality", ""),
         11: ("bvar favar mabvar mfbvar", ""),
     },
     F_: {
-        12: ("cross_quantilogram qvar", ""),
-        13: ("cross_quantilogram", ""),
-        15: ("longmemory wavelet qq freq_causality granger_ty", ""),
+        3: ("opt_qp", ""),
+        4: ("fama_macbeth portfolio_sorts", ""),
+        11: ("predictive fin_event", ""),
+        12: ("covar mes_srisk early_warning cross_quantilogram qvar", ""),
+        13: ("covar mes_srisk cross_quantilogram", ""),
+        15: ("har garch_midas figarch longmemory wavelet qq freq_causality granger_ty", ""),
     },
     M_: {
         1: ("seasonal", ""),
+        4: ("nkpc", ""),
+        6: ("opt_loss opt_frontier", ""),
+        7: ("policy_rule opt_lqr", ""),
+        8: ("uip", ""),
+        10: ("opt_zlb", ""),
+        11: ("fiscal_reaction", ""),
+        12: ("inequality", ""),
         13: ("bvar", ""),
         14: ("bvar favar blp tvpvar mabvar", ""),
         15: ("mfbvar dfm_nowcast midas ms_tvtp", ""),
     },
 }
+
+# Interactive tools that fit a lecture: "maker:<preset>" opens the Model Maker with that starting model, "lab:<id>" a model of the
+# DSGE Lab library, "hank", "scenario" and "clean" the other labs. DSGE lectures get the library models that belong to them by themselves.
+TOOLS = {
+    D_: {5: "maker:rbc", 6: "maker:rbc", 7: "lab:c-rbc", 8: "maker:nk", 9: "maker:nk", 10: "lab:m-ramsey lab:m-disc", 11: "maker:nk", 12: "maker:small", 13: "maker:trade maker:euro",
+         15: "maker:credit", 16: "maker:credit", 18: "maker:medium", 20: "maker:tank hank", 21: "maker:green", 22: "lab:m-risk", 23: "lab:m-osr", 24: "lab:m-zlb", 26: "lab:m-ident",
+         28: "lab:m-as", 29: "maker:medium", 30: "maker:medium", 31: "lab:m-as", 33: "hank lab:m-hank", 36: "maker:medium"},
+    A_: {4: "lab:c-rbc maker:rbc", 5: "maker:nk", 6: "lab:c-nk3 maker:nk", 7: "lab:m-osr lab:m-ramsey", 8: "lab:c-fiscal", 9: "lab:c-soe_ditr maker:small", 10: "lab:m-risk", 11: "lab:m-as lab:m-ident",
+         12: "hank lab:m-hank maker:tank", 13: "hank lab:m-hank", 14: "maker:medium scenario"},
+    M_: {2: "maker:cash", 3: "maker:cash", 4: "maker:nk", 5: "lab:c-nk3 maker:nk", 6: "lab:c-ramsey_commit lab:m-disc", 7: "lab:m-osr maker:nk", 8: "lab:c-soe_peg maker:small", 9: "lab:c-fa_bgg maker:credit",
+         10: "lab:m-zlb lab:c-fg_base", 11: "lab:c-fiscal", 12: "hank lab:m-hank maker:tank", 13: "lab:m-as", 15: "scenario lab:m-cond"},
+    E_: {1: "clean", 6: "scenario", 7: "clean", 9: "clean scenario"},
+    S_: {13: "clean"},
+    F_: {15: "clean"},
+}
+PRESET = {"rbc": "real business cycle", "nk": "basic New Keynesian", "medium": "medium-scale New Keynesian", "tank": "two-agent economy", "credit": "financial accelerator", "green": "energy and carbon tax",
+          "small": "small open economy", "trade": "two countries and tariffs", "euro": "currency union", "cash": "money"}
+LIB = json.loads((ROOT / "oes/dsge/library.json").read_text())
+LABM = {m["id"]: m for m in LIB["models"] + LIB["methods"]}
+
+
+def tool_row(c, n, up):
+    """Links to the interactive tools for one lecture, in the order lab, maker, others."""
+    page = f'teaching/{c}/lectures/{LEC[(c, n)]["base"]}.html'
+    keys = ["lab:" + m["id"] for m in LIB["models"] if m.get("page") == page] + TOOLS.get(c, {}).get(n, "").split()
+    out = []
+    for k in dict.fromkeys(keys):
+        a, _, b = k.partition(":")
+        if a == "lab":
+            out.append(f'<a href="{up}oes/dsge/index.html#model={b}">{esc(LABM[b]["name"])}</a> (DSGE Lab)')
+        elif a == "maker":
+            out.append(f'<a href="{up}oes/model-maker.html#preset={b}">Build your own: {PRESET[b]}</a> (Model Maker)')
+        else:
+            out.append({"hank": f'<a href="{up}oes/hank/index.html">HANK Lab</a>', "scenario": f'<a href="{up}oes/scenario/index.html">Equation systems and scenarios</a>',
+                        "clean": f'<a href="{up}oes/data-cleaning.html">Data Cleaning Lab</a>'}[a])
+    return " · ".join(out)
+
 
 DG = {"rbc": "RBC model", "nk": "New Keynesian model", "optimal": "Optimal monetary policy",
       "soe": "Small open economy", "higher": "Higher-order solutions", "zlb": "Zero lower bound",
@@ -197,26 +265,30 @@ def block(c, n, d, lec_rel):
     tools = []
     for i in d.get("oes", "").split():
         m = CATD[i]
-        tools.append(f'<a href="{up}{m["guide"]}">{esc(m["name"])}</a> (<a href="{up}oes/index.html#{i}">run online</a>)')
+        tools.append(f'<a href="{up}{m["guide"]}">{esc(m["name"])}</a> (<a href="{up}oes/index.html#{i}">run online</a>)' if m.get("guide") else f'<a href="{up}oes/index.html#{i}">{esc(m["name"])}</a>')
     if tools:
         rows.append(("Method guides and online tools", " · ".join(tools)))
     st = [f'<a href="{up}stat-guide/{s}.html">{esc(STAT[s]["name"])}</a>' for s in d.get("stat", "").split()]
     if st:
         rows.append(("Statistics Division guides", " · ".join(st)))
     mo, sm = MORE.get(c, {}).get(n, ("", ""))
-    more = [f'<a href="{up}{CATD[i]["guide"]}">{esc(CATD[i]["name"])}</a>' for i in mo.split()]
+    more = [f'<a href="{up}{CATD[i]["guide"]}">{esc(CATD[i]["name"])}</a>' for i in mo.split() if CATD[i].get("guide")]
+    only = [f'<a href="{up}oes/index.html#{i}">{esc(CATD[i]["name"])}</a>' for i in mo.split() if not CATD[i].get("guide")]
     more += [f'<a href="{up}stat-guide/{x}.html">{esc(STAT[x]["name"])}</a>' for x in sm.split()]
     if more:
         rows.append(("Further reading in the guides", " · ".join(more)))
+    if only:
+        rows.append(("More models to run online", " · ".join(only)))
+    run = tool_row(c, n, up)
+    if run:
+        rows.append(("Work with it online", run))
     dg = [f'<a href="{up}dsge-guide/{g}.html">{DG[g]}</a>' for g in d.get("dg", "").split()]
-    if d.get("lab"):
-        dg.append(f'<a href="{up}oes/dsge/index.html">DSGE Lab (solve a model online)</a>')
     if dg:
         rows.append(("DSGE Guide", " · ".join(dg)))
     if lec_rel:
         rows.append(("Related lectures" if c != D_ else "Lectures", " · ".join(f'<a href="../../{rc}/lectures/{LEC[(rc, rn)]["base"]}.html">{esc(COURSES[rc])}, Lecture {rn}: {esc(LEC[(rc, rn)]["title"])}</a>'
                                                   for rc, rn in sorted(lec_rel, key=lambda x: (list(COURSES).index(x[0]), x[1])))))
-    title = "Related lectures in other courses" if c == D_ else "Connected resources"
+    title = "Related lectures in other courses" if c == D_ and len(rows) == bool(lec_rel) else "Connected resources"
     inner = f"<p><strong>{title}</strong></p>" + "".join(f"<p><strong>{k}:</strong> {v}</p>" for k, v in rows)
     return f'<div class="remark">{inner}</div>'
 
@@ -225,23 +297,23 @@ changed = 0
 used_more = {}
 used = {}   # guide path -> list of (course, n)
 for c in COURSES:
-    keys = sorted(set(MAP.get(c, {})) | set(MORE.get(c, {})) | {n for (cc, n) in REL if cc == c})
+    keys = sorted(set(MAP.get(c, {})) | set(MORE.get(c, {})) | {n for (cc, n) in REL if cc == c} | set(TOOLS.get(c, {})) | {n for (cc, n) in LEC if cc == c and tool_row(c, n, "")})
     for n in keys:
         d = MAP.get(c, {}).get(n, {})
         rel = REL.get((c, n), set())
-        if not (d.get("oes") or d.get("stat") or d.get("dg") or d.get("lab") or rel or MORE.get(c, {}).get(n)):
+        if not (d.get("oes") or d.get("stat") or d.get("dg") or d.get("lab") or rel or MORE.get(c, {}).get(n) or tool_row(c, n, "")):
             continue
         L = LEC[(c, n)]
         blk = block(c, n, d, rel)
         for i in d.get("oes", "").split():
-            used.setdefault(CATD[i]["guide"], []).append((c, n))
+            CATD[i].get("guide") and used.setdefault(CATD[i]["guide"], []).append((c, n))
         for s in d.get("stat", "").split():
             used.setdefault(f"stat-guide/{s}.html", []).append((c, n))
         for g in d.get("dg", "").split():
             used.setdefault(f"dsge-guide/{g}.html", []).append((c, n))
         mo, sm = MORE.get(c, {}).get(n, ("", ""))
         for i in mo.split():
-            used_more.setdefault(CATD[i]["guide"], []).append((c, n))
+            CATD[i].get("guide") and used_more.setdefault(CATD[i]["guide"], []).append((c, n))
         for x in sm.split():
             used_more.setdefault(f"stat-guide/{x}.html", []).append((c, n))
         # markdown source

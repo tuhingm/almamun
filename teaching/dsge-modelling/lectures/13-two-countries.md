@@ -336,6 +336,12 @@ Impact responses to a 1% Home technology shock (complete / incomplete / union): 
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-tc_complete_gen">Two countries: complete markets</a> (DSGE Lab) · <a href="../../../oes/dsge/index.html#model=c-tc_incomplete_gen">Two countries: one traded bond</a> (DSGE Lab) · <a href="../../../oes/dsge/index.html#model=c-tc_union_gen">Two countries: currency union</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=trade">Build your own: two countries and tariffs</a> (Model Maker) · <a href="../../../oes/model-maker.html#preset=euro">Build your own: currency union</a> (Model Maker)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Backus, D. and G. Smith (1993), "Consumption and Real Exchange Rates in Dynamic Economies with Non-traded Goods," *Journal of International Economics*.
 - Cole, H. and M. Obstfeld (1991), "Commodity Trade and International Risk Sharing," *Journal of Monetary Economics*.

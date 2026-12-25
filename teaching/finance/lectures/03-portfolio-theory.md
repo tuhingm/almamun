@@ -172,7 +172,7 @@ toward a model (Black–Litterman).
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/portfolio.html">Portfolio optimization: minimum variance, maximum Sharpe, risk parity</a> (<a href="../../../oes/index.html#portfolio">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../calculus/lectures/09-lagrange-multipliers.html">Calculus, Lecture 9: Equality Constraints and Lagrange Multipliers</a> · <a href="../../calculus/lectures/10-kkt-inequality-constraints.html">Calculus, Lecture 10: Inequality Constraints and Karush–Kuhn–Tucker Conditions</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/portfolio.html">Portfolio optimization: minimum variance, maximum Sharpe, risk parity</a> (<a href="../../../oes/index.html#portfolio">run online</a>)</p><p><strong>Further reading in the guides:</strong> <a href="../../../optimization-guide/qp.html">Quadratic programming: two instruments and two targets</a></p><p><strong>Related lectures:</strong> <a href="../../calculus/lectures/09-lagrange-multipliers.html">Calculus, Lecture 9: Equality Constraints and Lagrange Multipliers</a> · <a href="../../calculus/lectures/10-kkt-inequality-constraints.html">Calculus, Lecture 10: Inequality Constraints and Karush–Kuhn–Tucker Conditions</a></p></div>
 
 <!--/course-links-->
 
