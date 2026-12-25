@@ -316,6 +316,7 @@ function html(doc, fig, edit) {
   const e = edit ? ' contenteditable="true" spellcheck="true"' : "";
   return `<h1>${esc(doc.title)}</h1>${doc.author ? `<p class="by">${esc(doc.author)}</p>` : ""}` + doc.blocks.map(b => {
     if (b.k === "h") return b.l ? `<h3>${esc(b.text)}</h3>` : `<h2>${esc(b.text)}</h2>`;
+    if (b.k === "p" && b.math) return `<p>${root.OESModelMath.mixed(b, esc, root.OESModelMath.inline)}</p>`;
     if (b.k === "p") return `<p data-id="${b.id}"${e}>${esc(b.text)}</p>`;
     if (b.k === "eq" && b.mathml) return `<div class="eq"><span>${b.mathml}</span>${b.n ? `<span class="no">(${b.n})</span>` : ""}</div>`;
     if (b.k === "eq") return `<p class="eq"><span>${eqHTML(b.tokens)}</span><span class="no">(${b.n})</span></p>`;
@@ -336,7 +337,7 @@ function texDoc(doc, figs) {
   const eq = ts => ts.map(t => t.t !== undefined ? (/[a-z]{2,}/i.test(t.t) ? `\\text{${t.t.replace(/[Δ′]/g, "")}}` : texMath(t.t)) : (t.v ? `\\text{${tex(t.v)}}` : texMath(t.g)) + (t.s ? `_{${texMath(t.s)}}` : "")).join("");
   const body = doc.blocks.map(b => {
     if (b.k === "h") return b.l ? `\\subsection{${tex(b.text.replace(/^[\d.]+ /, ""))}}` : /^\d/.test(b.text) ? `\\section{${tex(b.text.replace(/^\d+\. /, ""))}}` : `\\section*{${tex(b.text)}}`;
-    if (b.k === "p") return tex(b.text) + "\n";
+    if (b.k === "p") return (b.math ? root.OESModelMath.mixed(b, tex, x => `$${x}$`) : tex(b.text)) + "\n";
     if (b.k === "eq" && b.lines) {                        // TeX is ready; lines that are too long for the page are made smaller
       const s = b.n ? "" : "*", one = b.lines.length === 1 ? `{${b.lines[0]}}` : `\\begin{aligned}\n${b.lines.map((l, i) => (i ? "&\\quad " : "&") + l).join(" \\\\\n")}\n\\end{aligned}`;
       return `\\begin{equation${s}}\n\\begin{adjustbox}{max width=0.9\\linewidth}$\\displaystyle\n${one}\n$\\end{adjustbox}\n\\end{equation${s}}`;
@@ -380,12 +381,13 @@ function docx(doc, figs) {      // figs[index] = {png: Uint8Array, w, h}
   const base = t => t.v && t.v.length > 1 ? mr(t.v, TEXT) : mr(t.v || t.g), low = s => /^[a-z]{2}$/.test(s) ? mr(s[0]) + mr(s[1]) : mr(s), M = t => t.t !== undefined ? (t.t.trim() ? mr(t.t.trim().replace("Σ", "∑"), UP) : "") : t.s ? `<m:sSub><m:e>${base(t)}</m:e><m:sub>${low(t.s)}</m:sub></m:sSub>` : base(t);
   const media = [], WIDTH = 9360, line = (s, z) => `<w:${s} w:val="single" w:sz="${z}" w:space="0" w:color="000000"/>`;
   const cell = (t, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.top || o.bottom ? `<w:tcBorders>${o.top ? line("top", o.top) : ""}${o.bottom ? line("bottom", o.bottom) : ""}</w:tcBorders>` : ""}</w:tcPr>${Pp("TableText", t && t.tex && root.OESModelMath ? `<m:oMath>${root.OESModelMath.omml(root.OESModelMath.nodes(t.tex))}</m:oMath>` : R(t, (o.bold ? "<w:b/>" : "") + (o.size ? `<w:sz w:val="${o.size}"/>` : "")), (o.keep ? "<w:keepNext/>" : "") + (o.right ? '<w:jc w:val="right"/>' : ""))}</w:tc>`;
-  const body = doc.blocks.map(b => {
+  const body = doc.blocks.map((b, at) => {
+    const next = doc.blocks[at + 1], tie = next && next.k === "eq" ? "<w:keepNext/>" : "";      // the sentence before an equation stays on its page
     if (b.k === "h") return Pp(b.l ? "Heading2" : "Heading1", R(b.text));
-    if (b.k === "p") return Pp("BodyText", R(b.text));
+    if (b.k === "p") return Pp("BodyText", b.math ? root.OESModelMath.mixed(b, t => R(t), x => `<m:oMath>${root.OESModelMath.omml(root.OESModelMath.nodes(x))}</m:oMath>`) : R(b.text), tie);
     if (b.k === "ref") return Pp("Reference", R(b.text));
     if (b.k === "code") return b.text.split("\n").map(l => Pp("Code", R(l))).join("");
-    if (b.k === "eq" && b.omml) return b.omml.map((l, i) => Pp("Equation", `<w:r><w:tab/></w:r><m:oMath>${l}</m:oMath>${b.n && i === b.omml.length - 1 ? `<w:r><w:tab/></w:r>${R(`(${b.n})`)}` : ""}`)).join("");
+    if (b.k === "eq" && b.omml) return b.omml.map((l, i) => Pp("Equation", `<w:r><w:tab/></w:r><m:oMath>${l}</m:oMath>${b.n && i === b.omml.length - 1 ? `<w:r><w:tab/></w:r>${R(`(${b.n})`)}` : ""}`, i < b.omml.length - 1 ? "<w:keepNext/>" : "")).join("");
     if (b.k === "eq") { const lines = split(b.tokens); return lines.map((l, i) => Pp("Equation", `<w:r><w:tab/></w:r><m:oMath>${l.map(M).join("")}</m:oMath>${i === lines.length - 1 ? `<w:r><w:tab/></w:r>${R(`(${b.n})`)}` : ""}`)).join(""); }
     if (b.k === "fig") {
       const f = figs[b.index]; if (!f) return ""; media.push(f); const n = media.length, cx = Math.round(5.2 * 914400), cy = Math.round(cx * f.h / f.w);
@@ -394,7 +396,7 @@ function docx(doc, figs) {      // figs[index] = {png: Uint8Array, w, h}
     const k = b.columns.length, all = [b.columns, ...b.rows, ...b.foot], len = b.columns.map((h, j) => Math.min(j ? 26 : 34, Math.max(6, ...h.split(/[\s]+/).map(w => w.length + 4), ...all.map((r, i) => i ? String(r[j] ?? "").length : Math.ceil(h.length / 2))))), tot = len.reduce((a, c) => a + c, 0), ws = len.map(l => Math.floor(WIDTH * l / tot)), size = k > 7 || tot > 105 ? 16 : k > 5 || tot > 85 ? 17 : 0;
     const right = j => j > 0 && !b.text && !(b.words || []).includes(j) && b.rows.every(r => String(r[j] ?? "").length < 30), tr = (r, o = {}, head) => `<w:tr><w:trPr><w:cantSplit/>${head ? "<w:tblHeader/>" : ""}</w:trPr>${b.columns.map((_, j) => cell(r[j] ?? "", ws[j], {...o, size, right: right(j)})).join("")}</w:tr>`;
     const rows = [...b.rows.map(r => [r, {}]), ...b.foot.map(r => [r, {}])];
-    return Pp("Caption", R(`Table ${b.n}. ${b.title}`), "<w:keepNext/>") + `<w:tbl><w:tblPr><w:tblW w:w="${WIDTH}" w:type="dxa"/><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(s => line(s, 4)).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${tr(b.columns, {bold: true, keep: true}, true)}${rows.map(([r, o], i) => tr(r, {...o, keep: rows.length < 26 && i < rows.length - 1})).join("")}</w:tbl>` + Pp("TableNote", b.note ? R("Notes: " + b.note) : "");
+    return Pp("Caption", R(`Table ${b.n}. ${b.title}`), "<w:keepNext/>") + `<w:tbl><w:tblPr><w:tblW w:w="${WIDTH}" w:type="dxa"/><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(s => line(s, 4)).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${tr(b.columns, {bold: true, keep: true}, true)}${rows.map(([r, o], i) => tr(r, {...o, keep: rows.length < 26 && (i < rows.length - 1 || !!b.note)})).join("")}</w:tbl>` + Pp("TableNote", b.note ? R("Notes: " + b.note) : "");
   }).join("");
   const style = (id, name, ppr, rpr, based = "Normal") => `<w:style w:type="paragraph" w:styleId="${id}"${/^(Title|Heading1|Heading2|Caption|BodyText)$/.test(id) ? "" : ' w:customStyle="1"'}><w:name w:val="${name}"/><w:basedOn w:val="${based}"/><w:qFormat/><w:pPr>${ppr}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`;
   const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>` +
