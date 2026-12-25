@@ -6,7 +6,8 @@
 
 The likelihood comes from the Kalman filter in innovations form, started from the stationary distribution (Dynare's lik_init=1).
 Priors follow Dynare's parameterization (mean and standard deviation). The posterior mode is found with a BFGS method that accepts
-infinite values, the draws come from random-walk Metropolis-Hastings with the inverse Hessian at the mode as proposal.
+infinite values. The draws come from random-walk Metropolis-Hastings in unbounded coordinates (log or logit, with the Jacobian); the
+proposal starts from the inverse Hessian at the mode, is adapted while the dropped draws are made, and stays fixed afterwards.
 tools/test_dsge_methods.py compares log likelihood, log prior, mode, smoothed shocks and Laplace approximation with Dynare 6."""
 import io
 import math
@@ -459,15 +460,19 @@ class Likelihood:
 
 
 # ------------------------------------------------------------------ the search for the mode
-class Search:
-    """BFGS on minus the log posterior in unbounded coordinates; infinite values only shorten the step."""
+class Free:
+    """Unbounded coordinates: the logit between two bounds, the logarithm above or below one."""
 
-    def __init__(self, f, x0, lo, hi):
-        self.f, self.lo, self.hi = f, lo, hi
+    def __init__(self, lo, hi):
+        self.lo, self.hi = lo, hi
         both, low = np.isfinite(lo) & np.isfinite(hi), np.isfinite(lo) & ~np.isfinite(hi)
         up = ~np.isfinite(lo) & np.isfinite(hi)
         self.kind = np.where(both, 0, np.where(low, 1, np.where(up, 2, 3)))
-        self.u = self.back(np.asarray(x0, float)); self.v = f(x0); self.H = None; self.fails, self.done, self.rounds, self.gain = 0, False, 0, math.inf
+
+    def slope(self, x):
+        """dx/du"""
+        with np.errstate(all="ignore"):
+            return np.choose(self.kind, [(x - self.lo) * (self.hi - x) / (self.hi - self.lo), x - self.lo, self.hi - x, np.ones(len(x))])
 
     def back(self, x):
         with np.errstate(all="ignore"):
@@ -478,6 +483,15 @@ class Search:
         with np.errstate(all="ignore"):
             s = special.expit(u); e = np.exp(np.clip(u, -700, 700))
             return np.choose(self.kind, [self.lo + (np.where(np.isfinite(self.hi), self.hi, 0) - np.where(np.isfinite(self.lo), self.lo, 0)) * s, self.lo + e, self.hi - e, u])
+
+
+class Search(Free):
+    """BFGS on minus the log posterior in unbounded coordinates; infinite values only shorten the step."""
+
+    def __init__(self, f, x0, lo, hi):
+        super().__init__(lo, hi)
+        self.f = f
+        self.u = self.back(np.asarray(x0, float)); self.v = f(x0); self.H = None; self.fails, self.done, self.rounds, self.gain = 0, False, 0, math.inf
 
     def g(self, u, v):
         """Gradient: one-sided differences while the steps still gain much, central differences near the mode."""
@@ -754,18 +768,27 @@ class Estimation:
         v = self.m.par[q.names[0]] if q.kind == "param" else math.sqrt(self.m.cov.get(("var", q.names[0], q.names[0]), 0.01)) if q.kind == "stderr" else 0.0
         return v
 
+    def walk(self, x, lo, hi):
+        """What the random walk needs: the coordinates, the log density there (with the Jacobian) and a proposal covariance from the curvature at the mode."""
+        T = Free(lo, hi); d = T.slope(x)
+
+        def cost(u):
+            y = T.out(u); f = self.like.cost(y); g = T.slope(y)
+            return (f, f - float(np.sum(np.log(g)))) if f < NO and np.all(g > 0) else (NO, NO)
+        return T.back(x), cost, self.cov / np.outer(d, d), T
+
     def tune(self, x, lo, hi):
         """Random steps around the mode set the size of the proposals (about 30% are accepted). Returns a point that is clearly better than the mode, or None."""
-        cost, rng, k = self.like.cost, self.rng, len(x)
-        L = np.linalg.cholesky(self.cov); c = self.first_scale or 2.38 / math.sqrt(k)
-        y, v, top, n = x.copy(), self.fmode, (self.fmode, x), max(200, min(1000, self.draws_wanted // 10)) if self.draws_wanted else 150
+        rng, k = self.rng, len(x); u, cost, Q, T = self.walk(x, lo, hi)
+        L = np.linalg.cholesky(Q); c = self.first_scale or 2.38 / math.sqrt(k)
+        y, v, top, n = u.copy(), cost(u)[1], (self.fmode, x), max(200, min(1000, self.draws_wanted // 10)) if self.draws_wanted else 150
         for i in range(n):
-            w = y + c * (L @ rng.standard_normal(k)); f = cost(w) if np.all(w > lo) and np.all(w < hi) else NO
-            p = math.exp(min(0.0, v - f)) if f < NO else 0.0
+            w = y + c * (L @ rng.standard_normal(k)); f, g = cost(w)
+            p = math.exp(min(0.0, v - g)) if f < NO else 0.0
             if rng.random() < p:
-                y, v = w, f
+                y, v = w, g
             if f < top[0]:
-                top = (f, w)
+                top = (f, T.out(w))
             c *= math.exp((p - 0.3) * 6 / (i + 10) ** 0.6)
             if i % 10 == 0:
                 yield "Looking around the mode", i / n
@@ -773,34 +796,44 @@ class Estimation:
         return top[1] if top[0] < self.fmode - 0.02 else None
 
     def sample(self, x, lo, hi):
-        """Random-walk Metropolis-Hastings from starting points around the mode."""
-        cost, rng, k, c = self.like.cost, self.rng, len(x), self.scale
-        L = np.linalg.cholesky(self.cov)
-        inside = lambda y: np.all(y > lo) and np.all(y < hi)
-        n, C = self.draws_wanted, self.chains
-        X, V, A = np.zeros((C, n, k)), np.zeros((C, n)), np.zeros(C)
+        """Random-walk Metropolis-Hastings in unbounded coordinates, from starting points around the mode."""
+        rng, k, c = self.rng, len(x), self.scale; u, cost, Q0, T = self.walk(x, lo, hi)
+        L = np.linalg.cholesky(Q0); n, C = self.draws_wanted, self.chains
+        X, V, U = np.zeros((C, n, k)), np.zeros((C, n)), np.zeros((C, n, k))
         at = []
         for j in range(C):                                       # spread starting points around the mode
             for spread in (2.0, 1.0, 0.5, 0.2, 0.0):
-                w = x + spread * c * (L @ rng.standard_normal(k)) * (spread > 0); f = cost(w) if inside(w) else NO
+                w = u + spread * c * (L @ rng.standard_normal(k)); f, g = cost(w)
                 if f < NO:
                     break
-            at.append((w, f) if f < NO else (x.copy(), self.fmode))
-        done, began = 0, time.time()
+            at.append((w, f, g))
+        done, began, drop = 0, time.time(), int(self.drop * n)
+        renew = {int(q * drop) for q in (0.2, 0.45, 0.75)} if drop >= 300 else set()
         for i in range(n):
+            rate = 0.0
             for j in range(C):
-                y, v = at[j]; w = y + c * (L @ rng.standard_normal(k)); f = cost(w) if inside(w) else NO
-                if f < NO and math.log(rng.random()) < v - f:
-                    at[j] = (w, f); A[j] += 1
-                X[j, i], V[j, i] = at[j]
+                y, _, v = at[j]; w = y + c * (L @ rng.standard_normal(k)); f, g = cost(w)
+                if f < NO and math.log(rng.random()) < v - g:
+                    at[j] = (w, f, g)
+                rate += math.exp(min(0.0, v - g)) / C if f < NO else 0.0
+                U[j, i], V[j, i] = at[j][0], at[j][1]; X[j, i] = T.out(U[j, i])
             done = i + 1
+            if i < drop:                                         # the draws that are dropped improve the proposals; afterwards these stay fixed
+                c *= math.exp((rate - 0.27) * 4 / (i + 20) ** 0.6)
+                if done in renew and done * C > 12 * k:
+                    Q = np.cov(U[:, done // 2:done].reshape(-1, k).T).reshape(k, k); share = min(0.9, done * C / 2 / (done * C / 2 + 20 * k))
+                    try:
+                        L = np.linalg.cholesky(share * Q + (1 - share) * Q0); c = 2.38 / math.sqrt(k)
+                    except np.linalg.LinAlgError:
+                        pass
             if self.stop and done >= 50:
                 break
             if i % 5 == 0:
                 left = (time.time() - began) / done * (n - done)
                 yield f"Drawing from the posterior: {done:,} of {n:,} draws in each of {C} chain{'s' * (C > 1)}" + (f", about {left / 60:.0f} min left" if left > 90 else f", about {left:.0f} s left" if done > 20 else ""), done / n
-        self.draws, self.logs, self.accept = X[:, :done], V[:, :done], A / done
-        b = min(int(self.drop * done), done - 10); self.burn = b
+        b = min(int(self.drop * done), done - 10); self.burn = b; self.scale = c
+        moves = np.any(np.diff(X[:, max(b - 1, 0):done], axis=1) != 0, axis=2)
+        self.draws, self.logs, self.accept = X[:, :done], V[:, :done], moves.mean(axis=1)
         self.kept, self.kept_log = X[:, b:done].reshape(-1, k), -V[:, b:done].reshape(-1)
 
     def bands(self):
