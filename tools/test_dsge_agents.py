@@ -16,7 +16,9 @@ HAND = {
     "nk": ("c n w R pi y mc v a", """1/c = beta*R/pi(+1)/c(+1); chi*n^phi = w/c; w = mc*a; y = a*n; 1 - epsilon + epsilon*mc - psi*(pi-1)*pi + beta*c/c(+1)*psi*(pi(+1)-1)*pi(+1)*y(+1)/y = 0; y = c + psi/2*(pi-1)^2*y;
      R = 1/beta*pi^phi_pi*(y/steady_state(y))^phi_y*exp(v); v = rho_v*v(-1) + e_v; log(a) = rho_a*log(a(-1)) + e_a;"""),
     "credit": ("c h n b cb hb nb w wb R q mu y a", """q/c = j/h + beta*q(+1)/c(+1); n^phi = w/c; 1/c = beta*R/c(+1); q/cb = j/hb + betab*q(+1)/cb(+1) + mu*m*q(+1)/R; nb^phi = wb/cb; 1/cb - mu = betab*R/cb(+1); b = m*q(+1)*hb/R;
-     cb + q*(hb-hb(-1)) + R(-1)*b(-1) = wb*nb + b; h + hb = 1; w = gam*y/n; wb = (1-gam)*y/nb; y = a*n^gam*nb^(1-gam); y = c + cb; log(a) = rho*log(a(-1)) + e;""")}
+     cb + q*(hb-hb(-1)) + R(-1)*b(-1) = wb*nb + b; h + hb = 1; w = gam*y/n; wb = (1-gam)*y/nb; y = a*n^gam*nb^(1-gam); y = c + cb; log(a) = rho*log(a(-1)) + e;"""),
+    "digital": ("c n k d w rk rd kg ig y a v g", """1/c = beta*(rk(+1)+1-delta)/c(+1); 1/(c*v) = beta*(rd(+1) + (1-deltad)/v(+1))/c(+1); chi*n^phi = w/c; w = (1-alpha-gam)*y/n; rk = alpha*y/k(-1); rd = gam*y/d(-1); y = a*kg(-1)^alphag*k(-1)^alpha*d(-1)^gam*n^(1-alpha-gam);
+     y = c + k - (1-delta)*k(-1) + (d - (1-deltad)*d(-1))/v + ig; kg = (1-deltag)*kg(-1) + ig; ig = igbar*g; log(a) = rho_a*log(a(-1)) + e_a; log(v) = rho_v*log(v(-1)) + e_v; log(g) = rho_g*log(g(-1)) + e_g;""")}
 
 
 def main():
