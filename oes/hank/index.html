@@ -97,6 +97,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 @media(max-width:700px){section.step{padding:18px 16px}.charts{grid-template-columns:1fr}.hero{padding:38px 0 34px}}
 
 .sc-rows{display:grid;gap:8px;margin:8px 0}.sc-row{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(190px,1.8fr) minmax(80px,.8fr) minmax(90px,.8fr) minmax(90px,.8fr) 40px;gap:8px;align-items:end}.sc-row label{display:grid;gap:3px;font-size:12px;font-weight:700;color:#41506a}.sc-row select,.sc-row input,.sc-set input,.sc-set select{min-height:40px;padding:7px 9px;border:1px solid #ccd6e5;border-radius:7px;background:#fff;color:var(--ink);font:500 14px/1.3 "DM Sans",sans-serif;width:100%;min-width:0;box-sizing:border-box}.sc-row button{min-height:40px;border:1px solid #d5dcea;background:#fff;border-radius:7px;font-size:18px;color:#5b6880;cursor:pointer}.sc-set{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px;margin:8px 0}.sc-set label{display:grid;gap:3px;font-size:12px;font-weight:700;color:#41506a;align-content:start}.sc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.sc-chips span{background:#eef2fa;border:1px solid #d5dcea;border-radius:20px;padding:2px 10px;font-size:12.5px}.sc-chips span.ex{background:#fff7e8;border-color:#f1dfb8}.editor.sc-eq{height:300px}.eqtab td:first-child{max-width:520px;white-space:normal;overflow-wrap:anywhere}#sc-check.bad{color:var(--bad)}.dl-facts td{white-space:normal}
+.dz-paper{max-width:900px}.dz-paper h5{font-size:15px;margin:20px 0 4px}.dz-paper p{font-size:14.5px;line-height:1.65;margin:6px 0}.meq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;margin:8px 0;padding:8px 0}.mscroll{overflow-x:auto;overflow-y:hidden;padding:4px 0}.mnum{color:var(--muted);font-size:14px}
 @media(max-width:700px){.sc-row{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;padding:10px}.sc-row label:nth-child(2){grid-column:1/-1;grid-row:2}}.hk-file{position:absolute;opacity:0;width:1px;height:1px}.hk-file:focus-visible+*{outline:2px solid #0033a0}.hk-ticks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 14px}.hk-ticks label{display:inline-flex;gap:7px;align-items:center;font-size:.92rem}.hk-rows{display:grid;gap:8px;margin:8px 0}.hk-row{display:grid;grid-template-columns:minmax(200px,1.6fr) minmax(130px,1fr) minmax(110px,1fr);gap:8px 16px;align-items:end;border-bottom:1px solid #eef1f7;padding:6px 0 10px}.hk-row label{display:grid;gap:3px;font-size:12px;font-weight:700;color:#41506a}.hk-row .hk-on{display:flex;gap:9px;align-items:center;font-size:14.5px;color:var(--ink);min-height:40px;cursor:pointer}.hk-on input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--navy)}.hk-row input:not([type=checkbox]){min-height:40px;padding:7px 9px;border:1px solid #ccd6e5;border-radius:7px;background:#fff;color:var(--ink);font:500 14px/1.3 "DM Sans",sans-serif;width:100%;box-sizing:border-box}.sc-set .hint{font-weight:500}.hk-eq{overflow-x:auto;padding:4px 0;font-size:17px}
 @media(max-width:700px){.hk-row{grid-template-columns:1fr 1fr}.hk-row .hk-on{grid-column:1/-1}.hk-row input:not([type=checkbox]),.sc-set input,.sc-set select{font-size:16px}}</style>
 <link rel="stylesheet" href="../../assets/css/mobile-nav.css">
@@ -119,7 +120,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <p class="sub">Start from one of these, then change what you need. One period is a quarter.</p>
 <div class="dz-presets" id="hk-presets"></div>
 <div id="hk-form"></div>
-<details class="rx" id="hk-model"><summary>The equations of this model</summary><div id="hk-eqs"></div></details></section>
+<details class="rx" id="hk-model"><summary>The model: problems, first-order conditions and equations</summary><div id="hk-eqs"></div></details></section>
 
 <section class="step"><span class="stepno">02 · Shocks</span><h2>What hits the economy</h2>
 <p class="sub">Each shock is solved on its own. It fades by its persistence every quarter.</p>
@@ -148,6 +149,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <script src="../dsge/modelmath.js?v=20261225e" defer></script>
 <script src="../dsge/modequations.js?v=20261225e" defer></script>
 <script src="../dsge/downloads.js?v=20261225e" defer></script>
+<script src="hank-paper.js?v=20261225e" defer></script>
 <script src="hank.js?v=20261225e" defer></script>
 <script src="hank-data.js?v=20261225e" defer></script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
