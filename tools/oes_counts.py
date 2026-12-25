@@ -29,7 +29,7 @@ if old and old != total:
         if not f.exists():
             continue
         t = f.read_text(encoding="utf-8")
-        u = re.sub(rf"\b{old} ([Mm])odels\b", rf"{total} \g<1>odels", t)
+        u = re.sub(rf"\b{old} (Open Econometric Systems )?([Mm])odels\b", rf"{total} \g<1>\g<2>odels", t)
         if u != t:
             f.write_text(u, encoding="utf-8")
             changed.append(rel)
