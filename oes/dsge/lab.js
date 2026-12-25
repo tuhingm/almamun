@@ -103,7 +103,7 @@ const ALL = () => MAKER ? [] : GUIDE.map(m => ({ topic: "Growth and business cyc
 function drawLibrary() {
   const all = ALL(), topics = [...new Set(all.map(m => m.topic))], q = $("lib-q").value.trim().toLowerCase();
   const show = all.filter(m => q ? q.split(/\s+/).every(w => (m.name + " " + m.blurb + " " + m.topic + " " + m.ref).toLowerCase().includes(w)) : !TOPIC || m.topic === TOPIC);
-  $("lib-count").textContent = all.length > 1 ? `(${all.length} examples, all checked against Dynare 6)` : "";
+  $("lib-count").textContent = all.length > 1 ? `(${all.length} examples, all checked against Dynare)` : "";
   $("lib-topics").innerHTML = topics.length < 2 ? "" : [["", "All"], ...topics.map(t => [t, t])].map(([v, n]) =>
     `<button type="button" data-t="${esc(v)}" aria-pressed="${!q && TOPIC === v}">${esc(n)} <span class="hint">${v ? all.filter(m => m.topic === v).length : all.length}</span></button>`).join("");
   $("lib-topics").querySelectorAll("button").forEach(b => b.onclick = () => { TOPIC = b.dataset.t; $("lib-q").value = ""; drawModels(); });
@@ -279,6 +279,9 @@ async function solve(mod, main) {
     await awake(); const s = await ask({ cmd: "series", name: more.name, bytes: more.bytes, wanted: more.wanted }); if (!s.ok) throw new Error(s.error);
     if (more.mod !== mod) { $("mod").value = more.mod; editedByHand = true; } const j = await longRun(more.mod, s.data, { file: more.name }); if (j.estimation) j.estimation.file = more.name; return j;
   }
+  if (/\bheterogeneity_dimension\b/.test(mod)) {          // many different households: Dynare 7 only
+    if (!SERVER) await awake(); if (!String(SERVER.dynare || "").startsWith("7")) throw new Error("A model with many different households needs Dynare 7 on the server, which does not answer now."); return longRun(mod);
+  }
   if (main && withDynare() && !more.estimation) {
     $("status-text").textContent = "Dynare is solving the model…"; let why = "";
     try { const d = await askDynare(mod); if (d.ok || !/longer than \d+ s/.test(d.error || "")) return d; if (SERVER.jobs) return await longRun(mod); why = "The model takes longer than the Dynare server allows"; }
@@ -345,11 +348,11 @@ function show(j) {
   $("results").style.display = "block";
   $("log").textContent = j.log || "";
   const bk = j.blanchard_kahn, ss = j.steady_state || [], mod = $("mod").value;
-  $("res-sub").textContent = j.solver === "browser" ? "Solved in your browser" + (j.simulation ? (j.simulation.kind === "occbin" ? " with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : " for all periods together (Newton method).") : ` by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`) : "Solved with Dynare 6 on GNU Octave.";
+  $("res-sub").textContent = j.solver === "browser" ? "Solved in your browser" + (j.simulation ? (j.simulation.kind === "occbin" ? " with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : " for all periods together (Newton method).") : ` by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`) : `Solved with Dynare ${SERVER && SERVER.dynare || 7} on GNU Octave.`;
   $("res-notes").innerHTML = (j.notes || []).map(t => `<p style="margin:3px 0">${esc(t)}</p>`).join(""); $("res-notes").hidden = !(j.notes || []).length;
   $("metrics").innerHTML = [
     ["Status", j.ok ? "Solved" : "Error", j.ok ? "ok" : "bad"],
-    ["Blanchard-Kahn", bk ? (bk.satisfied ? "Satisfied" : "Not satisfied") : "–", bk ? (bk.satisfied ? "ok" : "bad") : ""],
+    ["Blanchard-Kahn", bk ? (bk.satisfied ? "Satisfied" : "Not satisfied") : j.households ? "Not needed" : "–", bk ? (bk.satisfied ? "ok" : "bad") : ""],
     ["Endogenous variables", ss.length || "–", ""],
     ["Shocks", (j.shocks || []).length > 3 ? j.shocks.length : (j.shocks || []).map(s => LAB.title(s, mod)).join(", ") || "–", ""],
     j.simulation && !(j.irfs || []).length ? ["Simulation", j.simulation.periods + " periods", ""] : ["Impulse responses", (j.irfs || []).length ? (j.irfs[0].values.length + " quarters") : "–", ""]
@@ -360,7 +363,7 @@ function show(j) {
     $("bk-text").textContent = `${bk.n_unstable} eigenvalue(s) larger than 1 in modulus for ${bk.n_forward} forward-looking variable(s): ` +
       (bk.satisfied ? "the model has a unique stable solution." : bk.n_unstable > bk.n_forward ? "no stable solution (explosive)." : "many stable solutions (indeterminacy).");
     table("t-eig", ["#", "Modulus", "Stable?"], bk.eigenvalue_moduli.map((m, i) => [String(i + 1), m === null ? "∞" : fmt(m), m === null || m > 1 ? "no" : "yes"]));
-  } else { $("bk-text").textContent = "Not computed (add check; or stoch_simul to the model file)."; $("t-eig").innerHTML = ""; }
+  } else { $("bk-text").textContent = j.households ? "Not computed: a model with many households is solved for a long finite horizon, not from its eigenvalues." : "Not computed (add check; or stoch_simul to the model file)."; $("t-eig").innerHTML = ""; }
   const M = j.moments;
   $("mom-block").style.display = M ? "block" : "none";
   if (M) {

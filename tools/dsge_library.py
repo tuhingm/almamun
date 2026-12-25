@@ -164,5 +164,6 @@ else:
 guide = [{"name": heading(G + p.name), "url": G + p.name} for p in sorted((ROOT / G).glob("*.html")) if p.name != "index.html"]
 other = [{"name": heading(u), "part": c, "url": u} for c, u in OTHER]
 methods = [{"id": i, "topic": "Estimation and other methods", "name": n, "blurb": b, "file": f"{G}models/{f}", "page": G + p if p else "", "ref": "DSGE Guide", **({"prefix": x} if x else {})} for i, n, b, f, p, x in METHODS]
+methods.insert(2, {"id": "m-hank", "topic": "Estimation and other methods", "name": "HANK: many different households", "blurb": "One-asset HANK model with a borrowing limit, written for Dynare 7. Runs on the server in a few minutes.", "file": "oes/dsge/models/hank.mod", "page": "", "ref": "OES"})      # Dynare 7 only
 OUT.write_text(json.dumps({"models": models, "methods": methods, "guide": guide, "lectures": lectures, "other": other}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"DSGE library: {len(models)} runnable models, {len(guide)} guide pages, {len(lectures)} lectures, {len(other)} other lectures")
