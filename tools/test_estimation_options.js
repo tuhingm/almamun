@@ -1,0 +1,6 @@
+// Every setting of oes/dsge/estimation-options.js is written into the command and read back.  node tools/test_estimation_options.js
+const O=require('../oes/dsge/estimation-options.js');
+// one value for each row; writes command and reads it back
+const val=r=>r.type==='flag'?true:r.choices?r.choices.find(c=>c[0])[0]:{first_obs:'2',nobs:'80',additional_optimizer_steps:'[8 4]',optim:"('MaxIter', 200)",raftery_lewis_qrs:'[0.025 0.005 0.95]',geweke_interval:'[0.2 0.5]',taper_steps:'[4 8 15]',irf_shocks:'(e_R, e_g)',conditional_variance_decomposition:'[1 4]',filter_step_ahead:'[1:4]',particle_filter_options:"('pruning', true)"}[r.key]||(r.usual&&/^[\d.e-]+$/.test(r.usual)?r.usual:'1');
+const out=[];let bad=0;for(const r of O.ROWS){let m="varobs y;\nestimation(datafile=x) y pi R;\n";const c=O.change(r,val(r),O.find(m).opts);if(c.error){console.log(r.key,c.error);bad++;continue}m=O.set(m,c);const b=O.valueOf(r,O.find(m).opts);if(String(b)!==String(val(r))&&!(r.type==='list'))console.log('READ',r.key,val(r),b,bad++);const z=O.set(m,O.change(r,r.type==='flag'?false:'',O.find(m).opts));if(!z.includes('estimation(datafile=x) y pi R;'))console.log('CLEAR',r.key,z,bad++);out.push([r.key,m.split('\n').slice(1).join('\n')])}
+console.log(O.ROWS.length,'rows',bad,'bad')
