@@ -719,6 +719,15 @@
    "ref": "DSGE Guide"
   },
   {
+   "id": "m-cond",
+   "topic": "Estimation and other methods",
+   "name": "Conditional forecast",
+   "blurb": "The policy rate stays one point below normal for a year: output and inflation with intervals.",
+   "file": "dsge-guide/models/methods/rate_path.mod",
+   "page": "",
+   "ref": "DSGE Guide"
+  },
+  {
    "id": "m-ident",
    "topic": "Estimation and other methods",
    "name": "Identification check",

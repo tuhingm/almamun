@@ -61,6 +61,7 @@ METHODS = [
     ("m-zlb", "Zero lower bound", "A deep recession in which the policy rate cannot fall further (OccBin).", "zlb/zlb.mod", "zlb.html", ""),
     ("m-tax", "Announced tax reform", "A lower tax on capital income, announced two years ahead (perfect foresight).", "methods/transition.mod", "", ""),
     ("m-risk", "Welfare and risk at second order", "RBC model with a welfare recursion: means differ from the steady state.", "higher/rbc2.mod", "higher.html", ""),
+    ("m-cond", "Conditional forecast", "The policy rate stays one point below normal for a year: output and inflation with intervals.", "methods/rate_path.mod", "", ""),
     ("m-ident", "Identification check", "Two deep parameters behind one Phillips curve slope: which parameters can the data tell apart?", "identification/as_bad.mod", "identification.html", ""),
     ("m-ramsey", "Optimal policy in a nonlinear model", "The central bank maximizes the welfare of households when changing prices is costly (commitment, second order).", "methods/optimal_policy.mod", "", ""),
     ("m-osr", "Optimal simple rule", "The coefficients of a Taylor rule that minimize the welfare loss.", "optimal/opt.mod", "optimal.html", "@#define POL = 3\n"),

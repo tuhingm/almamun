@@ -97,6 +97,17 @@ for f in lib + ["tools/dsge_tests/own_rbc_initval.mod", "tools/dsge_tests/policy
         W = arr([[np.nan if x is None else x for x in r] for r in o["var"]]); V = meth.pruned_moments(sol, two, Sig, iv[:len(W)], 0)[0]; out["variance"] = float(np.nanmax(np.abs(V - W)) / max(1e-12, np.nanmax(np.abs(W))))
     say("second " + f.split("/")[-1], out, 1e-5 if "rotemberg" in f else 1e-6)                  # Dynare stops the search for the policy rate at 2e-7
 
+# conditional forecasts: Dynare draws 20,000 paths, so the gaps are of the size of the simulation error. It keeps the controlled shocks at zero
+# outside the paths; here they are random again after the path, so the bands are compared with their variance set to zero
+if PICK in "conditional forecast":
+    text = (ROOT / "tools/dsge_tests/conditional/calibrated.mod").read_text(); c = solver.solve(text)["conditional_forecast"]
+    m = solver.Model(text); m.cov = {k: v for k, v in m.cov.items() if not set(k[1:]) & set(c["shocks"])}; quiet = solver._part("methods").from_steady_state(m)["conditional_forecast"]
+    o = octave(re.sub(r"plot_conditional_forecast[^;]*;", "", text), "q=oo_.conditional_forecast;o=struct();o.mean=q.cond.Mean;o.ci=q.cond.ci;o.plain=q.uncond.ci;")
+    A, B = ({v["name"]: v for v in x["variables"]} for x in (c, quiet)); size = {k: max(np.max(arr(v["high"]) - arr(v["low"])), 1e-9) for k, v in B.items()}
+    say("conditional forecast", {"mean": max(np.max(np.abs(arr(o["mean"][k]).ravel()[-12:] - arr(v["mean"]))) / size[k] for k, v in A.items()),
+                                 "band": max(np.max(np.abs(arr(o["ci"][k])[0][-12:] - arr(v["low"]))) / size[k] for k, v in B.items()),
+                                 "band without paths": max(np.max(np.abs(arr(o["plain"][k])[0][-12:] - arr(v["without_low"]))) / size[k] for k, v in B.items())}, 0.03)
+
 # estimation: Dynare evaluates the log posterior and smooths the shocks at the mode found here, and searches on from there
 C = "teaching/dsge-modelling/code/"
 for f, d in [("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_demeaned.csv"), (C + "dynare/est_bayes4.mod", C + "data/est_data.csv"), (C + "dynare/est30_1A.mod", C + "data/est_data.csv"),

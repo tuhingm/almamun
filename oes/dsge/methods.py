@@ -23,6 +23,8 @@ def solve(m, text):
         return perfect_foresight(m)
     if "occbin_solver" in m.later:
         return occbin(m)
+    if "conditional_forecast" in m.later:
+        return from_steady_state(m)
     if "osr" in m.later:
         return simple_rule(m)
     if "discretionary_policy" in m.later:
@@ -944,3 +946,76 @@ def planner_steady(m, entries=None, before=None, search=True):
     z[np.abs(z) < 1e-15] = 0.0
     m.found = ((tuple(m.par.values()), str(entries), str(before)), z.copy(), list(m.exo0))
     return z
+
+
+# ------------------------------------------------------------------ conditional forecasts
+def read_paths(m):
+    """conditional_forecast_paths and the options of conditional_forecast: (paths, shocks, periods, confidence)."""
+    ln, opt, _ = m.later["conditional_forecast"][-1]; blocks = m.later.get("conditional_forecast_paths")
+    if not blocks:
+        raise S.ModError(f"Line {ln}: conditional_forecast needs a conditional_forecast_paths block with the variables that you fix.")
+    line, _, body = blocks[-1]; paths, name, when = {}, None, []
+    for l2, s in body:
+        w, _, rest = s.strip().partition(" "); w = w.lower()
+        if w == "var":
+            name = rest.strip()
+            if name not in m.endo:
+                raise S.ModError(f"Line {l2}: {name} is not an endogenous variable.")
+        elif w == "periods":
+            when = [range(int(a), int(b or a) + 1) for a, b in re.findall(r"(\d+)\s*(?::\s*(\d+))?", rest)]
+        elif w == "values" and name:
+            v = m.value_list(rest, l2)
+            if len(v) != len(when):
+                raise S.ModError(f"Line {l2}: periods and values of {name} do not have the same length.")
+            path = {t: x for r, x in zip(when, v) for t in r}; last = max(path)
+            if sorted(path) != list(range(1, last + 1)):
+                raise S.ModError(f"Line {l2}: the path of {name} must start in period 1 and have no gaps.")
+            paths[name] = [path[t] for t in range(1, last + 1)]
+    shocks = re.findall(r"[A-Za-z_]\w*", str(opt.get("controlled_varexo", "")))
+    if not shocks:
+        raise S.ModError(f"Line {ln}: name the shocks that bring the variables on their paths, for example conditional_forecast(controlled_varexo=(e));")
+    return paths, shocks, int(value(m, opt.get("periods", 40), ln)), value(m, opt.get("conf_sig", 0.8), ln)
+
+
+def conditional(names, exo, sol, Sigma, base, start, V, paths, shocks, periods, conf, show):
+    """Forecast from the state start (deviations, variance V) when the shocks in shocks bring the variables in paths on their paths, period by period and unexpected, as in Dynare.
+    base: the level around which every variable moves. The other shocks stay random and give the band."""
+    from scipy.special import ndtri
+    G, H, P = sol["G"], sol["H"], sol["P"]
+    bad = [v for v in shocks if v not in exo] + [v for v in paths if v not in names]
+    if bad:
+        raise S.ModError(f"{bad[0]} is not a {'shock' if bad[0] in shocks else 'variable'} of the model.")
+    if len(paths) > len(shocks):
+        raise S.ModError(f"{len(paths)} variables are fixed, but only {len(shocks)} shock{'s' * (len(shocks) != 1)} can move them. Name at least one shock for each variable.")
+    c, free, sd = [exo.index(v) for v in shocks], [j for j, v in enumerate(exo) if v not in shocks], np.sqrt(np.diag(Sigma))
+    size = np.where(sd[c] > 0, sd[c], 1.0); w = float(ndtri((1 + conf) / 2)); s, W, plain, Vp = start.copy(), V.copy(), start.copy(), V.copy()
+    X, sds, E, U, sdu = [], [], np.zeros((periods, len(exo))), [], []; Hf, Sf = H[:, free], Sigma[np.ix_(free, free)]
+    for t in range(periods):
+        fix = [names.index(v) for v, p in paths.items() if t < len(p)]
+        if fix:
+            goal = np.array([p[t] for p in paths.values() if t < len(p)]) - base[fix]; A = H[np.ix_(fix, c)] * size
+            if np.linalg.matrix_rank(A, 1e-10 * max(1e-300, np.abs(H).max() * size.max())) < len(fix):
+                raise S.ModError(f"The shock{'s' * (len(c) != 1)} {', '.join(shocks)} cannot move {', '.join(names[i] for i in fix)} in the same period. Choose another shock.")
+            M = size[:, None] * np.linalg.pinv(A); K = H[:, c] @ M; T, B, k = G - K @ G[fix], Hf - K @ Hf[fix], K @ goal
+            E[t, c] = M @ (goal - G[fix] @ s)
+        else:
+            T, B, k = G, H, 0.0
+        x = T @ s + k; Q = T @ W @ T.T + (B @ Sf @ B.T if fix else H @ Sigma @ H.T); X.append(x); sds.append(np.sqrt(np.maximum(np.diag(Q), 0))); s, W = x[P], Q[np.ix_(P, P)]
+        u = G @ plain; q = G @ Vp @ G.T + H @ Sigma @ H.T; U.append(u); sdu.append(np.sqrt(np.maximum(np.diag(q), 0))); plain, Vp = u[P], q[np.ix_(P, P)]
+    X, sds, U, sdu = np.array(X) + base, np.array(sds), np.array(U) + base, np.array(sdu); lst = lambda a: [S._n(v) for v in a]
+    return {"periods": periods, "conf": conf, "paths": {k: [float(v) for v in p] for k, p in paths.items()}, "shocks": shocks,
+            "variables": [{"name": v, "mean": lst(X[:, i]), "low": lst(X[:, i] - w * sds[:, i]), "high": lst(X[:, i] + w * sds[:, i]), "without": lst(U[:, i]), "without_low": lst(U[:, i] - w * sdu[:, i]), "without_high": lst(U[:, i] + w * sdu[:, i])} for v in show for i in [names.index(v)]],
+            "implied": [{"name": v, "values": lst(E[:, exo.index(v)]), "std": S._n(sd[exo.index(v)])} for v in shocks]}
+
+
+def from_steady_state(m):
+    """conditional_forecast without an estimation: the economy starts in the steady state."""
+    paths, shocks, periods, conf = read_paths(m); sol = m.solve()
+    if "G" not in sol:
+        raise S.ModError("The model has no unique stable solution, so there is no forecast.")
+    shown = [v for v in (m.later.get("plot_conditional_forecast") or m.later["conditional_forecast"])[-1][2] if v in m.endo] or [v for v in m.varlist if v in m.endo] or (m.endo if len(m.endo) <= 24 else list(paths))
+    nP = len(sol["P"]); out = conditional(m.names, m.exo, sol, S._sigma(m), sol["z"], np.zeros(nP), np.zeros((nP, nP)), paths, shocks, periods, conf, list(dict.fromkeys([*paths, *shown])))
+    if m.sim is None:
+        m.sim, m.varlist = {"order": "1", "irf": "20"}, shown
+    res = S.stochastic(m); res["conditional_forecast"] = {**out, "start": "the steady state"}
+    return res
