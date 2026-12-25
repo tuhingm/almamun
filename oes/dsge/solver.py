@@ -637,6 +637,10 @@ class Model:
         self.notes = [n for n in self.notes if t not in n] + [f"Line {self.matlab[0]}" + (f" and later" if len(self.matlab) > 1 else "") + f": {t}."]
 
     def declare(self, kind, rest, line):
+        for n, tex, opt in re.findall(r"([A-Za-z_]\w*)\s*(?:\$([^$]*)\$)?\s*(?:\(((?:[^()'\"]|'[^'\n]*'|\"[^\"\n]*\")*)\))?", rest):
+            q = re.search(r"long_name\s*=\s*(?:'([^'\n]*)'|\"([^\"\n]*)\")", opt)
+            if tex.strip() or q:
+                self.tex[n] = (tex.strip(), (q.group(1) or q.group(2) or "").strip() if q else "")
         rest = re.sub(r"\$[^$]*\$", " ", re.sub(r"'[^'\n]*'|\"[^\"\n]*\"", " ", rest)); depth, text = 0, ""
         for ch in rest:                                        # options and long names stand in parentheses
             depth += ch == "("; text += ch if depth == 0 else " "; depth -= ch == ")"
@@ -1425,6 +1429,47 @@ def run_json(text, files=None, settings=None):
         return json.dumps({"ok": False, "error": "An expression in the model is nested too deeply.", "log": ""})
     except (ValueError, np.linalg.LinAlgError, OverflowError, ZeroDivisionError):
         return json.dumps({"ok": False, "error": "The numbers became infinite or not defined on the way to the solution. Check the parameter values, the starting values and the steady state.", "log": ""})
+
+
+def equations(text, values=None):
+    """The model as it stands in the file, for a report: names, definitions, equations, the steady-state block, and the first-order terms at the
+    steady state. values: {name: number} of the solved parameters and variables."""
+    m = Model(text); values = values or {}; flat = lambda t: " ".join(t.split())
+    out = {"ok": True, "variables": m.endo, "shocks": m.exo, "parameters": list(m.par), "names": {n: {"tex": t, "long": l} for n, (t, l) in m.tex.items()}, "linear": bool(m.linear), "predetermined": sorted(m.predetermined),
+           "definitions": [[n, flat(e)] for n, (_, e) in m.locals.items()], "equations": [{"code": flat(t), "name": g.get("name", "") or ", ".join(f"{k}: {g[k]}" for k in ("bind", "relax") if k in g)} for (_, t), g in zip(m.eqs, m.tags)], "terms": None,
+           "steady": [[n, flat(e)] for _, n, e in m.ssm], "objective": flat(m.objective[1]) if m.objective else None}
+    try:
+        if not hasattr(m, "codes"):
+            m.parse_equations()
+        m.exo0 = [0.0] * len(m.exo)
+        for ln, n, e in m.init:
+            if n in m.exo:
+                m.exo0[m.exo.index(n)] = m.number(e, ln, {})
+        for k in m.par:
+            if values.get(k) is not None:
+                m.par[k] = float(values[k])
+        base = lambda n: values.get(m.aux[n] if n in m.aux else n, 0.0) if n not in m.aux_exo else m.exo0[m.exo.index(m.aux_exo[n])]
+        z = np.array([float(base(n) or 0.0) for n in m.names]); C, B, A, D = (lambda q: (q[2], q[1], q[0], q[3]))(m.jacobian(z))
+
+        def when(n, k):
+            q = re.match(r"AUX_(\w+)_lead_(\d+)$", n) if n in m.aux else None; w = re.match(r"AUX_(\w+?)_(?:lag_)?(\d+)$", n) if n in m.aux and not q else None
+            own = m.aux_exo.get(n) or m.aux.get(n) or n
+            return [own, (k + int(q.group(2)) if q else k - int(w.group(2)) if w else k) + (own in m.predetermined)]
+        if len(m.used) == len(m.eqs) and len(m.eqs) <= 200:
+            out["terms"] = [[[float(M[r, i]), *when(m.names[i], k)] for M, k in ((B, 0), (A, 1), (C, -1)) for i in np.flatnonzero(np.abs(M[r]) > 1e-13)] + [[float(D[r, i]), m.exo[i], 0] for i in np.flatnonzero(np.abs(D[r]) > 1e-13)] for r in range(len(m.eqs))]
+    except (ModError, NeedsDynare, ArithmeticError, ValueError, TypeError, IndexError, KeyError):
+        pass                                                                # the equations are enough
+    return out
+
+
+def equations_json(text, values="{}"):
+    import json
+    try:
+        return json.dumps(equations(text, json.loads(values)))
+    except (ModError, NeedsDynare) as e:
+        return json.dumps({"ok": False, "error": str(e)})
+    except Exception:
+        return json.dumps({"ok": False, "error": "The equations could not be read."})
 
 
 def quick(text):

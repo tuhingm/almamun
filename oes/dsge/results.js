@@ -83,7 +83,7 @@ function remember(j) { const e = j.estimation; if (e.method !== "Bayesian" || e.
 function estimation(j) {
   const e = j.estimation, [head, rows] = posterior(e), S = e.observed.includes(EST.series) ? EST.series : e.observed[0], hist = e.history[S], n = e.periods, names = Object.keys(hist), ci = Math.round(100 * e.conf), from = 1, cut = EST.span && EST.span < n ? n - EST.span : 0, irf = {}; (e.irfs || []).forEach(d => (irf[d.shock] = irf[d.shock] || []).push(d));
   return `<h3>${e.method === "Bayesian" ? "Prior and posterior" : "Maximum likelihood estimates"}</h3>${table(head, rows, e.method === "Bayesian" ? 2 : 1)}
-<div class="bar"><button class="btn2" id="es-doc" type="button">Report (Word)</button><button class="btn2" id="es-tex" type="button">Report (LaTeX)</button><button class="btn2" id="es-csv" type="button">Table (CSV)</button><button class="btn2" id="es-series" type="button">Shocks and history (CSV)</button>${e.forecast ? `<button class="btn2" id="es-fc" type="button">Forecast (CSV)</button>` : ""}<button class="btn2" id="es-use" type="button">Put the estimates into the file</button></div><p class="hint" id="es-msg" role="status"></p>
+<div class="bar"><button class="btn2" id="es-csv" type="button">Table (CSV)</button><button class="btn2" id="es-series" type="button">Shocks and history (CSV)</button>${e.forecast ? `<button class="btn2" id="es-fc" type="button">Forecast (CSV)</button>` : ""}<button class="btn2" id="es-use" type="button">Put the estimates into the file</button></div><p class="hint" id="es-msg" role="status"></p>
 <div class="dl-facts">${table(["", "Value"], facts(e))}</div>
 ${compared(e)}
 ${e.rows.some(r => r.density) ? `<h3>Prior and posterior densities</h3>${key([[BLUE, "Posterior"], [ORANGE, "Prior", true]])}<div class="charts">${e.rows.map(r => dens(r)).join("")}</div>` : ""}
@@ -130,10 +130,16 @@ function wirePath(j) {
   };
 }
 const futureTable = (e, ci) => [["Variable", "Periods ahead", "Mean", `${ci}% low`, `${ci}% high`], e.forecast.variables.flatMap(v => v.mean.map((x, h) => [v.name, String(h + 1), f(x), f(v.low[h]), f(v.high[h])]))];
-let writer = null; const word = () => window.OESReport ? Promise.resolve() : writer = writer || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../report.js?v=20261224i"; s.onload = ok; s.onerror = () => { writer = null; no(new Error("The file writer could not be downloaded.")); }; document.head.append(s); });
+let writer = null; const word = () => window.OESReport ? Promise.resolve() : writer = writer || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../report.js?v=20261225j"; s.onload = ok; s.onerror = () => { writer = null; no(new Error("The file writer could not be downloaded.")); }; document.head.append(s); });
 async function picture(items, cols = 3) {      // items: [title, svg text]; one black-and-white figure as PNG
   const w = 320, h = 212, rows = Math.ceil(items.length / cols), W = w * cols, H = h * rows, left = w * Math.max(0, cols - items.length) / 2, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Times New Roman, Liberation Serif, serif"><rect width="100%" height="100%" fill="#fff"/>${items.map(([t, s], i) => `<g transform="translate(${left + w * (i % cols)},${h * Math.floor(i / cols)})"><text x="185" y="14" text-anchor="middle" font-size="13">${esc(t)}</text><g transform="translate(0,18)">${s.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></g>`).join("")}</svg>`;
-  const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); const c = document.createElement("canvas"); c.width = W * 3; c.height = H * 3; const x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height); const b = await new Promise(ok => c.toBlob(ok, "image/png")); return { png: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height };
+  const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); const c = document.createElement("canvas"); c.width = W * 3; c.height = H * 3; const x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height); const b = await new Promise(ok => c.toBlob(ok, "image/png")); return { png: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height, svg };
+}
+// the equations of the file for the reports; without them the report still holds the results
+async function modelPart(j, nt) {
+  const mod = j.mod || L.mod(), values = {}; (j.parameters || []).forEach(x => values[x.name] = x.value); (j.steady_state || []).forEach(x => values[x.name] = x.value);
+  if (!j.equations) { let q; try { q = await L.equations(mod, values); } catch (x) { q = { ok: false }; } if (!q.ok) return [{ k: "p", text: "The equations of this file cannot be typeset here; they stand in the Dynare file at the end." }]; j.equations = q; }
+  return OESModEquations.blocks(j.equations, { plain: !!(j.simulation && j.simulation.kind !== "occbin") }).map(b => b.k === "table" ? { ...b, n: nt() } : b.k === "eq" ? { ...b, mathml: OESModelMath.math(b.lines) } : b);
 }
 async function report(j) {
   const e = j.estimation, [columns, rows] = posterior(e), ci = Math.round(100 * e.conf), name = ((L.current() || {}).name) || "DSGE model", blocks = [], figs = [], Bay = e.method === "Bayesian"; let nt = 0, nf = 0; const P = text => blocks.push({ k: "p", text }), T = (title, columns, rows, note) => blocks.push({ k: "table", n: ++nt, title, columns, rows, foot: [], note }), F = async (title, items, cols) => { const at = figs.length; figs.push(await picture(items, cols)); blocks.push({ k: "fig", n: ++nf, index: at, title }); };
@@ -149,7 +155,7 @@ async function report(j) {
   const c = j.conditional_forecast; if (c) { P(`Conditional forecast from ${c.start}: ${pathText(c)} The other shocks give the ${Math.round(100 * c.conf)}% interval.`); await F("Conditional forecast (solid, with interval) and forecast without the path (dashed)", c.variables.map(v => { const [a, o] = charted(c, v); return [v.name, chart(a, { ...o, mono: true })]; }), 3); T("Shocks that bring the series on the path", ...implied(c)); }
   await F("Smoothed shocks", Object.entries(e.smoothed_shocks).map(([v, y]) => [v, chart([{ y, name: v, w: 1 }], { mono: true, from: 1 })]), 3);
   const v = j.variance_decomposition; if (v) { blocks.push({ k: "h", text: "3. Properties of the estimated model" }); T("Share of the variance explained by each shock, in percent (HP-filtered, λ = 1600)", ["Variable", ...v.shocks], v.variables.map((x, i) => [x, ...v.share[i].map(q => f(100 * q, 1))])); }
-  blocks.push({ k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
+  blocks.push({ k: "h", text: `${v ? 4 : 3}. Model` }, ...await modelPart(j, () => ++nt), { k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
   return [{ title: `${Bay ? "Bayesian" : "Maximum likelihood"} estimation: ${name}`, author: "", blocks }, figs];
 }
 // the estimated values as numbers in the calibration of the file
@@ -163,9 +169,6 @@ function wireEstimation(j) {
   $("es-csv").onclick = () => give(csv(head, e.rows.map(r => e.method !== "Bayesian" ? [r.name, r.start, r.mode, r.mode_std, r.mode / r.mode_std] : e.draws ? [r.name, r.prior, r.prior_mean, r.prior_std, r.mode, r.mean, r.std, r.low, r.high, r.rhat, r.ess] : [r.name, r.prior, r.prior_mean, r.prior_std, r.mode, r.mode_std])), slug() + "_estimates.csv", "text/csv");
   if ($("es-fc")) $("es-fc").onclick = () => give(csv(["variable", "period", "mean", "low", "high"], e.forecast.variables.flatMap(v => v.mean.map((x, h) => [v.name, e.periods + h + 1, x, v.low[h], v.high[h]]))), slug() + "_forecast.csv", "text/csv");
   $("es-series").onclick = () => { const c = [...e.observed.flatMap(v => [[v, e.data[v]], [v + "_predicted", e.fitted[v]]]), ...Object.entries(e.smoothed_shocks), ...e.observed.flatMap(v => Object.entries(e.history[v]).map(([k, y]) => [`${v}_from_${k.replace(/\s+/g, "_").toLowerCase()}`, y]))]; give(csv(["period", ...c.map(q => q[0])], Array.from({ length: e.periods }, (_, i) => [i + 1, ...c.map(q => q[1][i])])), slug() + "_shocks_history.csv", "text/csv"); };
-  const write = (kind, go) => async () => { msg.textContent = "Writing the report…"; try { await word(); const [doc, figs] = await report(j); go(doc, figs); msg.textContent = ""; } catch (x) { msg.textContent = x.message || "The report could not be written."; } };
-  $("es-doc").onclick = write("doc", (d, g) => give(OESReport.docx(d, g), slug() + "_estimation.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"));
-  $("es-tex").onclick = write("tex", (d, g) => give(OESReport.zip([["estimation.tex", OESReport.tex(d, g)], ...d.blocks.filter(b => b.k === "fig").map(b => [`figures/figure${b.n}.png`, g[b.index].png])]), slug() + "_estimation_latex.zip", "application/zip"));
   if ($("es-clear")) $("es-clear").onclick = () => { RUNS.length = 0; draw(j, true); };
   $("es-use").onclick = () => { const left = useEstimates(j); msg.textContent = `The ${e.draws ? "posterior means" : "estimates"} are now in the model file.${left.length ? ` Not written: ${left.join(", ")}.` : ""}`; };
 }
@@ -185,6 +188,7 @@ async function resultReport(j) {
   const s = j.simulation, occ = s && s.kind === "occbin", b = j.blanchard_kahn || {}, w = j.welfare, c = j.conditional_forecast, o = j.policy, q = j.identification, m = j.moments, v = j.variance_decomposition, irfs = j.irfs || [];
   H("Model");
   P(`The model has ${j.steady_state.length} endogenous variable${j.steady_state.length === 1 ? "" : "s"} and ${j.shocks.length} exogenous variable${j.shocks.length === 1 ? "" : "s"} (${j.shocks.join(", ")}). ${occ ? "It is simulated with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : s ? `The nonlinear equations of all ${s.periods} periods are solved together (perfect foresight, Newton method).` : `It is solved by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`}${b.satisfied !== undefined && (b.eigenvalue_moduli || []).length ? ` ${b.n_unstable} eigenvalue${b.n_unstable === 1 ? " is" : "s are"} larger than one in modulus, for ${b.n_forward} forward-looking variable${b.n_forward === 1 ? "" : "s"}: the Blanchard-Kahn conditions are ${b.satisfied ? "" : "not "}satisfied.` : ""} Computations: ${j.solver === "browser" ? "OES site solver" : "Dynare 6 on GNU Octave"}.`);
+  blocks.push(...await modelPart(j, () => ++nt));
   if (j.parameters.length) T("Parameters", ["Parameter", "Value"], j.parameters.map(x => [x.name, num(x.value)]));
   T("Steady state", ["Variable", "Value"], j.steady_state.map(x => [x.name, num(x.value)]));
   if (o || w || q) {
@@ -216,11 +220,37 @@ async function resultReport(j) {
   blocks.push({ k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
   return [{ title: name === "DSGE model" ? "DSGE model: results" : `${name}: results`, author: "", blocks }, figs];
 }
+// every table of the report on its own sheet, and the series behind the charts
+function sheets(j, doc) {
+  const cell = v => { const t = String(v ?? "").replace(/−/g, "-").replace(/\u2009|,(?=\d{3}\b)/g, ""); return t !== "" && isFinite(t) ? +t : v === "–" ? "" : v; }, S = doc.blocks.filter(b => b.k === "table").map(b => [`${b.n} ${b.title}`, [b.columns, ...b.rows.map(r => r.map(cell))]]), wide = (name, first, cols, n, from = 0) => { if (cols.length) S.push([name, [[first, ...cols.map(c => c[0])], ...Array.from({ length: n }, (_, i) => [i + from, ...cols.map(c => c[1][i] ?? "")])]]); };
+  const R = (j.estimation && j.estimation.irfs) || j.irfs || [], long = L => Math.max(0, ...L.map(c => c[1].length)); let C = R.flatMap(d => [[`${d.variable} to ${d.shock}`, d.values], ...(d.low ? [[`${d.variable} to ${d.shock}, low`, d.low], [`${d.variable} to ${d.shock}, high`, d.high]] : [])]); wide("Impulse responses", "Quarter", C, long(C));
+  if (j.simulation) { C = [...j.simulation.variables, ...j.simulation.shocks].flatMap(x => [[x.name, x.values], ...(x.linear ? [[x.name + " without the constraint", x.linear]] : [])]); wide("Simulated paths", "Period", C, long(C)); }
+  const e = j.estimation; if (e) { C = [...e.observed.flatMap(v => [[v, e.data[v]], [v + " predicted", e.fitted[v]]]), ...Object.entries(e.smoothed_shocks)]; wide("Data and shocks", "Period", C, e.periods, 1); }
+  return S;
+}
+const PRINT = `@page{margin:2.2cm}body{max-width:17cm;margin:auto;font:11.5pt/1.5 "Times New Roman",Times,serif;color:#000}h1{font-size:18pt;text-align:center;margin:0 0 6pt}.by{text-align:center;margin:0 0 4pt}h2{font-size:14pt;margin:18pt 0 6pt}h3{font-size:12pt;margin:14pt 0 4pt}h2,h3,.cap{break-after:avoid}.eq{display:flex;align-items:center;gap:12pt;break-inside:avoid;margin:7pt 0}.eq>span:first-child{flex:1}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:.5pt solid #000;padding:2pt 5pt;text-align:left}tr,figure{break-inside:avoid}figure{margin:12pt 0;text-align:center}figure img{max-width:100%}figcaption,.cap{font-size:10.5pt;margin:8pt 0 4pt}pre{font-size:8.5pt;white-space:pre-wrap}.nt{font-size:9.5pt}`;
+function toPrint(w, doc, figs) {
+  const pic = b => figs[b.index] ? `<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(figs[b.index].svg)}">` : ""; w.document.open(); w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(doc.title)}</title><style>${PRINT}</style>${OESReport.html(doc, pic)}`); w.document.close();
+  setTimeout(() => { w.document.querySelectorAll(".eq>span:first-child").forEach(d => { const m = d.firstElementChild, r = m ? d.clientWidth / Math.max(m.scrollWidth, m.getBoundingClientRect().width, 1) : 1; if (r < 1) m.style.fontSize = Math.max(0.5, r * 0.98) + "em"; }); w.focus(); w.print(); }, 500);
+}
+const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document", XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 function wireReport(j) {
-  $("rep-bar").hidden = !!j.estimation; const msg = $("rep-msg"); msg.textContent = ""; j.mod = j.mod || L.mod();
-  const write = go => async () => { msg.textContent = "Writing the report…"; try { await word(); const [doc, figs] = await resultReport(j); go(doc, figs); msg.textContent = ""; } catch (x) { msg.textContent = x.message || "The report could not be written."; } };
-  $("rep-doc").onclick = write((d, g) => give(OESReport.docx(d, g), slug() + "_results.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"));
-  $("rep-tex").onclick = write((d, g) => give(OESReport.zip([["results.tex", OESReport.tex(d, g)], ...d.blocks.filter(b => b.k === "fig").map(b => [`figures/figure${b.n}.png`, g[b.index].png])]), slug() + "_results_latex.zip", "application/zip"));
+  $("rep-bar").hidden = false; const msg = $("rep-msg"), name = () => slug(); msg.textContent = ""; j.mod = j.mod || L.mod(); const make = () => j.estimation ? report(j) : resultReport(j);
+  const latex = (d, g) => [["paper.tex", OESReport.tex(d, g)], ...d.blocks.filter(b => b.k === "fig").map(b => [`figures/figure${b.n}.png`, g[b.index].png])], charts = (d, g) => d.blocks.filter(b => b.k === "fig" && g[b.index]).flatMap(b => [[`figure${b.n}.png`, g[b.index].png], [`figure${b.n}.svg`, g[b.index].svg]]);
+  const readme = n => [n, "", "Written by the OES DSGE Lab (Dr Tuhin Al Mamun), https://tuhingm.github.io/almamun/oes/dsge/", "", `${n}.mod     the Dynare file. In MATLAB or Octave: dynare ${n}`, `${n}.docx    the model and its results, with equations that Word can edit`, `${n}.xlsx    all tables, and the series behind the charts`, "latex/       the same text for LaTeX; compile paper.tex", "charts/      every figure as PNG and SVG", ""].join("\r\n");
+  $("rep-bar").querySelectorAll("[data-rep]").forEach(b => b.onclick = async () => {
+    const k = b.dataset.rep, n = name(); if (k === "mod") return give(j.mod, n + ".mod"); let w = null; if (k === "pdf") { w = window.open("", "_blank"); if (!w) { msg.textContent = "The browser blocked the new window. Allow pop-ups for this page and try again."; return; } w.document.write("<p>Writing the report…</p>"); }
+    msg.textContent = "Writing the files…"; b.disabled = true;
+    try {
+      await word(); const [d, g] = await make(), Z = OESReport.zip, excel = () => OESModEquations.xlsx(sheets(j, d), Z);
+      if (k === "docx") give(OESReport.docx(d, g), n + ".docx", DOCX); else if (k === "pdf") toPrint(w, d, g); else if (k === "tex") give(Z(latex(d, g)), n + "_latex.zip", "application/zip"); else if (k === "xlsx") give(excel(), n + ".xlsx", XLSX);
+      else if (k === "fig") { const c = charts(d, g); if (!c.length) throw new Error("This run has no charts."); give(Z(c), n + "_charts.zip", "application/zip"); }
+      else give(Z([[`${n}/README.txt`, readme(n)], [`${n}/${n}.mod`, j.mod], [`${n}/${n}.docx`, OESReport.docx(d, g)], [`${n}/${n}.xlsx`, excel()], ...latex(d, g).map(([f, x]) => [`${n}/latex/${f}`, x]), ...charts(d, g).map(([f, x]) => [`${n}/charts/${f}`, x])]), n + ".zip", "application/zip");
+      msg.textContent = k === "pdf" ? "In the new window choose Save as PDF." : "";
+    } catch (x) { if (w) w.close(); msg.textContent = x.message || "The files could not be written."; }
+    b.disabled = false;
+  });
+  const E = $("eq-box"), show = async () => { if (!E.open) return; const out = $("eq-out"); if (!j.equations) out.innerHTML = `<p class="hint">Reading the equations…</p>`; await modelPart(j, () => 0); out.innerHTML = j.equations ? OESModEquations.html(OESModEquations.blocks(j.equations, { plain: !!(j.simulation && j.simulation.kind !== "occbin") })) : `<p class="hint">The equations of this file cannot be shown here.</p>`; }; E.ontoggle = show; show();
 }
 
 // ---------------------------------------------------------------- optimal policy in place of the policy rule: the same file with ramsey_model

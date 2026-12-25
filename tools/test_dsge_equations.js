@@ -1,0 +1,13 @@
+/* Designed and implemented by Dr Tuhin Al Mamun.
+   Reads the equations of .mod files with modequations.js and compares their values with JavaScript's own reading of the same text.
+     python3 tools/dsge_tests/equations.py > /tmp/eqs.json && node tools/test_dsge_equations.js /tmp/eqs.json */
+require("../oes/dsge/modelmath.js"); require("../oes/dsge/modequations.js");
+const fs = require("fs"), Q = globalThis.OESModEquations, M = globalThis.OESModelMath, all = JSON.parse(fs.readFileSync(process.argv[2], "utf8")); let bad = 0, count = 0;
+for (const [f, q] of Object.entries(all)) {
+  if (!q.ok) { console.log("--", f, q.error); continue; } const seen = {}, at = (n, t, ss) => { const k = n + (ss ? "ss" : q.parameters.includes(n) ? "" : t); return seen[k] = seen[k] || 0.6 + 0.9 * ((Math.sin(Object.keys(seen).length * 12.9898 + 1) * 43758.5453) % 1 + 1) % 1; };
+  const own = code => { const s = code.replace(/STEADY_STATE\s*\(\s*(\w+)\s*\)/gi, (_, n) => `_SS("${n}")`).replace(/EXPECTATION\s*\(\s*[-+]?\d+\s*\)/gi, "").replace(/([A-Za-z_]\w*)\s*\(\s*([+-]?\d+)\s*\)/g, (m, n, t) => /^(exp|log|ln|sqrt|abs|_SS)$/.test(n) ? m : `V("${n}",${+t})`).replace(/"[^"]*"|[A-Za-z_]\w*(?!\w|\s*\()/g, m => m[0] === '"' ? m : `V("${m}",0)`).replace(/\bV\("([eE]\d*)",0\)/g, (m, e, i, t) => m); const sides = s.split(/=/); const go = z => new Function("V", "_SS", "ln", "log", "exp", "sqrt", "abs", "max", "min", `return ${z.replace(/\^/g, "**").replace(/(^|[(,=*\/+-])\s*-([^()*\/+-]*(?:\([^()]*\))?)\*\*/g, "$1 -1*$2**")};`)((n, t) => at(n, t), n => at(n, 0, true), Math.log, Math.log, Math.exp, Math.sqrt, Math.abs, Math.max, Math.min); return sides.length > 1 ? go(sides[0]) - go(sides[1]) : go(s); };
+  for (const [what, code] of [...q.equations.map(e => ["equation", e.code]), ...q.definitions.map(d => ["definition", d[1]]), ...q.steady.map(d => ["steady", d[1]])]) {
+    count++; let a, b; try { a = Q.value(Q.read(code), at); } catch (e) { bad++; console.log("XX", f, what, e.message, "|", code.slice(0, 120)); continue; } try { b = own(code); } catch (e) { b = NaN; } if (!(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a))) && !(isNaN(a) && isNaN(b))) { if (isNaN(b)) console.log("?? not compared", code.slice(0, 100)); else { bad++; console.log("XX", f, a, b, "|", code.slice(0, 160)); } } }
+  const B = Q.blocks(q); for (const b of B) if (b.k === "eq" && (/undefined|NaN/.test(b.omml.join("") + M.math(b.lines)) || b.lines.some(l => (l.match(/\{/g) || []).length !== (l.match(/\}/g) || []).length))) { bad++; console.log("XX", f, "TeX", b.lines.join(" ")); }
+}
+console.log(`${count} expressions in ${Object.keys(all).length} files, ${bad} differ`); process.exitCode = bad ? 1 : 0;
