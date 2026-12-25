@@ -827,9 +827,9 @@ const linked = /^#design=/.test(location.hash); if (!shared && !first && !linked
 fetch("library.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { models: [] }).then(d => {
   LIB = d.models.concat(d.methods || []).map(m => ({ ...m, file: HOME + m.file, guide: m.page ? HOME + m.page : "", units: "raw" })); drawModels();
 }).catch(() => { /* the builder and the RBC model still work */ }).finally(() => {
-  if (first && !shared) { ALL().some(m => m.id === first) ? choose(first).then(() => $("s-edit").scrollIntoView()) : LAB.designer && LAB.designer.show(true); }
+  if (first && !shared) { ALL().some(m => m.id === first) ? choose(first).then(() => $("s-edit").scrollIntoView()) : OWN.some(m => m.id === first) ? choose(first) : LAB.designer && LAB.designer.show(true); }
 });
-addEventListener("hashchange", () => { const id = want(); if (id && ALL().some(m => m.id === id) && (!current || current.id !== id)) choose(id); });
+addEventListener("hashchange", () => { const id = want(); if (OWN.some(m => m.id === id && m.id !== "open")) { choose(id); return; } if (id && ALL().some(m => m.id === id) && (!current || current.id !== id)) choose(id); });
 wake();
 })();
 </script>
