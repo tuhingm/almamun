@@ -114,7 +114,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="kicker">OES · DSGE practice</div>
 <h1>DSGE Lab: Dynare online</h1>
 <p class="lead">Build your own model, or start from a guide model and change its equations or parameters, and <b>solve it in your browser</b>. You write an ordinary Dynare file and get the steady state, the Blanchard-Kahn check, impulse responses and moments, with the same numbers as Dynare 6. The page also estimates a model on your data, forecasts, finds optimal policy and handles a zero lower bound. Each model links to its page in the <a href="../../dsge-guide/index.html">DSGE Guide</a>. The <a href="../../teaching/dsge-modelling/index.html">DSGE Modelling course</a> and the <a href="../../dsge-book/index.html">book</a> teach the same models, lecture by lecture. Models with income risk and unequal wealth run in the <a href="../hank/index.html">HANK Lab</a>.</p>
-<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>50 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
+<div class="hstats"><div><b>Build your own</b><span>more than 150 trillion designs</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>50 ready models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
 </div></section>
 
 <main class="wrap">
@@ -358,7 +358,7 @@ const ALL = () => GUIDE.map(m => ({ topic: "Growth and business cycles", ref: "D
 function drawLibrary() {
   const all = ALL(), topics = [...new Set(all.map(m => m.topic))], q = $("lib-q").value.trim().toLowerCase();
   const show = all.filter(m => q ? q.split(/\s+/).every(w => (m.name + " " + m.blurb + " " + m.topic + " " + m.ref).toLowerCase().includes(w)) : !TOPIC || m.topic === TOPIC);
-  $("lib-count").textContent = all.length > 1 ? `(${all.length} models, all checked against Dynare 6)` : "";
+  $("lib-count").textContent = all.length > 1 ? `(${all.length} examples, all checked against Dynare 6)` : "";
   $("lib-topics").innerHTML = topics.length < 2 ? "" : [["", "All"], ...topics.map(t => [t, t])].map(([v, n]) =>
     `<button type="button" data-t="${esc(v)}" aria-pressed="${!q && TOPIC === v}">${esc(n)} <span class="hint">${v ? all.filter(m => m.topic === v).length : all.length}</span></button>`).join("");
   $("lib-topics").querySelectorAll("button").forEach(b => b.onclick = () => { TOPIC = b.dataset.t; $("lib-q").value = ""; drawModels(); });
