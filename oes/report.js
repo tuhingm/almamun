@@ -335,6 +335,7 @@ const texMath = s => String(s).split("").map(c => GREEK[c] ? GREEK[c] + " " : ({
 function split(tokens) { let len = 0; const parts = [[]]; tokens.forEach(t => { const n = (t.t || t.v || t.g).length + (t.s ? 1 : 0); if (/^ \+ /.test(t.t || "") && len > 45) { parts.push([]); len = 0; } parts[parts.length - 1].push(t); len += n; }); return parts; }      // long equations break at a plus sign
 function texDoc(doc, figs) {
   const eq = ts => ts.map(t => t.t !== undefined ? (/[a-z]{2,}/i.test(t.t) ? `\\text{${t.t.replace(/[Δ′]/g, "")}}` : texMath(t.t)) : (t.v ? `\\text{${tex(t.v)}}` : texMath(t.g)) + (t.s ? `_{${texMath(t.s)}}` : "")).join("");
+  let floats = 0; const flush = () => ++floats % 8 ? "" : "\n\n\\clearpage";      // TeX keeps only a limited number of figures and tables waiting
   const body = doc.blocks.map(b => {
     if (b.k === "h") return b.l ? `\\subsection{${tex(b.text.replace(/^[\d.]+ /, ""))}}` : /^\d/.test(b.text) ? `\\section{${tex(b.text.replace(/^\d+\. /, ""))}}` : `\\section*{${tex(b.text)}}`;
     if (b.k === "p") return (b.math ? root.OESModelMath.mixed(b, tex, x => `$${x}$`) : tex(b.text)) + "\n";
@@ -348,13 +349,13 @@ function texDoc(doc, figs) {
     }
     if (b.k === "ref") return `\\noindent\\hangindent=1.5em ${b.text.split(/(https?:\/\/[^\s]+[^\s.,;)])/).map((t, i) => i % 2 ? `\\url{${t}}` : tex(t)).join("")}\\par\\smallskip`;
     if (b.k === "code") return `\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small]\n${b.text}\n\\end{Verbatim}`;
-    if (b.k === "fig") return figs[b.index] ? `\\begin{figure}[htbp]\n\\centering\n\\includegraphics[width=0.8\\linewidth]{figures/figure${b.n}.png}\n\\caption{${tex(b.title)}}\n\\end{figure}` : "";
+    if (b.k === "fig") return figs[b.index] ? `\\begin{figure}[htbp]\n\\centering\n\\includegraphics[width=0.8\\linewidth]{figures/figure${b.n}.png}\n\\caption{${tex(b.title)}}\n\\end{figure}${flush()}` : "";
     const row = r => r.map(c => c && c.tex ? `$${c.tex}$` : tex(c)).map(c => /^\s*\[/.test(c) ? "{}" + c : c).join(" & ") + " \\\\", w = b.columns.length;
     const wide = b.columns.map((_, j) => Math.max(...b.rows.map(r => String(r[j] ?? "").length))), total = wide.reduce((a, c) => a + Math.max(c, 8), 0);
     const spec = b.columns.map((_, j) => wide[j] > (total > 80 ? 24 : 44) ? `>{\\raggedright\\arraybackslash}p{${Math.min(j ? 0.5 : 0.34, wide[j] / Math.max(total, 95)).toFixed(3)}\\linewidth}` : j && !b.text && !(b.words || []).includes(j) ? "r" : "l").join("");
     const top = b.columns.map((h, j) => { const lines = [], lim = Math.max(12, Math.min(wide[j], 24)); String(h).split(/\s+/).forEach(x => { const l = lines[lines.length - 1]; l !== undefined && (l + " " + x).length <= lim ? lines[lines.length - 1] = l + " " + x : lines.push(x); }); return lines.length > 1 ? `\\makecell[b${j ? "r" : "l"}]{${lines.map(tex).join(" \\\\ ")}}` : tex(h); }).join(" & ") + " \\\\";
     const inner = `\\begin{tabular}{${spec}}\n\\toprule\n${top}\n\\midrule\n${b.rows.map(row).join("\n")}${b.foot.length ? "\n\\midrule\n" + b.foot.map(r => row([r[0], r[1], ...Array(Math.max(0, w - 2)).fill("")])).join("\n") : ""}\n\\bottomrule\n\\end{tabular}`;
-    return `\\begin{table}[htbp]\n\\centering\n\\caption{${tex(b.title)}}\n\\begin{adjustbox}{max width=\\linewidth,max totalheight=0.82\\textheight}\n${inner}\n\\end{adjustbox}${b.note ? `\n\n\\smallskip\n\\begin{minipage}{\\linewidth}\\footnotesize Notes: ${tex(b.note)}\\end{minipage}` : ""}\n\\end{table}`;
+    return `\\begin{table}[htbp]\n\\centering\n\\caption{${tex(b.title)}}\n\\begin{adjustbox}{max width=\\linewidth,max totalheight=0.82\\textheight}\n${inner}\n\\end{adjustbox}${b.note ? `\n\n\\smallskip\n\\begin{minipage}{\\linewidth}\\footnotesize Notes: ${tex(b.note)}\\end{minipage}` : ""}\n\\end{table}${flush()}`;
   }).join("\n\n");
   return `\\documentclass[12pt]{article}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,array,makecell,booktabs,graphicx,adjustbox,fvextra}\n\\usepackage[margin=1in]{geometry}\n\\usepackage[hidelinks]{hyperref}\n\\setcounter{topnumber}{4}\\setcounter{totalnumber}{6}\\renewcommand{\\topfraction}{0.9}\\renewcommand{\\floatpagefraction}{0.75}\n\n\\title{${tex(doc.title)}}\n\\author{${tex(doc.author)}}\n\\date{\\today}\n\n\\begin{document}\n\\maketitle\n\n${body}\n\n\\end{document}\n`;
 }
