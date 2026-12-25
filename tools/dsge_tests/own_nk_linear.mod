@@ -1,0 +1,18 @@
+var pi x i rn u;
+varexo eps_r eps_u eps_i;
+parameters BETA SIGMA KAPPA PHI_PI PHI_X RHO_R RHO_U;
+BETA=0.99; SIGMA=1; KAPPA=0.1275; PHI_PI=1.5; PHI_X=0.5/4; RHO_R=0.9; RHO_U=0.5;
+model(linear);
+pi = BETA*pi(+1)+KAPPA*x+u;
+x = x(+1)-1/SIGMA*(i-pi(+1)-rn);
+i = PHI_PI*pi+PHI_X*x+eps_i;
+rn = RHO_R*rn(-1)+eps_r;
+u = RHO_U*u(-1)+eps_u;
+end;
+shocks;
+var eps_r = 0.01^2;
+var eps_u = 0.005^2;
+var eps_i; stderr 0.0025;
+corr eps_r, eps_u = 0.3;
+end;
+stoch_simul(irf=20);

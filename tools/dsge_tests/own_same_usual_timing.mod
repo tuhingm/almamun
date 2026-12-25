@@ -1,0 +1,13 @@
+var y c k a;  varexo e; parameters alpha beta delta rho;
+alpha=0.36; beta=0.99; delta=0.025; rho=0.95;
+model;
+# R = exp(a+alpha*k(-1));
+exp(-c)=beta*exp(-c(+1))*(alpha*exp(a(+1)+(alpha-1)*k)+1-delta);
+exp(y)=R;
+exp(k)=exp(y)-exp(c)+(1-delta)*exp(k(-1));
+a=rho*a(-1)+e;
+end;
+initval; k=log(37); c=log(2.7); y=log(3.6); a=0; end;
+steady; check;
+shocks; var e=0.007^2; end;
+stoch_simul(order=1,irf=20) y c k;

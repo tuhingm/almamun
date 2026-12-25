@@ -1,0 +1,24 @@
+// My RBC model, written by hand
+var y c k i l r w z;
+varexo e;
+parameters alpha beta delta sigma psi rho;
+alpha = 0.33; beta = 0.99; delta = 0.025; sigma = 1; psi = 1.75; rho = 0.95;
+model;
+  c^(-sigma) = beta*c(+1)^(-sigma)*(1+r(+1)-delta);
+  psi*c^sigma/(1-l) = w;
+  y = exp(z)*k(-1)^alpha*l^(1-alpha);
+  w = (1-alpha)*y/l;
+  r = alpha*y/k(-1);
+  i = k-(1-delta)*k(-1);
+  y = c+i;
+  z = rho*z(-1)+e;
+end;
+initval;
+  k = 9; c = 0.76; l = 0.3; w = 2; r = 0.03; z = 0; y = 1; i = 0.25;
+end;
+steady;
+check;
+shocks;
+var e; stderr 0.01;
+end;
+stoch_simul(order=1, irf=40, hp_filter=1600) y c i k l;

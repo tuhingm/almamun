@@ -489,6 +489,8 @@ class Model:
             elif head in LATER:
                 m = re.match(r"(?:\((.*)\))?\s*(.*)$", rest, re.S)
                 self.steps.append(head); self.later.setdefault(head, []).append((line, _options(m.group(1) or ""), re.findall(r"[A-Za-z_]\w*", re.sub(r"\$[^$]*\$", " ", m.group(2)))))
+            elif head == "shock_decomposition" and "estimation" in self.later:
+                continue                                        # every estimation comes with it
             elif head in DYNARE_ONLY:
                 raise NeedsDynare(f"Line {line}: this file uses {DYNARE_ONLY[head]}, which needs full Dynare.")
             elif head in IGNORED or s.startswith("options_.") or s.startswith("["):
@@ -1166,6 +1168,40 @@ def stochastic(m):
         res["notes"].append("Add stoch_simul(order=1, irf=40); to get impulse responses and moments.")
     res["log"] = "\n".join(log + ([""] + res["notes"] if res["notes"] else []))
     return res
+
+
+JOB = None
+
+
+def begin(text, folder="", settings="{}"):
+    """For the page: an estimation answers {"running": true} and goes on with go_on(); every other file is solved at once."""
+    import json
+    import os
+    global JOB
+    JOB = None
+    try:
+        if "estimation" in Model(text).later:
+            files = {n: open(os.path.join(folder, n), "rb").read() for n in sorted(os.listdir(folder))} if folder else {}
+            JOB = _part("estimation").Estimation(text, files, json.loads(settings))
+            return '{"running": true}'
+    except (ModError, NeedsDynare):
+        pass
+    return run_json(text, files if JOB is None and "files" in locals() else None)
+
+
+def go_on(seconds, stop=False):
+    """Works for some seconds: {"running": true, "stage", "share"} or {"running": false, "result"}."""
+    import json
+    try:
+        if stop:
+            JOB.stop = True
+        s = JOB.step(seconds)
+        return json.dumps({"running": not s["done"], **s, **({"result": JOB.result()} if s["done"] else {})})
+    except NeedsDynare as e:
+        out = {"ok": False, "needs_dynare": True, "error": str(e), "log": ""}
+    except (ModError, np.linalg.LinAlgError) as e:
+        out = {"ok": False, "error": str(e), "log": ""}
+    return json.dumps({"running": False, "result": out})
 
 
 def run_json(text, files=None, settings=None):

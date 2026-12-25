@@ -1,0 +1,16 @@
+var c lb k i a lam invo inv ; varexo erra;
+parameters alpha delta beta gam rho phi PSI; alpha=0.33; delta=0.10; beta=0.96; gam=2; rho=0.9; phi=0.975; PSI=5;
+model;
+# zkss=((1/beta-1+delta)/alpha)^(1/(alpha-1)); # zcss=-delta*zkss+zkss^alpha; # ziss=delta*zkss;
+exp(c)^(-gam)-lam+0*lb = beta*(exp(c(+1))^(-gam)*(alpha*exp(a(+1))*k^(alpha-1)+(1-delta))-(1-delta)*lam(+1));
+exp(c)+k-(1-delta)*k(-1) = exp(a)*k(-1)^alpha;
+i = k-(1-delta)*k(-1);
+[name='mult',relax='IRR'] lam=0;
+[name='mult',bind='IRR'] i=phi*ziss;
+a=rho*a(-1)+erra; lb=0.5*lb(-1)+a; invo=i/ziss; inv=invo+lb;
+end;
+steady_state_model; a=0; k=((1/beta-1+delta)/alpha)^(1/(alpha-1)); i=delta*k; c=log(k^alpha-delta*k); lam=0; lb=0; invo=1; inv=1; end;
+occbin_constraints; name 'IRR'; bind i<phi*delta*((1/beta-1+delta)/alpha)^(1/(alpha-1)); relax lam<0; end;
+steady; check;
+shocks(surprise); var erra; periods 1:9, 10, 50, 90, 130; values -0.0001, -0.01,-0.02, 0.01, 0.02; end;
+occbin_setup; occbin_solver(simul_periods=200,simul_check_ahead_periods=200);

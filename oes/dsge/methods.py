@@ -38,6 +38,15 @@ def basics(m, z):
             "parameters": [{"name": k, "value": S._n(v)} for k, v in m.par.items()], "shocks": list(m.exo), "irfs": []}
 
 
+def with_stochastic(m, res):
+    """A file that also asks for stoch_simul gets both results."""
+    if m.sim is None:
+        return res
+    both = S.stochastic(m)
+    both["simulation"] = res["simulation"]; both["notes"] = res["notes"] + [n for n in both["notes"] if n not in res["notes"]]; both["log"] = res["log"] + "\n\n" + both["log"]
+    return both
+
+
 # ------------------------------------------------------------------ the equations for many periods at once
 def _vlog(a):
     a = np.asarray(a, dtype=complex)
@@ -227,7 +236,7 @@ def perfect_foresight(m):
                          "shocks": [{"name": v, "values": [float(x0[j])] + [float(q) for q in X[:, j]] + [float(x1[j])]} for j, v in enumerate(m.exo)]}
     res["log"] = "\n".join(["OES browser solver: perfect-foresight simulation (Newton steps for all periods together)", "", f"Periods: {T}", f"Largest residual of the equations: {np.max(np.abs(R)):.3g}", "",
                             f"{'VARIABLE':<16}{'START':>14}{'PERIOD 1':>14}{'PERIOD ' + str(min(10, T)):>14}{'STEADY STATE':>14}", *[f"{m.endo[i]:<16}{Y[0, i]:>14.6f}{Y[1, i]:>14.6f}{Y[min(10, T), i]:>14.6f}{last[i]:>14.6f}" for i in shown]])
-    return res
+    return with_stochastic(m, res)
 
 
 # ------------------------------------------------------------------ second-order approximation
@@ -506,7 +515,7 @@ def occbin(m):
                             f"{'VARIABLE':<16}{'STEADY STATE':>14}{'PERIOD 1':>14}{'PERIOD 1, LINEAR':>18}", *[f"{v:<16}{z[i]:>14.6f}{Y[1, i] + z[i]:>14.6f}{Z[1, i] + z[i]:>18.6f}" for i, v in enumerate(m.endo)]])
     if not on.any():
         res["notes"].append("The constraint never binds in this simulation, so the piecewise and the linear paths are the same.")
-    return res
+    return with_stochastic(m, res)
 
 
 def _spells(b):

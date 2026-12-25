@@ -1,0 +1,15 @@
+var y pi r g;
+varexo eg er;
+parameters a b k rp ry rg;
+a=0.5; b=0.99; k=0.05; rp=1.5; ry=0.2; rg=0.7;
+model;
+y = a*y(-1)+(1-a)*y(+1)-0.5*(r-pi(+1))+g;
+pi = b*(0.6*pi(+1)+0.4*pi(-1))+k*y+0.1*y(-2)*k;
+r = 0.7*r(-1)+0.3*(rp*(pi+pi(-1)+pi(-2)+pi(-3))/4+ry*y)+er;
+g = rg*g(-1)+eg;
+end;
+shocks;
+var eg; stderr 1;
+var er; stderr 0.25;
+end;
+stoch_simul(order=1,irf=20) y pi r;
