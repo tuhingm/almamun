@@ -135,8 +135,10 @@ async function picture(items, cols = 3) {      // items: [title, svg text]; one 
   const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); const c = document.createElement("canvas"); c.width = W * 3; c.height = H * 3; const x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height); const b = await new Promise(ok => c.toBlob(ok, "image/png")); return { png: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height, svg };
 }
 // the equations of the file for the reports; without them the report still holds the results
-async function modelPart(j, nt) {
-  const mod = j.mod || L.mod(), values = {}; (j.parameters || []).forEach(x => values[x.name] = x.value); (j.steady_state || []).forEach(x => values[x.name] = x.value);
+/* nt: numbers the tables; H: starts a main section of the report. A model of the designer comes with the problems of its agents and the derivation. */
+async function modelPart(j, nt, H) {
+  const mod = j.mod || L.mod(), values = {}, own = L.designer && L.designer.report ? L.designer.report(mod) : null;
+  if (own) { j.own = true; const M = OESModelMath, end = own.blocks.findIndex(b => b.k === "h" && b.text === "References"); j.refs = end < 0 ? [] : own.blocks.slice(end + 1); return own.blocks.slice(0, end < 0 ? undefined : end).filter((b, i) => !(i === 0 && b.k === "h")).map(b => b.k === "h" && !b.l ? (H ? { k: "h", text: H(b.text) } : { ...b, l: 1 }) : b.k === "table" ? { ...M.wordDoc({ blocks: [b] }).blocks[0], n: nt(), foot: [] } : b); } (j.parameters || []).forEach(x => values[x.name] = x.value); (j.steady_state || []).forEach(x => values[x.name] = x.value);
   if (!j.equations) { let q; try { q = await L.equations(mod, values); } catch (x) { q = { ok: false }; } if (!q.ok) return [{ k: "p", text: "The equations of this file cannot be typeset here; they stand in the Dynare file at the end." }]; j.equations = q; }
   return OESModEquations.blocks(j.equations, { plain: !!(j.simulation && j.simulation.kind !== "occbin") }).map(b => b.k === "table" ? { ...b, n: nt() } : b);
 }
@@ -154,7 +156,7 @@ async function report(j) {
   const c = j.conditional_forecast; if (c) { P(`Conditional forecast from ${c.start}: ${pathText(c)} The other shocks give the ${Math.round(100 * c.conf)}% interval.`); await F("Conditional forecast (solid, with interval) and forecast without the path (dashed)", c.variables.map(v => { const [a, o] = charted(c, v); return [v.name, chart(a, { ...o, mono: true })]; }), 3); T("Shocks that bring the series on the path", ...implied(c)); }
   await F("Smoothed shocks", Object.entries(e.smoothed_shocks).map(([v, y]) => [v, chart([{ y, name: v, w: 1 }], { mono: true, from: 1 })]), 3);
   const v = j.variance_decomposition; if (v) { blocks.push({ k: "h", text: "3. Properties of the estimated model" }); T("Share of the variance explained by each shock, in percent (HP-filtered, λ = 1600)", ["Variable", ...v.shocks], v.variables.map((x, i) => [x, ...v.share[i].map(q => f(100 * q, 1))])); }
-  blocks.push({ k: "h", text: `${v ? 4 : 3}. Model` }, ...await modelPart(j, () => ++nt), { k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
+  blocks.push({ k: "h", text: `${v ? 4 : 3}. Model` }, ...await modelPart(j, () => ++nt), ...(j.own ? [{ k: "h", text: "References" }, ...j.refs] : []), { k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
   return [{ title: `${Bay ? "Bayesian" : "Maximum likelihood"} estimation: ${name}`, author: "", blocks }, figs];
 }
 // the estimated values as numbers in the calibration of the file
@@ -186,9 +188,9 @@ async function resultReport(j) {
   const F = async (title, items) => { for (let i = 0; i < items.length; i += 12) { const at = figs.length; figs.push(await picture(items.slice(i, i + 12), 3)); blocks.push({ k: "fig", n: ++nf, index: at, title: title + (i ? " (continued)" : "") }); } };
   const s = j.simulation, occ = s && s.kind === "occbin", b = j.blanchard_kahn || {}, w = j.welfare, c = j.conditional_forecast, o = j.policy, q = j.identification, m = j.moments, v = j.variance_decomposition, irfs = j.irfs || [];
   H("Model");
-  P(`The model has ${j.steady_state.length} endogenous variable${j.steady_state.length === 1 ? "" : "s"} and ${j.shocks.length} exogenous variable${j.shocks.length === 1 ? "" : "s"} (${j.shocks.join(", ")}). ${occ ? "It is simulated with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : s ? `The nonlinear equations of all ${s.periods} periods are solved together (perfect foresight, Newton method).` : `It is solved by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`}${b.satisfied !== undefined && (b.eigenvalue_moduli || []).length ? ` ${b.n_unstable} eigenvalue${b.n_unstable === 1 ? " is" : "s are"} larger than one in modulus, for ${b.n_forward} forward-looking variable${b.n_forward === 1 ? "" : "s"}: the Blanchard-Kahn conditions are ${b.satisfied ? "" : "not "}satisfied.` : ""} Computations: ${j.solver === "browser" ? "OES site solver" : "Dynare 6 on GNU Octave"}.`);
-  blocks.push(...await modelPart(j, () => ++nt));
-  if (j.parameters.length) T("Parameters", ["Parameter", "Value"], j.parameters.map(x => [x.name, num(x.value)]));
+  const start = blocks.length; P(`The model has ${j.steady_state.length} endogenous variable${j.steady_state.length === 1 ? "" : "s"} and ${j.shocks.length} exogenous variable${j.shocks.length === 1 ? "" : "s"} (${j.shocks.join(", ")}). ${occ ? "It is simulated with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : s ? `The nonlinear equations of all ${s.periods} periods are solved together (perfect foresight, Newton method).` : `It is solved by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`}${b.satisfied !== undefined && (b.eigenvalue_moduli || []).length ? ` ${b.n_unstable} eigenvalue${b.n_unstable === 1 ? " is" : "s are"} larger than one in modulus, for ${b.n_forward} forward-looking variable${b.n_forward === 1 ? "" : "s"}: the Blanchard-Kahn conditions are ${b.satisfied ? "" : "not "}satisfied.` : ""} Computations: ${j.solver === "browser" ? "OES site solver" : "Dynare 6 on GNU Octave"}.`);
+  const part = await modelPart(j, () => ++nt, t => `${++ns}. ${t}`); if (j.own) { const solved = blocks.splice(start); blocks.push(...part); H("Solution"); blocks.push(...solved); } else blocks.push(...part);
+  if (j.parameters.length && !j.own) T("Parameters", ["Parameter", "Value"], j.parameters.map(x => [x.name, num(x.value)]));
   T("Steady state", ["Variable", "Value"], j.steady_state.map(x => [x.name, num(x.value)]));
   if (o || w || q) {
     H(q ? "Identification" : "Optimal policy");
@@ -216,7 +218,7 @@ async function resultReport(j) {
     if (m.variables.length > 1 && m.variables.length <= 9) T("Correlations", ["", ...m.variables], m.variables.map((x, i) => [x, ...m.correlation[i].map(y => f(y))]));
     if (v && v.shocks.length <= 9) T("Share of the variance explained by each shock, in percent (HP-filtered, λ = 1600)", ["Variable", ...v.shocks], v.variables.map((x, i) => [x, ...v.share[i].map(y => f(100 * y, 1))]));
   }
-  blocks.push({ k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
+  if (j.own) blocks.push({ k: "h", text: "References" }, ...j.refs); blocks.push({ k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
   return [{ title: name === "DSGE model" ? "DSGE model: results" : `${name}: results`, author: "", blocks }, figs];
 }
 // the series behind the charts, for the Excel file
@@ -227,7 +229,7 @@ function sheets(j) {
 }
 function wireReport(j) {
   $("rep-bar").hidden = false; j.mod = j.mod || L.mod(); OESDownloads.mount($("rep-get"), { build: () => j.estimation ? report(j) : resultReport(j), name: slug, sheets: () => sheets(j), file: { label: "Dynare file (.mod)", name: () => slug() + ".mod", text: async () => j.mod, about: "the Dynare file. In MATLAB or Octave type: dynare and the name of the file" } });
-  const E = $("eq-box"), show = async () => { if (!E.open) return; const out = $("eq-out"); if (!j.equations) out.innerHTML = `<p class="hint">Reading the equations…</p>`; await modelPart(j, () => 0); out.innerHTML = j.equations ? OESModEquations.html(OESModEquations.blocks(j.equations, { plain: !!(j.simulation && j.simulation.kind !== "occbin") })) : `<p class="hint">The equations of this file cannot be shown here.</p>`; }; E.ontoggle = show; show();
+  const E = $("eq-box"), show = async () => { if (!E.open) return; const out = $("eq-out"); if (!j.equations) out.innerHTML = `<p class="hint">Reading the equations…</p>`; j.own = false; await modelPart(j, () => 0); const own = L.designer && L.designer.report && L.designer.report(j.mod); out.innerHTML = own ? OESModelMath.html(own) : j.equations ? OESModEquations.html(OESModEquations.blocks(j.equations, { plain: !!(j.simulation && j.simulation.kind !== "occbin") })) : `<p class="hint">The equations of this file cannot be shown here.</p>`; }; E.ontoggle = show; show();
 }
 
 // ---------------------------------------------------------------- optimal policy in place of the policy rule: the same file with ramsey_model

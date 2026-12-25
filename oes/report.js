@@ -348,7 +348,7 @@ function texDoc(doc, figs) {
     if (b.k === "ref") return `\\noindent\\hangindent=1.5em ${tex(b.text)}\\par\\smallskip`;
     if (b.k === "code") return `\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small]\n${b.text}\n\\end{Verbatim}`;
     if (b.k === "fig") return figs[b.index] ? `\\begin{figure}[htbp]\n\\centering\n\\includegraphics[width=0.8\\linewidth]{figures/figure${b.n}.png}\n\\caption{${tex(b.title)}}\n\\end{figure}` : "";
-    const row = r => r.map(tex).map(c => /^\s*\[/.test(c) ? "{}" + c : c).join(" & ") + " \\\\", w = b.columns.length;
+    const row = r => r.map(c => c && c.tex ? `$${c.tex}$` : tex(c)).map(c => /^\s*\[/.test(c) ? "{}" + c : c).join(" & ") + " \\\\", w = b.columns.length;
     const wide = b.columns.map((_, j) => Math.max(...b.rows.map(r => String(r[j] ?? "").length))), total = wide.reduce((a, c) => a + Math.max(c, 8), 0);
     const spec = b.columns.map((_, j) => wide[j] > (total > 80 ? 24 : 44) ? `>{\\raggedright\\arraybackslash}p{${Math.min(j ? 0.5 : 0.34, wide[j] / Math.max(total, 95)).toFixed(3)}\\linewidth}` : j && !b.text ? "r" : "l").join("");
     const top = b.columns.map((h, j) => { const lines = [], lim = Math.max(12, Math.min(wide[j], 24)); String(h).split(/\s+/).forEach(x => { const l = lines[lines.length - 1]; l !== undefined && (l + " " + x).length <= lim ? lines[lines.length - 1] = l + " " + x : lines.push(x); }); return lines.length > 1 ? `\\makecell[b${j ? "r" : "l"}]{${lines.map(tex).join(" \\\\ ")}}` : tex(h); }).join(" & ") + " \\\\";
