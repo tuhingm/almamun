@@ -24,6 +24,7 @@ const GOALS = [
   ["Find an optimal policy", ["opt_loss", "opt_lqr", "opt_control", "opt_newton", "opt_frontier", "opt_zlb", "policy_rule", "policy_tree"]],
   ["Compare policy scenarios", "scenario"],
   ["Work with a DSGE model", "dsge"],
+  ["Solve a model with unequal households", "hank"],
   ["Write commands or a script", "cmd"]
 ];
 // other names researchers type for a model
@@ -37,6 +38,7 @@ let INDEX = [];
 function buildIndex() {
   INDEX = O.models.map(m => ({kind: "model", id: m.id, name: m.name, tag: m.group, text: plain(`${m.name} ${m.group} ${m.id.replace(/_/g, " ")} ${ALSO[m.id] || ""}`)}));
   INDEX.push({kind: "link", id: "scenario/index.html", url: "scenario/index.html", name: "Equation systems and scenarios", tag: "Macro models", text: plain("equation systems scenarios simulation simulate macroeconometric model structural identities simultaneous equations eviews model object baseline policy scenario what if forecast two stage least squares 2sls klein multiplier")});
+  INDEX.push({kind: "link", id: "hank/index.html", url: "hank/index.html", name: "HANK Lab: models with unequal households", tag: "Macro models", text: plain("hank heterogeneous agent new keynesian tank rank propensity to consume mpc income risk wealth distribution bewley aiyagari huggett sequence space jacobian multiplier")});
   if (!LIB) return;
   const add = (name, tag, url, more) => INDEX.push({kind: "link", id: url, url, name, tag, text: plain(`${name} ${tag} dsge dynare ${more || ""}`)});
   add("DSGE Lab: build and run your own model", "DSGE", "dsge/index.html", "mod builder");
@@ -110,7 +112,7 @@ $("find-row").innerHTML = findButton("Search all models");
 document.addEventListener("click", e => {
   if (e.target.closest("[data-find]")) openFinder();
   const g = e.target.closest("[data-goal]");
-  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "scenario") location.href = "scenario/index.html"; else if (ids === "cmd") $("s-cmd").scrollIntoView({behavior: "smooth"}); else if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
+  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "scenario" || ids === "hank") location.href = ids + "/index.html"; else if (ids === "cmd") $("s-cmd").scrollIntoView({behavior: "smooth"}); else if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
 });
 document.addEventListener("keydown", e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
