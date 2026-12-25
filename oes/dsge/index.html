@@ -616,8 +616,11 @@ function advise(j) {
   if (/^lam = /m.test(m)) tips.push("lower the share of hand-to-mouth households, or use sticky wages"); if (/^phipi = /m.test(m) && b.n_unstable < b.n_forward) tips.push("raise the reaction to inflation above 1"); if (/^phib = /m.test(m)) tips.push("raise the reaction of taxes to debt"); if (/Balanced trade|no trade in assets/i.test(m)) tips.push(`allow trade in assets, because trade must balance in every quarter without it${/^kappam = /m.test(m) ? ", or lower the cost of changing imports and raise the elasticity between home and foreign goods" : ""}`);
   $("res-notes").innerHTML += `<p style="margin:3px 0"><b>What to try:</b> ${tips.join("; ") || "change the policy rule or the shares of sticky prices and wages"}. The stability map below shows which values work.</p>`; $("res-notes").hidden = false;
 }
-const HEARD = [];
+const HEARD = []; let WORDS = [null, {}];
 const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), scenario: spec => ask({ cmd: "scenario", spec }), equations: (mod, values) => ask({ cmd: "equations", mod, values }), designer: null, onResult: null,
+  /* a variable or a shock in words: from the designer, or from long_name in the file; the name itself when there is none */
+  words(mod) { if (WORDS[0] !== mod) { let W = LAB.designer && LAB.designer.words && LAB.designer.words(mod); if (!W) { W = {}; for (const m of String(mod).matchAll(/([A-Za-z_]\w*)\s*(?:\$[^$]*\$)?\s*\((?:[^()'"]|'[^'\n]*'|"[^"\n]*")*?\blong_name\s*=\s*(?:'([^'\n]*)'|"([^"\n]*)")/g)) W[m[1]] = (m[2] || m[3] || "").trim(); } const n = {}; Object.values(W).forEach(v => n[v] = (n[v] || 0) + 1); WORDS = [mod, Object.fromEntries(Object.entries(W).filter(([, v]) => v && n[v] === 1))]; } return WORDS[1]; },
+  title: (n, mod) => LAB.words(mod || (last && last.mod) || $("mod").value)[n] || n,
   before: null, restore() { if (!LAB.before) return; LAB.setMod(LAB.before); LAB.before = null; LAB.run(); },      // before: the file as it was before a form under the results rewrote it
   open(m, text) { current = { ...m, original: text }; setContext(current); $("mod").value = text; editedByHand = false; drawModels(); },
   keepAs(name) { if (last && (last.irfs || []).length) PIN = { name, irfs: last.irfs, from: last }; },
@@ -756,8 +759,8 @@ function drawIrfs() {
   }
   last.irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d));
   $("irfs").innerHTML = Object.entries(by).map(([s, ds]) =>
-    `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(s)}</b></p><div class="charts">` +
-    ds.map(d => `<div class="chart"><h4>${esc(d.variable)} <span class="hint">· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart([{ y: scale(d), color: "#0033a0", name: (current && current.name) || "This run" }, ...(d.first_order && !(PIN && PIN.from !== last) ? [{ y: scale({ ...d, values: d.first_order }), color: "#5b6880", dash: true, name: "First order" }] : []), ...(PIN && PIN.from !== last && kept(d) ? [{ y: kept(d), color: "#d9822b", dash: true, name: PIN.name }] : [])])}</div>`).join("") + "</div>").join("");
+    `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(LAB.title(s))}</b>${LAB.title(s) === s ? "" : ` ${esc(s)}`}</p><div class="charts">` +
+    ds.map(d => `<div class="chart"><h4>${esc(LAB.title(d.variable))} <span class="hint">${LAB.title(d.variable) === d.variable ? "" : esc(d.variable) + " "}· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart([{ y: scale(d), color: "#0033a0", name: (current && current.name) || "This run" }, ...(d.first_order && !(PIN && PIN.from !== last) ? [{ y: scale({ ...d, values: d.first_order }), color: "#5b6880", dash: true, name: "First order" }] : []), ...(PIN && PIN.from !== last && kept(d) ? [{ y: kept(d), color: "#d9822b", dash: true, name: PIN.name }] : [])])}</div>`).join("") + "</div>").join("");
 }
 $("units").onchange = drawIrfs;
 
