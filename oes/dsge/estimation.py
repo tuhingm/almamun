@@ -360,8 +360,8 @@ class Likelihood:
         d = np.zeros(len(o)) if self.demean else sol["z"][o]
         if len(P) == 0:
             V = np.zeros((0, 0))
-        elif self.lik_init == 2:
-            V = np.zeros((len(P), len(P)))                       # set in wide(), as in Dynare
+        elif self.lik_init in (2, 3):
+            V = np.zeros((len(P), len(P)))                       # set in wide() and diffuse(), as in Dynare
         else:
             V, A = Q.copy(), T
             for _ in range(60):                                  # stationary variance, by doubling
@@ -377,6 +377,9 @@ class Likelihood:
             value = first + self.filter(E, T, Z, Q, C, F0, V, a, 1)
             if keep:
                 self.a1 = a
+        elif self.lik_init == 3 and len(P):
+            first, a, V, begin, wideV = self.diffuse(E, T, Z, R, D, Sig, me, Q)
+            value = first + self.filter(E, T, Z, Q, C, F0, V, a, begin); V = wideV
         else:
             value = self.filter(E, T, Z, Q, C, F0, V)
         if keep:
@@ -391,6 +394,40 @@ class Likelihood:
             if g[i] and o in P:
                 k = list(P).index(o); a[k] = 10 / (10 + me[i]) * v[i]; V[k, k] = 10 - 100 / (10 + me[i])
         return a, V, -0.5 * float(np.log(F).sum() + g.sum() * math.log(2 * math.pi) + (v[g] ** 2 / F).sum()) if self.presample < 1 else 0.0
+
+    def diffuse(self, E, T, Z, R, D, Sig, me, Q):
+        """diffuse_filter (lik_init=3): the states with a unit root start with an infinite variance, the others from their stationary distribution.
+        The exact filter of Koopman and Durbin, one observation at a time, until the infinite part is gone."""
+        n, ne = len(T), R.shape[1]
+        S1, U, k = linalg.schur(T, output="real", sort=lambda re, im=0.0: math.hypot(re, im) > 0.999999)
+        if k and np.max(np.abs(np.linalg.eigvals(S1[:k, :k]))) > 1 + 1e-6:
+            raise S.ModError("unit root")
+        U1, U2 = U[:, :k], U[:, k:]; A = S1[k:, k:]; W = U2.T @ Q @ U2
+        for _ in range(60):
+            step = A @ W @ A.T; W = W + step
+            if np.abs(step).max(initial=0) <= 1e-14 * np.abs(W).max(initial=0):
+                break
+            A = A @ A
+        zero = np.zeros((n, ne)); Ps, Pi = np.block([[U2 @ W @ U2.T, zero], [zero.T, Sig]]), np.block([[U1 @ U1.T, zero], [zero.T, np.zeros((ne, ne))]])
+        big = Ps[:n, :n] + 10 * max(np.abs(Q).max(initial=0), 1e-12) * Pi[:n, :n]                # for the smoother
+        self.free = U1
+        ZZ, TT = np.hstack([Z, D]), np.hstack([T, R]); a, out, t, l2 = np.zeros(n + ne), 0.0, 0, math.log(2 * math.pi)
+        while t < len(E) and np.abs(Pi).max(initial=0) > 1e-9:
+            for i, y in enumerate(E[t]):
+                if not math.isfinite(y):
+                    continue
+                z = ZZ[i]; Ms, Mi = Ps @ z, Pi @ z; Fs, Fi, v = float(z @ Ms) + me[i], float(z @ Mi), y - float(z @ a)
+                if Fi > 1e-8:
+                    K = Mi / Fi; a = a + K * v; X = np.outer(Ms, K); Ps = Ps + Fs * np.outer(K, K) - X - X.T; Pi = Pi - np.outer(K, Mi); add = math.log(Fi) + l2
+                elif Fs > 1e-12 * max(1e-300, np.abs(Q).max(initial=0)):
+                    K = Ms / Fs; a = a + K * v; Ps = Ps - np.outer(K, Ms); add = math.log(Fs) + l2 + v * v / Fs
+                else:
+                    return -math.inf, a[:n], Ps[:n, :n], len(E), big
+                if t >= self.presample:
+                    out -= 0.5 * add
+            s = TT @ a; Ps1, Pi1 = TT @ Ps @ TT.T, T @ Pi[:n, :n] @ T.T; a = np.r_[s, np.zeros(ne)]
+            Ps, Pi = np.block([[(Ps1 + Ps1.T) / 2, zero], [zero.T, Sig]]), np.block([[(Pi1 + Pi1.T) / 2, zero], [zero.T, np.zeros((ne, ne))]]); t += 1
+        return out, a[:n], Ps[:n, :n], t, big
 
     def filter(self, E, T, Z, Q, C, F0, P, a0=None, start=0):
         """Log likelihood; the state is the vector of predetermined variables of the period before."""
@@ -474,14 +511,25 @@ class Likelihood:
         TT, ZZ = np.block([[T, R], [np.zeros((ne, nP + ne))]]), np.hstack([Z, D])
         QQ = np.zeros((nP + ne,) * 2); QQ[nP:, nP:] = q["Sig"]
         P = QQ.copy(); P[:nP, :nP] = q["V"]; a = np.zeros(nP + ne); H = np.diag(q["me"])
-        store, wide = [], self.lik_init == 2 and nP > 0
+        wide = self.lik_init == 2 and nP > 0
         if wide:                                                   # period 1 is the starting point
             a[:nP] = self.a1; first, E = E[0], E[1:]
-        for e in E:
-            g = np.isfinite(e); Zg = ZZ[g]; v = e[g] - Zg @ a
-            F = Zg @ P @ Zg.T + H[np.ix_(g, g)]; Fi = np.linalg.pinv((F + F.T) / 2) if g.any() else F
-            K = TT @ P @ Zg.T @ Fi; store.append((a, P, Zg, v, Fi, TT - K @ Zg, g, e[g] - v))
-            a, P = TT @ a + K @ v, TT @ P @ (TT - K @ Zg).T + QQ
+
+        def forward(a, P):
+            store = []
+            for e in E:
+                g = np.isfinite(e); Zg = ZZ[g]; v = e[g] - Zg @ a
+                F = Zg @ P @ Zg.T + H[np.ix_(g, g)]; Fi = np.linalg.pinv((F + F.T) / 2) if g.any() else F
+                K = TT @ P @ Zg.T @ Fi; store.append((a, P, Zg, v, Fi, TT - K @ Zg, g, e[g] - v))
+                a, P = TT @ a + K @ v, TT @ P @ (TT - K @ Zg).T + QQ
+            return store
+        store = forward(a, P)
+        if self.lik_init == 3 and nP and self.free.shape[1]:       # the start of the unit roots by generalized least squares: the exact diffuse smoother
+            U1 = self.free; move = []
+            for j in range(U1.shape[1]):
+                b = a.copy(); b[:nP] += U1[:, j]; move.append(forward(b, P))
+            V = [np.array([s[3] - q[t][3] for q in move]).T for t, s in enumerate(store)]
+            M, c = sum(v.T @ s[4] @ v for v, s in zip(V, store)), sum(v.T @ s[4] @ s[3] for v, s in zip(V, store)); a[:nP] += U1 @ np.linalg.lstsq(M, c, rcond=None)[0]; store = forward(a, P)
         r, out = np.zeros(nP + ne), np.zeros((len(E), nP + ne))
         for t in range(len(E) - 1, -1, -1):
             a, P, Zg, v, Fi, L, g, _ = store[t]
@@ -699,7 +747,7 @@ class Estimation:
                 raise S.ModError(f"Line {m.later['varobs'][-1][0]}: the observed variable {v} is not declared in var.")
         ln, opt, self.shown = m.later["estimation"][-1] if m.later.get("estimation") else (0, {}, [])
         num = lambda k, d: float(m.number(str(opt[k]), ln, getattr(m, "par_extra", {}))) if k in opt and opt[k] is not True else d
-        for k in ("diffuse_filter", "dsge_var", "dsge_varlag", "particle_filter", "heteroskedastic_filter", "analytic_derivation_mode", "endogenous_prior", "bayesian_fevd"):
+        for k in ("dsge_var", "dsge_varlag", "particle_filter", "heteroskedastic_filter", "analytic_derivation_mode", "endogenous_prior", "bayesian_fevd"):
             if k in opt:
                 raise S.NeedsDynare(f"Line {ln}: the estimation option {k} needs full Dynare.")
         if num("order", 1) > 1:
@@ -728,7 +776,7 @@ class Estimation:
             Y = np.log(Y)
         if len(Y) < 2 or len(m.observed) > int(np.count_nonzero([m.cov.get(("var", v, v), 0) for v in m.exo])) + sum(q.kind == "stderr" for q in self.priors) and not m.cov:
             raise S.ModError("There are too few observations.")
-        self.like = Likelihood(m, self.priors, Y, opt, int(num("presample", 0)), int(num("lik_init", 1)), num("prefilter", 0) == 1); self.like.logs = logs
+        self.like = Likelihood(m, self.priors, Y, opt, int(num("presample", 0)), 3 if "diffuse_filter" in opt else int(num("lik_init", 1)), num("prefilter", 0) == 1); self.like.logs = logs
         s = settings or {}
         self.chains, self.draws_wanted = max(1, int(s.get("chains") or num("mh_nblocks", 2))), int(s["draws"] if s.get("draws") is not None else num("mh_replic", 20000))
         if not self.bayes:
@@ -776,7 +824,8 @@ class Estimation:
                 if got is not None:
                     like.loglik(x)
             except (S.ModError, ValueError, ZeroDivisionError, OverflowError) as e:
-                why += "A state variable has a unit root; the filter starts from the stationary distribution, so use growth rates or stationary variables." if str(e) == "unit root" else str(e)
+                why = why.split("values. ")[0] + "values. "
+                why += "A state variable has a unit root. Use growth rates or stationary variables, or add the option diffuse_filter to estimation." if str(e) == "unit root" else str(e)
             raise S.ModError(why)
         width = lambda x: np.array([q.sd if q.sd is not None and math.isfinite(q.sd) else max(0.1 * abs(v), 1e-3) for q, v in zip(pr, x)])
         self.steps, self.again, self.modes = 0, 0, []
@@ -986,7 +1035,7 @@ class Estimation:
             rows.append(r)
         E = like.Y - (0 if like.demean else 0)
         err = like.Y - (one + q["d"])
-        est = {"method": "Bayesian" if self.bayes else "Maximum likelihood", "file": self.file, "observed": list(m.observed), "periods": len(like.Y), "presample": like.presample, "wide": like.lik_init == 2, "missing": int(np.sum(~np.isfinite(like.Y))), "rows": rows, "conf": self.conf,
+        est = {"method": "Bayesian" if self.bayes else "Maximum likelihood", "file": self.file, "observed": list(m.observed), "periods": len(like.Y), "presample": like.presample, "wide": like.lik_init == 2, "diffuse": like.lik_init == 3, "missing": int(np.sum(~np.isfinite(like.Y))), "rows": rows, "conf": self.conf,
                "at": "posterior mean" if self.draws is not None else "posterior mode" if self.bayes else "maximum of the likelihood", "log_likelihood": n_(value), "log_prior": n_(prior) if self.bayes else None,
                "log_posterior_mode": n_(-self.fmode), "laplace": n_(self.laplace) if self.bayes else None, "weak": self.weak, "seconds": round(time.time() - self.t0, 1), "evaluations": like.calls, "seed": self.seed,
                "data": {v: lst(like.Y[:, i]) for i, v in enumerate(m.observed)}, "fitted": {v: lst(one[:, i] + q["d"][i]) for i, v in enumerate(m.observed)}, "rmse": {v: n_(np.sqrt(np.nanmean(err[:, i] ** 2))) for i, v in enumerate(m.observed)},
