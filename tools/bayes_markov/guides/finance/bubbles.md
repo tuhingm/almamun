@@ -38,7 +38,7 @@ We test for explosive behaviour in the monthly price-dividend ratio of the S&P 5
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("shiller.csv").read()
 d = pd.read_csv("shiller.csv")

@@ -41,7 +41,7 @@ We estimate the quantile ARDL model of Cho, Kim and Shin (2015) for U.S. real di
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("dividends_earnings.csv").read()
 spec = dict(y="log_real_dividend", x=["log_real_earnings"], time="year", p="auto", boot=200)

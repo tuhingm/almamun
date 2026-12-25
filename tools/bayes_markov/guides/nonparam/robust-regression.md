@@ -22,7 +22,7 @@ We regress race time on distance and climb with ordinary least squares, a Huber 
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 d = pd.read_csv("hills.csv")
 print(len(d), "races")

@@ -53,7 +53,7 @@ The prior mean of the own first lag depends on whether a series is persistent. T
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("us_macro.csv").read()
 df = pd.read_csv("us_macro.csv")

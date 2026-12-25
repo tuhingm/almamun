@@ -28,7 +28,7 @@ We estimate a partially linear model of food spending on the number of kids and 
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 d = pd.read_csv("engel95.csv")
 print(len(d), "households")

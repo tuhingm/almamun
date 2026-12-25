@@ -36,7 +36,7 @@ We ask whether job training raised the earnings of workers in the National Suppo
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("nsw_attrition.csv").read()
 df = pd.read_csv("nsw_attrition.csv")

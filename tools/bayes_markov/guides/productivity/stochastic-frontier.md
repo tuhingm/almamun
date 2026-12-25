@@ -28,7 +28,7 @@ We estimate a Cobb-Douglas stochastic production frontier for rice farms: the lo
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 d = pd.read_csv("ricefarms.csv")
 print(len(d), "observations,", d.id.nunique(), "farms,", d.region.nunique(), "villages")

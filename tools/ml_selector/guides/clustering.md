@@ -36,7 +36,7 @@ We group 90 countries by eight characteristics measured around 1965: log initial
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("growth.csv").read()
 df = pd.read_csv("growth.csv")

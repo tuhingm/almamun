@@ -132,7 +132,7 @@ y_t = c + A_1 y_{t-1} + \dots + A_p y_{t-p} + u_t, \qquad u_t \sim N(0, \Sigma).
 <p>The prior mean of the own first lag depends on whether a series is persistent. Test first.</p>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open(&quot;us_macro.csv&quot;).read()
 df = pd.read_csv(&quot;us_macro.csv&quot;)

@@ -95,7 +95,7 @@ y_{it} = \alpha_i + \beta_i' x_{it} + u_{it}, \qquad x_{it} = x_{i,t-1} + v_{it}
 <h2 id="s2"><span class="stepno">Step 2</span>Integration order and cointegration</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open(&quot;gasoline.csv&quot;).read()
 spec = dict(y=&quot;lgaspcar&quot;, x=[&quot;lincomep&quot;, &quot;lrpmg&quot;, &quot;lcarpcap&quot;], unit=&quot;country&quot;, time=&quot;year&quot;)

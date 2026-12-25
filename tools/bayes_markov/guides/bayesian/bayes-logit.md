@@ -41,7 +41,7 @@ We estimate the probability of labour force participation by Bayesian logit (Pol
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("mroz.csv").read()
 df = pd.read_csv("mroz.csv")

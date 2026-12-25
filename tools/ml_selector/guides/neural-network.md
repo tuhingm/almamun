@@ -41,7 +41,7 @@ We predict the log median house price in 506 census tracts from eight characteri
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("hprice2.csv").read()
 df = pd.read_csv("hprice2.csv")

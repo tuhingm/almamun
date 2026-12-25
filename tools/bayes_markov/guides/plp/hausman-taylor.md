@@ -36,7 +36,7 @@ We estimate a log wage equation on a panel of 595 workers observed for seven yea
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("psid_wages.csv").read()
 df = pd.read_csv("psid_wages.csv")

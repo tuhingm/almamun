@@ -41,7 +41,7 @@ We estimate the quantile-on-quantile model of Sim and Zhou (2015) for monthly ch
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("markets.csv").read()
 spec = dict(y="krw_change", x="sp500_return", time="date", step="0.1", bandwidth=0.05)

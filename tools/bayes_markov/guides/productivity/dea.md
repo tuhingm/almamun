@@ -28,7 +28,7 @@ We apply input-oriented DEA to the 48 contiguous U.S. states in 1986, with gross
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 d = pd.read_csv("produc_1986.csv")
 print(len(d), "states in", d.year.iloc[0])

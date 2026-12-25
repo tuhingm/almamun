@@ -36,7 +36,7 @@ We compare out-of-sample one-day variance forecasts from a GARCH(1,1) estimated 
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("crspday.csv").read()
 d = pd.read_csv("crspday.csv")

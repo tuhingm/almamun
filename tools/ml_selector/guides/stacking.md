@@ -36,7 +36,7 @@ We predict the log salary of 353 Major League Baseball players from 15 career st
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("mlb1.csv").read()
 df = pd.read_csv("mlb1.csv")

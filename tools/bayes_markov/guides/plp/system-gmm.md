@@ -39,7 +39,7 @@ We estimate a dynamic labour-demand equation for 140 UK firms over 1976-84 by tw
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("employment.csv").read()
 df = pd.read_csv("employment.csv").sort_values(["firm", "year"])
