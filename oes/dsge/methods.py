@@ -17,9 +17,14 @@ S = None            # set by solver.solve
 def solve(m, text):
     if any(k in m.later for k in ("simul", "perfect_foresight_setup", "perfect_foresight_solver")):
         return perfect_foresight(m)
-    for k in ("endval", "occbin_constraints", "osr", "discretionary_policy"):
-        if k in m.later:
-            raise S.NeedsDynare(f"Line {m.later[k][0][0]}: {k} needs full Dynare.")
+    if "occbin_solver" in m.later:
+        return occbin(m)
+    if "osr" in m.later:
+        return simple_rule(m)
+    if "discretionary_policy" in m.later:
+        return discretion(m)
+    if "endval" in m.later:
+        m.notes.append("The endval block has no effect without perfect_foresight_setup and perfect_foresight_solver.")
     return S.stochastic(m)
 
 
@@ -365,3 +370,249 @@ def pruned_moments(sol, two, Sigma, keep, lags):
     for _ in range(lags):
         out.append(C @ cov); cov = A @ cov
     return out
+
+
+# ------------------------------------------------------------------ occasionally binding constraints
+def _conditions(m, constraints):
+    """bind and relax of every constraint as functions of the levels (periods x variables)."""
+    idx, plist = {v: i for i, v in enumerate(m.endo)}, list(m.par)
+
+    def resolve(v, k, ln):
+        if v in idx and k in (0, "ss"):
+            return f"{'y' if k == 0 else 's'}[{idx[v]}]"
+        if v in m.par:
+            return f"p[{plist.index(v)}]"
+        raise S.ModError(f"Line {ln}: {v} cannot be used in an OccBin condition. Use variables of the same period and parameters.")
+
+    def build(text, ln):
+        parts = re.match(r"(.*?)(<=|>=|<|>)(.*)$", text, re.S)
+        if not parts or re.search(r"[<>]|==|\||&", parts.group(3)):
+            raise S.NeedsDynare(f"Line {ln}: the condition '{' '.join(text.split())[:60]}' needs full Dynare. One comparison such as i <= 0 works here.")
+        a, op, b = parts.groups()
+        env = {"_pow": _vpow, "complex": complex, "__builtins__": {}, **{"_f_" + k: v for k, v in {"exp": np.exp, "log": _vlog, "ln": _vlog, "sqrt": lambda x: _vpow(x, 0.5), "abs": np.abs, "max": np.maximum, "min": np.minimum}.items()}}
+        exec(compile(f"def g(y,s,p):\n return ({S.Expr(a, resolve, ln).code})-({S.Expr(b, resolve, ln).code})", "<occbin>", "exec"), env)
+        test = {"<": np.less, ">": np.greater, "<=": np.less_equal, ">=": np.greater_equal}[op]
+        return lambda Y, z: test(np.broadcast_to(np.real(env["g"](list(Y.T), list(z), [complex(v) for v in m.par.values()])), (len(Y),)), 0)
+    out = []
+    for name, bind, relax, ln in constraints:
+        b = build(bind, ln); r = build(relax, ln) if relax else (lambda Y, z, b=b: ~b(Y, z))
+        out.append((b, r))
+    return out
+
+
+def occbin(m):
+    """Piecewise-linear solution of Guerrieri and Iacoviello (2015): guess when each constraint binds, solve backwards, check, repeat."""
+    if "occbin_constraints" not in m.later:
+        raise S.ModError("occbin_solver needs an occbin_constraints block.")
+    ln, _, body = m.later["occbin_constraints"][-1]; constraints, cur = [], None
+    for l2, s in body:
+        k, _, v = s.partition(" ")
+        if k == "name":
+            cur = [v.strip().strip("'\""), None, None, l2]; constraints.append(cur)
+        elif k in ("bind", "relax") and cur:
+            cur[1 if k == "bind" else 2] = v
+        elif not k.startswith("error_"):
+            raise S.ModError(f"Line {l2}: cannot read '{s[:40]}' in the occbin_constraints block.")
+    if not constraints or len(constraints) > 2 or any(c[1] is None for c in constraints):
+        raise S.ModError(f"Line {ln}: occbin_constraints needs one or two constraints, each with name and bind.")
+    opt = {}
+    for k in ("occbin_setup", "occbin_solver"):
+        for _, o, _ in m.later.get(k, []):
+            opt.update(o)
+    num = lambda k, d: int(value(m, opt[k])) if k in opt and opt[k] is not True else d
+    if not m.surprise:
+        raise S.ModError("OccBin needs the shocks of the simulation: shocks(surprise); var e; periods 1; values -0.01; end;")
+    ahead, rounds = num("simul_check_ahead_periods", 200), num("simul_maxit", 30)
+    sol = m.solve(); z = sol["z"]
+    if "G" not in sol:
+        return S.stochastic(m)
+    names, n = list(m.names), len(m.names)
+    G = np.zeros((n, n)); G[:, sol["P"]] = sol["G"]; H = sol["H"]
+    given = [c[0] for c in constraints]
+    if any(w.strip() not in given for t in m.tags for k in ("bind", "relax") for w in t.get(k, "").split(",") if w.strip()):
+        raise S.ModError("An equation has a bind or relax tag with a name that is not in occbin_constraints.")
+    system, base = {}, [complex(v) for v in z]
+    for k in range(2 ** len(given)):
+        on = tuple(bool(k >> i & 1) for i in range(len(given)))
+        m.regime = {g for g, b in zip(given, on) if b}; m.parse_equations()
+        if m.names != names:
+            raise S.NeedsDynare("The regimes use different leads or lags longer than one period, which needs full Dynare.")
+        A, B, C, D = m.jacobian(z); J = np.real(m.f(base, base, base, [complex(v) for v in m.exo0], m.params(), base))
+        system[on] = (A, B, C, D, J)
+    m.regime = set(); m.parse_equations()
+    test = _conditions(m, constraints); q = len(given)
+
+    def rules(regimes):
+        """Decision rules y(t) = P(t) y(t-1) + d(t) + E e(1) for the guess (periods x constraints), backwards from the last binding period."""
+        on = np.where(regimes.any(axis=1))[0]; last = on[-1] + 1 if len(on) else 0
+        P, d, out, E = G, np.zeros(n), [], H
+        for t in range(last - 1, -1, -1):
+            A, B, C, D, J = system[tuple(bool(v) for v in regimes[t])]
+            lu = linalg.lu_factor(A @ P + B); d = -linalg.lu_solve(lu, A @ d + J); P = -linalg.lu_solve(lu, C)
+            out.append((P, d))
+            if t == 0:
+                E = -linalg.lu_solve(lu, D)
+        return out[::-1], E
+
+    def path(start, e, guess, length):
+        g, seen, careful = guess.copy(), set(), False
+        for _ in range(4 * rounds):
+            R, E = rules(g); Y = np.zeros((length, n)); y = start
+            for t in range(length):
+                y = (R[t][0] @ y + R[t][1] if t < len(R) else G @ y) + (E @ e if t == 0 else 0); Y[t] = y
+            L = (Y + z)[:, :len(m.endo)]
+            bind = np.column_stack([b(L, z) for b, _ in test]); relax = np.column_stack([r(L, z) for _, r in test])
+            if not ((bind & ~g).any() or (relax & g).any()):
+                return Y, g
+            new = (g | bind) & ~(relax & g)
+            if careful:                                          # shorten a spell by one period at a time
+                new = g | bind
+                for i in range(q):
+                    k = np.where(g[:, i] & relax[:, i])[0]
+                    if len(k):
+                        new[k[-1], i] = False
+            key = new.tobytes()
+            if key in seen:
+                if careful:
+                    break
+                careful, seen = True, set()
+            seen.add(key); g = new
+        raise S.ModError("OccBin did not find a consistent sequence of regimes. The shock may be too large, or the constraint binds for ever.")
+    shocks = {}
+    for name, periods, vals, _ in m.surprise:
+        for (a, b), v in zip(periods, vals):
+            for t in range(a, b + 1):
+                shocks.setdefault(t, np.zeros(len(m.exo)))[m.exo.index(name)] = v
+    final = max(shocks); T = max(num("simul_periods", 100), final)
+    X = np.zeros((T + 1, len(m.exo)))
+    for t, e in shocks.items():
+        X[t] = e
+    Y, Z, on = np.zeros((T + 1, n)), np.zeros((T + 1, n)), np.zeros((T + 1, q), bool)
+    guess = np.zeros((ahead, q), bool)
+    for t in range(1, final + 1):
+        W, guess = path(Y[t - 1], X[t], guess, ahead)
+        if guess[-1].any():
+            raise S.ModError("The constraint still binds at the end of the horizon. Use simul_check_ahead_periods with a larger number, or a smaller shock.")
+        k = min(len(W), T + 1 - t); Y[t:t + k], on[t:t + k] = W[:k], guess[:k]; Y[t + k:] = 0
+        guess = np.vstack([guess[1:], np.zeros((1, q), bool)])
+    for t in range(1, T + 1):
+        Z[t] = G @ Z[t - 1] + H @ X[t]
+    res = basics(m, z); mod = sol["moduli"]
+    res["blanchard_kahn"] = {"eigenvalue_moduli": [S._n(v) for v in mod], "n_unstable": sol["unstable"], "n_forward": sol["forward"], "satisfied": True}
+    res["simulation"] = {"kind": "occbin", "periods": T, "variables": [{"name": v, "values": [float(q) for q in Y[:, i] + z[i]], "linear": [float(q) for q in Z[:, i] + z[i]], "start": float(z[i]), "end": float(z[i])} for i, v in enumerate(m.endo)],
+                         "shocks": [{"name": v, "values": [float(q) for q in X[:, j]]} for j, v in enumerate(m.exo)], "binding": {g: [int(b) for b in on[:, i]] for i, g in enumerate(given)}}
+    spell = lambda i: ", ".join(f"{a}" if a == b else f"{a} to {b}" for a, b in _spells(on[:, i])) or "never"
+    res["log"] = "\n".join(["OES browser solver: occasionally binding constraints, piecewise-linear solution (OccBin)", "", *[f"Constraint {g} binds in periods: {spell(i)}" for i, g in enumerate(given)], "",
+                            f"{'VARIABLE':<16}{'STEADY STATE':>14}{'PERIOD 1':>14}{'PERIOD 1, LINEAR':>18}", *[f"{v:<16}{z[i]:>14.6f}{Y[1, i] + z[i]:>14.6f}{Z[1, i] + z[i]:>18.6f}" for i, v in enumerate(m.endo)]])
+    if not on.any():
+        res["notes"].append("The constraint never binds in this simulation, so the piecewise and the linear paths are the same.")
+    return res
+
+
+def _spells(b):
+    out, a = [], None
+    for t, v in enumerate(list(b) + [False]):
+        if v and a is None:
+            a = t
+        elif not v and a is not None:
+            out.append((a, t - 1)); a = None
+    return out
+
+
+# ------------------------------------------------------------------ optimal simple rules and discretion
+def simple_rule(m):
+    """osr: the parameters in osr_params that minimize the weighted variances in optim_weights."""
+    search = S._part("estimation"); ln, opt, shown = m.later["osr"][-1]
+    names = [v for _, _, l in m.later.get("osr_params", []) for v in l]
+    if not names or "optim_weights" not in m.later:
+        raise S.ModError(f"Line {ln}: osr needs osr_params and an optim_weights block.")
+    for v in names:
+        if v not in m.par:
+            raise S.ModError(f"{v} in osr_params is not a parameter of the model.")
+    n = len(m.endo); W = np.zeros((n, n))
+    for l2, s in m.later["optim_weights"][-1][2]:
+        q = re.match(r"(\w+)\s*(?:,\s*(\w+)\s*)?(.+)$", s, re.S)
+        if not q or q.group(1) not in m.endo or q.group(2) and q.group(2) not in m.endo:
+            raise S.ModError(f"Line {l2}: cannot read '{s[:40]}' in the optim_weights block.")
+        a, b = m.endo.index(q.group(1)), m.endo.index(q.group(2) or q.group(1)); w = value(m, q.group(3), l2)
+        if a == b:
+            W[a, a] = w
+        else:
+            W[a, b] = W[b, a] = w / 2                          # the covariance counts once, as in Dynare
+    keep = [i for i in range(n) if W[i].any()]; w = W[np.ix_(keep, keep)]
+    lo, hi = np.full(len(names), -np.inf), np.full(len(names), np.inf)
+    for _, _, body in m.later.get("osr_params_bounds", []):
+        for l2, s in body:
+            c = [x.strip() for x in s.split(",")]
+            if len(c) == 3 and c[0] in names:
+                lo[names.index(c[0])], hi[names.index(c[0])] = value(m, c[1], l2), value(m, c[2], l2)
+
+    def loss(x):
+        m.par.update(zip(names, map(float, x)))
+        try:
+            with np.errstate(all="ignore"):
+                sol = m.solve()
+                if "G" not in sol:
+                    return search.NO
+                v = float(np.sum(w * S._moments(sol["G"], sol["H"], sol["P"], S._sigma(m), keep, 0, 0)[0]))
+        except (S.ModError, np.linalg.LinAlgError, ValueError, ZeroDivisionError, OverflowError):
+            return search.NO
+        return v if math.isfinite(v) else search.NO
+    x0 = np.array([m.par[v] for v in names]); f0 = loss(x0)
+    if f0 >= search.NO:
+        raise S.ModError("The model has no unique stable solution at the starting values of osr_params, so the search cannot start. Change them.")
+    unit = 1 / f0 if f0 > 0 else 1.0
+    s = search.Search(lambda x: loss(x) * unit if loss(x) < search.NO else search.NO, x0, lo, hi)
+    while not s.done:
+        s.step()
+    x = s.out(s.u); f1 = loss(x)
+    if m.sim is None:
+        m.sim, m.varlist = {"order": "1", **{k: v for k, v in opt.items() if k in ("irf", "hp_filter", "ar", "nomoments")}}, shown
+    m.sim["order"] = "1"
+    res = S.stochastic(m)
+    res["policy"] = {"kind": "osr", "parameters": [{"name": v, "start": float(a), "value": float(b)} for v, a, b in zip(names, x0, x)], "loss_start": f0, "loss": f1,
+                     "weights": [{"name": m.endo[a] if a == b else f"{m.endo[a]}, {m.endo[b]}", "value": float(W[a, b] * (1 if a == b else 2))} for a in range(n) for b in range(a, n) if W[a, b]]}
+    if np.max(np.abs(x)) > 1e3:
+        res["notes"].append("A coefficient of the rule grows without limit: the loss keeps falling. Add a weight on the variance of the instrument, or bounds in osr_params_bounds.")
+    res["log"] = "\n".join(["OES browser solver: optimal simple rule", "", f"{'PARAMETER':<16}{'START':>14}{'OPTIMUM':>14}", *[f"{v:<16}{a:>14.6f}{b:>14.6f}" for v, a, b in zip(names, x0, x)], "", f"Loss at the start {f0:.8g}, at the optimum {f1:.8g}", "", res["log"]])
+    return res
+
+
+def discretion(m):
+    """Markov-perfect optimal policy without commitment in a linear model (Dennis 2007): iterate on the rule of the next period."""
+    ln, opt, shown = m.later["discretionary_policy"][-1]
+    if m.objective is None:
+        raise S.ModError(f"Line {ln}: discretionary_policy needs a planner_objective.")
+    m.ramsey = {"planner_discount": opt.get("planner_discount", "1")}
+    z = m.steady(); A, B, C, D = m.jacobian(z); A2, B2, C2, D2 = m.planner(A, B, C, D); m.ramsey = None
+    n, k = len(m.names), A.shape[0]; W = B2[k:, :n]; beta = value(m, opt.get("planner_discount", "1"), ln)
+    inst = re.findall(r"\w+", str(opt.get("instruments", "")))
+    if n - k < 1 or inst and len(inst) != n - k:
+        raise S.ModError(f"The model has {k} equations for {n} variables, so there must be {n - k} instrument{'s' * (n - k != 1)}.")
+    R, V = np.zeros((n, n)), W.copy()
+    for i in range(20000):
+        M = B + A @ R; big = np.block([[W + beta * R.T @ V @ R, M.T], [M, np.zeros((k, k))]])
+        try:
+            new = -np.linalg.solve(big, np.vstack([np.zeros((n, n)), C]))[:n]
+        except np.linalg.LinAlgError:
+            raise S.ModError("The policy problem has no unique solution. Is every instrument in the equations or in the objective?")
+        V2 = W + beta * new.T @ V @ new; gap = max(np.max(np.abs(new - R)), np.max(np.abs(V2 - V)) / max(1, np.max(np.abs(V2)))); R, V = new, V2
+        if not math.isfinite(gap):
+            break
+        if gap < 1e-13:
+            break
+    if not gap < 1e-8:
+        raise S.ModError("The policy without commitment was not found.")
+    M = B + A @ R; big = np.block([[W + beta * R.T @ V @ R, M.T], [M, np.zeros((k, k))]])
+    H = -np.linalg.solve(big, np.vstack([np.zeros((n, D.shape[1])), D]))[:n]
+    P = [j for j in range(n) if np.any(np.abs(R[:, j]) > 1e-14) or j in m.lagged]
+    e = np.linalg.eigvals(R[np.ix_(P, P)]) if P else np.zeros(0)
+    m.solve = lambda: {"z": z, "G": R[:, P], "H": H, "P": P, "moduli": np.sort(np.abs(e)), "unstable": int(np.sum(np.abs(e) > S.QZ)), "forward": 0}
+    m.multipliers = 0
+    if m.sim is None:
+        m.sim, m.varlist = {**{a: v for a, v in opt.items() if a in ("irf", "hp_filter", "ar", "nomoments")}}, shown
+    m.sim["order"] = "1"
+    res = S.stochastic(m)
+    res["policy"] = {"kind": "discretion", "instruments": inst}
+    res["notes"].append("Optimal policy without commitment: the eigenvalues are those of the solved economy.")
+    return res

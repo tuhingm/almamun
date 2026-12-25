@@ -447,7 +447,7 @@ class Model:
         self.eqs, self.init, self.ssm, self.cov = [], [], [], {}
         self.linear, self.locals, self.sim, self.varlist, self.ramsey, self.objective = False, {}, None, [], None, None
         self.check, self.notes, self.predetermined = False, [], set()
-        self.steps, self.later, self.tags, self.timed, self.surprise = [], {}, [], [], []      # for methods.py: the order of the commands and what they ask for
+        self.regime, self.steps, self.later, self.tags, self.timed, self.surprise = set(), [], {}, [], [], []      # for methods.py: the order of the commands and what they ask for
         st, early = _statements(_preprocess(text)), []
         i = 0
         while i < len(st):
@@ -678,15 +678,16 @@ class Model:
                 return f"complex({math.pi!r})"
             raise ModError(f"Line {ln}: {n} is not declared as a variable, shock or parameter.")
 
-        codes = []
-        for ln, s in self.eqs:
+        codes, words = [], lambda t: {w.strip() for w in t.split(",") if w.strip()}
+        self.used = [i for i, t in enumerate(self.tags) if words(t.get("bind", "")) <= self.regime and not words(t.get("relax", "")) & self.regime]       # OccBin: the equations of this regime
+        for ln, s in [self.eqs[i] for i in self.used]:
             sides = re.split(r"(?<![=<>!])=(?!=)", s)
             if len(sides) > 2:
                 raise ModError(f"Line {ln}: this equation has two '=' signs. Is a semicolon missing?  {' '.join(s.split())[:80]}")
             c = [Expr(x, resolve, ln).code for x in sides]
             codes.append(f"({c[0]}-{c[1]})" if len(c) == 2 else c[0])
         n, m = len(self.endo), len(codes)
-        if n != m and not (self.ramsey is not None and m < n):
+        if n != m and not ((self.ramsey is not None or "discretionary_policy" in self.later) and m < n):
             raise ModError(f"The model has {m} equation{'s' * (m != 1)} for {n} endogenous variable{'s' * (n != 1)}. They must be equal.")
         self.codes, self.grouped = codes + extra_eq, {}
         self.f = _func("l,y,f,e,p,s", self.codes)
@@ -773,7 +774,7 @@ class Model:
             try:
                 return np.array([v.real for v in self.f(c, c, c, e0, p, c)])
             except (OverflowError, ZeroDivisionError):
-                return np.full(len(self.eqs) + n - len(self.endo), np.nan)
+                return np.full(len(self.uses), np.nan)
 
         def J(x):
             out = np.zeros((len(self.uses), n))
@@ -797,7 +798,7 @@ class Model:
             if self.ssm:
                 k = int(np.nanargmax(np.abs(r))) if np.any(np.isfinite(r)) else 0
                 if not (np.all(np.isfinite(r)) and np.max(np.abs(r)) < 1e-5):
-                    ln, s = self.eqs[min(k, len(self.eqs) - 1)]
+                    ln, s = self.eqs[self.used[min(k, len(self.used) - 1)]]
                     raise ModError(f"The steady_state_model block does not solve the model. The equation on line {ln} has residual {r[k]:.4g}: {' '.join(s.split())[:80]}")
                 return z
             z = self.newton(F, J, z, good)
