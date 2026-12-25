@@ -158,7 +158,7 @@ announced in advance), and that narrative shocks give multipliers between 0.6 an
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/11-monetary-fiscal-interactions.html">Monetary Economics, Lecture 11: Monetary–Fiscal Interactions</a> · <a href="../../dsge-modelling/lectures/18-fiscal-policy.html">DSGE Modelling, Lecture 18: Fiscal Policy</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>More models to run online:</strong> <a href="../../../oes/index.html#fiscal_reaction">Debt sustainability: fiscal reaction function (Bohn) workflow</a></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-fiscal">Fiscal policy with public debt</a> (DSGE Lab)</p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/11-monetary-fiscal-interactions.html">Monetary Economics, Lecture 11: Monetary–Fiscal Interactions</a> · <a href="../../dsge-modelling/lectures/18-fiscal-policy.html">DSGE Modelling, Lecture 18: Fiscal Policy</a></p></div>
 
 <!--/course-links-->
 

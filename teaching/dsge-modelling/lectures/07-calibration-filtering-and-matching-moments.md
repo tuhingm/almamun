@@ -373,6 +373,12 @@ The long-run column is the model's theoretical business-cycle profile (the lectu
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-rbc">RBC model with labor choice</a> (DSGE Lab)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Kydland, F. and E. Prescott (1982), "Time to Build and Aggregate Fluctuations," *Econometrica*.
 - Hodrick, R. and E. Prescott (1997), "Postwar U.S. Business Cycles: An Empirical Investigation," *Journal of Money, Credit and Banking*.

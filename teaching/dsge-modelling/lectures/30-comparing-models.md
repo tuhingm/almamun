@@ -227,7 +227,7 @@ This lab does arithmetic on the lecture's table: the table itself comes from the
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/14-empirical-policy.html">Advanced Macroeconomics, Lecture 14: Quantitative Macro Policy Analysis, Validation, and Replication</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/model-maker.html#preset=medium">Build your own: medium-scale New Keynesian</a> (Model Maker)</p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/14-empirical-policy.html">Advanced Macroeconomics, Lecture 14: Quantitative Macro Policy Analysis, Validation, and Replication</a></p></div>
 
 <!--/course-links-->
 

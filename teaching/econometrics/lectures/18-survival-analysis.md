@@ -77,6 +77,12 @@ mean duration if censoring is ignored: 3.59; all spells: 3.99
 
 **Reading the output.** The programme raises the hazard of finding a job, so durations fall. A shape above one means the chance of exit rises with time spent searching.
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Statistics Division guides:</strong> <a href="../../../stat-guide/kaplan-meier.html">Kaplan-Meier estimator and log-rank test</a> · <a href="../../../stat-guide/cox-ph.html">Cox proportional hazards model</a> · <a href="../../../stat-guide/aft.html">Accelerated failure time model</a> · <a href="../../../stat-guide/parametric-survival.html">Parametric survival (Weibull, exponential, log-normal)</a> · <a href="../../../stat-guide/fine-gray.html">Fine-Gray competing-risks regression</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 - Kiefer (1988), *Journal of Economic Literature* 26, 646–679.
 - Cox (1972), *Journal of the Royal Statistical Society B* 34, 187–220.

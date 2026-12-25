@@ -62,6 +62,12 @@ OLS slope: 0.0819
 
 **Reading the output.** Education shifts and spreads the wage distribution. The return at the 90th percentile is several times that at the 10th, which the single OLS number cannot show.
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/quantile.html">Quantile regression (growth at risk)</a> (<a href="../../../oes/index.html#quantile">run online</a>) · <a href="../../../panel-data-guide/pquant.html">Panel quantile regression (pooled, Canay, MM-QR)</a> (<a href="../../../oes/index.html#pquant">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/02-ols-inference.html">Econometrics, Lecture 2: OLS Inference: Sampling Distributions, Hypothesis Tests, and Confidence Intervals</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 - Koenker and Bassett (1978), *Econometrica* 46, 33–50.
 - Koenker, *Quantile Regression*.

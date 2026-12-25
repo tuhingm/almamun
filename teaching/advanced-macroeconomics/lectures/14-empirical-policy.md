@@ -163,7 +163,7 @@ growth. The break is in the **intercept**, which is why rule-of-thumb versions o
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/medium.html">Medium-scale model</a></p><p><strong>Related lectures:</strong> <a href="../../dsge-modelling/lectures/30-comparing-models.html">DSGE Modelling, Lecture 30: Comparing Models</a> · <a href="../../dsge-modelling/lectures/32-when-the-model-is-wrong.html">DSGE Modelling, Lecture 32: When the Model Is Wrong</a> · <a href="../../dsge-modelling/lectures/36-writing-it-up.html">DSGE Modelling, Lecture 36: Writing It Up</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/model-maker.html#preset=medium">Build your own: medium-scale New Keynesian</a> (Model Maker) · <a href="../../../oes/scenario/index.html">Equation systems and scenarios</a></p><p><strong>DSGE Guide:</strong> <a href="../../../dsge-guide/medium.html">Medium-scale model</a></p><p><strong>Related lectures:</strong> <a href="../../dsge-modelling/lectures/30-comparing-models.html">DSGE Modelling, Lecture 30: Comparing Models</a> · <a href="../../dsge-modelling/lectures/32-when-the-model-is-wrong.html">DSGE Modelling, Lecture 32: When the Model Is Wrong</a> · <a href="../../dsge-modelling/lectures/36-writing-it-up.html">DSGE Modelling, Lecture 36: Writing It Up</a></p></div>
 
 <!--/course-links-->
 

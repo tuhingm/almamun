@@ -164,7 +164,7 @@ Twelve years of negative returns are still consistent with a positive long-run p
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/capm.html">Factor-pricing regressions (CAPM, multi-factor) and the GRS test</a> (<a href="../../../oes/index.html#capm">run online</a>) · <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/01-probability-regression.html">Econometrics, Lecture 1: From Probability to the Linear Regression Model</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../finance-guide/capm.html">Factor-pricing regressions (CAPM, multi-factor) and the GRS test</a> (<a href="../../../oes/index.html#capm">run online</a>) · <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>)</p><p><strong>More models to run online:</strong> <a href="../../../oes/index.html#fama_macbeth">Fama-MacBeth cross-sectional regressions workflow</a> · <a href="../../../oes/index.html#portfolio_sorts">Characteristic-sorted portfolios workflow</a></p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/01-probability-regression.html">Econometrics, Lecture 1: From Probability to the Linear Regression Model</a></p></div>
 
 <!--/course-links-->
 

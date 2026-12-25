@@ -85,6 +85,12 @@ direct 2.179  indirect 2.121  total 4.300
 
 **Reading the output.** The slope coefficient is not the whole effect. A change in one region spills over to its neighbours and back, so the total effect is near \(\beta/(1-\rho)\).
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../panel-data-guide/spatial.html">Spatial panel models (SAR, SEM, SDM)</a> (<a href="../../../oes/index.html#spatial">run online</a>) · <a href="../../../productivity-guide/spatial-regression.html">Spatial regression: Moran&#x27;s I, spatial lag and spatial error</a> (<a href="../../../oes/index.html#spatial_cs">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/07-panel-data.html">Econometrics, Lecture 7: Panel Data: Fixed Effects, Random Effects, and Correlated Effects</a></p></div>
+
+<!--/course-links-->
+
 ## Reading
 - LeSage and Pace, *Introduction to Spatial Econometrics*.
 - Anselin, *Spatial Econometrics: Methods and Models*.

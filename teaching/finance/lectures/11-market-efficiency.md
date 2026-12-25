@@ -142,5 +142,11 @@ arrives on the same days. Firm-level event studies, with the market as a benchma
 
 </details>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>More models to run online:</strong> <a href="../../../oes/index.html#predictive">Return predictability with persistent predictors (Stambaugh bias and IVX) workflow</a> · <a href="../../../oes/index.html#fin_event">Event study of abnormal returns workflow</a></p></div>
+
+<!--/course-links-->
+
 ## Further reading
 Fama (1970); MacKinlay (1997); Shleifer and Vishny (1997).

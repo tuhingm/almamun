@@ -382,7 +382,7 @@ These agree with the Dynare first-order responses in this lecture (consumption \
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../calculus/lectures/13-differential-equations-dynamics.html">Calculus, Lecture 13: Differential Equations and Continuous-Time Dynamics</a> · <a href="../../advanced-macroeconomics/lectures/01-dynamic-household.html">Advanced Macroeconomics, Lecture 1: The Dynamic Household: Intertemporal Choice and Euler Equations</a> · <a href="../../advanced-macroeconomics/lectures/03-solow-ramsey.html">Advanced Macroeconomics, Lecture 3: Solow and Ramsey Growth: Steady States and Transitional Dynamics</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-ramsey">Ramsey growth model</a> (DSGE Lab)</p><p><strong>Lectures:</strong> <a href="../../calculus/lectures/13-differential-equations-dynamics.html">Calculus, Lecture 13: Differential Equations and Continuous-Time Dynamics</a> · <a href="../../advanced-macroeconomics/lectures/01-dynamic-household.html">Advanced Macroeconomics, Lecture 1: The Dynamic Household: Intertemporal Choice and Euler Equations</a> · <a href="../../advanced-macroeconomics/lectures/03-solow-ramsey.html">Advanced Macroeconomics, Lecture 3: Solow and Ramsey Growth: Steady States and Transitional Dynamics</a></p></div>
 
 <!--/course-links-->
 

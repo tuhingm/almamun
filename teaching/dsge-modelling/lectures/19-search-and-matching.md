@@ -385,6 +385,12 @@ Impact responses to a 1% productivity rise with Nash bargaining: at \(b=0.40\), 
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-dmp">Search and matching in the labor market</a> (DSGE Lab)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Shimer, R. (2005), "The Cyclical Behavior of Equilibrium Unemployment and Vacancies," *American Economic Review*.
 - Hagedorn, M. and I. Manovskii (2008), "The Cyclical Behavior of Equilibrium Unemployment and Vacancies Revisited," *American Economic Review*.

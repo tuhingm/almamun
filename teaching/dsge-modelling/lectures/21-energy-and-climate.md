@@ -399,6 +399,12 @@ The steady state computed in Python and in Dynare agree to \(5\times10^{-13}\) (
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-climate">Energy, carbon tax and climate damages</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=green">Build your own: energy and carbon tax</a> (Model Maker)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Golosov, M., J. Hassler, P. Krusell and A. Tsyvinski (2014), "Optimal Taxes on Fossil Fuel in General Equilibrium," *Econometrica*.
 - Nordhaus, W. (2017), "Revisiting the Social Cost of Carbon," *Proceedings of the National Academy of Sciences*.

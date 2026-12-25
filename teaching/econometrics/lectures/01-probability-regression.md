@@ -568,7 +568,7 @@ long + bias formula:    0.1115
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/09-regression-glm.html">Statistics, Lecture 9: Linear Regression and Generalized Linear Models</a> · <a href="../../calculus/lectures/08-hessian-multivariate-optimization.html">Calculus, Lecture 8: Hessians and Unconstrained Multivariable Optimization</a> · <a href="../../finance/lectures/04-capm-factors.html">Finance, Lecture 4: CAPM, Beta, and Empirical Factor Models</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>)</p><p><strong>Work with it online:</strong> <a href="../../../oes/data-cleaning.html">Data Cleaning Lab</a></p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/09-regression-glm.html">Statistics, Lecture 9: Linear Regression and Generalized Linear Models</a> · <a href="../../calculus/lectures/08-hessian-multivariate-optimization.html">Calculus, Lecture 8: Hessians and Unconstrained Multivariable Optimization</a> · <a href="../../finance/lectures/04-capm-factors.html">Finance, Lecture 4: CAPM, Beta, and Empirical Factor Models</a></p></div>
 
 <!--/course-links-->
 

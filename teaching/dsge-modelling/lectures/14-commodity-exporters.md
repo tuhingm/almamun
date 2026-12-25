@@ -301,6 +301,12 @@ Unconditional volatility (both shocks): consumption 0.84 / 0.87 / 1.02; non-comm
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-cx_float">Commodity exporter: floating rate</a> (DSGE Lab) · <a href="../../../oes/dsge/index.html#model=c-cx_managed">Commodity exporter: managed float</a> (DSGE Lab) · <a href="../../../oes/dsge/index.html#model=c-cx_peg">Commodity exporter: peg</a> (DSGE Lab)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Céspedes, L., R. Chang and A. Velasco (2004), "Balance Sheets and Exchange Rate Policy," *American Economic Review*.
 - Schmitt-Grohé, S. and M. Uribe (2016), "Downward Nominal Wage Rigidity, Currency Pegs, and Involuntary Unemployment," *Journal of Political Economy*.

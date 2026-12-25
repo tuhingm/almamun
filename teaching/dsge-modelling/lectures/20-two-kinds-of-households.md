@@ -383,7 +383,7 @@ With \(\phi_\pi=1.5\), Dynare finds the equilibrium unique at \(\lambda=0.66\) a
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-tank">Two-agent New Keynesian model (TANK)</a> (DSGE Lab) · <a href="../../../oes/dsge/index.html#model=c-tank_lin">TANK, log-linearized by hand</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=tank">Build your own: two-agent economy</a> (Model Maker) · <a href="../../../oes/hank/index.html">HANK Lab</a></p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a></p></div>
 
 <!--/course-links-->
 

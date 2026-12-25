@@ -410,7 +410,7 @@ Ratio of the second-order welfare cost to the quadratic loss: 1.028 (shock sd 0.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/07-policy-rules-frameworks.html">Monetary Economics, Lecture 7: Policy Rules and Frameworks</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=m-osr">Optimal simple rule</a> (DSGE Lab)</p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/07-policy-rules-frameworks.html">Monetary Economics, Lecture 7: Policy Rules and Frameworks</a></p></div>
 
 <!--/course-links-->
 

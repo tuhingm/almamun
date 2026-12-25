@@ -289,7 +289,7 @@ The lab covers the household block and the spending channel only. The equilibriu
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/12-heterogeneous-agents.html">Advanced Macroeconomics, Lecture 12: Heterogeneous-Agent Macroeconomics and Incomplete Markets</a> · <a href="../../advanced-macroeconomics/lectures/13-hank-distribution.html">Advanced Macroeconomics, Lecture 13: HANK Models: Distribution Dynamics and Aggregate Transmission</a> · <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-rank_fg">Representative-agent counterpart of HANK</a> (DSGE Lab) · <a href="../../../oes/hank/index.html">HANK Lab</a> · <a href="../../../oes/dsge/index.html#model=m-hank">HANK: many different households</a> (DSGE Lab)</p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/12-heterogeneous-agents.html">Advanced Macroeconomics, Lecture 12: Heterogeneous-Agent Macroeconomics and Incomplete Markets</a> · <a href="../../advanced-macroeconomics/lectures/13-hank-distribution.html">Advanced Macroeconomics, Lecture 13: HANK Models: Distribution Dynamics and Aggregate Transmission</a> · <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a></p></div>
 
 <!--/course-links-->
 

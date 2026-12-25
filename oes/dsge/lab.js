@@ -525,18 +525,30 @@ $("dl-irf").onclick = () => {
   save(["quarter," + last.irfs.map(d => `${d.variable}_${d.shock}`).join(",")].concat(Array.from({ length: n }, (_, i) => [i, ...last.irfs.map(d => d.values[i] ?? "")].join(","))).join("\n") + "\n", slug(current && current.name) + "_irf.csv");
 };
 
+/* A Dynare file of this site by its address: #file=dsge-guide/models/nk/nk.mod. A file that is in the library opens as that library model. */
+const wantFile = () => (location.hash.match(/^#file=((?:dsge-guide|teaching)\/[\w\/-]+\.mod)$/) || [])[1];
+async function openFile(path) {
+  const same = ALL().find(m => m.file === HOME + path && !m.prefix && !m.set); if (same) return choose(same.id);
+  const name = path.split("/").pop(), from = /^dsge/.test(path) ? "the DSGE Guide" : "the DSGE course"; let text;
+  try { const r = await fetch(HOME + path, { cache: "no-cache" }); if (!r.ok) throw new Error("the file was not found"); text = await r.text(); } catch (e) { text = "// Could not load " + name + ": " + e.message + "."; }
+  current = { id: "file", name, units: "raw", original: text }; setContext(current); drawModels(); $("mod").value = text; emptyHint();
+  const back = document.referrer.startsWith(location.origin) ? document.referrer : HOME + (/^dsge/.test(path) ? "dsge-guide/index.html" : "teaching/dsge-modelling/index.html");
+  $("guide-link").innerHTML = `This is <b>${esc(name)}</b> from ${from}. <a href="${esc(back)}" style="color:var(--navy);font-weight:700">Back to the page →</a>`;
+}
 drawModels();
 const want = () => (location.hash.match(/^#model=([\w-]+)/) || [])[1], known = id => !!id && id !== "open" && (OWN.some(m => m.id === id) || mine().some(m => m.id === id));
 // all scripts of the page have run by now: open what the link asks for, or a first model
 document.addEventListener("DOMContentLoaded", () => {
   const first = want();
-  if (MAKER) { if (known(first) && first !== "designer") choose(first); else LAB.designer.show(true); return; }
-  const shared = loadShared(), ready = () => ALL().some(m => m.id === first);
-  if (!shared && !first) choose("rbc"); else if (!shared && known(first)) choose(first);
+  if (MAKER) { if (known(first) && first !== "designer") choose(first); else LAB.designer.show(true); preset(); return; }
+  const shared = loadShared(), file = wantFile(), ready = () => ALL().some(m => m.id === first);
+  if (!shared && !first && !file) choose("rbc"); else if (!shared && known(first)) choose(first);
   fetch(HERE + "library.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { models: [] }).then(d => {
     LIB = d.models.concat(d.methods || []).map(m => ({ ...m, file: HOME + m.file, guide: m.page ? HOME + m.page : "", units: "raw" })); drawModels();
-  }).catch(() => { /* the RBC model and your own files still work */ }).finally(() => { if (first && !shared && !known(first)) choose(ready() ? first : "rbc").then(() => { if (ready()) $("s-edit").scrollIntoView(); }); });
+  }).catch(() => { /* the RBC model and your own files still work */ }).finally(() => { if (file) { openFile(file).then(() => $("s-edit").scrollIntoView()); return; } if (first && !shared && !known(first)) choose(ready() ? first : "rbc").then(() => { if (ready()) $("s-edit").scrollIntoView(); }); });
 });
-addEventListener("hashchange", () => { const id = want(); if (known(id) || FORMS.includes(id) || ALL().some(m => m.id === id) && (!current || current.id !== id)) choose(id); });
+/* #preset=nk opens the Model Maker with that starting model */
+function preset() { const p = (location.hash.match(/^#preset=(\w+)$/) || [])[1], b = p && document.querySelector(`#designer [data-preset="${p}"]`); if (b) { b.click(); $("designer").scrollIntoView(); } }
+addEventListener("hashchange", () => { if (MAKER) preset(); else if (wantFile()) openFile(wantFile()); const id = want(); if (known(id) || FORMS.includes(id) || ALL().some(m => m.id === id) && (!current || current.id !== id)) choose(id); });
 wake();
 })();

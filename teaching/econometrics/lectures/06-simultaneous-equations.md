@@ -390,7 +390,7 @@ H0: equal q slopes  Wald = 1.459, p = 0.227
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../microeconometrics-guide/systems-sur-3sls.html">Systems of equations: SUR and three-stage least squares</a> (<a href="../../../oes/index.html#systems">run online</a>) · <a href="../../../time-series-guide/gmm.html">2SLS and GMM</a> (<a href="../../../oes/index.html#iv_gmm">run online</a>)</p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../microeconometrics-guide/systems-sur-3sls.html">Systems of equations: SUR and three-stage least squares</a> (<a href="../../../oes/index.html#systems">run online</a>) · <a href="../../../time-series-guide/gmm.html">2SLS and GMM</a> (<a href="../../../oes/index.html#iv_gmm">run online</a>)</p><p><strong>Work with it online:</strong> <a href="../../../oes/scenario/index.html">Equation systems and scenarios</a></p></div>
 
 <!--/course-links-->
 

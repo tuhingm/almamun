@@ -298,6 +298,12 @@ These match the lecture's table. The rank is full in all three cases; the condit
 
 </div>
 
+<!--course-links-->
+
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=m-ident">Identification check</a> (DSGE Lab)</p></div>
+
+<!--/course-links-->
+
 ## Further reading
 - Iskrev, N. (2010), "Local Identification in DSGE Models," *Journal of Monetary Economics*.
 - Komunjer, I. and S. Ng (2011), "Dynamic Identification of Dynamic Stochastic General Equilibrium Models," *Econometrica*.

@@ -499,7 +499,7 @@ Run `rbc.mod` (in `code/dynare/`) with `dynare rbc noclearall`. Dynare should re
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/04-rbc.html">Advanced Macroeconomics, Lecture 4: Real Business Cycle Models and Competitive Equilibrium</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-rbc">RBC model with labor choice</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=rbc">Build your own: real business cycle</a> (Model Maker)</p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/04-rbc.html">Advanced Macroeconomics, Lecture 4: Real Business Cycle Models and Competitive Equilibrium</a></p></div>
 
 <!--/course-links-->
 

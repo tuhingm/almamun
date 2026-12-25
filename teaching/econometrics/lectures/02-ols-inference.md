@@ -442,7 +442,7 @@ LM test for z: 0.012  p = 0.913
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../nonparametric-guide/wild-cluster-bootstrap.html">Cluster-robust inference and the wild cluster bootstrap</a> (<a href="../../../oes/index.html#wildboot">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../statistics/lectures/03-sampling-asymptotics.html">Statistics, Lecture 3: Sampling Distributions and Asymptotic Theory</a> · <a href="../../statistics/lectures/05-interval-testing.html">Statistics, Lecture 5: Confidence Intervals and Hypothesis Testing</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Method guides and online tools:</strong> <a href="../../../time-series-guide/ols.html">OLS with diagnostics</a> (<a href="../../../oes/index.html#ols">run online</a>) · <a href="../../../nonparametric-guide/wild-cluster-bootstrap.html">Cluster-robust inference and the wild cluster bootstrap</a> (<a href="../../../oes/index.html#wildboot">run online</a>)</p><p><strong>Related lectures:</strong> <a href="../../econometrics/lectures/20-quantile-regression.html">Econometrics, Lecture 20: Quantile Regression</a> · <a href="../../statistics/lectures/03-sampling-asymptotics.html">Statistics, Lecture 3: Sampling Distributions and Asymptotic Theory</a> · <a href="../../statistics/lectures/05-interval-testing.html">Statistics, Lecture 5: Confidence Intervals and Hypothesis Testing</a></p></div>
 
 <!--/course-links-->
 

@@ -219,7 +219,7 @@ needs good measures of balance-sheet strength and risk premia, not just more pre
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../dsge-modelling/lectures/15-the-financial-accelerator.html">DSGE Modelling, Lecture 15: The Financial Accelerator</a> · <a href="../../dsge-modelling/lectures/16-banks.html">DSGE Modelling, Lecture 16: Banks</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-fa_bgg">Financial accelerator with foreign-currency debt</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=credit">Build your own: financial accelerator</a> (Model Maker)</p><p><strong>Related lectures:</strong> <a href="../../dsge-modelling/lectures/15-the-financial-accelerator.html">DSGE Modelling, Lecture 15: The Financial Accelerator</a> · <a href="../../dsge-modelling/lectures/16-banks.html">DSGE Modelling, Lecture 16: Banks</a></p></div>
 
 <!--/course-links-->
 

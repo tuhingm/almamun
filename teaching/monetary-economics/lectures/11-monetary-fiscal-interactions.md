@@ -257,7 +257,7 @@ fiscal-theory adjustment or a by-product of supply shocks is still debated.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/08-fiscal-debt.html">Advanced Macroeconomics, Lecture 8: Fiscal Policy, Public Debt, and Monetary-Fiscal Interactions</a> · <a href="../../dsge-modelling/lectures/18-fiscal-policy.html">DSGE Modelling, Lecture 18: Fiscal Policy</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>More models to run online:</strong> <a href="../../../oes/index.html#fiscal_reaction">Debt sustainability: fiscal reaction function (Bohn) workflow</a></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-fiscal">Fiscal policy with public debt</a> (DSGE Lab)</p><p><strong>Related lectures:</strong> <a href="../../advanced-macroeconomics/lectures/08-fiscal-debt.html">Advanced Macroeconomics, Lecture 8: Fiscal Policy, Public Debt, and Monetary-Fiscal Interactions</a> · <a href="../../dsge-modelling/lectures/18-fiscal-policy.html">DSGE Modelling, Lecture 18: Fiscal Policy</a></p></div>
 
 <!--/course-links-->
 

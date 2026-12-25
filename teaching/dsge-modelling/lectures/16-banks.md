@@ -500,7 +500,7 @@ These are first-order responses; the lecture compares them with Dynare's perfect
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/09-financial-frictions.html">Monetary Economics, Lecture 9: Financial Frictions and the Credit Channel</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-gk_bank">Banking sector (Gertler-Karadi type)</a> (DSGE Lab) · <a href="../../../oes/dsge/index.html#model=c-gk_free">The same economy without the banking friction</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=credit">Build your own: financial accelerator</a> (Model Maker)</p><p><strong>Lectures:</strong> <a href="../../monetary-economics/lectures/09-financial-frictions.html">Monetary Economics, Lecture 9: Financial Frictions and the Credit Channel</a></p></div>
 
 <!--/course-links-->
 

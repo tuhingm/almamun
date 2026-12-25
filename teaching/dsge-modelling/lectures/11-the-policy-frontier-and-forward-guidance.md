@@ -380,7 +380,7 @@ The \(m=1\) row is the lecture's "Standard Euler equation" row: the response gro
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/07-monetary-policy.html">Advanced Macroeconomics, Lecture 7: Monetary Policy: Rules, Commitment, and the Effective Lower Bound</a> · <a href="../../monetary-economics/lectures/10-zlb-unconventional-policy.html">Monetary Economics, Lecture 10: The Zero Lower Bound and Unconventional Policy</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=c-fg_base">Forward guidance with news shocks</a> (DSGE Lab) · <a href="../../../oes/model-maker.html#preset=nk">Build your own: basic New Keynesian</a> (Model Maker)</p><p><strong>Lectures:</strong> <a href="../../advanced-macroeconomics/lectures/07-monetary-policy.html">Advanced Macroeconomics, Lecture 7: Monetary Policy: Rules, Commitment, and the Effective Lower Bound</a> · <a href="../../monetary-economics/lectures/10-zlb-unconventional-policy.html">Monetary Economics, Lecture 10: The Zero Lower Bound and Unconventional Policy</a></p></div>
 
 <!--/course-links-->
 

@@ -177,7 +177,7 @@ Straub, 2024).
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a> · <a href="../../dsge-modelling/lectures/33-heterogeneous-households.html">DSGE Modelling, Lecture 33: Heterogeneous Households</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/hank/index.html">HANK Lab</a> · <a href="../../../oes/dsge/index.html#model=m-hank">HANK: many different households</a> (DSGE Lab)</p><p><strong>Related lectures:</strong> <a href="../../monetary-economics/lectures/12-hank-monetary-transmission.html">Monetary Economics, Lecture 12: HANK and Monetary Transmission</a> · <a href="../../dsge-modelling/lectures/33-heterogeneous-households.html">DSGE Modelling, Lecture 33: Heterogeneous Households</a></p></div>
 
 <!--/course-links-->
 

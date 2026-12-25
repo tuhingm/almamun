@@ -334,7 +334,7 @@ Order 3 crashed in the lecture's setup and no third-order number is reported.
 
 <!--course-links-->
 
-<div class="remark"><p><strong>Related lectures in other courses</strong></p><p><strong>Lectures:</strong> <a href="../../calculus/lectures/04-taylor-convexity-optimization.html">Calculus, Lecture 4: Taylor Approximation, Convexity, and Single-Variable Optimization</a> · <a href="../../advanced-macroeconomics/lectures/10-dsge-solution-methods.html">Advanced Macroeconomics, Lecture 10: DSGE Solution Methods: Linearization, Perturbation, and QZ</a></p></div>
+<div class="remark"><p><strong>Connected resources</strong></p><p><strong>Work with it online:</strong> <a href="../../../oes/dsge/index.html#model=m-risk">Welfare and risk at second order</a> (DSGE Lab)</p><p><strong>Lectures:</strong> <a href="../../calculus/lectures/04-taylor-convexity-optimization.html">Calculus, Lecture 4: Taylor Approximation, Convexity, and Single-Variable Optimization</a> · <a href="../../advanced-macroeconomics/lectures/10-dsge-solution-methods.html">Advanced Macroeconomics, Lecture 10: DSGE Solution Methods: Linearization, Perturbation, and QZ</a></p></div>
 
 <!--/course-links-->
 
