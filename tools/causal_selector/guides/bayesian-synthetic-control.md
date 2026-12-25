@@ -40,7 +40,7 @@ We estimate the effect of California's Proposition 99 (1989) on cigarette sales 
 ## Step 1: pre-tests
 
 ```python
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("prop99.csv").read()
 spec = dict(outcome="packs", treat="prop99", unit="state", time="year")

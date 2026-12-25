@@ -36,7 +36,7 @@ We predict whether a mortgage application in Boston was approved, using 15 chara
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("loanapp.csv").read()
 df = pd.read_csv("loanapp.csv")

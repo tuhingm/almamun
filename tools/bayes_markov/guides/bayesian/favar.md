@@ -37,7 +37,7 @@ We estimate a factor-augmented VAR (Bernanke, Boivin and Eliasz 2005). The infor
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("us_macro.csv").read()
 y = ["inflation", "unemp", "tbilrate"]                      # observed variables, policy rate last

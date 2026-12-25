@@ -83,7 +83,7 @@ M = \underbrace{\frac{D^{t+1}(x_{t+1},y_{t+1})}{D^{t}(x_{t},y_{t})}}_{\text{effi
 <h2 id="s2"><span class="stepno">Step 2</span>Load the data</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 d = pd.read_csv(&quot;produc.csv&quot;)
 print(len(d), &quot;state-years:&quot;, d.state.nunique(), &quot;states,&quot;, d.year.min(), &quot;to&quot;, d.year.max())

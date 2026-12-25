@@ -46,7 +46,7 @@ We model annual Nile flow as a local level plus noise, estimated by Bayesian met
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 nile = open("nile.csv").read()
 d = pd.read_csv("nile.csv")

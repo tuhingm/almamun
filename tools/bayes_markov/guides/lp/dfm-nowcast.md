@@ -39,7 +39,7 @@ Quarterly GDP growth is treated as a monthly series observed only in the last mo
 ## Step 1: pre-tests
 
 ```python
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("nowcast_us.csv").read()
 spec = dict(monthly=["ip_growth", "unrate_change", "cpi_inflation", "sp500_return", "baa_spread", "term_spread", "m2_growth"],

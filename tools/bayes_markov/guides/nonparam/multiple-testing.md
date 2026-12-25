@@ -22,7 +22,7 @@ We test 3,072 genes for differential expression and adjust for multiplicity. We 
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 d = pd.read_csv("coralpval.csv")
 print(len(d), "genes")

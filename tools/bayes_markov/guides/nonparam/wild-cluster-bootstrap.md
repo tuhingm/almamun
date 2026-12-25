@@ -22,7 +22,7 @@ We regress y on x in Petersen's (2009) panel of 500 firms and 10 years and repor
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 d = pd.read_csv("petersencl.csv")
 print(len(d), "observations,", d.firm.nunique(), "firms,", d.year.nunique(), "years")

@@ -39,7 +39,7 @@ We estimate the long-run demand for gasoline per car in 18 OECD countries over 1
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("gasoline.csv").read()
 df = pd.read_csv("gasoline.csv")

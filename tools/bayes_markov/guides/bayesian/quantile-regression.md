@@ -42,7 +42,7 @@ We estimate the effect of income on food expenditure at the 10th, 25th, 50th, 75
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("engel.csv").read()
 d = pd.read_csv("engel.csv")

@@ -36,7 +36,7 @@ We ask whether the earnings effect of the National Supported Work job-training p
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("nsw_mediation.csv").read()
 df = pd.read_csv("nsw_mediation.csv")

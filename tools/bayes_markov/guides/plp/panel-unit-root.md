@@ -38,7 +38,7 @@ We test for unit roots in annual CPI inflation in 34 countries, 1990-2023, using
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("inflation_panel.csv").read()
 df = pd.read_csv("inflation_panel.csv")

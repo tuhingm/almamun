@@ -87,7 +87,7 @@ Q_t = (1 - a - b)\,\bar S + a\, z_{t-1} z_{t-1}' + b\, Q_{t-1}, \qquad R_t = \op
 <h2 id="s2"><span class="stepno">Step 2</span>Load the data</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open(&quot;crspday.csv&quot;).read()
 d = pd.read_csv(&quot;crspday.csv&quot;)

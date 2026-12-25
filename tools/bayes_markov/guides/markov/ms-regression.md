@@ -36,7 +36,7 @@ We estimate a two-regime Markov-switching regression (Hamilton 1989) of quarterl
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 df = pd.read_csv("us_macro.csv")
 df["inflation_lag"] = df["inflation"].shift(1)

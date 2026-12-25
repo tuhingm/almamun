@@ -95,7 +95,7 @@ CI^{f} = T^{-2}\,\hat\omega^{-2}\sum_{t=1}^{T} S_t^2, \qquad S_t = \sum_{s\le t}
 <h2 id="s2"><span class="stepno">Step 2</span>The test</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open(&quot;dividends_earnings.csv&quot;).read()
 spec = dict(y=&quot;log_real_dividend&quot;, x=[&quot;log_real_earnings&quot;], time=&quot;year&quot;, trend=&quot;c&quot;, sims=1000)

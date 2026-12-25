@@ -37,7 +37,7 @@ We model union membership as a first-order Markov chain on two states. The trans
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # the engine is the folder oes/engine of this website
+import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
 
 data = open("wagepan_union.csv").read()
 d = pd.read_csv("wagepan_union.csv")
