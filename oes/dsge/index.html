@@ -114,7 +114,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="kicker">OES · DSGE practice</div>
 <h1>DSGE Lab: Dynare online</h1>
 <p class="lead">Build your own model, or start from a guide model and change its equations or parameters, and <b>solve it in your browser</b>. You write an ordinary Dynare file and get the steady state, the Blanchard-Kahn check, impulse responses and moments, with the same numbers as Dynare 6. Each model links to its page in the <a href="../../dsge-guide/index.html">DSGE Guide</a>. The <a href="../../teaching/dsge-modelling/index.html">DSGE Modelling course</a> and the <a href="../../dsge-book/index.html">book</a> teach the same models, lecture by lecture.</p>
-<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>40 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
+<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>47 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
 </div></section>
 
 <main class="wrap">
@@ -376,7 +376,7 @@ async function choose(id) {
     if (!SAMPLE[id]) {
       $("mod").value = "Loading…";
       const mine = current, job = LOADING = fetch(g.file, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-        .then(t => { for (const [k, v] of Object.entries(g.set || {})) { const a = assignment(t, k); if (a) t = t.slice(0, a.from) + " " + v + t.slice(a.to); } return t; });      // values the Lab opens this file with
+        .then(t => { t = (g.prefix || "") + t; for (const [k, v] of Object.entries(g.set || {})) { const a = assignment(t, k); if (a) t = t.slice(0, a.from) + " " + v + t.slice(a.to); } return t; });      // values the Lab opens this file with
       let text; try { text = SAMPLE[id] = await job; } catch (e) { text = "// Could not load the model file (" + e.message + "). Check the connection and choose the model again."; }
       if (LOADING === job) LOADING = null;
       if (current !== mine) return;                       // another model was chosen in the meantime
@@ -792,7 +792,7 @@ const want = () => (location.hash.match(/^#model=([\w-]+)/) || [])[1];
 const first = want(), shared = loadShared();
 const linked = /^#design=/.test(location.hash); if (!shared && !first && !linked) START = true;
 fetch("library.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { models: [] }).then(d => {
-  LIB = d.models.map(m => ({ ...m, file: HOME + m.file, guide: HOME + m.page, units: "raw" })); drawModels();
+  LIB = d.models.concat(d.methods || []).map(m => ({ ...m, file: HOME + m.file, guide: m.page ? HOME + m.page : "", units: "raw" })); drawModels();
 }).catch(() => { /* the builder and the RBC model still work */ }).finally(() => {
   if (first && !shared) { ALL().some(m => m.id === first) ? choose(first).then(() => $("s-edit").scrollIntoView()) : LAB.designer && LAB.designer.show(true); }
 });

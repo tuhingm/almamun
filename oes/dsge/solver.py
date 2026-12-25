@@ -660,11 +660,17 @@ class Model:
                 j = self.exo.index(n)
                 if k == 0:
                     return f"e[{j}]"
-                if k > 0:
-                    raise NeedsDynare(f"Line {ln}: a lead on the shock {n} needs full Dynare.")
-                cur = f"AUX_{n}_0"
+                cur = f"AUX_{n}_0"                                    # a variable equal to the shock carries its leads and lags
                 if cur not in idx:
                     add(cur, None, lambda me: f"({ref(me, 0)}-e[{j}])"); self.aux_exo[cur] = n
+                for m in range(1, k):
+                    nm = f"AUX_{n}_lead_{m}"
+                    if nm not in idx:
+                        prev = idx[cur]
+                        add(nm, None, lambda me, prev=prev: f"({ref(me, 0)}-{ref(prev, 1)})"); self.aux_exo[nm] = n
+                    cur = nm
+                if k > 0:
+                    return ref(idx[cur], 1)
                 for m in range(1, -k):
                     nm = f"AUX_{n}_{m}"
                     if nm not in idx:

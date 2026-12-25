@@ -581,6 +581,9 @@ def simple_rule(m):
     res = S.stochastic(m)
     res["policy"] = {"kind": "osr", "parameters": [{"name": v, "start": float(a), "value": float(b)} for v, a, b in zip(names, x0, x)], "loss_start": f0, "loss": f1,
                      "weights": [{"name": m.endo[a] if a == b else f"{m.endo[a]}, {m.endo[b]}", "value": float(W[a, b] * (1 if a == b else 2))} for a in range(n) for b in range(a, n) if W[a, b]]}
+    edge = [v for v, q, a, b in zip(names, x, lo, hi) if min(q - a, b - q) < 1e-4 * max(1, abs(q))]
+    if edge:
+        res["notes"].append(f"{', '.join(edge)}: the optimum lies at the bound given in osr_params_bounds.")
     if np.max(np.abs(x)) > 1e3:
         res["notes"].append("A coefficient of the rule grows without limit: the loss keeps falling. Add a weight on the variance of the instrument, or bounds in osr_params_bounds.")
     res["log"] = "\n".join(["OES browser solver: optimal simple rule", "", f"{'PARAMETER':<16}{'START':>14}{'OPTIMUM':>14}", *[f"{v:<16}{a:>14.6f}{b:>14.6f}" for v, a, b in zip(names, x0, x)], "", f"Loss at the start {f0:.8g}, at the optimum {f1:.8g}", "", res["log"]])

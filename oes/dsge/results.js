@@ -131,7 +131,7 @@ function draw(j, stay) {
   const y = stay ? window.scrollY : 0; CHARTS = [];
   box.innerHTML = [j.simulation && simulation(j), j.estimation && estimation(j), j.policy && policy(j.policy), j.second_order && second(j.second_order)].filter(Boolean).join(""); box.hidden = !box.innerHTML;
   if (j.simulation) wireSimulation(j); if (j.estimation) wireEstimation(j); if (stay) window.scrollTo(0, y);
-  $("irf-block").hidden = !!(j.simulation && !(j.irfs || []).length); $("irf-title").textContent = j.estimation ? `Impulse responses at the ${j.estimation.at}` : "Impulse responses"; $("irf-order").hidden = !(j.irfs || []).some(d => d.first_order);
+  $("irf-block").hidden = !!((j.simulation || j.second_order) && !(j.irfs || []).length); $("irf-title").textContent = j.estimation ? `Impulse responses at the ${j.estimation.at}` : "Impulse responses"; $("irf-order").hidden = !(j.irfs || []).some(d => d.first_order);
 }
 L.extra = j => { SIM.all = false; draw(j); };
 

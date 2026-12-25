@@ -672,6 +672,73 @@
    }
   }
  ],
+ "methods": [
+  {
+   "id": "m-as",
+   "topic": "Estimation and other methods",
+   "name": "Bayesian estimation: small New Keynesian model",
+   "blurb": "An-Schorfheide model, estimated on US data for 1966–2007. About a minute.",
+   "file": "dsge-guide/models/estimation/as.mod",
+   "page": "dsge-guide/estimation.html",
+   "ref": "DSGE Guide"
+  },
+  {
+   "id": "m-med",
+   "topic": "Estimation and other methods",
+   "name": "Bayesian estimation: medium-scale model",
+   "blurb": "19 parameters and five US series. A few minutes.",
+   "file": "dsge-guide/models/medium/med.mod",
+   "page": "dsge-guide/medium.html",
+   "ref": "DSGE Guide"
+  },
+  {
+   "id": "m-zlb",
+   "topic": "Estimation and other methods",
+   "name": "Zero lower bound",
+   "blurb": "A deep recession in which the policy rate cannot fall further (OccBin).",
+   "file": "dsge-guide/models/zlb/zlb.mod",
+   "page": "dsge-guide/zlb.html",
+   "ref": "DSGE Guide"
+  },
+  {
+   "id": "m-tax",
+   "topic": "Estimation and other methods",
+   "name": "Announced tax reform",
+   "blurb": "A lower tax on capital income, announced two years ahead (perfect foresight).",
+   "file": "dsge-guide/models/methods/transition.mod",
+   "page": "",
+   "ref": "DSGE Guide"
+  },
+  {
+   "id": "m-risk",
+   "topic": "Estimation and other methods",
+   "name": "Welfare and risk at second order",
+   "blurb": "RBC model with a welfare recursion: means differ from the steady state.",
+   "file": "dsge-guide/models/higher/rbc2.mod",
+   "page": "dsge-guide/higher.html",
+   "ref": "DSGE Guide"
+  },
+  {
+   "id": "m-osr",
+   "topic": "Estimation and other methods",
+   "name": "Optimal simple rule",
+   "blurb": "The coefficients of a Taylor rule that minimize the welfare loss.",
+   "file": "dsge-guide/models/optimal/opt.mod",
+   "page": "dsge-guide/optimal.html",
+   "ref": "DSGE Guide",
+   "prefix": "@#define POL = 3\n"
+  },
+  {
+   "id": "m-disc",
+   "topic": "Estimation and other methods",
+   "name": "Optimal policy without commitment",
+   "blurb": "The central bank chooses again in every period (discretion).",
+   "file": "dsge-guide/models/optimal/opt.mod",
+   "page": "dsge-guide/optimal.html",
+   "ref": "DSGE Guide",
+   "prefix": "@#define POL = 2\n"
+  }
+ ],
  "guide": [
   {
    "name": "Bayesian Estimation of a New Keynesian Model",
