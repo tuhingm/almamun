@@ -13,7 +13,7 @@ function toPrint(w, doc, figs) {
   setTimeout(() => { w.document.querySelectorAll(".eq>span:first-child").forEach(d => { const m = d.firstElementChild, r = m ? d.clientWidth / Math.max(m.scrollWidth, m.getBoundingClientRect().width, 1) : 1; if (r < 1) m.style.fontSize = Math.max(0.5, r * 0.98) + "em"; }); w.focus(); w.print(); }, 500);
 }
 // every table of the report on its own sheet; numbers stay numbers
-const cell = v => { const t = String(v ?? "").replace(/−/g, "-").replace(/\u2009|,(?=\d{3}\b)/g, ""); return t !== "" && isFinite(t) ? +t : v === "–" ? "" : v; }, tables = doc => doc.blocks.filter(b => b.k === "table").map(b => [`${b.n} ${b.title}`, [b.columns, ...b.rows.map(r => r.map(cell))]]);
+const cell = v => { const t = String(v ?? "").replace(/−/g, "-").replace(/\u2009|,(?=\d{3}\b)/g, ""); return t !== "" && isFinite(t) ? +t : v === "–" ? "" : typeof v === "object" ? String(v ?? "") : v; }, tables = doc => doc.blocks.filter(b => b.k === "table").map(b => [`${b.n} ${b.title}`, [b.columns, ...b.rows.map(r => r.map(cell))]]);
 /* columns [[name, values], …] as one sheet with the period in front */
 const series = (name, first, cols, from = 0) => cols.length ? [[name, [[first, ...cols.map(c => c[0])], ...Array.from({ length: Math.max(...cols.map(c => c[1].length)) }, (_, i) => [i + from, ...cols.map(c => c[1][i] ?? "")])]]] : [];
 const ready = b => b.k === "eq" && b.lines ? { ...b, tokens: b.tokens || [], omml: b.omml || b.lines.map(l => M.omml(M.nodes(l))), mathml: b.mathml || M.math(b.lines) } : b;
