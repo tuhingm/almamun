@@ -262,7 +262,7 @@ class Likelihood:
         self.z = None
         if m.ssm:
             self.block = self.compile_steady()
-        self.calls = 0
+        self.calls, self.logs = 0, False
 
     def compile_steady(self):
         """steady_state_model as one Python function: assignments one after another."""
@@ -341,6 +341,10 @@ class Likelihood:
             del self.m.steady
         if "G" not in sol:
             return None
+        if self.logs:                                               # loglinear: every variable in logarithms
+            if np.any(z <= 0):
+                raise S.ModError("The loglinear option needs a positive steady state for every variable: " + ", ".join(n for n, v in zip(self.m.names, z) if v <= 0) + ".")
+            sol = {**sol, "z": np.log(z), "G": sol["G"] / z[:, None] * z[sol["P"]][None, :], "H": sol["H"] / z[:, None]}
         return sol, S._sigma(self.m), me
 
     def loglik(self, th, keep=False):
@@ -695,7 +699,7 @@ class Estimation:
                 raise S.ModError(f"Line {m.later['varobs'][-1][0]}: the observed variable {v} is not declared in var.")
         ln, opt, self.shown = m.later["estimation"][-1] if m.later.get("estimation") else (0, {}, [])
         num = lambda k, d: float(m.number(str(opt[k]), ln, getattr(m, "par_extra", {}))) if k in opt and opt[k] is not True else d
-        for k in ("diffuse_filter", "dsge_var", "dsge_varlag", "loglinear", "logdata", "particle_filter", "heteroskedastic_filter", "analytic_derivation_mode", "endogenous_prior", "bayesian_fevd"):
+        for k in ("diffuse_filter", "dsge_var", "dsge_varlag", "particle_filter", "heteroskedastic_filter", "analytic_derivation_mode", "endogenous_prior", "bayesian_fevd"):
             if k in opt:
                 raise S.NeedsDynare(f"Line {ln}: the estimation option {k} needs full Dynare.")
         if num("order", 1) > 1:
@@ -717,9 +721,14 @@ class Estimation:
         pick = next((k for k in files if re.sub(r"\.\w+$", "", k) == base), next(iter(files)))
         Y = read_data(pick, files[pick], m.observed); self.file = pick
         a = int(num("first_obs", 1)); n = int(num("nobs", len(Y) - a + 1)); Y = Y[a - 1:a - 1 + n]
+        logs = "loglinear" in opt
+        if logs and "logdata" not in opt:
+            if np.any(Y[np.isfinite(Y)] <= 0):
+                raise S.ModError(f"Line {ln}: loglinear takes the logarithm of the data, but some values are zero or negative. Add the option logdata if the data are in logs already.")
+            Y = np.log(Y)
         if len(Y) < 2 or len(m.observed) > int(np.count_nonzero([m.cov.get(("var", v, v), 0) for v in m.exo])) + sum(q.kind == "stderr" for q in self.priors) and not m.cov:
             raise S.ModError("There are too few observations.")
-        self.like = Likelihood(m, self.priors, Y, opt, int(num("presample", 0)), int(num("lik_init", 1)), num("prefilter", 0) == 1)
+        self.like = Likelihood(m, self.priors, Y, opt, int(num("presample", 0)), int(num("lik_init", 1)), num("prefilter", 0) == 1); self.like.logs = logs
         s = settings or {}
         self.chains, self.draws_wanted = max(1, int(s.get("chains") or num("mh_nblocks", 2))), int(s["draws"] if s.get("draws") is not None else num("mh_replic", 20000))
         if not self.bayes:
@@ -746,7 +755,9 @@ class Estimation:
         like, pr = self.like, self.priors
         lo, hi = (np.array(v, float) for v in zip(*[q.bounds() for q in pr]))
         x = np.array([q.start if q.start is not None else q.mean if q.mean is not None else self.current(q) for q in pr], float)
-        inside = lambda x: np.minimum(np.maximum(x, np.where(np.isfinite(lo), lo + 1e-8 * np.maximum(1, np.abs(lo)), lo)), np.where(np.isfinite(hi), hi - 1e-8 * np.maximum(1, np.abs(hi)), hi))
+        low, high = np.where(np.isfinite(lo), lo, 0.0), np.where(np.isfinite(hi), hi, 0.0)
+        low, high = np.where(np.isfinite(lo), low + 1e-8 * np.maximum(1, np.abs(low)), lo), np.where(np.isfinite(hi), high - 1e-8 * np.maximum(1, np.abs(high)), hi)
+        inside = lambda x: np.minimum(np.maximum(x, low), high)
         self.x0 = x.copy(); x = inside(x)
         self.at_start = like.cost(x)
         if self.at_start >= NO and self.bayes:
@@ -956,6 +967,8 @@ class Estimation:
             m.sim, m.varlist = {"order": "1", "irf": str(self.irf)}, [v for v in self.shown if v in m.endo] or list(m.observed)
         elif not m.linear:
             m.sim["order"] = "1"
+        if like.logs:
+            m.sim["loglinear"] = True
         res = S.stochastic(m)
         rows = []
         for i, p in enumerate(self.priors):
@@ -999,8 +1012,8 @@ class Estimation:
         if future is not None:
             est["forecast"] = {"periods": self.horizon, "variables": [{"name": v, **{k: lst(a[:, i]) for k, a in zip(("mean", "low", "high"), future)}} for i, v in enumerate(m.observed)]}
         if len(self.modes) > 1:
-            est["modes"] = [n_(-v) for v in self.modes]; top = min(self.modes); same = sum(v < top + 0.01 for v in self.modes); what = "log posterior" if self.bayes else "log likelihood"
-            res["notes"].append(f"{same} of the {len(self.modes)} starting points end at the highest {what} ({-top:.2f})." + (f" The others end at {', '.join(f'{-v:.2f}' for v in sorted(self.modes) if v >= top + 0.01)}: the {what} has more than one peak." if same < len(self.modes) else ""))
+            est["modes"] = [n_(-v) for v in self.modes]; what = "log posterior" if self.bayes else "log likelihood"
+            res["notes"].append(f"The searches from {len(self.modes)} starting points ended at a {what} of {', '.join(f'{-v:.2f}' for v in sorted(self.modes))}. The highest point found, {-self.fmode:.2f}, is reported.")
         if self.weak:
             res["notes"].append("The curvature at the mode is close to zero in some direction: the data and the prior hardly pin down one of the parameters.")
         if self.draws is not None:
