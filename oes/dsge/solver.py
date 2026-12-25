@@ -1423,6 +1423,8 @@ def run_json(text, files=None, settings=None):
         return json.dumps({"ok": False, "error": str(e), "log": ""})
     except RecursionError:
         return json.dumps({"ok": False, "error": "An expression in the model is nested too deeply.", "log": ""})
+    except (ValueError, np.linalg.LinAlgError, OverflowError, ZeroDivisionError):
+        return json.dumps({"ok": False, "error": "The numbers became infinite or not defined on the way to the solution. Check the parameter values, the starting values and the steady state.", "log": ""})
 
 
 def quick(text):
