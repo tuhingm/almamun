@@ -110,23 +110,23 @@ if PICK in "conditional forecast":
 
 # estimation: Dynare evaluates the log posterior and smooths the shocks at the mode found here, and searches on from there
 C = "teaching/dsge-modelling/code/"
-for f, d in [("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_demeaned.csv"), (C + "dynare/est_bayes4.mod", C + "data/est_data.csv"), (C + "dynare/est30_1A.mod", C + "data/est_data.csv"),
+for f, d, *more in [("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_demeaned.csv"), ("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_demeaned.csv", ",lik_init=2,presample=4"), ("tools/dsge_tests/estimation/loglinear.mod", "tools/dsge_tests/estimation/loglinear.csv", ",loglinear"), (C + "dynare/est_bayes4.mod", C + "data/est_data.csv"), (C + "dynare/est30_1A.mod", C + "data/est_data.csv"),
              (C + "dynare/est30_0B.mod", C + "data/hab_data.csv"), (C + "dynare/est_hab.mod", C + "data/hab_data.csv"), ("dsge-guide/models/medium/med.mod", "dsge-guide/data/us_medium_demeaned.csv")]:
     if PICK not in "estimation " + f:
         continue
     text = re.sub(r"\bestimation\s*\(.*?\)([^;)]*);", "", re.sub(r"(shock_decomposition|stoch_simul|identification)[^;]*;", "", (ROOT / f).read_text()), flags=re.S)
-    raw, t0 = (ROOT / d).read_bytes(), time.time()
-    j = solver._part("estimation").Estimation(text + "\nestimation(datafile='data.csv',mode_compute=5,mh_replic=0);", {"data.csv": raw})
+    more = "".join(more); raw, t0 = (ROOT / d).read_bytes(), time.time()
+    j = solver._part("estimation").Estimation(text + "\nestimation(datafile='data.csv',mode_compute=5,mh_replic=0" + more + ");", {"data.csv": raw})
     while not j.done:
         j.step(5)
     r = j.result()["estimation"]; took = time.time() - t0
     rows = [x.split(",") for x in raw.decode().strip().splitlines()]
     init = "\nestimated_params_init;\n" + "\n".join(f"{q.kind + ' ' if q.kind != 'param' else ''}{', '.join(q.names)}, {float(v)!r};" for q, v in zip(j.priors, j.mode)) + "\nend;\n"
-    o = octave(text + init + "\nestimation(datafile='oesdata.m',mode_compute=4,mh_replic=0,nograph,nodisplay,forecast=8" + (",optim=('MaxIter',1)" if "med.mod" in f else "") + ");",      # med.mod has several peaks close to each other
+    o = octave(text + init + "\nestimation(datafile='oesdata.m',mode_compute=4,mh_replic=0,nograph,nodisplay,forecast=8" + (",optim=('MaxIter',1)" if "med.mod" in f else "") + more + ");",      # med.mod has several peaks close to each other
                "o=struct();q=load('model/Output/model_mode.mat');o.lap=oo_.MarginalDensity.LaplaceApproximation;o.f=q.fval;o.sm=oo_.SmoothedShocks;o.fc=oo_.forecast.Mean;",
                {"oesdata.m": "".join(f"{n.strip()}=[{' '.join(x[i] for x in rows[1:])}]';\n" for i, n in enumerate(rows[0]))})
     sm = max(np.max(np.abs(arr(o["sm"][k]).ravel() - arr(r["smoothed_shocks"][k]))) for k in o["sm"])
     # the mean only: the bands of Dynare 6.0 are too narrow from the second period on (forcst.m multiplies the shock variance by A before it adds it); ours reach the variance of the model
     fc = max(np.max(np.abs(arr(o["fc"][v["name"]]).ravel()[-8:] - arr(v["mean"]))) for v in r["forecast"]["variables"])
-    say("estimation " + f.split("/")[-1], {"mode": max(0.0, -o["f"] - r["log_posterior_mode"]), "smoothed shocks": float(sm), "forecast": float(fc)}, 2e-4, f"log posterior {r['log_posterior_mode']:.6f}, Dynare {-o['f']:.6f}; Laplace {r['laplace']:.3f}, Dynare {arr(o['lap'] if o['lap'] is not None else np.nan):.3f}; {took:.0f} s")
+    say("estimation " + f.split("/")[-1] + more, {"mode": max(0.0, -o["f"] - r["log_posterior_mode"]), "smoothed shocks": float(sm), "forecast": float(fc)}, 2e-4, f"log posterior {r['log_posterior_mode']:.6f}, Dynare {-o['f']:.6f}; Laplace {r['laplace']:.3f}, Dynare {arr(o['lap'] if o['lap'] is not None else np.nan):.3f}; {took:.0f} s")
 print(f"{bad} differ"); sys.exit(bool(bad))
