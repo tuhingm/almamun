@@ -28,7 +28,7 @@ const number = v => { const m = /^(.*?)[eE]([+-]?\d+)$/.exec(v); return (m ? `${
 function value(x, at) {
   const f = y => value(y, at); switch (x.k) {
     case "num": return +x.v.replace(/\\cdot 10\^\{(-?\d+)\}/, "e$1"); case "sym": return at(x.n, x.t); case "par": return f(x.a); case "neg": return -f(x.a); case "pow": return Math.pow(f(x.a), f(x.b)); case "mul": return f(x.a) * f(x.b); case "div": return f(x.a) / f(x.b); case "sum": return x.L.reduce((s, [g, y]) => s + g * f(y), 0);
-    case "row": return f(x.l); case "eq": return f(x.l) - f(x.r); case "ss": return value(x.a, n => at(n, 0, true)); case "exp_t": return f(x.a); case "fn": return x.n === "log" ? Math.log(f(x.a)) : Math[x.n](f(x.a), ...x.more.map(f)); } throw new Error(x.k);
+    case "row": return f(x.l); case "eq": return f(x.l) - f(x.r); case "ss": return value(x.a, n => at(n, 0, true)); case "exp_t": return f(x.a); case "fn": return x.n === "log" ? Math.log(f(x.a)) : Math[x.n](f(x.a), ...(x.more || []).map(f)); } throw new Error(x.k);
 }
 
 // ---------------------------------------------------------------- names

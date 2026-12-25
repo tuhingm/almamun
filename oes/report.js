@@ -338,7 +338,7 @@ function texDoc(doc, figs) {
     if (b.k === "h") return b.l ? `\\subsection{${tex(b.text.replace(/^[\d.]+ /, ""))}}` : /^\d/.test(b.text) ? `\\section{${tex(b.text.replace(/^\d+\. /, ""))}}` : `\\section*{${tex(b.text)}}`;
     if (b.k === "p") return tex(b.text) + "\n";
     if (b.k === "eq" && b.lines) {                        // TeX is ready; lines that are too long for the page are made smaller
-      const s = b.n ? "" : "*", one = b.lines.length === 1 ? b.lines[0] : `\\begin{aligned}\n${b.lines.map((l, i) => (i ? "&\\quad " : "&") + l).join(" \\\\\n")}\n\\end{aligned}`;
+      const s = b.n ? "" : "*", one = b.lines.length === 1 ? `{${b.lines[0]}}` : `\\begin{aligned}\n${b.lines.map((l, i) => (i ? "&\\quad " : "&") + l).join(" \\\\\n")}\n\\end{aligned}`;
       return `\\begin{equation${s}}\n\\begin{adjustbox}{max width=0.9\\linewidth}$\\displaystyle\n${one}\n$\\end{adjustbox}\n\\end{equation${s}}`;
     }
     if (b.k === "eq") {
