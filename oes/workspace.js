@@ -338,7 +338,7 @@ O.chartTools = chartButtons;
 // ---------------------------------------------------------------- paper report (report.js, loaded on first use)
 const repDlg = document.createElement("dialog"); repDlg.className = "repdlg"; repDlg.setAttribute("aria-label", "Paper report"); document.body.append(repDlg);
 let REP = null, repRun = null; const repKeep = read("oes-report-names", {});      // variable names are remembered in this browser
-const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261225j"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261225k"; s.onload = ok; s.onerror = no; document.head.append(s); });
 const pngOf = svg => new Promise((ok, no) => {
   const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 6; c.width = v.width * k; c.height = v.height * k;
   s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", REP.o.grey ? "'Times New Roman', Times, 'Liberation Serif', serif" : "Arial, sans-serif");
