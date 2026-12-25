@@ -15,6 +15,10 @@ S = None            # set by solver.solve
 
 
 def solve(m, text):
+    if m.ramsey is not None and any(k in m.later for k in ("occbin_solver", "osr", "discretionary_policy")):
+        raise S.NeedsDynare("Optimal policy (ramsey_model) together with OccBin, osr or discretionary_policy needs full Dynare.")
+    if m.ramsey is not None and any(k in m.later for k in ("simul", "perfect_foresight_setup", "perfect_foresight_solver")):
+        planner_equations(m)
     if any(k in m.later for k in ("simul", "perfect_foresight_setup", "perfect_foresight_solver")):
         return perfect_foresight(m)
     if "occbin_solver" in m.later:
@@ -110,7 +114,7 @@ class Path:
                         rows.append(t[ok] * n + r); cols.append((t[ok] + shift) * n + j); vals.append(d[r][ok])
         return sparse.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(T * n, T * n))
 
-    def newton(self, Y, X, most=60, tol=1e-9):
+    def newton(self, Y, X, most=60, tol=1e-9, whole=False):
         """The path, or None when the steps do not converge."""
         R = self.residual(Y, X)
         if not np.all(np.isfinite(R)):
@@ -124,15 +128,21 @@ class Path:
                 return None
             try:
                 d = splinalg.splu(J).solve(-R.T.reshape(-1)).reshape(-1, self.n)
-            except RuntimeError:
-                return None
+                if not np.all(np.isfinite(d)):
+                    raise RuntimeError
+            except RuntimeError:                               # a variable that no equation determines in some period: the smallest step (Levenberg-Marquardt)
+                try:
+                    N = (J.T @ J).tocsc(); size = N.diagonal().max()
+                    d = splinalg.splu(N + 1e-10 * size * sparse.identity(N.shape[0], format="csc")).solve(-(J.T @ R.T.reshape(-1))).reshape(-1, self.n)
+                except RuntimeError:
+                    return None
             if not np.all(np.isfinite(d)):
                 return None
             t, old = 1.0, np.sum(R * R)
             while True:
                 Z = Y.copy(); Z[1:-1] += t * d
                 R2 = self.residual(Z, X)
-                if np.all(np.isfinite(R2)) and (np.sum(R2 * R2) < old or np.max(np.abs(R2)) < tol):
+                if np.all(np.isfinite(R2)) and (whole or np.sum(R2 * R2) < old or np.max(np.abs(R2)) < tol):
                     break
                 t /= 2
                 if t < 1e-6:
@@ -148,6 +158,8 @@ class Path:
             Y = np.repeat(last[None, :], T + 2, axis=0); Y[0] = last + a * (first - last)
             return Y
         Y = self.newton(start(1.0), X)
+        if Y is None and any(c.startswith(("_f_min(", "_f_max(")) for c in self.m.codes):
+            Y = self.newton(start(1.0), X, whole=True)                                 # a bound can switch on and off between two steps
         if Y is not None:
             return Y, 1
         at, step, Y, runs = 0.0, 0.25, start(0.0), 0           # homotopy: the shocks and the starting point come in step by step
@@ -230,7 +242,7 @@ def perfect_foresight(m):
         res["notes"].append(f"The simulation was solved in {runs} steps, with the shocks coming in little by little.")
     far = float(np.max(np.abs(Y[-2] - Y[-1]) / np.maximum(1, np.abs(Y[-1]))))
     if far > 1e-3:
-        res["notes"].append(f"In the last period the economy is still {100 * far:.2g}% away from its steady state. Use more periods.")
+        res["notes"].append(f"In the last period the economy is still {f'{100 * far:.0f}' if far >= 0.1 else f'{100 * far:.2g}'}% away from its steady state. Use more periods, unless a variable has no fixed level.")
     shown = [i for i, v in enumerate(m.endo)]
     res["simulation"] = {"kind": "perfect_foresight", "periods": T, "variables": [{"name": m.endo[i], "values": [float(v) for v in Y[:, i]], "start": float(first[i]), "end": float(last[i])} for i in shown],
                          "shocks": [{"name": v, "values": [float(x0[j])] + [float(q) for q in X[:, j]] + [float(x1[j])]} for j, v in enumerate(m.exo)]}
@@ -513,6 +525,8 @@ def occbin(m):
     spell = lambda i: ", ".join(f"{a}" if a == b else f"{a} to {b}" for a, b in _spells(on[:, i])) or "never"
     res["log"] = "\n".join(["OES browser solver: occasionally binding constraints, piecewise-linear solution (OccBin)", "", *[f"Constraint {g} binds in periods: {spell(i)}" for i, g in enumerate(given)], "",
                             f"{'VARIABLE':<16}{'STEADY STATE':>14}{'PERIOD 1':>14}{'PERIOD 1, LINEAR':>18}", *[f"{v:<16}{z[i]:>14.6f}{Y[1, i] + z[i]:>14.6f}{Z[1, i] + z[i]:>18.6f}" for i, v in enumerate(m.endo)]])
+    if len(m.later["occbin_solver"]) > 1:
+        res["notes"].append(f"The file has {len(m.later['occbin_solver'])} OccBin simulations. The last one is shown.")
     if not on.any():
         res["notes"].append("The constraint never binds in this simulation, so the piecewise and the linear paths are the same.")
     return with_stochastic(m, res)
@@ -628,3 +642,300 @@ def discretion(m):
     res["policy"] = {"kind": "discretion", "instruments": inst}
     res["notes"].append("Optimal policy without commitment: the eigenvalues are those of the solved economy.")
     return res
+
+
+# ------------------------------------------------------------------ optimal policy under commitment, any model
+def tree(m, text, line, date=0, seen=()):
+    """One expression of the model as a tree: (operation, parts ...), where ("v", name, date) is a variable or a shock. Local variables are written out."""
+    def build(name, k, ln):
+        if name in m.locals:
+            if k not in (0, "ss") or name in seen:
+                raise S.ModError(f"Line {ln}: the local variable {name} cannot be used like this.")
+            l2, e = m.locals[name]
+            return ("k", tree(m, e, l2, "ss" if k == "ss" else date, seen + (name,)))
+        k = "ss" if date == "ss" and name not in m.par else k
+        if name in m.endo or name in m.exo:
+            return ("k", ("s", name) if k == "ss" else ("v", name, k - (name in m.predetermined)))
+        if name in m.par:
+            return ("k", ("p", name))
+        if name == "pi":
+            return ("k", ("n", math.pi))
+        raise S.ModError(f"Line {ln}: {name} is not declared as a variable, shock or parameter.")
+
+    class T(S.Expr):
+        def compare(self):
+            a = self.sum()
+            while self.peek() in ("==", "!=", "<=", ">=", "<", ">"):
+                o = self.take()[1]; a = ("c", o, a, self.sum())
+            return a
+
+        def sum(self):
+            a = self.term()
+            while self.peek() in ("+", "-"):
+                o = self.take()[1]; a = (o, a, self.term())
+            return a
+
+        def term(self):
+            a = self.unary()
+            while self.peek() in ("*", "/"):
+                o = self.take()[1]; a = (o, a, self.unary())
+            return a
+
+        def unary(self):
+            if self.peek() in ("+", "-"):
+                o = self.take()[1]; a = self.unary()
+                return minus(a) if o == "-" else a
+            return self.power()
+
+        def power(self):
+            a = self.atom()
+            while self.peek() == "^":
+                self.take(); neg = False
+                while self.peek() in ("+", "-"):
+                    neg ^= self.take()[1] == "-"
+                b = self.atom(); a = ("^", a, minus(b) if neg else b)
+            return a
+
+        def atom(self):
+            t = self.toks[self.i] if self.i < len(self.toks) else ("", "")
+            if t[0] == "n":
+                self.take()
+                return ("n", float(re.sub("[dD]", "e", t[1])))
+            if t[0] == "id" and t[1] in S.FUN and self.i + 1 < len(self.toks) and self.toks[self.i + 1][1] == "(":
+                self.take(); self.take(); args = [self.compare()]
+                while self.peek() == ",":
+                    self.take(); args.append(self.compare())
+                if self.take()[1] != ")":
+                    self.fail("missing )")
+                return ("f", t[1], *args)
+            a = super().atom()
+            return a[1] if isinstance(a, tuple) and a[0] == "k" else a
+    return T(text, build, line).code
+
+
+def minus(a):
+    return ("n", -a[1]) if a[0] == "n" else a[2] if a[0] == "-" and a[1] == ("n", 0.0) else ("-", ("n", 0.0), a)
+
+
+def add(a, b):
+    return b if a == ("n", 0.0) else a if b == ("n", 0.0) else ("+", a, b)
+
+
+def sub(a, b):
+    return a if b == ("n", 0.0) else minus(b) if a == ("n", 0.0) else ("-", a, b)
+
+
+def mul(a, b):
+    if ("n", 0.0) in (a, b):
+        return ("n", 0.0)
+    return b if a == ("n", 1.0) else a if b == ("n", 1.0) else ("n", a[1] * b[1]) if a[0] == b[0] == "n" else ("*", a, b)
+
+
+def div(a, b):
+    return a if a == ("n", 0.0) or b == ("n", 1.0) else ("/", a, b)
+
+
+def over(t, v):
+    """The derivative of a tree with respect to one dated variable."""
+    zero, one, o = ("n", 0.0), ("n", 1.0), t[0]
+    if t == v:
+        return one
+    if o in "nvsp" or o == "c":
+        return zero
+    if o in "+-*/^":
+        a, b = t[1], t[2]; da, db = over(a, v), over(b, v)
+        if o == "+":
+            return add(da, db)
+        if o == "-":
+            return sub(da, db)
+        if o == "*":
+            return add(mul(da, b), mul(a, db))
+        if o == "/":
+            return sub(div(da, b), div(mul(a, db), ("^", b, ("n", 2.0))) if db != zero else zero)
+        first = mul(mul(b, ("^", a, ("n", b[1] - 1) if b[0] == "n" else ("-", b, one))), da) if da != zero else zero
+        return add(first, mul(mul(t, ("f", "log", a)), db)) if db != zero else first
+    name, a = t[1], t[2]; d = [over(x, v) for x in t[2:]]
+    if all(x == zero for x in d):
+        return zero
+    f, n = lambda k, *x: ("f", k, *x), lambda x: ("n", float(x))
+    if name in ("max", "min"):
+        c = ("c", ">=" if name == "max" else "<=", a, t[3])
+        return add(mul(c, d[0]), mul(("-", one, c), d[1]))
+    if name in ("normcdf", "normpdf"):
+        mu, sd = (t[3] if len(t) > 3 else zero), (t[4] if len(t) > 4 else one)
+        if any(x != zero for x in d[1:]):
+            raise S.NeedsDynare("Optimal policy with a changing mean or variance inside normcdf needs full Dynare.")
+        z = div(sub(a, mu), sd)
+        return mul(div(f("normpdf", z), sd) if name == "normcdf" else minus(div(mul(z, t), sd)), d[0])
+    sq = ("^", a, n(2))
+    rule = {"exp": lambda: t, "log": lambda: ("/", one, a), "ln": lambda: ("/", one, a), "log10": lambda: ("/", one, mul(a, n(math.log(10)))), "log2": lambda: ("/", one, mul(a, n(math.log(2)))),
+            "sqrt": lambda: ("/", n(0.5), t), "cbrt": lambda: ("/", t, mul(n(3), a)), "abs": lambda: f("sign", a), "sign": lambda: zero, "sin": lambda: f("cos", a), "cos": lambda: minus(f("sin", a)), "tan": lambda: add(one, ("^", t, n(2))),
+            "asin": lambda: ("/", one, f("sqrt", sub(one, sq))), "acos": lambda: ("/", n(-1), f("sqrt", sub(one, sq))), "atan": lambda: ("/", one, add(one, sq)), "sinh": lambda: f("cosh", a), "cosh": lambda: f("sinh", a), "tanh": lambda: sub(one, ("^", t, n(2))),
+            "asinh": lambda: ("/", one, f("sqrt", add(sq, one))), "acosh": lambda: ("/", one, f("sqrt", sub(sq, one))), "atanh": lambda: ("/", one, sub(one, sq)), "erf": lambda: mul(n(2 / math.sqrt(math.pi)), f("exp", minus(sq)))}
+    return mul(rule[name](), d[0])
+
+
+def written(t, shift=0):
+    """A tree as Dynare text, all dates moved by shift."""
+    o, w = t[0], lambda x: written(x, shift)
+    if o == "n":
+        return repr(t[1]) if t[1] >= 0 else f"(-{-t[1]!r})"
+    if o == "p":
+        return t[1]
+    if o == "s":
+        return f"steady_state({t[1]})"
+    if o == "v":
+        k = t[2] + shift
+        return t[1] if k == 0 else f"{t[1]}({k:+d})"
+    if o == "c":
+        return f"(({w(t[2])}){t[1]}({w(t[3])}))"
+    if o == "f":
+        return f"{t[1]}({','.join(w(x) for x in t[2:])})"
+    return f"({w(t[1])}{o}{w(t[2])})" if t[1] != ("n", 0.0) or o != "-" else f"(-{w(t[2])})"
+
+
+def dated(t, out):
+    if t[0] == "v":
+        out.add(t)
+    elif t[0] not in "nsp":
+        for x in t[1:]:
+            if isinstance(x, tuple):
+                dated(x, out)
+    return out
+
+
+def planner_equations(m):
+    """Turns the problem of the planner into an ordinary model: the equations of the file, their multipliers, and one first-order condition for each variable."""
+    if m.objective is None:
+        raise S.ModError("ramsey_model needs a planner_objective.")
+    if any(set(t) & {"mcp", "bind", "relax"} for t in m.tags):
+        raise S.NeedsDynare("Optimal policy with occasionally binding constraints needs full Dynare.")
+    line, text = m.objective; beta = f"({str(m.ramsey.get('planner_discount', '1'))})"; goal = tree(m, text, line); own = []
+    if any(v[2] for v in dated(goal, set())):
+        raise S.ModError(f"Line {line}: leads and lags are not allowed in planner_objective. Add a variable to the model that equals the expression.")
+    for ln, s in m.eqs:
+        side = re.split(r"(?<![=<>!])=(?!=)", s)
+        if len(side) > 2:
+            raise S.ModError(f"Line {ln}: this equation has two '=' signs. Is a semicolon missing?")
+        a = [tree(m, x, ln) for x in side]; own.append(sub(a[0], a[1]) if len(a) == 2 else a[0])
+    if len(own) >= len(m.endo):
+        raise S.ModError(f"The planner has nothing to choose: the model has {len(own)} equations for {len(m.endo)} variables. Remove the policy rule, for example the Taylor rule.")
+    mult = [f"MULT_{i + 1}" for i in range(len(own))]; parts = {v: [] for v in m.endo}
+    for i, t in enumerate([goal, *own]):
+        for v in sorted(dated(t, set())):
+            if v[1] in parts:
+                k = v[2]; d = over(t, v)
+                if d != ("n", 0.0):
+                    w = "" if k == 0 else f"{beta}^({-k})*"
+                    lam = "" if i == 0 else mult[i - 1] + (f"({-k:+d})" if k else "") + "*"
+                    parts[v[1]].append(f"{w}{lam}({written(d, -k)})")
+    none = [v for v, p in parts.items() if not p]
+    if none:
+        raise S.ModError(f"{', '.join(none)} is in no equation and not in the planner_objective.")
+    m.instruments = len(m.endo) - len(own); m.first = list(m.eqs)
+    m.eqs = [(ln, written(t)) for (ln, _), t in zip(m.first, own)] + [(line, "+".join(p)) for p in parts.values()]
+    m.tags = m.tags + [{} for _ in parts]; m.locals, m.predetermined, m.mults, m.ramsey, m.linear = {}, set(), mult, None, False
+    if m.welfare:                                                # the discounted sum of the objective as one more variable
+        m.mults = mult + ["PLANNER"]; m.eqs.append((line, f"PLANNER-({written(goal)})-{beta}*PLANNER(+1)")); m.tags.append({})
+    m.parse_equations(); m.steady = lambda *a, **k: planner_steady(m, *a, **k)
+
+
+def planner_welfare(m, sol, two, mean):
+    """The discounted objective of the planner: its mean, and its expected value from the steady state, with the multipliers there or at zero (no past commitments)."""
+    i = m.names.index("PLANNER"); z, P = sol["z"], sol["P"]; own = lambda v: (m.aux.get(v) or v).startswith("MULT_") and (m.aux.get(v) or v) in m.mults
+    x = np.array([-z[j] if own(m.names[j]) else 0.0 for j in P]); at = z[i] + (two["ss"][i] / 2 if two else 0.0)
+    return {"steady": S._n(z[i]), "mean": S._n(z[i] + (mean[i] if two else 0.0)), "from_steady": S._n(at), "from_zero": S._n(at + sol["G"][i] @ x + (np.einsum("jk,j,k", two["xx"][i], x, x) / 2 if two else 0.0)), "order": 2 if two else 1}
+
+
+def planner_steady(m, entries=None, before=None, search=True):
+    """The steady state of the problem of the planner. For given variables the first-order conditions are linear in the multipliers: least squares gives them, then Newton steps move everything."""
+    raw = type(m).steady
+    if not search:
+        return raw(m, entries, before, False)
+    known = getattr(m, "found", None)
+    key = (tuple(m.par.values()), str(entries), str(before))
+    if known and known[0] == key:
+        m.exo0 = list(known[2])
+        return known[1].copy()
+    n, q = len(m.endo), len([v for v in m.mults if v != "PLANNER"]); vals = dict(getattr(m, "par_extra", {})); vals.update({v: 0.0 for v in m.exo}); vals.update(before or {})
+    for ln, name, e in (m.init if entries is None else entries):
+        vals[name] = m.number(e, ln, vals)
+    set_by_block = {name for _, name, _ in m.ssm}; free = [v for v in m.endo if v not in set_by_block] if m.ssm else []
+
+    def fill(x):
+        """Start values of all variables, from the block for given instruments."""
+        w = dict(vals); w.update(zip(free, x))
+        for ln, name, e in m.ssm:
+            w[name] = m.number(e, ln, w)
+            if name in m.par:
+                m.par[name] = w[name]
+        return w
+    m.exo0 = [vals[v] for v in m.exo]; e0 = [complex(v) for v in m.exo0]; idx = {v: i for i, v in enumerate(m.names)}
+    together = m.groups("lyfs", len(m.names))
+
+    def F(z):
+        c = [complex(v) for v in z]
+        try:
+            return np.array([v.real for v in m.f(c, c, c, e0, m.params(), c)])
+        except (OverflowError, ZeroDivisionError):
+            return np.full(len(m.uses), np.nan)
+
+    def J(z):
+        out, p = np.zeros((len(m.uses), len(m.names))), m.params()
+        for g in together:
+            c = [complex(v) for v in z]
+            for j, _ in g:
+                c[j] += 1e-20j
+            v = m.f(c, c, c, e0, p, c)
+            for j, rows in g:
+                for r in rows:
+                    out[r, j] = v[r].imag / 1e-20
+        return out
+
+    def start(w):
+        z = np.array([w.get(m.aux.get(v, v) or m.aux_exo.get(v, ""), 0.0) for v in m.names], float); lam = [idx[v] for v in m.mults[:q]]
+        for v in m.mults:
+            z[idx[v]] = 0.0
+        rows = np.arange(q, q + n); g = F(z)[rows]
+        if not np.all(np.isfinite(g)):
+            return z, None
+        A = np.zeros((n, q))
+        for j, k in enumerate(lam):
+            y = z.copy(); y[k] = 1.0; A[:, j] = F(y)[rows] - g
+        if not np.all(np.isfinite(A)):
+            return z, None
+        x = np.linalg.lstsq(A, -g, rcond=None)[0]; z[lam] = x
+        for v, b in m.aux.items():                              # leads and lags of the multipliers
+            if b in idx:
+                z[idx[v]] = z[idx[b]]
+        return z, A @ x + g
+    good = lambda r: np.all(np.isfinite(r)) and np.max(np.abs(r)) < 1e-9
+    missing = [k for k, v in m.par.items() if math.isnan(v) and k not in set_by_block and any(re.search(rf"\bp\[{list(m.par).index(k)}\]", c) for c in m.codes)]
+    if missing:
+        raise S.ModError("These parameters have no value: " + ", ".join(missing) + ".")
+    x0 = np.array([vals.get(v, 0.0) for v in free])
+    if m.ssm and free:                                          # the block solves the model for given instruments: search over them alone
+        def gap(x):
+            try:
+                r = start(fill(x))[1]
+            except (S.ModError, OverflowError, ZeroDivisionError, ValueError):
+                r = None
+            return np.full(n, 1e6) if r is None or not np.all(np.isfinite(r)) else r
+        from scipy.optimize import least_squares
+        best = None
+        for shift in (0.0, 1e-2, -1e-2, 0.1):
+            s = least_squares(gap, x0 + shift * np.maximum(1, np.abs(x0)) * (shift != 0), x_scale=np.maximum(np.abs(x0), 1e-2), xtol=1e-14, ftol=1e-14, gtol=1e-14, max_nfev=200)
+            if best is None or s.cost < best.cost:
+                best = s
+            if best.cost < 1e-16:
+                break
+        x0 = best.x
+    z, _ = start(fill(x0))
+    if not good(F(z)):
+        try:
+            z = m.newton(F, J, z, good)
+        except S.ModError:
+            raise S.ModError("The steady state of optimal policy was not found. Give start values for all variables in initval, or a steady_state_model block that solves the model for a given policy instrument.")
+    z[np.abs(z) < 1e-15] = 0.0
+    m.found = ((tuple(m.par.values()), str(entries), str(before)), z.copy(), list(m.exo0))
+    return z

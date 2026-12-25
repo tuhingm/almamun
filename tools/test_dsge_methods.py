@@ -72,17 +72,19 @@ for p in sorted((ROOT / "tools/dsge_tests").glob("*.mod")):
         big = max(np.max(np.abs(v)) for v in A.values()) or 1; out["irf"] = max(np.max(np.abs(v - B[k][:len(v)])) / big if k in B else math.inf for k, v in A.items())
     if a.get("steady_state") and "simulation" not in a:
         S = {x["name"]: x["value"] for x in b["steady_state"]}; out["steady"] = max(abs((x["value"] or 0) - S[x["name"]]) for x in a["steady_state"] if x["name"] in S)
-    say(p.stem, {k: float(v) for k, v in out.items()}, 2e-4 if p.stem.startswith("path") else 1e-6, note)       # Dynare stops the Newton steps at 1e-5
+    say(p.stem, {k: float(v) for k, v in out.items()}, 2e-4 if p.stem.startswith("path") or p.stem == "policy_ramsey_steady_block" else 1e-6, note)       # Dynare stops the Newton steps at 1e-5
 
 # second order: every coefficient of the decision rules
 lib = ["dsge-guide/models/rbc/rbc.mod"] + [m["file"] for m in json.loads((ROOT / "oes/dsge/library.json").read_text())["models"]]
-for f in lib + ["tools/dsge_tests/own_rbc_initval.mod"]:
+for f in lib + ["tools/dsge_tests/own_rbc_initval.mod", "tools/dsge_tests/policy_ramsey_rotemberg.mod", "tools/dsge_tests/policy_ramsey_steady_block.mod"]:
     if PICK not in "second " + f:
         continue
     text = re.sub(r"stoch_simul\s*(\([^;]*\))?[^;]*;", "stoch_simul(order=2,irf=0,pruning);", (ROOT / f).read_text())
     m = solver.Model(text)
-    if m.linear or m.ramsey is not None:
+    if m.linear or m.ramsey is not None and "ramsey" not in f:
         continue
+    if m.ramsey is not None:
+        solver._part("methods").planner_equations(m)
     sol, meth = m.solve(), solver._part("methods"); Sig = solver._sigma(m); two = meth.second_order(m, sol, Sig)
     if two is None or not m.leading:
         continue
@@ -92,8 +94,8 @@ for f in lib + ["tools/dsge_tests/own_rbc_initval.mod"]:
         D = arr(o[k]).reshape(len(N), r * c).reshape(len(N), r, c); out[k] = float(np.max(np.abs(D - mine)) / max(1, np.max(np.abs(D))))
     out["risk"] = float(np.max(np.abs(arr(o["s2"]) - two["ss"][iv])))
     if len(P) <= 20:
-        V, W = meth.pruned_moments(sol, two, Sig, iv, 0)[0], arr([[np.nan if x is None else x for x in r] for r in o["var"]]); out["variance"] = float(np.nanmax(np.abs(V - W)) / max(1e-12, np.nanmax(np.abs(W))))
-    say("second " + f.split("/")[-1], out)
+        W = arr([[np.nan if x is None else x for x in r] for r in o["var"]]); V = meth.pruned_moments(sol, two, Sig, iv[:len(W)], 0)[0]; out["variance"] = float(np.nanmax(np.abs(V - W)) / max(1e-12, np.nanmax(np.abs(W))))
+    say("second " + f.split("/")[-1], out, 1e-5 if "rotemberg" in f else 1e-6)                  # Dynare stops the search for the policy rate at 2e-7
 
 # estimation: Dynare evaluates the log posterior and smooths the shocks at the mode found here, and searches on from there
 C = "teaching/dsge-modelling/code/"

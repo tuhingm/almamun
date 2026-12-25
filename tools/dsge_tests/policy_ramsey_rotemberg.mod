@@ -1,0 +1,21 @@
+// Optimal monetary policy with commitment in a nonlinear New Keynesian model (Rotemberg prices, no subsidy)
+var c n w mc pi R a g;
+varexo e_a e_g;
+parameters beta sigma phi eps kappa rho_a rho_g gbar;
+beta=0.99; sigma=1.5; phi=1; eps=6; kappa=80; rho_a=0.9; rho_g=0.8; gbar=0.2;
+model;
+#y = exp(a)*n;
+c^(-sigma) = beta*R/pi(+1)*c(+1)^(-sigma);
+w = n^phi*c^sigma;
+mc = w/exp(a);
+(pi-1)*pi = beta*(c(+1)/c)^(-sigma)*exp(a(+1))*n(+1)/y*(pi(+1)-1)*pi(+1) + eps/kappa*(mc-(eps-1)/eps);
+y = c + gbar*exp(g) + kappa/2*(pi-1)^2*y;
+a = rho_a*a(-1) + e_a;
+g = rho_g*g(-1) + e_g;
+end;
+initval; pi=1; R=1/beta; c=0.7; n=0.9; w=0.83; mc=0.83; end;
+planner_objective(c^(1-sigma)/(1-sigma) - n^(1+phi)/(1+phi));
+ramsey_model(planner_discount=0.99, instruments=(R));
+steady;
+shocks; var e_a; stderr 0.01; var e_g; stderr 0.02; end;
+stoch_simul(order=1, irf=20);

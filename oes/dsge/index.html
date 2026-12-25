@@ -114,7 +114,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="kicker">OES · DSGE practice</div>
 <h1>DSGE Lab: Dynare online</h1>
 <p class="lead">Build your own model, or start from a guide model and change its equations or parameters, and <b>solve it in your browser</b>. You write an ordinary Dynare file and get the steady state, the Blanchard-Kahn check, impulse responses and moments, with the same numbers as Dynare 6. Each model links to its page in the <a href="../../dsge-guide/index.html">DSGE Guide</a>. The <a href="../../teaching/dsge-modelling/index.html">DSGE Modelling course</a> and the <a href="../../dsge-book/index.html">book</a> teach the same models, lecture by lecture.</p>
-<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>48 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
+<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>49 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
 </div></section>
 
 <main class="wrap">
@@ -174,7 +174,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="reality" id="reality" hidden></div>
 <div class="tips" id="tips"></div>
 <div class="est-box" id="est-box" hidden><b>Data and settings of the estimation</b><p class="hint" id="eb-info"></p>
-<div class="matchform"><label>Draws in each chain<input id="eb-draws" inputmode="numeric" autocomplete="off"></label><label>Chains<input id="eb-chains" inputmode="numeric" autocomplete="off"></label><label class="eb-check"><span><input type="checkbox" id="eb-mode"> Only the posterior mode (fast)</span></label></div>
+<div class="matchform"><label>Draws in each chain<input id="eb-draws" inputmode="numeric" autocomplete="off"></label><label>Chains<input id="eb-chains" inputmode="numeric" autocomplete="off"></label><label>Starting points of the search<input id="eb-starts" inputmode="numeric" autocomplete="off" placeholder="1"></label><label class="eb-check"><span><input type="checkbox" id="eb-mode"> Only the posterior mode (fast)</span></label></div>
 <button class="btn2" id="eb-pick" type="button">Choose a data file</button><input type="file" id="eb-file" accept=".csv,.txt,.tsv,.xlsx,.mat,.m" hidden></div>
 <fieldset class="engine" id="engine" hidden><legend>Solve with</legend><label><input type="radio" name="engine" value="dynare" checked> Dynare 6 on GNU Octave <span class="hint">on the server; can take a minute</span></label><label><input type="radio" name="engine" value="here"> Site solver <span class="hint">in your browser; about a second</span></label></fieldset>
 <div class="bar" style="margin-top:14px"><button class="btn" id="run" type="button">▶ Run model</button><span class="hint" id="server-note"></span></div>
@@ -715,7 +715,7 @@ function svgChart(lines) {      // lines: [{ y, color, dash, name }]
   const tk = niceTicks(lo, hi); lo = tk.lo; hi = tk.hi;
   const X = i => L + (W - L - R) * i / Math.max(n - 1, 1), Y = v => T + (H - T - B) * (hi - v) / (hi - lo);
   let g = "";
-  tk.t.forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f7"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="#5b6880">${+v.toPrecision(3)}</text>`; });
+  tk.t.forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f7"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="#5b6880">${v && Math.max(...tk.t.map(Math.abs)) < 1e-3 ? (+v.toPrecision(2)).toExponential().replace("-", "−").replace("e-", "e−") : +v.toPrecision(3)}</text>`; });
   for (let q = 0; q < n; q += n > 60 ? 20 : n > 20 ? 10 : 5) g += `<text x="${X(q)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#5b6880">${q}</text>`;
   g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9aa6bd" stroke-dasharray="3 3"/>`;
   const pts = y => y.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
