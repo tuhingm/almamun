@@ -209,7 +209,7 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker(HERE + "solver-worker.js?v=20261225m");
+  worker = new Worker(HERE + "solver-worker.js?v=20261225n");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
