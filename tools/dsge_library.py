@@ -54,6 +54,16 @@ MODELS = [
     ("Households", "tank_lin", "TANK, log-linearized by hand", "A second derivation of the same model, with the same 20% share.", 20),
     ("Households", "rank_fg", "Representative-agent counterpart of HANK", "The benchmark for the heterogeneous-agent model.", 33),
 ]
+# files that use more than impulse responses; tools/test_dsge_methods.py compares the methods with Dynare
+METHODS = [
+    ("m-as", "Bayesian estimation: small New Keynesian model", "An-Schorfheide model, estimated on US data for 1966–2007. About a minute.", "estimation/as.mod", "estimation.html", ""),
+    ("m-med", "Bayesian estimation: medium-scale model", "19 parameters and five US series. A few minutes.", "medium/med.mod", "medium.html", ""),
+    ("m-zlb", "Zero lower bound", "A deep recession in which the policy rate cannot fall further (OccBin).", "zlb/zlb.mod", "zlb.html", ""),
+    ("m-tax", "Announced tax reform", "A lower tax on capital income, announced two years ahead (perfect foresight).", "methods/transition.mod", "", ""),
+    ("m-risk", "Welfare and risk at second order", "RBC model with a welfare recursion: means differ from the steady state.", "higher/rbc2.mod", "higher.html", ""),
+    ("m-osr", "Optimal simple rule", "The coefficients of a Taylor rule that minimize the welfare loss.", "optimal/opt.mod", "optimal.html", "@#define POL = 3\n"),
+    ("m-disc", "Optimal policy without commitment", "The central bank chooses again in every period (discretion).", "optimal/opt.mod", "optimal.html", "@#define POL = 2\n"),
+]
 GUIDE_MODELS = [
     ("New Keynesian", "medium/med_estimated.mod", "med", "Medium-scale New Keynesian model, estimated", "Habits, investment and six shocks at values estimated on US data.", "medium.html"),
     ("New Keynesian", "estimation/as_estimated.mod", "as", "Small New Keynesian model, estimated", "An-Schorfheide model with three shocks at values estimated on US data.", "estimation.html"),
@@ -150,5 +160,6 @@ else:
 
 guide = [{"name": heading(G + p.name), "url": G + p.name} for p in sorted((ROOT / G).glob("*.html")) if p.name != "index.html"]
 other = [{"name": heading(u), "part": c, "url": u} for c, u in OTHER]
-OUT.write_text(json.dumps({"models": models, "guide": guide, "lectures": lectures, "other": other}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+methods = [{"id": i, "topic": "Estimation and other methods", "name": n, "blurb": b, "file": f"{G}models/{f}", "page": G + p if p else "", "ref": "DSGE Guide", **({"prefix": x} if x else {})} for i, n, b, f, p, x in METHODS]
+OUT.write_text(json.dumps({"models": models, "methods": methods, "guide": guide, "lectures": lectures, "other": other}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"DSGE library: {len(models)} runnable models, {len(guide)} guide pages, {len(lectures)} lectures, {len(other)} other lectures")

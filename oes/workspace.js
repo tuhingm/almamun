@@ -191,7 +191,7 @@ function drawDsge() {
   const group = (xs, key) => [...new Set(xs.map(x => x[key]))].map(k => `<h3>${esc(k)}</h3>` + cards(xs.filter(x => x[key] === k))).join("");
   const rbc = {topic: "Growth and business cycles", name: "Real business cycle (RBC)", sub: "Households, firms, capital and a productivity shock. DSGE Guide. Textbook calibration.", url: "dsge/index.html#model=rbc"};
   const views = {
-    run: ["Models to run", LIB.models.length + 1, () => `<p class="sub">Each model opens in the DSGE Lab, ready to run in your browser. Every one gives the same results as Dynare 6. The label says whether a model is a textbook calibration, an experiment with one special shock, or estimated on US data.</p>` + group([rbc, ...LIB.models.map(m => ({topic: m.topic, name: m.name, sub: `${m.blurb} ${m.ref}. ${{textbook: "Textbook calibration", experiment: "Experiment", estimated: "Estimated on US data"}[m.kind]}.`, url: "dsge/index.html#model=" + m.id}))], "topic")],
+    run: ["Models to run", LIB.models.length + 1, () => `<p class="sub">Each model opens in the DSGE Lab, ready to run in your browser. Every one gives the same results as Dynare 6. The label says whether a model is a textbook calibration, an experiment with one special shock, or estimated on US data.</p>` + group([rbc, ...LIB.models.map(m => ({topic: m.topic, name: m.name, sub: `${m.blurb} ${m.ref}.${m.kind ? ` ${{textbook: "Textbook calibration", experiment: "Experiment", estimated: "Estimated on US data"}[m.kind]}.` : ""}`, url: "dsge/index.html#model=" + m.id}))], "topic")],
     guide: ["Research guide", LIB.guide.length, () => `<p class="sub">Worked models from raw data to a finished paper.</p>` + cards(LIB.guide.map(g => ({name: g.name, sub: "DSGE Guide", url: "../" + g.url})))],
     lec: ["Lectures", LIB.lectures.length + LIB.other.length, () => group(LIB.lectures.map(l => ({part: l.part.replace(" · ", ": "), name: l.name, sub: "Lecture " + l.n, url: "../" + l.url})), "part") + `<h3>In other courses</h3>` + cards(LIB.other.map(l => ({name: l.name, sub: l.part, url: "../" + l.url})))]
   };
@@ -500,7 +500,7 @@ const on = (name, f) => document.addEventListener("oes:" + name, f);
 on("groups", groups); on("model", model); on("data", data); on("result", result);
 on("ready", () => { buildIndex(); groups(); begin(); });
 SMALL.addEventListener("change", groups);
-const lib = fetch("dsge/library.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { LIB = d; }).catch(() => {});
+const lib = fetch("dsge/library.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { d.models = d.models.concat(d.methods || []); LIB = d; }).catch(() => {});
 lib.then(() => { buildIndex(); if (location.hash === "#dsge") { showDsge(); $("s-model").scrollIntoView(); } else groups(); });
 if (O.models.length) { buildIndex(); groups(); if (O.model) model(); begin(); }     // the catalogue may load before this script
 steps();
