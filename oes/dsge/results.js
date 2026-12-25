@@ -132,7 +132,7 @@ function wirePath(j) {
 const futureTable = (e, ci) => [["Variable", "Periods ahead", "Mean", `${ci}% low`, `${ci}% high`], e.forecast.variables.flatMap(v => v.mean.map((x, h) => [v.name, String(h + 1), f(x), f(v.low[h]), f(v.high[h])]))];
 let writer = null; const word = () => window.OESReport ? Promise.resolve() : writer = writer || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../report.js?v=20261224i"; s.onload = ok; s.onerror = () => { writer = null; no(new Error("The file writer could not be downloaded.")); }; document.head.append(s); });
 async function picture(items, cols = 3) {      // items: [title, svg text]; one black-and-white figure as PNG
-  const w = 320, h = 212, rows = Math.ceil(items.length / cols), W = w * Math.min(cols, items.length), H = h * rows, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Times New Roman, Liberation Serif, serif"><rect width="100%" height="100%" fill="#fff"/>${items.map(([t, s], i) => `<g transform="translate(${w * (i % cols)},${h * Math.floor(i / cols)})"><text x="185" y="14" text-anchor="middle" font-size="13">${esc(t)}</text><g transform="translate(0,18)">${s.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></g>`).join("")}</svg>`;
+  const w = 320, h = 212, rows = Math.ceil(items.length / cols), W = w * cols, H = h * rows, left = w * Math.max(0, cols - items.length) / 2, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Times New Roman, Liberation Serif, serif"><rect width="100%" height="100%" fill="#fff"/>${items.map(([t, s], i) => `<g transform="translate(${left + w * (i % cols)},${h * Math.floor(i / cols)})"><text x="185" y="14" text-anchor="middle" font-size="13">${esc(t)}</text><g transform="translate(0,18)">${s.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></g>`).join("")}</svg>`;
   const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); const c = document.createElement("canvas"); c.width = W * 3; c.height = H * 3; const x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height); const b = await new Promise(ok => c.toBlob(ok, "image/png")); return { png: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height };
 }
 async function report(j) {
@@ -177,6 +177,52 @@ const second = s => `<h3>Second-order approximation</h3>${table(["Variable", "St
 
 const identification = q => `<h3>Identification</h3><p class="hint">Local identification at the ${esc(q.at)}, with ${esc(q.observed.join(", "))} observed. The standard error is the smallest one that ${q.periods} periods of data allow (from the information matrix, without the prior).</p>${table(["Parameter", "Value", "In the solution", "In the observed series", "Smallest std. error", ...(q.rows.some(r => r.prior_std !== null) ? ["Prior std."] : []), "Closest parameter", "Correlation of the estimates"], q.rows.map(r => [r.name, fmt(r.value), r.solution ? "identified" : "not identified", r.observed ? "identified" : "not identified", r.std === null ? "–" : fmt(r.std), ...(q.rows.some(x => x.prior_std !== null) ? [r.prior_std === null ? "∞" : fmt(r.prior_std)] : []), r.partner || "–", r.correlation === null ? "–" : f(r.correlation, 2)]))}${q.sets.length ? `<ul class="hint" style="margin:8px 0;padding-left:18px">${q.sets.map(s => `<li>${s.length > 1 ? `Only a combination of these is identified: <b>${esc(s.join(", "))}</b>.` : `<b>${esc(s[0])}</b> is not identified.`}</li>`).join("")}</ul>` : `<p class="hint">All ${q.rows.length} parameters are identified.</p>`}`;
 
+// ---------------------------------------------------------------- report of any solved model: numbers and figures, no interpretation
+const num = v => v === null || v === undefined || !isFinite(v) ? "–" : Math.abs(v) < 5e-13 ? "0" : String(+v.toPrecision(6)).replace("e-", "e−").replace(/^-/, "−");
+async function resultReport(j) {
+  const name = ((L.current() || {}).name) || "DSGE model", blocks = [], figs = []; let nt = 0, nf = 0, ns = 0; const H = t => blocks.push({ k: "h", text: `${++ns}. ${t}` }), P = text => blocks.push({ k: "p", text }), T = (title, columns, rows) => blocks.push({ k: "table", n: ++nt, title, columns, rows, foot: [] }), svg = h => h.match(/<svg[\s\S]*<\/svg>/)[0];
+  const F = async (title, items) => { for (let i = 0; i < items.length; i += 12) { const at = figs.length; figs.push(await picture(items.slice(i, i + 12), 3)); blocks.push({ k: "fig", n: ++nf, index: at, title: title + (i ? " (continued)" : "") }); } };
+  const s = j.simulation, occ = s && s.kind === "occbin", b = j.blanchard_kahn || {}, w = j.welfare, c = j.conditional_forecast, o = j.policy, q = j.identification, m = j.moments, v = j.variance_decomposition, irfs = j.irfs || [];
+  H("Model");
+  P(`The model has ${j.steady_state.length} endogenous variable${j.steady_state.length === 1 ? "" : "s"} and ${j.shocks.length} exogenous variable${j.shocks.length === 1 ? "" : "s"} (${j.shocks.join(", ")}). ${occ ? "It is simulated with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : s ? `The nonlinear equations of all ${s.periods} periods are solved together (perfect foresight, Newton method).` : `It is solved by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`}${b.satisfied !== undefined && (b.eigenvalue_moduli || []).length ? ` ${b.n_unstable} eigenvalue${b.n_unstable === 1 ? " is" : "s are"} larger than one in modulus, for ${b.n_forward} forward-looking variable${b.n_forward === 1 ? "" : "s"}: the Blanchard-Kahn conditions are ${b.satisfied ? "" : "not "}satisfied.` : ""} Computations: ${j.solver === "browser" ? "OES site solver" : "Dynare 6 on GNU Octave"}.`);
+  if (j.parameters.length) T("Parameters", ["Parameter", "Value"], j.parameters.map(x => [x.name, num(x.value)]));
+  T("Steady state", ["Variable", "Value"], j.steady_state.map(x => [x.name, num(x.value)]));
+  if (o || w || q) {
+    H(q ? "Identification" : "Optimal policy");
+    if (o && o.kind === "osr") { T("Optimal simple rule", ["Parameter", ...(o.parameters[0].start === undefined ? [] : ["Start"]), "Optimum"], o.parameters.map(x => [x.name, ...(x.start === undefined ? [] : [num(x.start)]), num(x.value)])); P(`${o.loss_start === undefined ? "" : `The loss is ${num(o.loss_start)} at the start and `}${o.loss_start === undefined ? "The loss is " : ""}${num(o.loss)} at the optimum.${(o.weights || []).length ? ` Weights: ${o.weights.map(x => `${x.name} ${num(x.value)}`).join("; ")}.` : ""}`); }
+    else if (o) P(`The policy maker chooses ${(o.instruments || []).join(", ") || "the instrument"} again in every period (discretion, Markov-perfect equilibrium).`);
+    if (w) T("Welfare: discounted sum of the planner's objective", ["", "Value"], [...(w.steady === null ? [] : [["Steady state without shocks", f(w.steady, 6)]]), ["Unconditional mean", f(w.mean, 6)], ["From the steady state", f(w.from_steady, 6)], ["From the steady state, multipliers at zero", f(w.from_zero, 6)]]);
+    if (q) T(`Local identification, ${q.observed.join(", ")} observed`, ["Parameter", "Value", "In the solution", "In the observed series", "Smallest std. error"], q.rows.map(r => [r.name, num(r.value), r.solution ? "yes" : "no", r.observed ? "yes" : "no", num(r.std)]));
+  }
+  if (s) {
+    H("Simulation"); if (occ) T("Periods in which a constraint binds", ["Constraint", "Number of periods", "First", "Last"], Object.entries(s.binding).map(([n, x]) => [n, String(x.reduce((a, y) => a + y, 0)), x.includes(1) ? String(x.indexOf(1)) : "–", x.includes(1) ? String(x.lastIndexOf(1)) : "–"]));
+    const len = SIM.len && SIM.len < s.periods ? SIM.len : Math.min(s.periods, 80), cut = y => y.slice(0, len + 1), moved = s.shocks.filter(x => Math.max(...x.values) - Math.min(...x.values) > 1e-14);
+    await F(occ ? "Simulated paths with the constraint (solid) and without it (dashed)" : "Simulated paths; dashed: steady state at the end", s.variables.slice(0, 48).map(x => [x.name, chart([{ y: cut(x.values) }, ...(occ ? [{ y: cut(x.linear), dash: true }] : [])], { mono: true, base: occ ? undefined : x.end })]));
+    if (moved.length) await F("Exogenous variables of the simulation", moved.map(x => [x.name, chart([{ y: cut(x.values) }], { mono: true })]));
+    if (!occ) T("Start and end of the simulation", ["Variable", "Start", "End"], s.variables.map(x => [x.name, num(x.start), num(x.end)]));
+  }
+  if (c) { H("Conditional forecast"); P(`Forecast from ${c.start}: ${pathText(c)} The other shocks give the ${Math.round(100 * c.conf)}% interval.`); await F("Conditional forecast (solid, with interval) and forecast without the path (dashed)", c.variables.map(x => { const [a, k] = charted(c, x); return [x.name, chart(a, { ...k, mono: true })]; })); T("Shocks that bring the variables on the path", ...implied(c)); }
+  if (irfs.length) {
+    H("Impulse responses"); const by = {}; let unit = ""; irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d)); const S = d => { const [y, u] = L.unit(d); unit = u; return y; }; S(irfs[0]);
+    P(`Responses to a shock of one standard deviation, ${unit === "x100" ? "multiplied by 100" : unit === "pss" ? "in percent of the steady state" : "in deviations from the steady state"}.${irfs.some(d => d.first_order) ? " Solid: second order. Dashed: first order." : ""}`);
+    for (const [k, ds] of Object.entries(by).slice(0, 20)) await F(`Responses to ${k}`, ds.map(d => [d.variable, chart([{ y: S(d) }, ...(d.first_order ? [{ y: S({ ...d, values: d.first_order }), dash: true }] : [])], { mono: true, zero: true })]));
+  }
+  if (j.second_order) T("Second-order approximation", ["Variable", "Steady state", "Mean", "Mean minus steady state"], j.second_order.variables.map((x, i) => [x, f(j.second_order.steady_state[i], 6), f(j.second_order.mean[i], 6), j.second_order.mean[i] === null ? "–" : num(j.second_order.mean[i] - j.second_order.steady_state[i])]));
+  if (m && m.variables) {
+    H("Moments"); T("Theoretical moments", ["Variable", "Standard deviation", "Variance", "Autocorrelation, lag 1"], m.variables.map((x, i) => [x, num(m.std[i]), num(m.variance[i]), m.autocorrelation && m.autocorrelation[i] ? f(m.autocorrelation[i][0]) : "–"]));
+    if (m.variables.length > 1 && m.variables.length <= 9) T("Correlations", ["", ...m.variables], m.variables.map((x, i) => [x, ...m.correlation[i].map(y => f(y))]));
+    if (v && v.shocks.length <= 9) T("Share of the variance explained by each shock, in percent (HP-filtered, λ = 1600)", ["Variable", ...v.shocks], v.variables.map((x, i) => [x, ...v.share[i].map(y => f(100 * y, 1))]));
+  }
+  blocks.push({ k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
+  return [{ title: name === "DSGE model" ? "DSGE model: results" : `${name}: results`, author: "", blocks }, figs];
+}
+function wireReport(j) {
+  $("rep-bar").hidden = !!j.estimation; const msg = $("rep-msg"); msg.textContent = ""; j.mod = j.mod || L.mod();
+  const write = go => async () => { msg.textContent = "Writing the report…"; try { await word(); const [doc, figs] = await resultReport(j); go(doc, figs); msg.textContent = ""; } catch (x) { msg.textContent = x.message || "The report could not be written."; } };
+  $("rep-doc").onclick = write((d, g) => give(OESReport.docx(d, g), slug() + "_results.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"));
+  $("rep-tex").onclick = write((d, g) => give(OESReport.zip([["results.tex", OESReport.tex(d, g)], ...d.blocks.filter(b => b.k === "fig").map(b => [`figures/figure${b.n}.png`, g[b.index].png])]), slug() + "_results_latex.zip", "application/zip"));
+}
+
 // ---------------------------------------------------------------- everything together
 function draw(j, stay) {
   const y = stay ? window.scrollY : 0; CHARTS = [];
@@ -184,7 +230,7 @@ function draw(j, stay) {
   if (j.simulation) wireSimulation(j); if (j.estimation) wireEstimation(j); if (j.estimation || j.conditional_forecast) wirePath(j); if (stay) window.scrollTo(0, y);
   $("irf-block").hidden = !!((j.simulation || j.second_order || j.identification) && !(j.irfs || []).length); $("irf-title").textContent = j.estimation ? `Impulse responses at the ${j.estimation.at}` : "Impulse responses"; $("irf-order").hidden = !(j.irfs || []).some(d => d.first_order);
 }
-L.extra = j => { SIM.all = false; if (j.estimation) remember(j); draw(j); };
+L.extra = j => { SIM.all = false; if (j.estimation) remember(j); draw(j); wireReport(j); };
 
 // ---------------------------------------------------------------- data and settings of an estimation
 const panel = $("est-box"), SITE = "../../", KNOWN = { us_small_demeaned: ["dsge-guide/data/us_small_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], us_medium_demeaned: ["dsge-guide/data/us_medium_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], est_data: ["teaching/dsge-modelling/code/data/est_data.csv", "simulated data of the DSGE course"], hab_data: ["teaching/dsge-modelling/code/data/hab_data.csv", "simulated data of the DSGE course"] };

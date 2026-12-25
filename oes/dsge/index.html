@@ -186,6 +186,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <p class="sub" id="res-sub"></p>
 <div class="notes" id="res-notes" hidden></div>
 <div class="metrics" id="metrics"></div>
+<div id="rep-bar" hidden><div class="bar"><button class="btn2" id="rep-doc" type="button">Report (Word)</button><button class="btn2" id="rep-tex" type="button">Report (LaTeX)</button></div><p class="hint" id="rep-msg" role="status"></p></div>
 <div id="more" hidden></div>
 
 <div id="irf-block"><h3 id="irf-title">Impulse responses</h3><p class="hint" id="irf-order" hidden>Solid: second order, the expected change of an economy that starts at its mean. Dashed: first order.</p>
@@ -613,7 +614,7 @@ function advise(j) {
   $("res-notes").innerHTML += `<p style="margin:3px 0"><b>What to try:</b> ${tips.join("; ") || "change the policy rule or the shares of sticky prices and wages"}. The stability map below shows which values work.</p>`; $("res-notes").hidden = false;
 }
 const HEARD = [];
-const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, quick: mods => ask({ cmd: "quick", mods }), scenario: spec => ask({ cmd: "scenario", spec }), designer: null, onResult: null,
+const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), scenario: spec => ask({ cmd: "scenario", spec }), designer: null, onResult: null,
   open(m, text) { current = { ...m, original: text }; setContext(current); $("mod").value = text; editedByHand = false; drawModels(); },
   keepAs(name) { if (last && (last.irfs || []).length) PIN = { name, irfs: last.irfs, from: last }; },
   async compare(name, other) { let o = null; await busy("Solving both models…", async () => { o = await solve(other); if (!o.ok) throw new Error(`${name}: ${o.error}`); if (!(o.irfs || []).length) throw new Error(`${name} has no unique stable solution, so there is nothing to compare.`); }); if (!o || !o.ok || !(o.irfs || []).length) return; await run(); PIN = { name, irfs: o.irfs, from: o }; drawIrfs(); },
