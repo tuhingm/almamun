@@ -148,7 +148,7 @@ def saver(r, beta_r, A, sigma, C):
     return out
 
 
-# ------------------------------------------------------------------ the aggregate economy: linear in y, pi and w over T quarters
+# ------------------------------------------------------------------ the aggregate economy: linear in y and w (or pi) over T quarters
 class Lin:
     """A path that is linear in the unknown paths and in the shocks."""
 
@@ -182,15 +182,19 @@ class Lin:
 def economy(p, ss, J, shocks, n=T):
     """Solves the linear system. J: Jacobians of consumption; shocks: name -> path. Returns the paths of all aggregates (deviations, GDP = 1)."""
     I, O, k = np.eye(n), np.zeros((n, n)), len(shocks); r = ss["r"]; fwd = 1 / (1 + r)
-    y, pi, w = (Lin([I if j == q else O for q in range(3)], np.zeros((n, k))) for j in range(3))
+    y, v = (Lin([I if j == q else O for q in range(2)], np.zeros((n, k))) for j in range(2))                          # v: the wage, or inflation when prices are flexible
 
     def path(name):
         K = np.zeros((n, k))
         for j, (s, x) in enumerate(shocks):
             if s == name:
                 K[:, j] = x[:n]
-        return Lin([O, O, O], K)
-    a, g, tr, b, m, up, uw = (path(s) for s in ("a", "g", "tr", "b", "m", "up", "uw")); lab = y - a; J = {q: v[:n, :n] for q, v in J.items()}
+        return Lin([O, O], K)
+    a, g, tr, b, m, up, uw = (path(s) for s in ("a", "g", "tr", "b", "m", "up", "uw")); lab = y - a; J = {q: x[:n, :n] for q, x in J.items()}
+    if p["price"] == "flexible":
+        w, pi = a - up, v
+    else:                                                                                     # pi(t) = kappa (w - a + up) + pi(t+1) / (1 + r), solved forward
+        w = v; pi = (w - a + up).map(p["kappa_p"] * np.triu(fwd ** np.maximum(np.arange(n)[None, :] - np.arange(n)[:, None], 0)))
     if p["rule"] == "taylor":
         i = ((pi * p["phi_pi"] + y * p["phi_y"]) * (1 - p["rho_i"]) + m); i = i.map(linalg.toeplitz(p["rho_i"] ** np.arange(n), np.zeros(n))) if p["rho_i"] else i
     else:
@@ -201,20 +205,60 @@ def economy(p, ss, J, shocks, n=T):
     pay = w + lab if p["profits"] == "equal" else y; Z = pay - tax if p["tax"] == "income" else pay; Tr = tr + (y - pay) if p["profits"] == "equal" else tr
     Tr = Tr - tax if p["tax"] == "lump" else Tr
     C = rate.map(J["r"]) + Z.map(J["Z"]) + Tr.map(J["Tr"]) + b.map(J["b"])
-    price = w - a + up if p["price"] == "flexible" else pi - (w - a + up) * p["kappa_p"] - pi.lead() * fwd
     keep = (tax - y * ss["tau"]) * (1 / (1 - ss["tau"])) if p["tax"] == "income" else tax * 0.0                  # the change of the tax rate, relative to what is left
     wedge = lab * p["nu"] + C * (p["sigma"] / ss["C"]) - w + keep + uw; wpi = pi + w - w.lag()
     wage = wedge if p["wage"] == "flexible" else wpi - wedge * p["kappa_w"] - wpi.lead() * fwd
     if p["price"] == "flexible" and p["wage"] == "flexible" and p["rule"] != "taylor":
         raise HankError("With flexible prices and wages the central bank cannot set the real interest rate. Choose the Taylor rule, or sticky wages.")
-    eqs = [y - C - g, price, wage]; M = np.block([q.U for q in eqs]); K = -np.vstack([q.K for q in eqs])
+    eqs = [y - C - g, wage]; M = np.block([q.U for q in eqs]); K = -np.vstack([q.K for q in eqs])
     try:
         U = np.linalg.solve(M, K)
     except np.linalg.LinAlgError:
         raise HankError("The model has no unique solution with these policy rules.")
-    U = [U[:n], U[n:2 * n], U[2 * n:]]; get = lambda x: sum(A @ u for A, u in zip(x.U, U)) + x.K
+    U = [U[:n], U[n:]]; get = lambda x: sum(A @ u for A, u in zip(x.U, U)) + x.K
     names = dict(y=y, c=C, g=g, n=lab, pi=pi, i=i, r=(i - pi.lead() * (1 + r)), w=w, debt=debt, tax=tax, wpi=wpi, rate=rate, Z=Z, Tr=Tr, b=b, tr=tr)
     return {q: get(x) for q, x in names.items()}
+
+
+OMEGA = np.r_[0.0, np.geomspace(1e-4, math.pi, 600)]                                       # half of the unit circle; the other half is its mirror image
+Z_ = np.exp(1j * OMEGA)
+
+
+def symbols(J):
+    """Far from the start a Jacobian repeats along its diagonals; this is the generating function of the repeating column on the unit circle."""
+    s = T // 2; E = Z_[:, None] ** (np.arange(T) - s)
+    return {**{k: E @ v[:, s] for k, v in J.items()}, "extra": 1}
+
+
+def winding(p, ss, sym):
+    """Winding number of the determinant of the system on the unit circle: 0 for exactly one stable solution, below 0 for many, above 0 for none
+    (Auclert, Rognlie and Straub 2023). The goods market is used instead of the asset market, which adds one root inside the circle for households with assets."""
+    z, r = Z_, ss["r"]; f = np.conj(z); fwd = 1 / (1 + r); one, no = np.ones_like(z), np.zeros_like(z); y, pi, w = np.array([one, no, no]), np.array([no, one, no]), np.array([no, no, one])
+    i = (pi * p["phi_pi"] + y * p["phi_y"]) * (1 - p["rho_i"]) / (1 - p["rho_i"] * z) if p["rule"] == "taylor" else pi * f * (1 + r)
+    rate = i * z - pi * (1 + r) if p["bonds"] == "nominal" else (i - pi * f * (1 + r)) * z
+    debt = rate * ss["B"] / (1 - (1 + r - p["phi_b"]) * z); tax = debt * z * p["phi_b"]; pay = w + y if p["profits"] == "equal" else y; Z = pay - tax if p["tax"] == "income" else pay
+    Tr = (y - pay if p["profits"] == "equal" else y * 0) - (tax if p["tax"] == "lump" else 0); C = rate * sym["r"] + Z * sym["Z"] + Tr * sym["Tr"]
+    price = w if p["price"] == "flexible" else pi - w * p["kappa_p"] - pi * f * fwd; keep = (tax - y * ss["tau"]) / (1 - ss["tau"]) if p["tax"] == "income" else y * 0
+    wedge = y * p["nu"] + C * (p["sigma"] / ss["C"]) - w + keep; wpi = pi + w * (1 - z); wage = wedge if p["wage"] == "flexible" else wpi - wedge * p["kappa_w"] - wpi * f * fwd
+    d = np.linalg.det(np.array([y - C, price, wage]).transpose(2, 0, 1)); turn = np.angle(d[1:] / d[:-1])
+    return int(round(float(turn.sum()) / math.pi)) - sym["extra"] if np.all(np.isfinite(d)) and np.all(np.abs(d) > 0) else 0
+
+
+def symbols_saver(p, ss, lam):
+    """The same for the RANK economy (lam = 0) and the TANK economy."""
+    f = np.conj(Z_); g = lam + 0 * f
+    return {"r": -(ss["C"] - lam * (ss["C"] - ss["r"] * ss["B"])) / (p["sigma"] * (1 + ss["r"])) * f / (1 - 0.99999 * f), "Z": g, "Tr": g, "extra": 0}
+
+
+def smallest_reaction(p, ss, sym):
+    """The smallest reaction of the interest rate to inflation with exactly one stable solution."""
+    ok = lambda x: winding({**p, "phi_pi": x}, ss, sym) == 0
+    if p["rule"] != "taylor" or ok(0.0) or not ok(20.0):
+        return 0.0 if p["rule"] == "taylor" and ok(0.0) else None
+    lo, hi = 0.0, 20.0
+    for _ in range(14):
+        mid = (lo + hi) / 2; lo, hi = (lo, mid) if ok(mid) else (mid, hi)
+    return hi
 
 
 SS = {}
@@ -282,7 +326,7 @@ UNIT = dict(y=100, c=100, g=100, n=100, pi=400, i=400, r=400, w=100, debt=25, ta
 def run(q):
     p = {**P0, **{k: v for k, v in (q.get("parameters") or {}).items() if v is not None or k == "mpc"}}; H_ = int(q.get("horizon") or 40)
     for k, lo, hi, what in (("sigma", 0.1, 20, "The curvature of utility"), ("nu", 0, 20, "The inverse Frisch elasticity"), ("sd_e", 0.01, 2, "Income risk"), ("rho_e", 0, 0.999, "The persistence of income"), ("r", 0.05, 12, "The interest rate"),
-                            ("phi_b", 0, 5, "The reaction of taxes to debt"), ("now", 0, 1, "The share of spending paid with taxes at once"), ("rho_i", 0, 0.99, "Interest-rate smoothing"), ("kappa_p", 1e-6, 100, "The slope of the price Phillips curve"), ("kappa_w", 1e-6, 100, "The slope of the wage Phillips curve"), ("htm", 0, 90, "The share of hand-to-mouth households")):
+                            ("phi_b", 0, 1.5, "The reaction of taxes to debt"), ("now", 0, 1, "The share of spending paid with taxes at once"), ("rho_i", 0, 0.99, "Interest-rate smoothing"), ("kappa_p", 1e-6, 100, "The slope of the price Phillips curve"), ("kappa_w", 1e-6, 100, "The slope of the wage Phillips curve"), ("htm", 0, 90, "The share of hand-to-mouth households")):
         if not isinstance(p[k], (int, float)) or not lo <= p[k] <= hi:
             raise HankError(f"{what} must lie between {lo:g} and {hi:g}.")
     if p["phi_b"] <= p["r"] / 400:
@@ -290,12 +334,15 @@ def run(q):
     ss = prepare(p); shocks = [shock_path(s) for s in q.get("shocks") or []]; out = {"ok": True, "steady_state": describe(p, ss), "parameters": {k: v for k, v in p.items()}, "notes": [], "shocks": []}
     if not shocks:
         return out
+    sym = symbols(ss["J"]); many, least = winding(p, ss, sym), smallest_reaction(p, ss, sym); out["steady_state"]["least_phi_pi"] = least
+    if many:
+        raise HankError(("With these policy rules the model has many stable solutions." if many < 0 else "With these policy rules the model has no stable solution.") + (f" Let the interest rate react to inflation by more than {least:.3f}." if many < 0 and least else ""))
     models = {"hank": ss["J"]}
     if q.get("compare", True):
         models["rank"], _ = compare(p, ss, "rank"); models["tank"], lam = compare(p, ss, "tank"); out["steady_state"]["tank_share"] = 100 * lam
     sol = {k: economy(p, ss, J, shocks) for k, J in models.items()}; test = economy(p, ss, ss["J"], shocks, 220); big = max(np.max(np.abs(sol["hank"]["y"][:60])), 1e-12)
     if not np.all(np.isfinite(sol["hank"]["y"])) or np.max(np.abs(sol["hank"]["y"][:60] - test["y"][:60])) > 0.02 * big or big > 5:
-        out["notes"].append("The paths depend on the length of the simulation: with these policy rules the model has no unique stable solution. Let the interest rate react more to inflation, or taxes more to debt.")
+        out["notes"].append("The paths depend on the length of the simulation: the economy returns to its steady state very slowly with these values. Let the interest rate react more to inflation, or taxes more to debt.")
     H, J, lam = ss["H"], ss["J"], ss["lam"]
     for j, (name, x) in enumerate(shocks):
         s = {k: v[:, j] for k, v in sol["hank"].items()}; irf = {k: {m: [float(v) for v in UNIT[k] * z[k][:H_ + 1, j]] for m, z in sol.items()} for k in UNIT}

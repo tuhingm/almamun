@@ -317,6 +317,7 @@ function html(doc, fig, edit) {
   return `<h1>${esc(doc.title)}</h1>${doc.author ? `<p class="by">${esc(doc.author)}</p>` : ""}` + doc.blocks.map(b => {
     if (b.k === "h") return b.l ? `<h3>${esc(b.text)}</h3>` : `<h2>${esc(b.text)}</h2>`;
     if (b.k === "p") return `<p data-id="${b.id}"${e}>${esc(b.text)}</p>`;
+    if (b.k === "eq" && b.mathml) return `<div class="eq"><span>${b.mathml}</span>${b.n ? `<span class="no">(${b.n})</span>` : ""}</div>`;
     if (b.k === "eq") return `<p class="eq"><span>${eqHTML(b.tokens)}</span><span class="no">(${b.n})</span></p>`;
     if (b.k === "ref") return `<p class="ref">${esc(b.text)}</p>`;
     if (b.k === "code") return `<pre>${esc(b.text)}</pre>`;
@@ -336,6 +337,10 @@ function texDoc(doc, figs) {
   const body = doc.blocks.map(b => {
     if (b.k === "h") return b.l ? `\\subsection{${tex(b.text.replace(/^[\d.]+ /, ""))}}` : /^\d/.test(b.text) ? `\\section{${tex(b.text.replace(/^\d+\. /, ""))}}` : `\\section*{${tex(b.text)}}`;
     if (b.k === "p") return tex(b.text) + "\n";
+    if (b.k === "eq" && b.lines) {                        // TeX is ready; lines that are too long for the page are made smaller
+      const s = b.n ? "" : "*", one = b.lines.length === 1 ? b.lines[0] : `\\begin{aligned}\n${b.lines.map((l, i) => (i ? "&\\quad " : "&") + l).join(" \\\\\n")}\n\\end{aligned}`;
+      return `\\begin{equation${s}}\n\\begin{adjustbox}{max width=0.9\\linewidth}$\\displaystyle\n${one}\n$\\end{adjustbox}\n\\end{equation${s}}`;
+    }
     if (b.k === "eq") {
       const parts = split(b.tokens);
       return parts.length === 1 ? `\\begin{equation}\n${eq(b.tokens)}\n\\end{equation}` : `\\begin{equation}\n\\begin{split}\n${parts.map((x, i) => i ? "&\\quad " + eq(x) : eq(x).replace("=", "&=")).join(" \\\\\n")}\n\\end{split}\n\\end{equation}`;
