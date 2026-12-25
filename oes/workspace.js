@@ -203,7 +203,7 @@ function drawDsge() {
     lec: ["Lectures", LIB.lectures.length + LIB.other.length, () => group(LIB.lectures.map(l => ({part: l.part.replace(" · ", ": "), name: l.name, sub: "Lecture " + l.n, url: "../" + l.url})), "part") + `<h3>In other courses</h3>` + cards(LIB.other.map(l => ({name: l.name, sub: l.part, url: "../" + l.url})))]
   };
   const v = views[topic] ? topic : "run";
-  p.innerHTML = `<div class="chosen" style="margin-bottom:14px"><span><b>Build your own model</b> with a form that gives more than 150 trillion designs.</span><a href="model-maker.html">Open the Model Maker</a></div><div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
+  p.innerHTML = `<div class="chosen" style="margin-bottom:14px"><span><b>Build your own model</b> with a form that gives more than 39 quadrillion designs.</span><a href="model-maker.html">Open the Model Maker</a></div><div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
     `<div class="chosen"><span>The DSGE Lab opens every model and your own Dynare files. The book teaches the whole course.</span><a href="dsge/index.html">Open the DSGE Lab</a><a href="../dsge-book/index.html">Read the book</a></div>`;
   p.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { topic = b.dataset.v; drawDsge(); });
 }
@@ -338,7 +338,7 @@ O.chartTools = chartButtons;
 // ---------------------------------------------------------------- paper report (report.js, loaded on first use)
 const repDlg = document.createElement("dialog"); repDlg.className = "repdlg"; repDlg.setAttribute("aria-label", "Paper report"); document.body.append(repDlg);
 let REP = null, repRun = null; const repKeep = read("oes-report-names", {});      // variable names are remembered in this browser
-const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261225k"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const loadReport = () => window.OESReport ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "report.js?v=20261225l"; s.onload = ok; s.onerror = no; document.head.append(s); });
 const pngOf = svg => new Promise((ok, no) => {
   const v = svg.viewBox.baseVal, s = svg.cloneNode(true), img = new Image(), c = document.createElement("canvas"), k = 6; c.width = v.width * k; c.height = v.height * k;
   s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", v.width); s.setAttribute("height", v.height); s.setAttribute("font-family", REP.o.grey ? "'Times New Roman', Times, 'Liberation Serif', serif" : "Arial, sans-serif");
