@@ -45,7 +45,7 @@ We model the annual number of doctor visits by Bayesian negative binomial regres
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("doctor_visits.csv").read()
 d = pd.read_csv("doctor_visits.csv")

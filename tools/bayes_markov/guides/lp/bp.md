@@ -36,7 +36,7 @@ We test for structural change in the mean of U.S. inflation with the procedure o
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 from statsmodels.tsa.stattools import adfuller, kpss
 from statsmodels.tsa.stattools import acf
 

@@ -42,7 +42,7 @@ We test conditional convergence: do countries with lower initial GDP grow faster
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("growth.csv").read()
 df = pd.read_csv("growth.csv")

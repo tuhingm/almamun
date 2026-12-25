@@ -110,7 +110,7 @@ y_t(\tau) = \beta_{0t} + \beta_{1t}\,\frac{1 - e^{-\lambda\tau}}{\lambda\tau} + 
 <h2 id="s2"><span class="stepno">Step 2</span>Load the data</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 d = pd.read_csv(&quot;irates.csv&quot;)
 cols = [&quot;r1&quot;, &quot;r3&quot;, &quot;r6&quot;, &quot;r12&quot;, &quot;r36&quot;, &quot;r60&quot;, &quot;r120&quot;]

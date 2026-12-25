@@ -28,7 +28,7 @@ We fit head acceleration against time after impact with a penalised cubic B-spli
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 d = pd.read_csv("mcycle.csv")
 print(len(d), "observations; time from", d.times.min(), "to", d.times.max(), "ms")

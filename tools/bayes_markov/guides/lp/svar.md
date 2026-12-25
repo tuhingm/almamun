@@ -38,7 +38,7 @@ We estimate a structural VAR for real GDP growth and the unemployment rate and i
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 from statsmodels.tsa.stattools import adfuller, kpss
 
 data = open("yield.csv").read()

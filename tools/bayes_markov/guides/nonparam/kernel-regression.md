@@ -28,7 +28,7 @@ We estimate the relation between log wages and age by local-linear kernel regres
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 d = pd.read_csv("cps71.csv")
 print(len(d), "workers; age from", d.age.min(), "to", d.age.max())

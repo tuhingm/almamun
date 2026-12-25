@@ -39,7 +39,7 @@ We test for threshold nonlinearity in U.S. inflation with a self-exciting thresh
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 from statsmodels.tsa.stattools import adfuller, acf
 
 data = open("yield.csv").read()

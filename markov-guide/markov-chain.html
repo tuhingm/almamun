@@ -110,7 +110,7 @@ p_{ij} = \Pr(s_t = j \mid s_{t-1} = i), \qquad \sum_j p_{ij} = 1 .
 <h2 id="s2"><span class="stepno">Step 2</span>Load the data</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;wagepan_union.csv&quot;).read()
 d = pd.read_csv(&quot;wagepan_union.csv&quot;)

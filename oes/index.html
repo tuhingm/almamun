@@ -89,7 +89,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 </head>
 <body>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html" aria-label="Tuhin G. M. Al Mamun — home">TGM <span>AL MAMUN</span></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching/index.html">Teaching Courses</a><a href="../working-papers/index.html">Working Papers</a><a href="../time-series-guide/index.html">Time Series</a><a href="../panel-data-guide/index.html">Panel Data</a><a href="../causal-inference-guide/index.html">Causal Inference</a><a href="../dsge-guide/index.html">DSGE</a><a href="../ml-guide/index.html">Machine Learning</a><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">More Guides</button><div class="dd-menu"><a href="../bayesian-guide/index.html">Bayesian</a><a href="../markov-guide/index.html">Markov Switching</a><a href="../microeconometrics-guide/index.html">Microeconometrics</a><a href="../finance-guide/index.html">Finance</a><a href="../productivity-guide/index.html">Productivity</a><a href="../nonparametric-guide/index.html">Nonparametric</a><a href="../optimization-guide/index.html">Optimization</a><a href="../dsge-book/index.html">DSGE Book</a><a href="../handbook/index.html">Handbook</a></div></div><a href="../oes/index.html" class="current" aria-current="page">Open Econometric Systems</a><a href="consultation.html">Statistical Consulting</a></nav></div></header>
-<section class="hero"><div class="wrap hero-layout"><div class="hero-main hero-v2"><div class="kicker">Open-source econometric workspace</div><h1>Open Econometric Systems (OES)</h1>
+<section class="hero"><div class="wrap hero-layout"><div class="hero-main hero-v2"><div class="kicker">Free econometric workspace</div><h1>Open Econometric Systems (OES)</h1>
 <p class="lead">Run 278 models in 18 method groups: every model in the Time-Series, Panel Data, Causal Inference and Machine Learning guides, plus Bayesian VARs, Markov-switching, microeconometrics, nonparametric and robust methods, finance, productivity and spatial models, and a <a href="../stat-guide/index.html">statistics division</a> (ANOVA, multivariate, survival, mixed models, resampling, meta-analysis). Choose a model and load its example dataset or upload your own CSV or Excel file. Get estimation results, diagnostic tests and charts. No installation or external software is required. Python runs directly in your browser.</p>
 <div class="hero-cta"><a class="hbtn hbtn-primary" href="#s-model">Choose a model <span aria-hidden="true">↓</span></a><a class="hbtn hbtn-ghost" href="../research-guide/index.html">Read the guides</a><a class="hbtn hbtn-ghost" href="model-maker.html">DSGE Model Maker <span aria-hidden="true">→</span></a><a class="hbtn hbtn-ghost" href="dsge/index.html">DSGE Lab (Dynare) <span aria-hidden="true">→</span></a></div>
 <div class="hstats"><div><b id="n-models">278</b><span>models</span></div><div><b>18</b><span>method groups</span></div><div><b>In-browser</b><span>no upload, data stays with you</span></div><div><b>Free</b><span>and open source</span></div></div>
@@ -157,7 +157,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <details class="rx" id="log-wrap" hidden><summary>Full output log</summary><div class="row" style="margin:8px 0"><button class="btn2" id="log-copy" type="button">Copy</button><button class="btn2" id="dl-log" type="button">Download log (.txt)</button></div><pre class="log" id="log"></pre></details>
 <div class="row" style="margin:10px 0 4px"><button class="btn2" id="dl-csv" type="button">Download tables (CSV)</button><button class="btn2" id="dl-json" type="button">Download results (JSON)</button><button class="btn2" id="dl-log2" type="button">Download full output (.txt)</button><a class="btn2" id="res-guide" href="#">Read the guide</a></div>
 <div id="export-row"></div>
-<h3>Reproduce in Python</h3><p class="sub">The page runs the open-source <a href="https://github.com/tuhingm/open-econometric-systems" style="color:var(--navy);text-decoration:underline" target="_blank" rel="noopener">OES engine</a>. The same call on your own computer gives the same numbers:</p>
+<h3>Reproduce in Python</h3><p class="sub">The page runs the OES engine. The same call on your own computer gives the same numbers:</p>
 <pre class="code" id="code"></pre>
 </section>
 
@@ -166,7 +166,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <section class="step" id="s-cmd"></section>
 
 <section class="step" id="s-tests"><span class="stepno">06 · Test suite</span><h2>Test every model in your browser</h2>
-<p class="sub">Runs each model on its guide example here, in your browser, and compares the first reported estimate with the reference value computed with the same package versions. The engine is also tested against statsmodels, linearmodels, scikit-learn and XGBoost and against published results (for example, Arellano and Bond's employment equation) in the <a href="https://github.com/tuhingm/open-econometric-systems/tree/main/oes-engine/tests" style="color:var(--navy);text-decoration:underline" target="_blank" rel="noopener">repository's test suite</a>.</p>
+<p class="sub">Runs each model on its guide example here, in your browser, and compares the first reported estimate with the reference value computed with the same package versions. The engine is also tested against statsmodels, linearmodels, scikit-learn and XGBoost and against published results (for example, Arellano and Bond's employment equation) in the engine's own test suite.</p>
 <div class="row"><button class="btn" id="test-run" type="button">Run the test suite</button><label class="hint"><input type="checkbox" id="test-slow"> include the slow models (double ML, causal forest, staggered DiD, TVP-, SV- and mixed-frequency VARs; several minutes)</label></div>
 <div class="table-wrap" id="test-table" hidden></div><p class="hint" id="test-sum"></p>
 </section>
@@ -212,7 +212,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
   <p class="hint" style="margin:8px 0 0">If you want to give a URL, use the OES website: https://tuhingm.github.io/almamun/oes/. Citing the OES Reference Manual in your research helps acknowledge the platform and its development.</p>
 </section>
 </main>
-<footer><div class="wrap foot"><span><b>Tuhin G. M. Al Mamun, Ph.D.</b> · Open Econometric Systems</span><span><a href="https://github.com/tuhingm/open-econometric-systems" target="_blank" rel="noopener">Source code</a> · © <span id="year"></span></span></div></footer>
+<footer><div class="wrap foot"><span><b>Tuhin G. M. Al Mamun, Ph.D.</b> · Open Econometric Systems</span><span>© <span id="year"></span> · <span>All rights reserved</span></span></div></footer>
 <script src="auto-prepare.js?v=20261120c"></script>
 <script>
 (() => {

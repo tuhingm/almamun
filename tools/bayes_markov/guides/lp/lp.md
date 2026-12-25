@@ -36,7 +36,7 @@ We estimate the dynamic effect of a credit-spread shock on industrial production
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 from statsmodels.tsa.stattools import adfuller, kpss
 
 data = open("returns.csv").read()

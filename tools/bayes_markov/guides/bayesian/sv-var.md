@@ -39,7 +39,7 @@ We estimate a VAR with stochastic volatility (Cogley and Sargent 2005) in inflat
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("us_macro.csv").read()
 df = pd.read_csv("us_macro.csv")

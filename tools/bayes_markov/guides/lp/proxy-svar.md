@@ -38,7 +38,7 @@ The workflow has five steps. Every table title starts with its step, so `oes.sho
 ## Step 1: pre-tests
 
 ```python
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("monetary_proxy.csv").read()
 spec = dict(vars=["ffr", "log_ip", "log_cpi", "credit_spread"], shock="ffr", instrument="mp_shock",

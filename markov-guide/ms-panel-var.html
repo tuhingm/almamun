@@ -91,7 +91,7 @@ y_{it} = \nu_{s_t} + A_{1} y_{i,t-1} + \dots + A_{p} y_{i,t-p} + u_{it}, \qquad 
 <h2 id="s2"><span class="stepno">Step 2</span>Load the data and test for unit roots</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;garrett.csv&quot;).read()
 df = pd.read_csv(&quot;garrett.csv&quot;)

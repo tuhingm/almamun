@@ -87,7 +87,7 @@ y_t = X_t' \beta_t + u_t, \qquad \beta_t = \beta_{t-1} + v_t, \qquad v_t \sim N(
 <h2 id="s2"><span class="stepno">Step 2</span>Load the data and test for unit roots</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;us_macro.csv&quot;).read()
 df = pd.read_csv(&quot;us_macro.csv&quot;)

@@ -30,7 +30,7 @@ We analyse the National Supported Work demonstration, in which 185 of 445 disadv
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("nsw_experiment.csv").read()
 df = pd.read_csv("nsw_experiment.csv")

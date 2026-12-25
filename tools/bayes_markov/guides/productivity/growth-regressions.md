@@ -28,7 +28,7 @@ We estimate the Mankiw-Romer-Weil model on 98 non-oil countries: the logarithm o
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 d = pd.read_csv("growthdj.csv")
 print(len(d), "countries;", (d.oil == "no").sum(), "non-oil;", (d.inter == "yes").sum(), "intermediate sample;", (d.oecd == "yes").sum(), "OECD")

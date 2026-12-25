@@ -36,7 +36,7 @@ We fit the Nelson-Siegel curve to the yields of seven maturities (1, 3, 6, 12, 3
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 d = pd.read_csv("irates.csv")
 cols = ["r1", "r3", "r6", "r12", "r36", "r60", "r120"]

@@ -28,7 +28,7 @@ We estimate the density of waiting times between eruptions with a Gaussian kerne
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 d = pd.read_csv("faithful.csv")
 print(len(d), "eruptions; waiting time (minutes): mean", round(d.waiting.mean(), 1), ", s.d.", round(d.waiting.std(), 1), ", range", d.waiting.min(), "to", d.waiting.max())

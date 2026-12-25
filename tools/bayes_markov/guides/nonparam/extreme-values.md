@@ -22,7 +22,7 @@ We fit a generalised Pareto distribution to the excesses of Danish fire claims o
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 d = pd.read_csv("danish.csv")
 print(len(d), "claims; mean", round(d.claim.mean(), 2), ", median", round(d.claim.median(), 2), ", maximum", round(d.claim.max(), 1))

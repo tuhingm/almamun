@@ -30,7 +30,7 @@ We estimate the return to a year of schooling in the Card (1995) data on 2,215 m
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("card_full.csv").read()
 df = pd.read_csv("card_full.csv")
