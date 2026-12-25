@@ -360,7 +360,7 @@ function drawLibrary() {
   $("m-guide").innerHTML = show.map(m => card({ ...m, blurb: m.blurb + " " + m.ref + "." })).join("") || `<p class="hint">No ready model matches. Try another word, or write the model with the builder.</p>`;
 }
 $("lib-q").oninput = drawModels;
-function setContext(m) {
+function setContext(m) { if (window.DSGELab) DSGELab.before = null;
   $("guide-link").innerHTML = m.guide ? `Explained in ${m.ref && m.ref !== "DSGE Guide" ? esc(m.ref) + " of the course" : "the guide"}: <a href="${m.guide}" style="color:var(--navy);font-weight:700">${esc(m.name)} →</a>` : "";
   $("tips").innerHTML = m.tips ? `<b>Try this</b><ul>${m.tips.map(t => `<li>${t}</li>`).join("")}</ul>` : "";
   $("tips").style.display = m.tips ? "block" : "none";
@@ -592,7 +592,7 @@ const run = () => busy("Starting the solver…", async () => {
   while (LOADING) { await LOADING.catch(() => {}); await new Promise(r => setTimeout(r)); }
   const j = await solve($("mod").value, true);
   if (!j.ok) {
-    $("err").innerHTML = `<div class="error"><b>${j.needs_dynare ? "This file needs Dynare on your computer." : "The model was not solved."}</b> ${esc(j.error || "See the output below.")}${j.needs_dynare ? " Use Download .mod above and run it there." : ""}${showLine(j.error)}</div>`;
+    $("err").innerHTML = `<div class="error"><b>${j.needs_dynare ? "This file needs Dynare on your computer." : "The model was not solved."}</b> ${esc(j.error || "See the output below.")}${j.needs_dynare ? " Use Download .mod above and run it there." : ""}${showLine(j.error)}${LAB.before ? ' <button type="button" class="btn2" data-back="1" style="margin-left:6px">Bring back the file before the change</button>' : ""}</div>`;
     $("results").style.display = "none";                    // these belong to the model that was solved before
     $("err").scrollIntoView({ block: "center" }); return;
   }
@@ -603,6 +603,7 @@ $("run").onclick = run;
 // an error with a line number gets a button that marks the line in the editor
 function showLine(t) { const m = /\bline (\d+)/i.exec(t || ""); return m ? ` <button type="button" class="btn2" data-line="${m[1]}" style="margin-left:6px">Show line ${m[1]}</button>` : ""; }
 $("err").addEventListener("click", e => {
+  if (e.target.closest("[data-back]")) { LAB.restore(); return; }
   const b = e.target.closest("[data-line]"); if (!b) return;
   const ed = $("mod"), rows = ed.value.split("\n"), k = Math.min(+b.dataset.line, rows.length) - 1, from = rows.slice(0, k).join("\n").length + (k ? 1 : 0);
   ed.scrollIntoView({ block: "center" }); ed.focus({ preventScroll: true }); ed.setSelectionRange(from, from + rows[k].length);
@@ -616,6 +617,7 @@ function advise(j) {
 }
 const HEARD = [];
 const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), scenario: spec => ask({ cmd: "scenario", spec }), designer: null, onResult: null,
+  before: null, restore() { if (!LAB.before) return; LAB.setMod(LAB.before); LAB.before = null; LAB.run(); },      // before: the file as it was before a form under the results rewrote it
   open(m, text) { current = { ...m, original: text }; setContext(current); $("mod").value = text; editedByHand = false; drawModels(); },
   keepAs(name) { if (last && (last.irfs || []).length) PIN = { name, irfs: last.irfs, from: last }; },
   async compare(name, other) { let o = null; await busy("Solving both models…", async () => { o = await solve(other); if (!o.ok) throw new Error(`${name}: ${o.error}`); if (!(o.irfs || []).length) throw new Error(`${name} has no unique stable solution, so there is nothing to compare.`); }); if (!o || !o.ok || !(o.irfs || []).length) return; await run(); PIN = { name, irfs: o.irfs, from: o }; drawIrfs(); },
