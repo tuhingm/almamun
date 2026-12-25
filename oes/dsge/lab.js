@@ -224,12 +224,12 @@ function getWorker() {
 }
 const ask = m => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ ...m, job }); });
 const solveHere = (mod, more) => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ cmd: "run", job, mod, ...more }); });
-$("stop").onclick = () => { $("stop").hidden = true; $("status-text").textContent = "Finishing with the draws so far…"; getWorker().postMessage({ cmd: "stop" }); };
-let SERVER = false, giveUp = null;        // SERVER: the Dynare server answers. It sleeps when nobody uses it; the first question wakes it
+$("stop").onclick = () => { if (JOB) { JOB.stop(); return; } $("stop").hidden = true; $("status-text").textContent = "Finishing with the draws so far…"; getWorker().postMessage({ cmd: "stop" }); };
+let SERVER = false, giveUp = null, JOB = null;        // SERVER: the Dynare server answers. It sleeps when nobody uses it; the first question wakes it
 const withDynare = () => SERVER && document.querySelector("input[name=engine]:checked").value === "dynare";
 document.querySelectorAll("input[name=engine]").forEach(r => r.onchange = () => { try { localStorage.setItem("oes-dsge-engine", r.value); } catch (e) { /* the choice holds for this visit */ } });
 fetch(API + "/health").then(r => r.ok ? r.json() : null).then(d => {
-  if (!d || d.service !== "oes-dynare") return; SERVER = true; $("engine").hidden = false; let v = null; try { v = localStorage.getItem("oes-dsge-engine"); } catch (e) { /* no storage */ }
+  if (!d || d.service !== "oes-dynare") return; SERVER = d; $("engine").hidden = false; waiting4job(); let v = null; try { v = localStorage.getItem("oes-dsge-engine"); } catch (e) { /* no storage */ }
   if (v === "here") document.querySelector("input[name=engine][value=here]").checked = true;
 }).catch(() => { /* no server: the site solver does the work */ });
 async function askDynare(mod) {
@@ -241,11 +241,47 @@ async function askDynare(mod) {
   } finally { clearInterval(tick); $("skip").hidden = true; giveUp = null; }
 }
 $("skip").onclick = () => { if (giveUp) giveUp(); };
+/* a long run on the Dynare server: it goes on there while the page asks how far it is. The page keeps its number, so it finds the run again after a reload. */
+const JOBKEY = "oes-dynare-job", nap = ms => new Promise(r => setTimeout(r, ms)), clock = s => s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`;
+const keep = v => { try { v ? localStorage.setItem(JOBKEY, JSON.stringify(v)) : localStorage.removeItem(JOBKEY); } catch (e) { /* the run is not found again after a reload */ } };
+async function awake() {               // the free server sleeps when nobody uses it
+  for (let i = 0; !SERVER && i < 30; i++) { $("status-text").textContent = `Waking the Dynare server… ${i * 4} s`; SERVER = await fetch(API + "/health").then(r => r.ok ? r.json() : false).catch(() => false); if (!SERVER) await nap(4000); }
+  if (!SERVER || !SERVER.jobs) throw new Error("The Dynare server does not answer now. Try again in a minute, choose the site solver, or download the folder for Dynare on your computer.");
+}
+async function follow(id) {
+  let gone = false, missed = 0, first = null, lock = null; JOB = { stop() { gone = true; fetch(`${API}/jobs/${id}/stop`, { method: "POST" }).catch(() => {}); } };
+  const label = $("stop").textContent; $("stop").textContent = "Stop the run"; $("stop").hidden = false; try { lock = await navigator.wakeLock.request("screen"); } catch (e) { /* the screen may switch off */ }
+  try {
+    for (let n = 0; ; n++) {
+      await nap(n < 5 ? 1000 : 3000); if (gone) throw new Error("You stopped the run.");
+      let r; try { r = await fetch(`${API}/jobs/${id}`); missed = 0; } catch (e) { if (++missed > 40) throw new Error("The connection to the Dynare server is lost."); continue; }
+      if (r.status === 404) throw new Error("The Dynare server was restarted, and the run is lost. Start it again; keep this page open during a long run."); if (!r.ok) continue;
+      const q = await r.json(); if (q.state === "done") return { ...q.result, job: id }; if (q.state === "waiting") { $("status-text").textContent = `Waiting: ${q.ahead || 1} other run${q.ahead > 1 ? "s" : ""} first…`; continue; }
+      if (q.draws && !first) first = [q.share, q.seconds]; const left = q.draws && first && q.share > first[0] + 0.01 ? Math.round((q.seconds - first[1]) * (1 - q.share) / (q.share - first[0])) : 0;
+      $("status-text").textContent = `Dynare · ${q.text}${q.share === null || q.share === undefined ? "" : ` · ${Math.round(100 * q.share)}%`} · ${clock(q.seconds)}${left ? `, about ${clock(left)} left` : ""}`;
+    }
+  } finally { JOB = null; $("stop").textContent = label; $("stop").hidden = true; keep(null); if (lock) lock.release().catch(() => {}); }
+}
+async function longRun(mod, data, about) {
+  await awake(); $("status-text").textContent = "Sending the model to Dynare…";
+  const r = await fetch(API + "/jobs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mod, ...(data ? { data } : {}) }) }), d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Server error " + r.status);
+  keep({ id: d.id, mod, name: (current && current.name) || "My model", units: $("units").value, ...about }); return follow(d.id);
+}
+async function waiting4job() {         // a run from before the reload
+  let k = null; try { k = JSON.parse(localStorage.getItem(JOBKEY)); } catch (e) { /* none */ } if (!k || !SERVER.jobs || JOB) return;
+  const q = await fetch(`${API}/jobs/${k.id}`).then(r => r.ok ? r.json() : null).catch(() => null); if (!q) { keep(null); return; }
+  $("err").innerHTML = `<div class="notes"><b>${esc(k.name)}</b>: a run in Dynare ${q.state === "done" ? "is finished" : "is still going on"}. <button type="button" class="btn2" id="job-show" style="margin-left:6px">Show it</button></div>`;
+  $("job-show").onclick = () => { current = { id: "file", name: k.name, units: k.units, original: k.mod }; setContext(current); drawModels(); $("mod").value = k.mod; busy("Dynare is working…", async () => { const j = await follow(k.id); if (k.file && j.estimation) j.estimation.file = k.file; finish(j); }); };
+}
 async function solve(mod, main) {
   const more = LAB.needs ? await LAB.needs(mod) : {};
+  if (more.dynare) {
+    await awake(); const s = await ask({ cmd: "series", name: more.name, bytes: more.bytes, wanted: more.wanted }); if (!s.ok) throw new Error(s.error);
+    if (more.mod !== mod) { $("mod").value = more.mod; editedByHand = true; } const j = await longRun(more.mod, s.data, { file: more.name }); if (j.estimation) j.estimation.file = more.name; return j;
+  }
   if (main && withDynare() && !more.estimation) {
     $("status-text").textContent = "Dynare is solving the model…"; let why = "";
-    try { const d = await askDynare(mod); if (d.ok || !/longer than \d+ s/.test(d.error || "")) return d; why = "The model takes longer than the Dynare server allows"; }
+    try { const d = await askDynare(mod); if (d.ok || !/longer than \d+ s/.test(d.error || "")) return d; if (SERVER.jobs) return await longRun(mod); why = "The model takes longer than the Dynare server allows"; }
     catch (e) { why = e.name === "AbortError" ? "You chose the site solver" : e.refused ? "The Dynare server does not run this file. " + e.message.replace(/ Rename it.*$/, "") : "The Dynare server did not answer (" + e.message + ")"; }
     $("status-text").textContent = "Solving the model in your browser…"; const j = await solveHere(mod, more); j.notes = [`${why.replace(/\.$/, "")}. This result comes from the site solver.`, ...(j.notes || [])]; return j;
   }
@@ -262,7 +298,9 @@ async function busy(text, work) {
 }
 const run = () => busy("Starting the solver…", async () => {
   while (LOADING) { await LOADING.catch(() => {}); await new Promise(r => setTimeout(r)); }
-  const j = await solve($("mod").value, true);
+  finish(await solve($("mod").value, true));
+});
+function finish(j) {
   if (!j.ok) {
     $("err").innerHTML = `<div class="error"><b>${j.needs_dynare ? "This file needs Dynare on your computer." : "The model was not solved."}</b> ${esc(j.error || "See the output below.")}${j.needs_dynare ? " Use Download .mod above and run it there." : ""}${showLine(j.error)}${LAB.before ? ' <button type="button" class="btn2" data-back="1" style="margin-left:6px">Bring back the file before the change</button>' : ""}</div>`;
     $("results").style.display = "none";                    // these belong to the model that was solved before
@@ -270,7 +308,7 @@ const run = () => busy("Starting the solver…", async () => {
   }
   last = j; SWEEP = null; show(j); drawSweepForm(); advise(j);
   $("results").scrollIntoView({ behavior: "smooth" });
-});
+}
 $("run").onclick = run;
 // an error with a line number gets a button that marks the line in the editor
 function showLine(t) { const m = /\bline (\d+)/i.exec(t || ""); return m ? ` <button type="button" class="btn2" data-line="${m[1]}" style="margin-left:6px">Show line ${m[1]}</button>` : ""; }
@@ -288,7 +326,7 @@ function advise(j) {
   $("res-notes").innerHTML += `<p style="margin:3px 0"><b>What to try:</b> ${tips.join("; ") || "change the policy rule or the shares of sticky prices and wages"}. The stability map below shows which values work.</p>`; $("res-notes").hidden = false;
 }
 const HEARD = []; let WORDS = [null, {}];
-const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), solve: mod => ask({ cmd: "run", mod }), scenario: spec => ask({ cmd: "scenario", spec }), equations: (mod, values) => ask({ cmd: "equations", mod, values }), designer: null, agents: null, onResult: null,
+const LAB = window.DSGELab = { files: id => `${API}/jobs/${id}/files`, esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), solve: mod => ask({ cmd: "run", mod }), scenario: spec => ask({ cmd: "scenario", spec }), equations: (mod, values) => ask({ cmd: "equations", mod, values }), designer: null, agents: null, onResult: null,
   /* a variable or a shock in words: from the designer, or from long_name in the file; the name itself when there is none */
   words(mod) { if (WORDS[0] !== mod) { let W = LAB.designer && LAB.designer.words && LAB.designer.words(mod); if (W) { WORDS = [mod, W]; return W; } { W = {}; for (const m of String(mod).matchAll(/([A-Za-z_]\w*)\s*(?:\$[^$]*\$)?\s*\((?:[^()'"]|'[^'\n]*'|"[^"\n]*")*?\blong_name\s*=\s*(?:'([^'\n]*)'|"([^"\n]*)")/g)) W[m[1]] = (m[2] || m[3] || "").trim(); } const n = {}; Object.values(W).forEach(v => n[v] = (n[v] || 0) + 1); WORDS = [mod, Object.fromEntries(Object.entries(W).filter(([, v]) => v && n[v] === 1))]; } return WORDS[1]; },
   title: (n, mod) => LAB.words(mod || (last && last.mod) || $("mod").value)[n] || n, label: (n, mod) => { const t = LAB.title(n, mod); return t === n ? n : `${t} (${n})`; },

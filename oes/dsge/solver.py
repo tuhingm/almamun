@@ -1498,6 +1498,16 @@ def equations(text, values=None):
     return out
 
 
+def series_json(name, path, wanted):
+    """The observed series of a data file as lists of numbers, for the Dynare server; an empty cell is None."""
+    import json
+    try:
+        want = json.loads(wanted); Y = _part("estimation").read_data(name, open(path, "rb").read(), want)
+        return json.dumps({"ok": True, "data": {v: [float(x) if math.isfinite(x) else None for x in Y[:, i]] for i, v in enumerate(want)}})
+    except ModError as e:
+        return json.dumps({"ok": False, "error": str(e)})
+
+
 def equations_json(text, values="{}"):
     import json
     try:
