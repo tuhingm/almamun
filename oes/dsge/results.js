@@ -368,7 +368,7 @@ function draw(j, stay) {
 L.extra = j => { SIM.all = false; if (j.estimation) remember(j); draw(j); wireReport(j); optimal(j); if (L.before) { $("opt-box").hidden = false; $("opt-box").insertAdjacentHTML("afterbegin", `<div class="bar"><button class="btn2" id="op-back" type="button">Bring back the file before the change</button></div>`); $("op-back").onclick = () => L.restore(); } };
 
 // ---------------------------------------------------------------- data and settings of an estimation
-const panel = $("est-box"), SITE = "../../", KNOWN = { us_small_demeaned: ["dsge-guide/data/us_small_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], us_medium_demeaned: ["dsge-guide/data/us_medium_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], est_data: ["teaching/dsge-modelling/code/data/est_data.csv", "simulated data of the DSGE course"], hab_data: ["teaching/dsge-modelling/code/data/hab_data.csv", "simulated data of the DSGE course"] };
+const panel = $("est-box"), SITE = L.at("../../"), KNOWN = { us_small_demeaned: ["dsge-guide/data/us_small_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], us_medium_demeaned: ["dsge-guide/data/us_medium_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], est_data: ["teaching/dsge-modelling/code/data/est_data.csv", "simulated data of the DSGE course"], hab_data: ["teaching/dsge-modelling/code/data/hab_data.csv", "simulated data of the DSGE course"] };
 let DATA = null, seen = null, want = null; const FETCHED = {};
 const plain = t => t.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(\/\/|%)[^\n]*/g, " ");
 function read(mod) {
