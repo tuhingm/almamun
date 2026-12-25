@@ -921,6 +921,15 @@ class Estimation:
             self.future = (np.mean(means, 0), *np.percentile(np.concatenate(cloud), [100 * (1 - self.conf) / 2, 100 * (1 + self.conf) / 2], axis=0))
         self.irfs = (q.mean(0), *np.percentile(q, [100 * (1 - self.conf) / 2, 100 * (1 + self.conf) / 2], axis=0)) if len(paths) else None
 
+    def scenario(self, paths, shocks, periods, conf=None):
+        """Conditional forecast from the end of the data at the estimate; paths in the units of the data."""
+        m, like = self.m, self.like; like.loglik(self.best, keep=True); q = like.last; sol = q["sol"]; part = S._part("methods"); a, P = like.tail
+        n = len(sol["P"]); base = np.array(sol["z"], float); base[like.obs] = q["d"]
+        show = list(dict.fromkeys([*m.observed, *paths, *[v for v in self.shown if v in m.endo]]))
+        out = part.conditional(m.names, m.exo, sol, q["Sig"], base, a[:n], P[:n, :n], paths, shocks, min(200, max(max((len(p) for p in paths.values()), default=1), periods)), conf or self.conf, show)
+        k = min(24, len(like.Y)); out.update(start="the end of the data", data={v: [S._n(x) for x in like.Y[-k:, i]] for i, v in enumerate(m.observed)}, first=len(like.Y) - k + 1)
+        return out
+
     def result(self):
         m, like, n_ = self.m, self.like, S._n
         lst = lambda a: [n_(v) for v in a]
@@ -976,6 +985,8 @@ class Estimation:
                 mean, low, high = self.irfs
                 est["irfs"] = [{"variable": v, "shock": e, "values": lst(mean[:, i, j]), "low": lst(low[:, i, j]), "high": lst(high[:, i, j])} for j, e in enumerate(m.exo) for i, v in enumerate(self.names)]
         res["estimation"] = est
+        if "conditional_forecast" in m.later:
+            paths, names, periods, conf = S._part("methods").read_paths(m); res["conditional_forecast"] = self.scenario(paths, names, periods, conf)
         f = lambda v, d=4: f"{v:>12.{d}f}" if v is not None else f"{'':>12}"
         log = ["OES browser solver: " + ("Bayesian estimation" if self.bayes else "maximum likelihood estimation") + f" of a linearized DSGE model", "", f"Data: {self.file}, {len(like.Y)} periods, observed: {', '.join(m.observed)}",
                f"Log likelihood at the {est['at']}: {value:.4f}", *([f"Log posterior at the mode: {-self.fmode:.4f}", f"Log data density (Laplace): {self.laplace:.4f}"] if self.bayes else [])]

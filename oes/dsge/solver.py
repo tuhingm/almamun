@@ -512,11 +512,11 @@ BLOCKS = {"model", "initval", "endval", "histval", "steady_state_model", "shocks
           "mshocks", "optim_weights", "osr_params_bounds", "occbin_constraints", "moment_calibration", "irf_calibration", "verbatim", "epilogue", "ramsey_constraints", "matched_moments",
           "shock_groups", "conditional_forecast_paths", "heteroskedastic_shocks", "generate_irfs", "perfect_foresight_controlled_paths"}
 # solved in methods.py
-LATER = {"identification", "simul", "perfect_foresight_setup", "perfect_foresight_solver", "estimation", "varobs", "occbin_setup", "occbin_solver", "occbin_graph", "osr", "osr_params", "discretionary_policy"}
-LATER_BLOCKS = {"endval", "histval", "mshocks", "estimated_params", "estimated_params_init", "estimated_params_bounds", "optim_weights", "osr_params_bounds", "occbin_constraints"}
+LATER = {"identification", "simul", "perfect_foresight_setup", "perfect_foresight_solver", "estimation", "varobs", "occbin_setup", "occbin_solver", "occbin_graph", "osr", "osr_params", "discretionary_policy", "conditional_forecast", "plot_conditional_forecast"}
+LATER_BLOCKS = {"endval", "histval", "mshocks", "estimated_params", "estimated_params_init", "estimated_params_bounds", "optim_weights", "osr_params_bounds", "occbin_constraints", "conditional_forecast_paths"}
 DYNARE_ONLY = {"perfect_foresight_with_expectation_errors_setup": "a perfect-foresight simulation with expectation errors", "perfect_foresight_controlled_paths": "controlled paths", "ramsey_policy": "ramsey_policy (use ramsey_model with stoch_simul)",
                "dynare_sensitivity": "sensitivity analysis", "sensitivity": "sensitivity analysis", "method_of_moments": "the method of moments", "extended_path": "the extended path method",
-               "markov_switching": "Markov switching", "ms_estimation": "Markov switching", "varexo_det": "deterministic exogenous variables", "forecast": "forecasts", "conditional_forecast": "conditional forecasts", "shock_decomposition": "a shock decomposition",
+               "markov_switching": "Markov switching", "ms_estimation": "Markov switching", "varexo_det": "deterministic exogenous variables", "forecast": "forecasts", "shock_decomposition": "a shock decomposition",
                "evaluate_planner_objective": "planner welfare", "homotopy_setup": "homotopy", "change_type": "change_type", "trend_var": "trend variables", "bvar_density": "BVARs"}
 IGNORED = {"resid", "model_info", "model_diagnostics", "write_latex_dynamic_model", "write_latex_static_model", "write_latex_original_model", "write_latex_definitions", "write_latex_parameter_table",
            "save_params_and_steady_state", "print_bytecode_dynamic_model", "collect_latex_files", "dynatype", "dynasave"}
@@ -612,7 +612,7 @@ class Model:
                 self.welfare = True
             elif head == "shock_decomposition" and "estimation" in self.later:
                 continue                                        # every estimation comes with it
-            elif head in ("evaluate_planner_objective", "shock_decomposition", "forecast", "conditional_forecast", "dynare_sensitivity", "sensitivity") and (self.runs or self.later):
+            elif head in ("evaluate_planner_objective", "shock_decomposition", "forecast", "dynare_sensitivity", "sensitivity") and (self.runs or self.later):
                 self.notes.append(f"Line {line}: {DYNARE_ONLY[head]} is not computed here.")
             elif head in DYNARE_ONLY:
                 raise NeedsDynare(f"Line {line}: this file uses {DYNARE_ONLY[head]}, which needs full Dynare.")
@@ -1398,6 +1398,18 @@ def go_on(seconds, stop=False):
     except (ModError, np.linalg.LinAlgError) as e:
         out = {"ok": False, "error": str(e), "log": ""}
     return json.dumps({"running": False, "result": out})
+
+
+def scenario_json(spec):
+    """For the page: a conditional forecast from the end of the data with the last estimation. spec: paths, shocks, periods."""
+    import json
+    try:
+        q = json.loads(spec)
+        return json.dumps({"ok": True, "conditional_forecast": JOB.scenario(q["paths"], q["shocks"], int(q.get("periods", 12)))})
+    except (ModError, NeedsDynare) as e:
+        return json.dumps({"ok": False, "error": str(e)})
+    except AttributeError:
+        return json.dumps({"ok": False, "error": "Run the estimation again, then set the path."})
 
 
 def run_json(text, files=None, settings=None):

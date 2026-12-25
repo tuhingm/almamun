@@ -114,7 +114,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="kicker">OES · DSGE practice</div>
 <h1>DSGE Lab: Dynare online</h1>
 <p class="lead">Build your own model, or start from a guide model and change its equations or parameters, and <b>solve it in your browser</b>. You write an ordinary Dynare file and get the steady state, the Blanchard-Kahn check, impulse responses and moments, with the same numbers as Dynare 6. Each model links to its page in the <a href="../../dsge-guide/index.html">DSGE Guide</a>. The <a href="../../teaching/dsge-modelling/index.html">DSGE Modelling course</a> and the <a href="../../dsge-book/index.html">book</a> teach the same models, lecture by lecture.</p>
-<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>49 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
+<div class="hstats"><div><b>Dynare files</b><span>real .mod syntax</span></div><div><b>In-browser</b><span>nothing to install, nothing uploaded</span></div><div><b>50 models</b><span>checked against Dynare 6</span></div><div><b>Free</b><span>and open source</span></div></div>
 </div></section>
 
 <main class="wrap">
@@ -613,7 +613,7 @@ function advise(j) {
   $("res-notes").innerHTML += `<p style="margin:3px 0"><b>What to try:</b> ${tips.join("; ") || "change the policy rule or the shares of sticky prices and wages"}. The stability map below shows which values work.</p>`; $("res-notes").hidden = false;
 }
 const HEARD = [];
-const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, quick: mods => ask({ cmd: "quick", mods }), designer: null, onResult: null,
+const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, quick: mods => ask({ cmd: "quick", mods }), scenario: spec => ask({ cmd: "scenario", spec }), designer: null, onResult: null,
   open(m, text) { current = { ...m, original: text }; setContext(current); $("mod").value = text; editedByHand = false; drawModels(); },
   keepAs(name) { if (last && (last.irfs || []).length) PIN = { name, irfs: last.irfs, from: last }; },
   async compare(name, other) { let o = null; await busy("Solving both models…", async () => { o = await solve(other); if (!o.ok) throw new Error(`${name}: ${o.error}`); if (!(o.irfs || []).length) throw new Error(`${name} has no unique stable solution, so there is nothing to compare.`); }); if (!o || !o.ok || !(o.irfs || []).length) return; await run(); PIN = { name, irfs: o.irfs, from: o }; drawIrfs(); },

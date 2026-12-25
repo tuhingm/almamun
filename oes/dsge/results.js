@@ -89,7 +89,7 @@ ${compared(e)}
 ${e.rows.some(r => r.density) ? `<h3>Prior and posterior densities</h3>${key([[BLUE, "Posterior"], [ORANGE, "Prior", true]])}<div class="charts">${e.rows.map(r => dens(r)).join("")}</div>` : ""}
 ${e.irfs ? Object.entries(irf).map(([s, D], i) => `${i ? "" : `<h3>Impulse responses with ${ci}% bands</h3><p class="hint">Mean and ${ci}% interval over draws from the posterior, for a shock of one standard deviation, in the units of the model.</p>`}<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(s)}</b></p><div class="charts">${D.map(d => cell(d.variable, [{ y: d.values, color: BLUE, name: "Mean" }], { band: { low: d.low, high: d.high }, zero: true, word: "Quarter" })).join("")}</div>`).join("") : ""}
 <h3>Data and one-step-ahead prediction</h3>${key([["#5b6880", "Data"], [BLUE, "Prediction one period ahead", true]])}<div class="charts">${e.observed.map(v => cell(v, [{ y: e.fitted[v], color: BLUE, dash: true, name: "Prediction", w: 1.3 }, { y: e.data[v], color: "#5b6880", name: "Data", w: 1.3 }], { from, sub: `root mean squared error ${f(e.rmse[v])}` })).join("")}</div>
-${future(e, ci)}
+${future(e, ci)}${pathForm(j)}<div id="cf-out">${onPath(j.conditional_forecast)}</div>
 <h3>Smoothed shocks</h3><div class="charts">${Object.entries(e.smoothed_shocks).map(([v, y]) => cell(v, [{ y, color: BLUE, name: v, w: 1.3 }], { from })).join("")}</div>
 <h3>Historical decomposition</h3><div class="unit"><label for="es-ser">Series:</label><select id="es-ser">${e.observed.map(v => `<option${v === S ? " selected" : ""}>${esc(v)}</option>`).join("")}</select><label for="es-span">Periods:</label><select id="es-span"><option value="0">All ${n}</option>${[40, 80].filter(k => k < n).map(k => `<option value="${k}"${EST.span === k ? " selected" : ""}>Last ${k}</option>`).join("")}</select></div>
 ${key(names.map((k, i) => [PAL[i % PAL.length], k, "area"]).concat([["#111", `${S}, deviation from its mean in the model`]]))}<div class="chart dl-wide">${chart([{ y: e.data[S].slice(cut).map(v => v === null ? null : v - e.constant[S]), color: "#111", name: S, w: 1.2 }], { stack: names.map((k, i) => ({ name: k, y: hist[k].slice(cut), color: PAL[i % PAL.length] })), from: from + cut, wide: window.innerWidth > 700 })}</div>
@@ -101,6 +101,34 @@ function outlook(e, v, i) {
   return [[{ y: [...gap, join, ...v.mean], color: BLUE, name: "Forecast", dash: true }, { y: past, color: "#5b6880", name: "Data", w: 1.3 }], { band: { low, high }, from: e.periods - k + 1 }];
 }
 const future = (e, ci) => !e.forecast ? "" : `<h3>Forecast of the next ${e.forecast.periods} periods</h3><p class="hint">Mean and ${ci}% interval: the shocks of the future${e.draws ? ", the state of the economy and the parameters are" : " and the state of the economy are"} uncertain. The option forecast=12 of estimation sets another horizon.</p>${key([["#5b6880", "Data"], [BLUE, "Forecast", true]])}<div class="charts">${e.forecast.variables.map((v, i) => cell(v.name, ...outlook(e, v, i))).join("")}</div>`;
+// a forecast on a path that the user fixes: from the end of the data (after an estimation) or from the steady state (conditional_forecast in the file)
+const least = v => v.toLocaleString("en-US", { maximumFractionDigits: 4 }).replace("-", "−");
+function charted(c, v) {
+  const D = c.data || {}, past = D[v.name], end = c.data ? c.first + Object.values(D)[0].length : 1;
+  if (!past) return [[{ y: v.mean, color: BLUE, name: "On the path" }, { y: v.without, color: ORANGE, name: "Without the path", dash: true, w: 1.4 }], { band: { low: v.low, high: v.high }, from: end }];
+  const k = past.length, gap = Array(k - 1).fill(null), join = [...past].reverse().find(x => x !== null) ?? null, fill = a => [...past.map(x => x ?? join ?? a[0]), ...a];
+  return [[{ y: [...gap, join, ...v.mean], color: BLUE, name: "On the path" }, { y: [...gap, join, ...v.without], color: ORANGE, name: "Without the path", dash: true, w: 1.4 }, { y: past, color: "#5b6880", name: "Data", w: 1.3 }], { band: { low: fill(v.low), high: fill(v.high) }, from: c.first }];
+}
+const pathText = c => `${Object.entries(c.paths).map(([v, p]) => `${v} follows ${p.length > 8 ? p.slice(0, 8).map(least).join(", ") + ", …" : p.map(least).join(", ")}`).join("; ")}. The shock${c.shocks.length > 1 ? "s" : ""} ${c.shocks.join(", ")} bring${c.shocks.length > 1 ? "" : "s"} ${Object.keys(c.paths).length > 1 ? "them" : "it"} there, a surprise in every period.`;
+const implied = c => { const n = Math.max(...Object.values(c.paths).map(p => p.length)); return [["Period", ...c.implied.flatMap(q => [q.name, `${q.name}, in standard deviations`])], Array.from({ length: n }, (_, t) => [String(t + 1), ...c.implied.flatMap(q => [f(q.values[t]), q.std ? f(q.values[t] / q.std, 2) : "–"])])]; };
+const onPath = c => !c ? "" : `<h3>Conditional forecast from ${esc(c.start)}</h3><p class="hint">${esc(pathText(c))} Shaded: ${Math.round(100 * c.conf)}% interval from the other shocks${c.random_after === false ? "" : "; after the path ends all shocks are random again"}.</p>${key([...(c.data ? [["#5b6880", "Data"]] : []), [BLUE, "On the path"], [ORANGE, "Without the path", true]])}<div class="charts">${c.variables.map(v => cell(v.name, ...charted(c, v))).join("")}</div>${table(...implied(c))}<div class="bar"><button class="btn2" id="cf-csv" type="button">Conditional forecast (CSV)</button></div>`;
+const guess = (list, re) => list.find(v => re.test(v)) || list[list.length - 1];
+function pathForm(j) {
+  const e = j.estimation; if (j.solver !== "browser" || !e.forecast) return ""; const v = guess(e.observed, /^(int(erest)?|rate|ffr|fedfunds|policy.*|[ri](_?(obs|an|ann|n|t))?)$/i), sh = guess(Object.keys(e.smoothed_shocks), /(^|_)(r|i|m|mp|em|er)$/i), opt = (a, d) => a.map(x => `<option${x === d ? " selected" : ""}>${esc(x)}</option>`).join("");
+  return `<h3>What if one series follows a path that you choose?</h3><div class="matchform"><label>Series<select id="cf-var">${opt(e.observed, v)}</select></label><label>Values, one per period<input type="text" id="cf-path" autocomplete="off" placeholder="0.5, 0.5, 0.25, 0"></label><label>Shock that moves it<select id="cf-shock">${opt(Object.keys(e.smoothed_shocks), sh)}</select></label><label>Periods to show<input id="cf-n" inputmode="numeric" autocomplete="off" placeholder="12"></label></div><div class="bar"><button class="btn2" id="cf-go" type="button">Compute the conditional forecast</button></div><p class="hint" id="cf-msg" role="status">In the units of the data. The last value of ${esc(v)} is ${least(+([...e.data[v]].reverse().find(x => x !== null) ?? 0).toPrecision(4))}.</p>`;
+}
+function wirePath(j) {
+  const c = j.conditional_forecast; if ($("cf-csv")) $("cf-csv").onclick = () => give(csv(["variable", "period", "mean", "low", "high", "without_path"], c.variables.flatMap(v => v.mean.map((x, h) => [v.name, (c.data ? c.first + c.data[Object.keys(c.data)[0]].length - 1 : 0) + h + 1, x, v.low[h], v.high[h], v.without[h]]))), slug() + "_conditional_forecast.csv", "text/csv");
+  if (!$("cf-go")) return; const msg = $("cf-msg"), last = () => { const y = j.estimation.data[$("cf-var").value]; msg.textContent = `In the units of the data. The last value of ${$("cf-var").value} is ${least(+([...y].reverse().find(x => x !== null) ?? 0).toPrecision(4))}.`; };
+  $("cf-var").onchange = last; if (c && c.typed) { $("cf-var").value = c.typed[0]; $("cf-path").value = c.typed[1]; $("cf-shock").value = c.typed[2]; $("cf-n").value = c.typed[3]; }
+  $("cf-go").onclick = async () => {
+    const typed = [$("cf-var").value, $("cf-path").value, $("cf-shock").value, $("cf-n").value], path = typed[1].replace(/[−–]/g, "-").split(/[;,\s]+/).filter(Boolean).map(Number);
+    if (!path.length || path.some(v => !isFinite(v)) || path.length > 100) { msg.textContent = "Write one number for each period, separated by commas, for example 0.5, 0.5, 0.25."; $("cf-path").focus(); return; }
+    msg.textContent = "Computing…"; $("cf-go").disabled = true;
+    try { const q = await L.scenario({ paths: { [typed[0]]: path }, shocks: [typed[2]], periods: parseInt(typed[3], 10) || 12 }); if (!q.ok) throw new Error(q.error); j.conditional_forecast = { ...q.conditional_forecast, typed }; draw(j, true); $("cf-out").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    catch (x) { msg.textContent = x.message; $("cf-go").disabled = false; }
+  };
+}
 const futureTable = (e, ci) => [["Variable", "Periods ahead", "Mean", `${ci}% low`, `${ci}% high`], e.forecast.variables.flatMap(v => v.mean.map((x, h) => [v.name, String(h + 1), f(x), f(v.low[h]), f(v.high[h])]))];
 let writer = null; const word = () => window.OESReport ? Promise.resolve() : writer = writer || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../report.js?v=20261224i"; s.onload = ok; s.onerror = () => { writer = null; no(new Error("The file writer could not be downloaded.")); }; document.head.append(s); });
 async function picture(items, cols = 3) {      // items: [title, svg text]; one black-and-white figure as PNG
@@ -118,6 +146,7 @@ async function report(j) {
   if (e.draws) await F("Prior (dashed) and posterior (solid) densities", e.rows.map(r => [r.name, dens(r, { mono: true }).match(/<svg[\s\S]*<\/svg>/)[0]]), 3);
   if (e.irfs) { const by = {}; e.irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d)); for (const [s, D] of Object.entries(by)) await F(`Responses to a shock ${s} of one standard deviation: posterior mean and ${ci}% interval`, D.map(d => [d.variable, chart([{ y: d.values, name: "" }], { band: { low: d.low, high: d.high }, zero: true, mono: true })]), 3); }
   if (e.forecast) { await F(`Forecast of the next ${e.forecast.periods} periods (dashed) with ${ci}% interval`, e.forecast.variables.map((v, i) => { const [a, o] = outlook(e, v, i); return [v.name, chart(a, { ...o, mono: true })]; }), 3); T("Forecast", ...futureTable(e, ci)); }
+  const c = j.conditional_forecast; if (c) { P(`Conditional forecast from ${c.start}: ${pathText(c)} The other shocks give the ${Math.round(100 * c.conf)}% interval.`); await F("Conditional forecast (solid, with interval) and forecast without the path (dashed)", c.variables.map(v => { const [a, o] = charted(c, v); return [v.name, chart(a, { ...o, mono: true })]; }), 3); T("Shocks that bring the series on the path", ...implied(c)); }
   await F("Smoothed shocks", Object.entries(e.smoothed_shocks).map(([v, y]) => [v, chart([{ y, name: v, w: 1 }], { mono: true, from: 1 })]), 3);
   const v = j.variance_decomposition; if (v) { blocks.push({ k: "h", text: "3. Properties of the estimated model" }); T("Share of the variance explained by each shock, in percent (HP-filtered, λ = 1600)", ["Variable", ...v.shocks], v.variables.map((x, i) => [x, ...v.share[i].map(q => f(100 * q, 1))])); }
   blocks.push({ k: "h", text: "Dynare file" }, { k: "code", text: j.mod || L.mod() });
@@ -151,8 +180,8 @@ const identification = q => `<h3>Identification</h3><p class="hint">Local identi
 // ---------------------------------------------------------------- everything together
 function draw(j, stay) {
   const y = stay ? window.scrollY : 0; CHARTS = [];
-  box.innerHTML = [j.simulation && simulation(j), j.estimation && estimation(j), j.policy && policy(j.policy), j.identification && identification(j.identification), j.welfare && welfare(j.welfare), j.second_order && second(j.second_order)].filter(Boolean).join(""); box.hidden = !box.innerHTML;
-  if (j.simulation) wireSimulation(j); if (j.estimation) wireEstimation(j); if (stay) window.scrollTo(0, y);
+  box.innerHTML = [j.simulation && simulation(j), j.estimation && estimation(j), !j.estimation && onPath(j.conditional_forecast), j.policy && policy(j.policy), j.identification && identification(j.identification), j.welfare && welfare(j.welfare), j.second_order && second(j.second_order)].filter(Boolean).join(""); box.hidden = !box.innerHTML;
+  if (j.simulation) wireSimulation(j); if (j.estimation) wireEstimation(j); if (j.estimation || j.conditional_forecast) wirePath(j); if (stay) window.scrollTo(0, y);
   $("irf-block").hidden = !!((j.simulation || j.second_order || j.identification) && !(j.irfs || []).length); $("irf-title").textContent = j.estimation ? `Impulse responses at the ${j.estimation.at}` : "Impulse responses"; $("irf-order").hidden = !(j.irfs || []).some(d => d.first_order);
 }
 L.extra = j => { SIM.all = false; if (j.estimation) remember(j); draw(j); };
