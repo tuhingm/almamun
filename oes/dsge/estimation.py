@@ -467,7 +467,7 @@ class Search:
         both, low = np.isfinite(lo) & np.isfinite(hi), np.isfinite(lo) & ~np.isfinite(hi)
         up = ~np.isfinite(lo) & np.isfinite(hi)
         self.kind = np.where(both, 0, np.where(low, 1, np.where(up, 2, 3)))
-        self.u = self.back(np.asarray(x0, float)); self.v = f(x0); self.H = None; self.fails, self.done, self.rounds, self.first = 0, False, 0, self.v
+        self.u = self.back(np.asarray(x0, float)); self.v = f(x0); self.H = None; self.fails, self.done, self.rounds, self.gain = 0, False, 0, math.inf
 
     def back(self, x):
         with np.errstate(all="ignore"):
@@ -480,22 +480,42 @@ class Search:
             return np.choose(self.kind, [self.lo + (np.where(np.isfinite(self.hi), self.hi, 0) - np.where(np.isfinite(self.lo), self.lo, 0)) * s, self.lo + e, self.hi - e, u])
 
     def g(self, u, v):
+        """Gradient: one-sided differences while the steps still gain much, central differences near the mode."""
         out = np.zeros(len(u))
         for i in range(len(u)):
             h = 1e-5 * max(1.0, abs(u[i]))
+            if self.gain > 0.05:
+                a = u.copy(); a[i] += h / 10; fa = self.f(self.out(a))
+                if fa < NO:
+                    out[i] = (fa - v) / (h / 10)
+                    continue
             a, b = u.copy(), u.copy(); a[i] += h; b[i] -= h
             fa, fb = self.f(self.out(a)), self.f(self.out(b))
             out[i] = (fa - fb) / (2 * h) if fa < NO and fb < NO else (fa - v) / h if fa < NO else (v - fb) / h if fb < NO else 0.0
         return out
 
+    def start(self, u, v):
+        """Gradient, and a diagonal guess of the inverse curvature from wider steps in every direction."""
+        G, H = np.zeros(len(u)), np.zeros(len(u))
+        for i in range(len(u)):
+            h, c = 3e-3, 0.0
+            for _ in range(3):
+                a, b = u.copy(), u.copy(); a[i] += h; b[i] -= h; fa, fb = self.f(self.out(a)), self.f(self.out(b))
+                if fa < NO and fb < NO:
+                    G[i], c = (fa - fb) / (2 * h), (fa + fb - 2 * v) / h ** 2
+                    break
+                h /= 10
+            H[i] = 1 / min(max(c, 0.3), 1e8) if c > 0 else 1 / max(3.0, abs(G[i]))
+        return G, np.diag(H)
+
     def step(self):
         """One iteration."""
         u, v = self.u, self.v
         if self.H is None:
-            self.G = self.g(u, v); self.H = np.eye(len(u)) / max(1.0, np.linalg.norm(self.G)); self.fresh = True
+            self.G, self.H = self.start(u, v); self.fresh = True
         d = -self.H @ self.G
         if d @ self.G >= 0:
-            d = -self.G / max(1.0, np.linalg.norm(self.G)); self.H = np.eye(len(u)) / max(1.0, np.linalg.norm(self.G)); self.fresh = True
+            self.G, self.H = self.start(u, v); self.fresh = True; d = -self.H @ self.G
         big = np.max(np.abs(d))
         if big > 2:
             d *= 2 / big
@@ -513,12 +533,14 @@ class Search:
                 self.u, self.v = u + t * d, w
             if self.fresh and self.fails >= 1 or self.fails >= 3:
                 self.done = True
-            self.fails += 1; self.H = None
+            self.fails += 1; self.H = None; self.gain = 0.0
             return
+        if self.gain > 0.05 >= v - w:                               # from here on central differences: start again with them
+            self.u, self.v, self.gain, self.H = u + t * d, w, 0.0, self.H; self.G = self.g(self.u, self.v)
+            return
+        self.gain = v - w if self.gain > 0.05 else 0.0
         new = u + t * d; G2 = self.g(new, w); s, y = new - u, G2 - self.G; sy = s @ y
         if sy > 1e-12:
-            if self.fresh:
-                self.H = np.eye(len(u)) * sy / (y @ y)
             Hy = self.H @ y; self.H = self.H + (1 + y @ Hy / sy) * np.outer(s, s) / sy - (np.outer(Hy, s) + np.outer(s, Hy)) / sy
         self.fresh = False
         self.u, self.v, self.G = new, w, G2
@@ -696,18 +718,24 @@ class Estimation:
             except (S.ModError, ValueError, ZeroDivisionError, OverflowError) as e:
                 why += "A state variable has a unit root; the filter starts from the stationary distribution, so use growth rates or stationary variables." if str(e) == "unit root" else str(e)
             raise S.ModError(why)
-        if not self.no_search:
-            s = Search(like.cost, x, lo, hi); v0 = s.v
-            while not s.done:
-                s.step(); yield "Searching for the " + ("posterior mode" if self.bayes else "maximum of the likelihood") + f" (step {s.rounds}, {'log posterior' if self.bayes else 'log likelihood'} {-s.v:.2f})", min(0.95, s.rounds / (8 * len(x)))
-            x = s.out(s.u); self.steps = s.rounds
-        self.mode, self.fmode = x, like.cost(x)
-        width = np.array([q.sd if q.sd is not None and math.isfinite(q.sd) else max(0.1 * abs(v), 1e-3) for q, v in zip(pr, x)])
-        for H, sh in hessian(like.cost, x, self.fmode, lo, hi, width):
-            yield "Curvature at the mode", sh
-        e, U = np.linalg.eigh((H + H.T) / (2 * np.outer(1 / width, 1 / width)))          # in units of the prior standard deviation
-        self.weak = bool(e.min() < 0.01); e = np.maximum(e, 1e-3)
-        self.cov = (U / e) @ U.T * np.outer(width, width); self.mode_sd = np.sqrt(np.diag(self.cov))
+        width = lambda x: np.array([q.sd if q.sd is not None and math.isfinite(q.sd) else max(0.1 * abs(v), 1e-3) for q, v in zip(pr, x)])
+        self.steps, self.again = 0, 0
+        while True:
+            if not self.no_search:
+                s = Search(like.cost, x, lo, hi)
+                while not s.done:
+                    s.step(); yield "Searching for the " + ("posterior mode" if self.bayes else "maximum of the likelihood") + f" (step {self.steps + s.rounds}, {'log posterior' if self.bayes else 'log likelihood'} {-s.v:.2f})", min(0.95, s.rounds / (8 * len(x)))
+                x = s.out(s.u); self.steps += s.rounds
+            self.mode, self.fmode, w = x, like.cost(x), width(x)
+            for H, sh in hessian(like.cost, x, self.fmode, lo, hi, w):
+                yield "Curvature at the mode", sh
+            e, U = np.linalg.eigh((H + H.T) / (2 * np.outer(1 / w, 1 / w)))              # in units of the prior standard deviation
+            self.weak = bool(e.min() < 0.01); e = np.maximum(e, 1e-3)
+            self.cov = (U / e) @ U.T * np.outer(w, w); self.mode_sd = np.sqrt(np.diag(self.cov))
+            better = yield from self.tune(x, lo, hi)
+            if better is None or self.no_search or self.again >= 4:
+                break
+            x = better; self.again += 1                             # a random step found a higher point: search on from there
         k = len(x)
         self.laplace = 0.5 * k * math.log(2 * math.pi) + 0.5 * np.linalg.slogdet(self.cov)[1] - self.fmode
         self.draws = None
@@ -726,21 +754,30 @@ class Estimation:
         v = self.m.par[q.names[0]] if q.kind == "param" else math.sqrt(self.m.cov.get(("var", q.names[0], q.names[0]), 0.01)) if q.kind == "stderr" else 0.0
         return v
 
-    def sample(self, x, lo, hi):
-        """Random-walk Metropolis-Hastings. The scale is tuned to about 30% acceptance before the draws that are kept."""
+    def tune(self, x, lo, hi):
+        """Random steps around the mode set the size of the proposals (about 30% are accepted). Returns a point that is clearly better than the mode, or None."""
         cost, rng, k = self.like.cost, self.rng, len(x)
         L = np.linalg.cholesky(self.cov); c = self.first_scale or 2.38 / math.sqrt(k)
-        inside = lambda y: np.all(y > lo) and np.all(y < hi)
-        y, v, warm = x.copy(), self.fmode, max(200, min(1000, self.draws_wanted // 10)); got = 0
-        for i in range(warm):
-            w = y + c * (L @ rng.standard_normal(k)); f = cost(w) if inside(w) else NO
+        y, v, top, n = x.copy(), self.fmode, (self.fmode, x), max(200, min(1000, self.draws_wanted // 10)) if self.draws_wanted else 150
+        for i in range(n):
+            w = y + c * (L @ rng.standard_normal(k)); f = cost(w) if np.all(w > lo) and np.all(w < hi) else NO
             p = math.exp(min(0.0, v - f)) if f < NO else 0.0
             if rng.random() < p:
                 y, v = w, f
+            if f < top[0]:
+                top = (f, w)
             c *= math.exp((p - 0.3) * 6 / (i + 10) ** 0.6)
             if i % 10 == 0:
-                yield "Tuning the size of the steps", i / warm
-        self.scale, n, C = c, self.draws_wanted, self.chains
+                yield "Looking around the mode", i / n
+        self.scale = c
+        return top[1] if top[0] < self.fmode - 0.02 else None
+
+    def sample(self, x, lo, hi):
+        """Random-walk Metropolis-Hastings from starting points around the mode."""
+        cost, rng, k, c = self.like.cost, self.rng, len(x), self.scale
+        L = np.linalg.cholesky(self.cov)
+        inside = lambda y: np.all(y > lo) and np.all(y < hi)
+        n, C = self.draws_wanted, self.chains
         X, V, A = np.zeros((C, n, k)), np.zeros((C, n)), np.zeros(C)
         at = []
         for j in range(C):                                       # spread starting points around the mode
