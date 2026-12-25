@@ -186,7 +186,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <p class="sub" id="res-sub"></p>
 <div class="notes" id="res-notes" hidden></div>
 <div class="metrics" id="metrics"></div>
-<div id="rep-bar" hidden><h3>Download the model and its results</h3><p class="hint">The reports hold the equations, the parameters, the steady state and all results of this run.</p><div class="bar"><button class="btn2" data-rep="docx" type="button">Word</button><button class="btn2" data-rep="pdf" type="button">PDF</button><button class="btn2" data-rep="tex" type="button">LaTeX</button><button class="btn2" data-rep="xlsx" type="button">Tables (Excel)</button><button class="btn2" data-rep="fig" type="button">Charts (PNG and SVG)</button><button class="btn2" data-rep="mod" type="button">Dynare file (.mod)</button><button class="btn2" data-rep="zip" type="button">Everything (.zip)</button></div><p class="hint" id="rep-msg" role="status"></p>
+<div id="rep-bar" hidden><h3>Download the model and its results</h3><p class="hint">The reports hold the equations, the parameters, the steady state and all results of this run.</p><div id="rep-get"></div>
 <details class="rx" id="eq-box"><summary>Equations of the model</summary><div class="dz-paper" id="eq-out"></div></details></div>
 <div id="more" hidden></div>
 
@@ -830,6 +830,7 @@ wake();
 <script src="modequations.js?v=20261225e" defer></script>
 <script src="derivation.js?v=20261225e" defer></script>
 <script src="designer-page.js?v=20261225e" defer></script>
+<script src="downloads.js?v=20261225e" defer></script>
 <script src="results.js?v=20261225e" defer></script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
 <script src="../../assets/js/nav-dropdown.js" defer></script>

@@ -18,7 +18,7 @@ T = 300                                                  # length of the sequenc
 P0 = dict(r=2.0, debt=60.0, gov=20.0, transfers=5.0, sigma=1.0, nu=1.0, rho_e=0.966, sd_e=0.5, n_e=7, n_a=200, a_min=0.0, htm=0.0, mpc=None,
           price="flexible", kappa_p=0.1, wage="sticky", kappa_w=0.03, profits="labor",
           rule="taylor", phi_pi=1.5, phi_y=0.0, rho_i=0.0, bonds="nominal", phi_b=0.1, now=0.0, tax="income")
-SHOCKS = {"m": "Monetary policy", "g": "Government purchases", "tr": "Transfers to households", "a": "Productivity", "b": "Demand (patience)", "up": "Price markup", "uw": "Wage markup"}
+SHOCKS = {"m": "Monetary policy", "g": "Government purchases", "tr": "Transfers to households", "a": "Productivity", "b": "Patience (less demand)", "up": "Price markup", "uw": "Wage markup"}
 
 
 class HankError(Exception):
