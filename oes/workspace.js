@@ -39,9 +39,11 @@ function buildIndex() {
   INDEX = O.models.map(m => ({kind: "model", id: m.id, name: m.name, tag: m.group, text: plain(`${m.name} ${m.group} ${m.id.replace(/_/g, " ")} ${ALSO[m.id] || ""}`)}));
   INDEX.push({kind: "link", id: "scenario/index.html", url: "scenario/index.html", name: "Equation systems and scenarios", tag: "Macro models", text: plain("equation systems scenarios simulation simulate macroeconometric model structural identities simultaneous equations eviews model object baseline policy scenario what if forecast two stage least squares 2sls klein multiplier")});
   INDEX.push({kind: "link", id: "hank/index.html", url: "hank/index.html", name: "HANK Lab: models with unequal households", tag: "Macro models", text: plain("hank heterogeneous agent new keynesian tank rank propensity to consume mpc income risk wealth distribution bewley aiyagari huggett sequence space jacobian multiplier")});
+  INDEX.push({kind: "link", id: "hank/index.html#est", url: "hank/index.html#est", name: "Estimate a HANK model with your data", tag: "Macro models", text: plain("estimate estimation bayesian hank rank tank heterogeneous agent likelihood sequence space posterior shocks historical decomposition forecast")});
   if (!LIB) return;
   const add = (name, tag, url, more) => INDEX.push({kind: "link", id: url, url, name, tag, text: plain(`${name} ${tag} dsge dynare ${more || ""}`)});
   add("DSGE Lab: build and run your own model", "DSGE", "dsge/index.html", "mod builder");
+  add("Derivation of a DSGE model in Word, PDF or LaTeX", "DSGE Lab", "dsge/index.html", "derive derivation lagrangian first order conditions optimization problem equations report paper appendix download"); add("Equations and linearized form of a .mod file", "DSGE Lab", "dsge/index.html", "typeset equations word latex linearize linearise log-linear report");
   LIB.models.forEach(m => add(m.name, "DSGE Lab", "dsge/index.html#model=" + m.id, `${m.topic} ${m.blurb}`));
   LIB.guide.forEach(g => add(g.name, "DSGE Guide", "../" + g.url));
   LIB.lectures.forEach(l => add(l.name, "DSGE lecture " + l.n, "../" + l.url, l.part));
