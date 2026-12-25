@@ -91,7 +91,7 @@ y_{it} = \mu_i + \beta_1' x_{it}\,\mathbf{1}(q_{it} \le \gamma) + \beta_2' x_{it
 <h2 id="s2"><span class="stepno">Step 2</span>Load the data and look at the threshold variable</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;crime4.csv&quot;).read()
 df = pd.read_csv(&quot;crime4.csv&quot;)

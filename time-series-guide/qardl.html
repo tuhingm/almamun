@@ -112,7 +112,7 @@ Q_\tau(\Delta y_t \mid \mathcal F_{t-1}, \Delta x_t) = c(\tau) + \rho(\tau)\,y_{
 <h2 id="s2"><span class="stepno">Step 2</span>Estimates</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;dividends_earnings.csv&quot;).read()
 spec = dict(y=&quot;log_real_dividend&quot;, x=[&quot;log_real_earnings&quot;], time=&quot;year&quot;, p=&quot;auto&quot;, boot=200)

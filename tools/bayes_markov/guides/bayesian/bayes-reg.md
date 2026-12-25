@@ -43,7 +43,7 @@ We estimate the log-wage equation by Bayesian linear regression with a Zellner g
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("wage2.csv").read()
 df = pd.read_csv("wage2.csv")

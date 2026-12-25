@@ -137,7 +137,7 @@ y_t = \alpha + x_t'\beta + \varepsilon_t,\qquad \varepsilon_t\sim N(0,\sigma^2_\
 <p>We estimate the effect of California's Proposition 99 (1989) on cigarette sales per capita with a Bayesian synthetic control (Zorell and Zwick 2026). California's sales in 1963-1988 are regressed on those of 36 donor states without large tobacco programmes or cigarette-tax increases, using a spike-and-slab prior that selects donors (prior inclusion probability 0.5, Zellner g-prior) and a prior R-squared of 0.85 for the noise variance. The counterfactual for 1989-1992 is the posterior predictive distribution of this regression. We compare it with the classic synthetic control, whose weights are non-negative and sum to one, and assess it with placebo tests on every donor state.</p>
 </div>
 <h2 id="s2"><span class="stepno">Step 2</span>Step 1: pre-tests</h2>
-<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;prop99.csv&quot;).read()
 spec = dict(outcome=&quot;packs&quot;, treat=&quot;prop99&quot;, unit=&quot;state&quot;, time=&quot;year&quot;)

@@ -36,7 +36,7 @@ We estimate a global VAR (Pesaran, Schuermann and Weiner 2004; Dees, di Mauro, P
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 df = pd.read_csv("gvar_growth.csv")
 print(df.groupby("country")[["log_gdp_pc", "saving_rate", "output"]].mean().round(2))

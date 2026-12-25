@@ -42,7 +42,7 @@ We test for cointegration between log real dividends and log real earnings per s
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("dividends_earnings.csv").read()
 spec = dict(y="log_real_dividend", x=["log_real_earnings"], time="year", trend="c", sims=1000)

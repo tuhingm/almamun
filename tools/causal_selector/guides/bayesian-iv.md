@@ -46,7 +46,7 @@ We estimate the elasticity of intertemporal substitution (EIS) from the log-line
 ## Step 1: pre-tests
 
 ```python
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("euler.csv").read()
 spec = dict(outcome="cons_growth", treat="real_rate", instruments=["inflation_l2", "cons_growth_l2", "income_growth_l2"], time="date")

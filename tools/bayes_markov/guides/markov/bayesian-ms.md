@@ -43,7 +43,7 @@ We model U.S. quarterly GNP growth as a two-regime Markov-switching regression w
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("hamilton_gnp.csv").read()
 d = pd.read_csv("hamilton_gnp.csv")

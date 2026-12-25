@@ -149,7 +149,7 @@ x_{it} = \lambda_i' f_t + e_{it}, \qquad f_t = A_1 f_{t-1} + \dots + A_p f_{t-p}
 </tbody>
 </table>
 <h2 id="s2"><span class="stepno">Step 2</span>Step 1: pre-tests</h2>
-<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;nowcast_us.csv&quot;).read()
 spec = dict(monthly=[&quot;ip_growth&quot;, &quot;unrate_change&quot;, &quot;cpi_inflation&quot;, &quot;sp500_return&quot;, &quot;baa_spread&quot;, &quot;term_spread&quot;, &quot;m2_growth&quot;],

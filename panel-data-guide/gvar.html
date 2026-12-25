@@ -91,7 +91,7 @@ x_{it} = a_{i0} + a_{i1} t + \sum_{l=1}^{p}\Phi_{il}\,x_{i,t-l} + \Lambda_{i0}\,
 <h2 id="s2"><span class="stepno">Step 2</span>Data and weights</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 df = pd.read_csv(&quot;gvar_growth.csv&quot;)
 print(df.groupby(&quot;country&quot;)[[&quot;log_gdp_pc&quot;, &quot;saving_rate&quot;, &quot;output&quot;]].mean().round(2))

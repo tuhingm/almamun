@@ -141,7 +141,7 @@ p(\pi\mid\sigma_v^2)\propto\left(\frac{\pi'Z'Z\pi}{\sigma_v^2}\right)^{-(k-2)/2}
 <p>We estimate the elasticity of intertemporal substitution (EIS) from the log-linear consumption Euler equation, regressing quarterly US consumption growth on the ex-post real Treasury-bill rate, 1959Q4-2009Q3. Because the real rate is correlated with the expectational error, we instrument it with second lags of inflation, consumption growth and income growth (Yogo 2004). As these instruments are known to be weak for the EIS, we report the Bayesian IV estimator of Giannone, Lenza and Primiceri (2026), whose prior is flat on the concentration parameter, alongside 2SLS, LIML and the weak-instrument-robust Anderson-Rubin and conditional likelihood ratio confidence sets.</p>
 </div>
 <h2 id="s2"><span class="stepno">Step 2</span>Step 1: pre-tests</h2>
-<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;euler.csv&quot;).read()
 spec = dict(outcome=&quot;cons_growth&quot;, treat=&quot;real_rate&quot;, instruments=[&quot;inflation_l2&quot;, &quot;cons_growth_l2&quot;, &quot;income_growth_l2&quot;], time=&quot;date&quot;)

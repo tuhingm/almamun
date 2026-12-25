@@ -92,7 +92,7 @@ y_{i,t+h} = \alpha_{i,h} + \delta_{t,h} + \beta_h\, s_{i,t} + \gamma_h' x_{i,t} 
 <h2 id="s2"><span class="stepno">Step 2</span>Load the panel and check its structure</h2>
 <div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 from statsmodels.tsa.stattools import adfuller
 
 data = open(&quot;cigar.csv&quot;).read()

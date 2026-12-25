@@ -44,7 +44,7 @@ We forecast the one-day 99% value at risk and expected shortfall of the market i
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("crspday.csv").read()
 d = pd.read_csv("crspday.csv")

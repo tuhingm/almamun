@@ -34,7 +34,7 @@ We test whether the market factor prices three industry portfolios by regressing
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("capm.csv").read()
 d = pd.read_csv("capm.csv")

@@ -144,7 +144,7 @@ b = \frac{\operatorname{Cov}(z_t, u_t)}{\operatorname{Cov}(z_t, u_{1t})}
 </tbody>
 </table>
 <h2 id="s2"><span class="stepno">Step 2</span>Step 1: pre-tests</h2>
-<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+<div class="cell"><div class="cell-label">Python</div><pre class="code"><code>import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open(&quot;monetary_proxy.csv&quot;).read()
 spec = dict(vars=[&quot;ffr&quot;, &quot;log_ip&quot;, &quot;log_cpi&quot;, &quot;credit_spread&quot;], shock=&quot;ffr&quot;, instrument=&quot;mp_shock&quot;,

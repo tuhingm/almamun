@@ -43,7 +43,7 @@ We estimate a panel VAR in GDP growth and unemployment for 14 OECD countries, 19
 ```python
 import numpy as np
 import pandas as pd
-import oes_engine as oes            # pip install -e open-econometric-systems/oes-engine
+import oes_engine as oes            # the engine is the folder oes/engine of this website
 
 data = open("garrett.csv").read()
 df = pd.read_csv("garrett.csv")
