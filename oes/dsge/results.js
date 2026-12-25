@@ -142,7 +142,7 @@ async function picture(items, cols = 3) {      // items: [title, svg text]; one 
 /* nt: numbers the tables; H: starts a main section of the report. A model of the designer comes with the problems of its agents and the derivation. */
 const source = mod => [L.designer].find(x => x && x.report && x.report(mod)) || null;      // the form that wrote this file
 async function modelPart(j, nt, H) {
-  const mod = j.mod || L.mod(), values = {}, from = source(mod), own = from ? from.report(mod) : null;
+  const mod = j.mod || L.mod(); if (L.designer && L.designer.ready) await L.designer.ready(); const values = {}, from = source(mod), own = from ? from.report(mod) : null;
   (j.parameters || []).forEach(x => values[x.name] = x.value); (j.steady_state || []).forEach(x => values[x.name] = x.value);
   if (own) { j.own = true; const M = OESModelMath, end = own.blocks.findIndex(b => b.k === "h" && b.text === "References"), ask = text => H ? [{ k: "p", text }] : []; j.refs = end < 0 ? [] : own.blocks.slice(end + 1); const all = own.blocks.slice(0, end < 0 ? undefined : end), more = [];
     if (from.size() <= 80) { if (!j.lin) try { j.lin = await L.equations(mod, values); } catch (x) { j.lin = {}; } if (j.lin.ok && j.lin.terms && !j.lin.linear) more.push(...ask("Close to this steady state the model can be written as a linear system. Which equations does this system contain?"), { k: "h", text: "Linearized model" }, ...OESModEquations.linear(j.lin, { sym: (from.hats ? from.hats() : OESModEquations.hatted(from.symbols())), n: Math.max(...all.map(b => b.n && b.k === "eq" ? b.n : 0)), plain: !!(j.simulation && j.simulation.kind !== "occbin") })); }

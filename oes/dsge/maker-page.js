@@ -11,7 +11,7 @@ async function go(n) {
   const f = form();
   if (n === 1) { mark(1); to(f ? $(f) : $("s-model")); return; }
   if (n === 2) { mark(2); if (!f) { to($("s-edit")); return; } const tab = FORMS[f][2] && $(f).querySelector(FORMS[f][2]); if (tab) tab.click(); to($(FORMS[f][1])); return; }
-  if (!solved()) { const b = $(f ? FORMS[f][0] : "run"); if (b.disabled) { to(b, "center"); return; } await L.run(); if (!solved()) return; }
+  if (!solved()) { const b = $(f ? FORMS[f][0] : "run"); if (b.disabled) { to(b, "center"); return; } if (f) await L.designer.ready(); await L.run(); if (!solved()) return; }
   mark(n); if (n === 3) { to($("results")); return; }
   if (n === 4) { const e = $("ef"); if (e) e.open = true; to(e || $("results")); return; }
   to($("rep-bar"));
