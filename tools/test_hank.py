@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Designed and implemented by Dr Tuhin Al Mamun.
 Compares the HANK Lab (oes/hank/hank.py) with sequence-jacobian, the package of Auclert, Bardoczy, Rognlie and Straub:
-the steady state of the household, the Jacobians of consumption and savings, and the responses of the whole economy.
+the steady state of the household, the Jacobians of consumption and savings, the responses of the whole economy, and the likelihood of data.
 
     pip install sequence-jacobian
     python3 tools/test_hank.py"""
@@ -14,7 +14,11 @@ from sequence_jacobian.hetblocks import hh_sim
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "oes/hank"))
+sys.path.insert(1, str(pathlib.Path(__file__).resolve().parents[1] / "oes/dsge"))
+import estimation  # noqa: E402
 import hank as K  # noqa: E402
+import hank_data as D  # noqa: E402
+from sequence_jacobian import estimation as sj_est  # noqa: E402
 
 bad = 0
 
@@ -121,4 +125,25 @@ for k in ("r", "Z", "b"):
         a = (1 + r) * a + A * dr[t] + dz[t] - c[t]
     g[k] = max(euler, float(np.max(np.abs(a - c[-1] / r)))) / 1e-3                            # what is left finances the consumption after the horizon
 say("household without risk", g, 1e-6)
+
+# the estimation: likelihood against the package, shocks and forecasts against the formula for normal variables, and the way back from simulated data
+D.link(K, estimation); rng = np.random.default_rng(4); n, N = 180, D.N; true = {"kappa_w": 0.05, "phi_pi": 1.6, "rho_i": 0.6}
+for model in ("hank", "rank", "tank"):
+    q = {"model": model, "parameters": true, "estimate": ["kappa_w", "phi_pi", "rho_i"], "shocks": ["m", "b", "up"], "draws": 0, "series": [{"name": v, "measure": v, "values": [0.0] * n} for v in ("dy", "pi4", "i4")]}
+    j = D.Job(q); th = np.array([true[k] for k in q["estimate"]] + [0.5, 0.4, 0.8, 0.3, 0.6, 0.5]); M = j.like.responses(th); e = rng.standard_normal((n + N, 3)); y = np.array([[sum(M[o, :, h] @ e[t + N - h] for h in range(N)) for o in range(3)] for t in range(n)]); y[5, 1] = y[60, 0] = np.nan
+    for i, x in enumerate(q["series"]):
+        x["values"] = [None if np.isnan(v) else float(v) for v in y[:, i]]
+    j = D.Job(q); L = j.like; full = np.where(np.isfinite(L.Y), L.Y, 0.0); L2 = D.Likelihood(L.p, L.ss, L.J, L.priors, L.shocks, [{"measure": x["measure"], "values": list(full[:, i])} for i, x in enumerate(q["series"])], L.sym)
+    S = sj_est.all_covariances(M.transpose(2, 0, 1).copy(), np.ones(3)); VI = np.linalg.inv(sj_est.build_full_covariance_matrix(S, np.zeros(3), n)); X1 = np.tile(np.eye(3), (n, 1)); G = X1.T @ VI @ X1; mu = np.linalg.solve(G, X1.T @ VI @ L2.Y.ravel())                 # the means are integrated out
+    theirs = sj_est.log_likelihood(L2.Y - mu, S) - 0.5 * (L2.Y.size - 3) * np.log(2 * np.pi) - 0.5 * np.linalg.slogdet(G)[1]; gaps = {"likelihood": abs(theirs - L2.loglik(th)) / abs(theirs)}
+    # by hand: observations, shocks and the unknown means (with a very wide prior) as one long normal vector
+    P = n + 8; X = np.zeros((P * 3, (P + N) * 3))
+    for t in range(P):
+        for h in range(N):
+            X[t * 3:t * 3 + 3, (t + N - h) * 3:(t + N - h) * 3 + 3] = M[:, :, h]
+    see = np.r_[np.isfinite(L.Y).ravel(), np.zeros(24, bool)]; U = np.tile(np.eye(3), (P, 1)); V = X @ X.T + 1e5 * U @ U.T; w = np.linalg.solve(V[np.ix_(see, see)], L.Y.ravel()[see[:n * 3]]); shocks, parts, mean, sd, mu = L.smooth(th); by = (X[see].T @ w).reshape(P + N, 3)[N:N + n]
+    var = V[n * 3:, n * 3:] - V[n * 3:][:, see] @ np.linalg.solve(V[np.ix_(see, see)], V[see][:, n * 3:]); gaps.update(shocks=float(np.abs(shocks - by).max()), forecast=float(np.abs(mean.ravel() - V[n * 3:][:, see] @ w).max()), band=float(np.abs(sd.ravel() - np.sqrt(np.diag(var))).max())); say(f"estimation, {model}: likelihood and shocks", gaps, 1e-4)
+    while not j.done:
+        j.step(5)
+    r = j.result(); off = {x["key"]: abs(x["mode"] - v) / x["mode_std"] for x, v in zip(r["rows"], th)}; say(f"estimation, {model}: std. errors from the truth", off, 3.5)
 print(f"{bad} differ"); sys.exit(bool(bad))

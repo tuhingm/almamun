@@ -55,8 +55,8 @@ class Likelihood:
 
     def __init__(self, p, ss, J, priors, shocks, series, sym):
         self.sym = sym; self.p, self.ss, self.J, self.priors, self.shocks, self.calls = p, ss, {k: v[:N, :N] for k, v in J.items()}, priors, shocks, 0
-        self.measures = [s["measure"] for s in series]; Y = np.array([[np.nan if v is None else float(v) for v in s["values"]] for s in series]).T; self.mean = np.nanmean(Y, 0); self.Y = Y - self.mean
-        self.T, self.k = self.Y.shape; self.see = np.isfinite(self.Y).ravel(); self.y = self.Y.ravel()[self.see]; self.powers = np.arange(N)
+        self.measures = [s["measure"] for s in series]; Y = np.array([[np.nan if v is None else float(v) for v in s["values"]] for s in series]).T; self.mean = np.nanmean(Y, 0); self.Y = Y - self.mean        # a first centering; the means themselves are unknown
+        self.T, self.k = self.Y.shape; self.see = np.isfinite(self.Y).ravel(); self.y = self.Y.ravel()[self.see]; self.X = np.tile(np.eye(self.k), (self.T, 1))[self.see]; self.powers = np.arange(N)
         t = np.arange(self.T); self.gap = np.minimum(np.abs(t[:, None] - t[None, :]), N); self.after = t[:, None] <= t[None, :]                     # row before column
 
     def put(self, th):
@@ -100,8 +100,9 @@ class Likelihood:
         L, bad = linalg.lapack.dpotrf(V, lower=1)
         if bad:
             return -math.inf
-        w = linalg.solve_triangular(L, self.y, lower=True, check_finite=False)
-        return -0.5 * (float(w @ w) + 2 * float(np.log(np.diag(L)).sum()) + len(w) * math.log(2 * math.pi))
+        # the means of the series have a flat prior and are integrated out: the sample mean of a growth rate would pin down the level at both ends
+        w = linalg.solve_triangular(L, np.column_stack([self.y, self.X]), lower=True, check_finite=False); r, Z = w[:, 0], w[:, 1:]; G = Z.T @ Z; b = Z.T @ r
+        return -0.5 * (float(r @ r - b @ np.linalg.solve(G, b)) + 2 * float(np.log(np.diag(L)).sum()) + float(np.linalg.slogdet(G)[1]) + (len(r) - self.k) * math.log(2 * math.pi))
 
     def logprior(self, th):
         return sum(q.logpdf(float(v)) for q, v in zip(self.priors, th))
@@ -120,15 +121,16 @@ class Likelihood:
     def smooth(self, th, ahead=8):
         """Expected shocks given all data, the part of every series that each shock explains, and a forecast."""
         R = self.responses(th); A = self.autocov(R); T, k, m = self.T, self.k, len(self.shocks); V = self.covariance(A, T + ahead); see = np.r_[self.see, np.zeros(ahead * k, bool)]
-        c = linalg.cho_factor(V[np.ix_(see, see)], lower=True); w = np.zeros((T + ahead) * k); w[see] = linalg.cho_solve(c, self.y); mean = V[T * k:][:, see] @ w[see]; B = V[T * k:][:, see]; var = np.diag(V)[T * k:] - np.einsum("ij,ji->i", B, linalg.cho_solve(c, B.T))
+        c = linalg.cho_factor(V[np.ix_(see, see)], lower=True); VX = linalg.cho_solve(c, self.X); G = np.linalg.inv(self.X.T @ VX); mu = G @ (VX.T @ self.y); w = np.zeros((T + ahead) * k); w[see] = linalg.cho_solve(c, self.y - self.X @ mu)
+        B = V[T * k:][:, see]; Xf = np.tile(np.eye(k), (ahead, 1)); mean = Xf @ mu + B @ w[see]; A = Xf - B @ VX; var = np.diag(V)[T * k:] - np.einsum("ij,ji->i", B, linalg.cho_solve(c, B.T)) + np.einsum("ij,jk,ik->i", A, G, A)
         W = w[:T * k].reshape(T, k); shocks = np.zeros((T, m)); Rk = R[:, :, :min(T, N)]                                                  # E[e_j(t) | y] = sum over s >= t of R(s - t) w(s)
         for t in range(T):
             h = min(T - t, N); shocks[t] = np.einsum("ojh,ho->j", Rk[:, :, :h], W[t:t + h])
         parts = np.zeros((T, k, m + 1))
         for t in range(T):
             h = min(t + 1, N); parts[t, :, :m] = np.einsum("ojh,hj->oj", Rk[:, :, :h], shocks[t::-1][:h])
-        parts[:, :, m] = np.where(np.isfinite(self.Y), self.Y - parts[:, :, :m].sum(2), 0.0)
-        return shocks, parts, mean.reshape(ahead, k), np.sqrt(np.maximum(var, 0)).reshape(ahead, k)
+        parts[:, :, m] = np.where(np.isfinite(self.Y), self.Y - mu - parts[:, :, :m].sum(2), 0.0)
+        return shocks, parts, mean.reshape(ahead, k), np.sqrt(np.maximum(var, 0)).reshape(ahead, k), mu
 
 
 class Job:
@@ -169,7 +171,7 @@ class Job:
                 x = np.array(paths); self.irfs = (x.mean(0), *np.percentile(x, [5, 95], axis=0)) if len(paths) else None
 
             def result(self):
-                n_, lst, like = Settings._n, lambda a: [Settings._n(v) for v in a], self.like; value, prior_ = like.loglik(self.best), like.logprior(self.best); shocks, parts, mean, sd = like.smooth(self.best); rows = []
+                n_, lst, like = Settings._n, lambda a: [Settings._n(v) for v in a], self.like; value, prior_ = like.loglik(self.best), like.logprior(self.best); shocks, parts, mean, sd, mu = like.smooth(self.best); rows = []
                 for i, p in enumerate(self.priors):
                     label = LABEL.get(p.names[0]) or (f"Persistence: {K.SHOCKS[p.names[0][4:]].lower()}" if p.kind == "rho" else f"Std. deviation: {K.SHOCKS[p.names[0]].lower()}")
                     r = {"name": label, "key": p.names[0], "kind": p.kind, "prior": p.shape, "prior_mean": n_(p.mean), "prior_std": n_(p.sd), "mode": n_(self.mode[i]), "mode_std": n_(self.mode_sd[i])}; a, b = (float(p.dist.ppf(0.005)), float(p.dist.ppf(0.995))) if p.dist is not None else (0.1 * p.mean, 3 * p.mean)
@@ -178,7 +180,7 @@ class Job:
                     px, py = p.curve(max(a, p.support[0]) + 1e-9, min(b, p.support[1]) - 1e-9); r["prior_density"] = [lst(px), lst(py)]; rows.append(r)
                 z = like.paths(self.best); names = [s["name"] for s in self.series]; R = like.responses(self.best); share = (R ** 2).sum(2); w = 1.6448536269514722
                 out = {"model": self.model, "rows": rows, "periods": like.T, "series": names, "measures": [MEASURES[m][0] for m in like.measures], "missing": int((~like.see).sum()), "log_likelihood": n_(value), "log_prior": n_(prior_), "log_posterior_mode": n_(-self.fmode), "laplace": n_(self.laplace), "weak": self.weak,
-                       "at": "posterior mean" if self.draws is not None else "posterior mode", "conf": self.conf, "evaluations": like.calls, "seconds": round(time.time() - self.t0, 1), "shocks": {K.SHOCKS[s]: lst(shocks[:, j]) for j, s in enumerate(self.shocks)}, "data": {v: lst(like.Y[:, i]) for i, v in enumerate(names)}, "mean": lst(like.mean),
+                       "at": "posterior mean" if self.draws is not None else "posterior mode", "conf": self.conf, "evaluations": like.calls, "seconds": round(time.time() - self.t0, 1), "shocks": {K.SHOCKS[s]: lst(shocks[:, j]) for j, s in enumerate(self.shocks)}, "data": {v: lst(like.Y[:, i] - mu[i]) for i, v in enumerate(names)}, "mean": lst(like.mean + mu),
                        "history": {v: {**{K.SHOCKS[s]: lst(parts[:, i, j]) for j, s in enumerate(self.shocks)}, "Before the data": lst(parts[:, i, -1])} for i, v in enumerate(names)}, "variance": {v: [n_(100 * q) for q in share[i] / share[i].sum()] for i, v in enumerate(names)}, "shock_names": [K.SHOCKS[s] for s in self.shocks],
                        "forecast": [{"name": v, "mean": lst(mean[:, i] + like.mean[i]), "low": lst(mean[:, i] + like.mean[i] - w * sd[:, i]), "high": lst(mean[:, i] + like.mean[i] + w * sd[:, i])} for i, v in enumerate(names)],
                        "irfs": [{"shock": K.SHOCKS[s], "variable": v, **({"values": lst(self.irfs[0][a, j]), "low": lst(self.irfs[1][a, j]), "high": lst(self.irfs[2][a, j])} if self.draws is not None and self.irfs else {"values": lst(K.UNIT[v] * z[v][:41, j])})} for j, s in enumerate(self.shocks) for a, v in enumerate(SHOW)]}
