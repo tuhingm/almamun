@@ -35,6 +35,7 @@ const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, 
 let INDEX = [];
 function buildIndex() {
   INDEX = O.models.map(m => ({kind: "model", id: m.id, name: m.name, tag: m.group, text: plain(`${m.name} ${m.group} ${m.id.replace(/_/g, " ")} ${ALSO[m.id] || ""}`)}));
+  INDEX.push({kind: "link", id: "scenario/index.html", url: "scenario/index.html", name: "Equation systems and scenarios", tag: "Macro models", text: plain("equation systems scenarios simulation simulate macroeconometric model structural identities simultaneous equations eviews model object baseline policy scenario what if forecast two stage least squares 2sls klein multiplier")});
   if (!LIB) return;
   const add = (name, tag, url, more) => INDEX.push({kind: "link", id: url, url, name, tag, text: plain(`${name} ${tag} dsge dynare ${more || ""}`)});
   add("DSGE Lab: build and run your own model", "DSGE", "dsge/index.html", "mod builder");

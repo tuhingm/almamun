@@ -113,5 +113,5 @@ for f, d in [("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_d
                "o=struct();q=load('model/Output/model_mode.mat');o.lap=oo_.MarginalDensity.LaplaceApproximation;o.f=q.fval;o.sm=oo_.SmoothedShocks;",
                {"oesdata.m": "".join(f"{n.strip()}=[{' '.join(x[i] for x in rows[1:])}]';\n" for i, n in enumerate(rows[0]))})
     sm = max(np.max(np.abs(arr(o["sm"][k]).ravel() - arr(r["smoothed_shocks"][k]))) for k in o["sm"])
-    say("estimation " + f.split("/")[-1], {"mode": max(0.0, -o["f"] - r["log_posterior_mode"]), "smoothed shocks": float(sm)}, 2e-4, f"log posterior {r['log_posterior_mode']:.6f}, Dynare {-o['f']:.6f}; Laplace {r['laplace']:.3f}, Dynare {o['lap']:.3f}; {took:.0f} s")
+    say("estimation " + f.split("/")[-1], {"mode": max(0.0, -o["f"] - r["log_posterior_mode"]), "smoothed shocks": float(sm)}, 2e-4, f"log posterior {r['log_posterior_mode']:.6f}, Dynare {-o['f']:.6f}; Laplace {r['laplace']:.3f}, Dynare {arr(o['lap'] if o['lap'] is not None else np.nan):.3f}; {took:.0f} s")
 print(f"{bad} differ"); sys.exit(bool(bad))
