@@ -357,7 +357,7 @@ class Likelihood:
         if len(P) == 0:
             V = np.zeros((0, 0))
         elif self.lik_init == 2:
-            V = 10 * np.eye(len(P))
+            V = np.zeros((len(P), len(P)))                       # set in wide(), as in Dynare
         else:
             V, A = Q.copy(), T
             for _ in range(60):                                  # stationary variance, by doubling
@@ -368,22 +368,37 @@ class Likelihood:
                     break
                 A = A @ A
         E = self.Y - d
-        value = self.filter(E, T, Z, Q, C, F0, V)
+        if self.lik_init == 2 and len(P):
+            a, V, first = self.wide(E[0], P, np.diag(me).diagonal())
+            value = first + self.filter(E, T, Z, Q, C, F0, V, a, 1)
+            if keep:
+                self.a1 = a
+        else:
+            value = self.filter(E, T, Z, Q, C, F0, V)
         if keep:
             self.last = dict(sol=sol, Sig=Sig, me=me, T=T, R=R, Z=Z, D=D, V=V, E=E, d=d)
         return value
 
-    def filter(self, E, T, Z, Q, C, F0, P):
+    def wide(self, v, P, me):
+        """lik_init=2 as in Dynare: in period 1 every variable has variance 10. Returns the state after period 1 and the first term."""
+        g, a, V = np.isfinite(v), np.zeros(len(P)), 10.0 * np.eye(len(P))
+        F = 10.0 + me[g]
+        for i, o in enumerate(self.obs):
+            if g[i] and o in P:
+                k = list(P).index(o); a[k] = 10 / (10 + me[i]) * v[i]; V[k, k] = 10 - 100 / (10 + me[i])
+        return a, V, -0.5 * float(np.log(F).sum() + g.sum() * math.log(2 * math.pi) + (v[g] ** 2 / F).sum()) if self.presample < 1 else 0.0
+
+    def filter(self, E, T, Z, Q, C, F0, P, a0=None, start=0):
         """Log likelihood; the state is the vector of predetermined variables of the period before."""
         n, k = E.shape
-        m, a, out, steady = len(T), np.zeros(len(T)), 0.0, False
+        m, a, out, steady = len(T), np.zeros(len(T)) if a0 is None else a0, 0.0, False
         l2 = math.log(2 * math.pi)
         if not m:                                                  # no state variables: independent periods
             T, Z, Q, C, P, a, m = np.zeros((1, 1)), np.zeros((k, 1)), np.zeros((1, 1)), np.zeros((1, k)), np.zeros((1, 1)), np.zeros(1), 1
         if self.full:
             A, W, limit = np.asfortranarray(np.vstack([T, Z])), np.block([[Q, C], [C.T, F0]]), 1e-10 * max(1e-300, np.abs(P).max())
             At = A.T
-            for t in range(n):
+            for t in range(start, n):
                 if not steady:
                     X = A @ P @ At + W
                     L, bad = POTRF(X[m:, m:], 1)
@@ -403,7 +418,7 @@ class Likelihood:
                     out -= 0.5 * (ld + float(w @ w))
                 a = T @ a + B.T @ w
             return float(out) if math.isfinite(out) else -math.inf
-        for t in range(n):
+        for t in range(start, n):
             v = E[t] - Z @ a; g = np.isfinite(v)
             if g.any():
                 v = v[g]; Zg = Z[g]; PZ = P @ Zg.T; F = Zg @ PZ + F0[np.ix_(g, g)]; F = (F + F.T) / 2
@@ -443,7 +458,9 @@ class Likelihood:
         TT, ZZ = np.block([[T, R], [np.zeros((ne, nP + ne))]]), np.hstack([Z, D])
         QQ = np.zeros((nP + ne,) * 2); QQ[nP:, nP:] = q["Sig"]
         P = QQ.copy(); P[:nP, :nP] = q["V"]; a = np.zeros(nP + ne); H = np.diag(q["me"])
-        store = []
+        store, wide = [], self.lik_init == 2 and nP > 0
+        if wide:                                                   # period 1 is the starting point
+            a[:nP] = self.a1; first, E = E[0], E[1:]
         for e in E:
             g = np.isfinite(e); Zg = ZZ[g]; v = e[g] - Zg @ a
             F = Zg @ P @ Zg.T + H[np.ix_(g, g)]; Fi = np.linalg.pinv((F + F.T) / 2) if g.any() else F
@@ -456,6 +473,10 @@ class Likelihood:
         one = np.full(E.shape, np.nan)
         for t, s in enumerate(store):
             one[t] = ZZ @ s[0]
+        if wide:
+            idx, g = {v: k for k, v in enumerate(q["sol"]["P"])}, np.isfinite(first); f = 10.0 + q["me"]
+            back = np.array([(first[i] - 10 * (r[idx[o]] if o in idx else 0.0)) / f[i] if g[i] else 0.0 for i, o in enumerate(self.obs)])
+            out = np.vstack([np.r_[np.full(nP, np.nan), q["Sig"] @ (R.T @ r[:nP] + D.T @ back)], out]); one = np.vstack([np.zeros(len(self.obs)), one])
         return out[:, :nP], out[:, nP:], one
 
 
@@ -693,6 +714,7 @@ class Estimation:
             self.draws_wanted = 0
         self.drop, self.conf, self.no_search = num("mh_drop", 0.5), num("mh_conf_sig", num("conf_sig", 0.9)), num("mode_compute", 5) == 0
         self.irf = int(num("irf", 40)); self.first_scale = num("mh_jscale", 0) if s.get("draws") is None else 0
+        self.starts = min(20, max(1, int(s.get("starts") or 1)))
         self.seed = int(s.get("seed", 1)); self.rng = np.random.default_rng(self.seed)
         self.done, self.stage, self.share, self.stop, self.t0 = False, "Reading the model and the data", 0.0, False, time.time()
         self.work = self.run()
@@ -733,13 +755,32 @@ class Estimation:
                 why += "A state variable has a unit root; the filter starts from the stationary distribution, so use growth rates or stationary variables." if str(e) == "unit root" else str(e)
             raise S.ModError(why)
         width = lambda x: np.array([q.sd if q.sd is not None and math.isfinite(q.sd) else max(0.1 * abs(v), 1e-3) for q, v in zip(pr, x)])
-        self.steps, self.again = 0, 0
+        self.steps, self.again, self.modes = 0, 0, []
+        def search(x, where=""):
+            s = Search(like.cost, x, lo, hi)
+            while not s.done:
+                s.step(); yield "Searching for the " + ("posterior mode" if self.bayes else "maximum of the likelihood") + f" ({where}step {self.steps + s.rounds}, {'log posterior' if self.bayes else 'log likelihood'} {-s.v:.2f})", min(0.95, s.rounds / (8 * len(x)))
+            self.steps += s.rounds
+            return s.v, s.out(s.u)
         while True:
             if not self.no_search:
-                s = Search(like.cost, x, lo, hi)
-                while not s.done:
-                    s.step(); yield "Searching for the " + ("posterior mode" if self.bayes else "maximum of the likelihood") + f" (step {self.steps + s.rounds}, {'log posterior' if self.bayes else 'log likelihood'} {-s.v:.2f})", min(0.95, s.rounds / (8 * len(x)))
-                x = s.out(s.u); self.steps += s.rounds
+                v, x = yield from search(x, f"start 1 of {self.starts}, " if self.starts > 1 and not self.again else "")
+                if self.starts > 1 and not self.again:
+                    self.modes = [v]
+                    for k in range(1, self.starts):                # other starting points: the best of ten draws each
+                        pool = []
+                        for i in range(200):
+                            y = inside(np.array([q.draw(self.rng) if self.bayes else a + 0.5 * max(abs(a), 0.05) * self.rng.standard_normal() for q, a in zip(pr, self.x0)])); f = like.cost(y)
+                            if f < NO:
+                                pool.append((f, i, y))
+                            if len(pool) >= 10:
+                                break
+                            if i % 20 == 0:
+                                yield f"Looking for starting point {k + 1} of {self.starts}", i / 200
+                        if pool:
+                            f, y = yield from search(min(pool)[2], f"start {k + 1} of {self.starts}, "); self.modes.append(f)
+                            if f < v:
+                                v, x = f, y
             self.mode, self.fmode, w = x, like.cost(x), width(x)
             for H, sh in hessian(like.cost, x, self.fmode, lo, hi, w):
                 yield "Curvature at the mode", sh
@@ -864,8 +905,11 @@ class Estimation:
         # history: the part of every observed series that comes from each shock
         T, nP = len(shocks), len(sol["P"]); parts = np.zeros((T, len(o), len(m.exo) + 1))
         for j in range(len(m.exo) + 1):
-            s = np.zeros(nP) if j < len(m.exo) else states[0]
-            for t in range(T):
+            wide = like.lik_init == 2 and nP > 0
+            s = np.zeros(nP) if j < len(m.exo) else states[1 if wide else 0]
+            if wide and j == len(m.exo):
+                parts[0, :, j] = np.where(np.isfinite(q["E"][0]), q["E"][0] * 10 / (10 + q["me"]), 0)
+            for t in range(1 if wide else 0, T):
                 u = shocks[t, j] if j < len(m.exo) else 0.0
                 parts[t, :, j] = q["Z"] @ s + (q["D"][:, j] * u if j < len(m.exo) else 0); s = q["T"] @ s + (q["R"][:, j] * u if j < len(m.exo) else 0)
         put = like.put(self.best)
@@ -892,7 +936,7 @@ class Estimation:
             rows.append(r)
         E = like.Y - (0 if like.demean else 0)
         err = like.Y - (one + q["d"])
-        est = {"method": "Bayesian" if self.bayes else "Maximum likelihood", "file": self.file, "observed": list(m.observed), "periods": len(like.Y), "missing": int(np.sum(~np.isfinite(like.Y))), "rows": rows, "conf": self.conf,
+        est = {"method": "Bayesian" if self.bayes else "Maximum likelihood", "file": self.file, "observed": list(m.observed), "periods": len(like.Y), "presample": like.presample, "wide": like.lik_init == 2, "missing": int(np.sum(~np.isfinite(like.Y))), "rows": rows, "conf": self.conf,
                "at": "posterior mean" if self.draws is not None else "posterior mode" if self.bayes else "maximum of the likelihood", "log_likelihood": n_(value), "log_prior": n_(prior) if self.bayes else None,
                "log_posterior_mode": n_(-self.fmode), "laplace": n_(self.laplace) if self.bayes else None, "weak": self.weak, "seconds": round(time.time() - self.t0, 1), "evaluations": like.calls, "seed": self.seed,
                "data": {v: lst(like.Y[:, i]) for i, v in enumerate(m.observed)}, "fitted": {v: lst(one[:, i] + q["d"][i]) for i, v in enumerate(m.observed)}, "rmse": {v: n_(np.sqrt(np.nanmean(err[:, i] ** 2))) for i, v in enumerate(m.observed)},
@@ -913,6 +957,9 @@ class Estimation:
         else:
             log += ["", f"{'PARAMETER':<20}{'START':>12}{'ESTIMATE':>12}{'STD. DEV.':>12}", *[f"{r['name'][:19]:<20}{f(r['start'])}{f(r['mode'])}{f(r['mode_std'])}" for r in rows]]
         res["log"] = "\n".join(log) + "\n\n" + res["log"]
+        if len(self.modes) > 1:
+            est["modes"] = [n_(-v) for v in self.modes]; top = min(self.modes); same = sum(v < top + 0.01 for v in self.modes); what = "log posterior" if self.bayes else "log likelihood"
+            res["notes"].append(f"{same} of the {len(self.modes)} starting points end at the highest {what} ({-top:.2f})." + (f" The others end at {', '.join(f'{-v:.2f}' for v in sorted(self.modes) if v >= top + 0.01)}: the {what} has more than one peak." if same < len(self.modes) else ""))
         if self.weak:
             res["notes"].append("The curvature at the mode is close to zero in some direction: the data and the prior hardly pin down one of the parameters.")
         if self.draws is not None:

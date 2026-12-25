@@ -162,11 +162,26 @@ def _macro_value(expr, defs):
     return v
 
 
+def _no_comments(t):
+    """Blanks in place of the comments; //, % and /* inside quotes or TeX names are text."""
+    out, i, n = [], 0, len(t)
+    while i < n:
+        c, two = t[i], t[i:i + 2]
+        if two == "/*":
+            j = t.find("*/", i + 2); j = n if j < 0 else j + 2; out.append(re.sub(r"[^\n]", " ", t[i:j])); i = j
+        elif two == "//" or c == "%":
+            j = t.find("\n", i); j = n if j < 0 else j; out.append(" " * (j - i)); i = j
+        elif c in '"$' or c == "'" and not re.match(r"[\w)\]'.}]", t[i - 1:i] or " "):
+            j, end = t.find(c, i + 1), t.find("\n", i); j = i if j < 0 or 0 <= end < j else j; out.append(t[i:j + 1]); i = j + 1
+        else:
+            out.append(c); i += 1
+    return "".join(out)
+
+
 def _preprocess(text):
     """Text after the macro commands. The number of lines stays the same: a loop is written out on its first line."""
     text = text.replace("\r\n", "\n").replace("\r", "\n")
-    text = re.sub(r"/\*.*?\*/", _blank, text, flags=re.S)
-    text = re.sub(r"//[^\n]*|%[^\n]*", _blank, text)
+    text = _no_comments(text)
     lines, defs, size = text.split("\n"), {}, 0
     for i, t in enumerate(lines):                  # a command goes on after a backslash at the end of the line
         while re.match(r"\s*@#", lines[i]) and lines[i].rstrip().endswith("\\") and i + 1 < len(lines):
@@ -257,19 +272,85 @@ def _show(v, k):
     return v if isinstance(v, str) else repr(int(v) if v == int(v) else v)
 
 
-def _statements(text):
-    """(line, statement) pairs, split at semicolons outside quotes and TeX names."""
-    out, start, q = [], 0, None
-    for i, c in enumerate(text):
-        if q:
-            q = None if c == q else q
-        elif c == "$" or (c in "'\"" and not re.match(r"[\w)\]']", text[i - 1:i] or " ")):
-            q = c
-        elif c == ";":
-            out.append((start, text[start:i])); start = i + 1
-    if text[start:].strip():
-        out.append((start, text[start:]))
-    return [(text.count("\n", 0, s + len(t) - len(t.lstrip())) + 1, t.strip()) for s, t in out if t.strip()]
+class _Script:
+    """Reads a file as Dynare does: its own commands go up to a semicolon, everything else is MATLAB code and goes up to the end of the line."""
+
+    def __init__(self, text):
+        self.t, self.i = text, 0
+
+    def line(self, i):
+        return self.t.count("\n", 0, i) + 1
+
+    def more(self):
+        while self.i < len(self.t) and (self.t[self.i].isspace() or self.t[self.i] == ";"):
+            self.i += 1
+        return self.i < len(self.t)
+
+    def look(self):
+        """(line, first word, "=" when the word gets a value)"""
+        m = re.compile(r"([A-Za-z_]\w*)?[ \t]*(=(?!=))?").match(self.t, self.i)
+        return self.line(self.i), m.group(1) or "", m.group(2) or ""
+
+    def cut(self, stop):
+        """The end of the text from here: at a character in stop, outside quotes, TeX names and (for MATLAB lines) open brackets."""
+        q, depth, i, t = None, 0, self.i, self.t
+        while i < len(t):
+            c = t[i]
+            if q:
+                if c == q or c == "\n" and stop != ";" and q != "$":
+                    q = None
+            elif c == "$" and stop == ";" or c in "'\"" and not re.match(r"[\w)\]'.}]", t[i - 1:i] or " "):
+                q = c
+            elif c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth = max(0, depth - 1)
+            elif c == ";" and stop == ";":
+                return i
+            elif c == "\n" and stop != ";" and depth == 0 and not t[self.i:i].rstrip().endswith("..."):
+                return i
+            i += 1
+        return i
+
+    def statement(self):
+        a, b = self.i, self.cut(";"); self.i = b + 1
+        return self.line(a), self.t[a:b].strip()
+
+    def native(self):
+        """The MATLAB statements on this line."""
+        a, b = self.i, self.cut("\n"); self.i = b + 1; out, k, depth, q = [], a, 0, None
+        for i in range(a, b + 1):
+            c = self.t[i] if i < b else ";"
+            if q and i < b:
+                q = None if c == q else q
+            elif c in "'\"" and not re.match(r"[\w)\]'.}]", self.t[i - 1:i] or " "):
+                q = c
+            elif c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth = max(0, depth - 1)
+            elif (c == ";" or c == "," and re.match(r"\s*(if|for|while|try|end|else)\b", self.t[k:i])) and depth == 0 or i == b:
+                if self.t[k:i].strip():
+                    out.append((self.line(k + len(self.t[k:i]) - len(self.t[k:i].lstrip())), self.t[k:i].strip()))
+                k = i + 1
+        return out
+
+    def block(self, line, head):
+        """The statements up to 'end;'."""
+        out = []
+        if head == "verbatim":                                 # MATLAB code: only a line "end;" closes it
+            m = re.compile(r"^[ \t]*end[ \t]*;", re.M | re.I).search(self.t, self.i)
+            if not m:
+                raise ModError(f"Line {line}: the {head} block has no 'end;'.")
+            self.i = m.end()
+            return out
+        while self.more():
+            ln, s = self.statement()
+            if s.lower() == "end":
+                return out
+            if s:
+                out.append((ln, s))
+        raise ModError(f"Line {line}: the {head} block has no 'end;'.")
 
 
 def _options(s):
@@ -438,7 +519,12 @@ DYNARE_ONLY = {"perfect_foresight_with_expectation_errors_setup": "a perfect-for
                "markov_switching": "Markov switching", "ms_estimation": "Markov switching", "varexo_det": "deterministic exogenous variables", "forecast": "forecasts", "conditional_forecast": "conditional forecasts", "shock_decomposition": "a shock decomposition",
                "evaluate_planner_objective": "planner welfare", "homotopy_setup": "homotopy", "change_type": "change_type", "trend_var": "trend variables", "bvar_density": "BVARs"}
 IGNORED = {"resid", "model_info", "model_diagnostics", "write_latex_dynamic_model", "write_latex_static_model", "write_latex_original_model", "write_latex_definitions", "write_latex_parameter_table",
-           "close", "clc", "clear", "warning", "disp", "save_params_and_steady_state", "print_bytecode_dynamic_model", "collect_latex_files", "figure", "dynatype", "dynasave"}
+           "save_params_and_steady_state", "print_bytecode_dynamic_model", "collect_latex_files", "dynatype", "dynasave"}
+
+
+COMMANDS = BLOCKS | LATER | LATER_BLOCKS | set(DYNARE_ONLY) | IGNORED | {"var", "varexo", "parameters", "predetermined_variables", "stoch_simul", "ramsey_model", "steady", "check", "planner_objective"}
+FLOW = {"for", "while", "if", "switch", "try", "parfor", "function"}                                                                     # MATLAB, up to an "end"
+NATIVE = {"close", "clc", "clear", "clearvars", "warning", "disp", "figure", "format", "tic", "toc", "hold", "global", "else", "elseif", "otherwise", "case", "catch", "pause", "more", "echo", "return", "load", "rng", "more", "drawnow", "pkg"}
 
 
 class Model:
@@ -446,21 +532,49 @@ class Model:
         self.endo, self.exo, self.par, self.tex = [], [], {}, {}
         self.eqs, self.init, self.ssm, self.cov = [], [], [], {}
         self.linear, self.locals, self.sim, self.varlist, self.ramsey, self.objective = False, {}, None, [], None, None
-        self.check, self.notes, self.predetermined = False, [], set()
+        self.check, self.notes, self.predetermined, self.mults, self.welfare = False, [], set(), [], False
         self.regime, self.steps, self.later, self.tags, self.timed, self.surprise = set(), [], {}, [], [], []      # for methods.py: the order of the commands and what they ask for
-        st, early = _statements(_preprocess(text)), []
-        i = 0
-        while i < len(st):
-            line, s = st[i]; i += 1
-            head = (re.match(r"[A-Za-z_]\w*", s) or [""])[0]
-            rest = s[len(head):].strip()
-            if head in BLOCKS and not rest.startswith("="):
-                body = []
-                while i < len(st) and st[i][1] != "end":
-                    body.append(st[i]); i += 1
-                if i >= len(st):
-                    raise ModError(f"Line {line}: the {head} block has no 'end;'.")
-                i += 1
+        src, early, flow, self.runs = _Script(_preprocess(text)), [], 0, []
+        while src.more():
+            line, head, sign = src.look()
+            known = head in self.endo or head in self.exo or head in self.par; low = head.lower()
+            if sign == "=":
+                for ln, s in src.native() if head not in self.par else [src.statement()]:
+                    q = re.match(r"([A-Za-z_]\w*)\s*=(?!=)(.*)$", s, re.S)
+                    if not q:
+                        continue
+                    if flow and q.group(1) in self.par and not self.runs:
+                        raise NeedsDynare(f"Line {ln}: the parameter {q.group(1)} gets its value inside MATLAB code (a loop or a condition), which needs full Dynare.")
+                    if not self.runs and not self.later:
+                        self.assign(q.group(1), q.group(2), ln)
+                    elif not flow:                                  # after a solution: MATLAB code about its results, or a new value for the next solution
+                        try:
+                            self.assign(q.group(1), q.group(2), ln)
+                        except (ModError, NeedsDynare):
+                            self.skipped(ln)
+                continue
+            if known or low not in COMMANDS:
+                for ln, s in src.native():
+                    if known:
+                        raise ModError(f"Line {ln}: cannot read '{s.split(chr(10))[0][:60]}'. Is a semicolon missing on the line before?")
+                    word = (re.match(r"[A-Za-z_]\w*", s) or [""])[0]
+                    q = re.match(r"set_param_value\s*\(\s*['\"](\w+)['\"]\s*,\s*(.+)\)$", s, re.S)
+                    if q and q.group(1) in self.par and not flow:
+                        self.assign(q.group(1), q.group(2), ln)
+                    elif q and not self.runs:
+                        raise NeedsDynare(f"Line {ln}: the parameter {q.group(1)} gets its value inside MATLAB code (a loop or a condition), which needs full Dynare.")
+                    elif word in FLOW:
+                        flow += 1; self.loops = getattr(self, "loops", []) + [ln]
+                    elif word in ("end", "endif", "endfor", "endwhile"):
+                        flow = max(0, flow - 1)
+                    elif self.runs or self.check or self.later:
+                        self.skipped(ln)
+                    elif not flow and word and word not in NATIVE and not re.match(r"\w+\s*[(.]", s):
+                        raise ModError(f"Line {ln}: cannot read '{s.split(chr(10))[0][:60]}'. Is a semicolon missing on the line before?")
+                continue
+            line, s = src.statement(); rest = s[len(head):].strip(); head = low                  # Dynare reads its keywords in any case
+            if head in BLOCKS:
+                body = src.block(line, head)
                 if head in DYNARE_ONLY:
                     raise NeedsDynare(f"Line {line}: this file uses {DYNARE_ONLY[head]}, which needs full Dynare.")
                 self.steps.append(head)
@@ -468,18 +582,17 @@ class Model:
                     self.later.setdefault(head, []).append((line, _options(rest.strip("()")) if rest else {}, body))
                 else:
                     self.block(head, rest, body, line)
-            elif head in ("var", "varexo", "parameters") and not rest.startswith("="):
+            elif head in ("var", "varexo", "parameters"):
                 self.declare(head, rest, line)
             elif head == "predetermined_variables":
                 early.append((line, re.findall(r"[A-Za-z_]\w*", rest)))
-            elif re.match(r"=(?!=)", rest):
-                self.assign(head, rest[1:], line)
             elif head in ("stoch_simul", "ramsey_model", "steady", "check"):
                 m = re.match(r"(?:\((.*)\))?\s*(.*)$", rest, re.S)
                 opt = _options(m.group(1) or "")
                 self.steps.append(head)
                 if head == "stoch_simul":
                     self.sim, self.varlist = opt, re.findall(r"[A-Za-z_]\w*", re.sub(r"\$[^$]*\$", " ", m.group(2)))
+                    self.runs.append((self.sim, self.varlist, dict(self.par), dict(self.cov)))
                 elif head == "ramsey_model":
                     self.ramsey = opt
                 elif head == "check":
@@ -489,19 +602,18 @@ class Model:
             elif head in LATER:
                 m = re.match(r"(?:\((.*)\))?\s*(.*)$", rest, re.S)
                 self.steps.append(head); self.later.setdefault(head, []).append((line, _options(m.group(1) or ""), re.findall(r"[A-Za-z_]\w*", re.sub(r"\$[^$]*\$", " ", m.group(2)))))
+            elif head == "evaluate_planner_objective" and self.ramsey is not None:
+                self.welfare = True
             elif head == "shock_decomposition" and "estimation" in self.later:
                 continue                                        # every estimation comes with it
+            elif head in ("evaluate_planner_objective", "shock_decomposition", "forecast", "conditional_forecast", "dynare_sensitivity", "sensitivity") and (self.runs or self.later):
+                self.notes.append(f"Line {line}: {DYNARE_ONLY[head]} is not computed here.")
             elif head in DYNARE_ONLY:
                 raise NeedsDynare(f"Line {line}: this file uses {DYNARE_ONLY[head]}, which needs full Dynare.")
-            elif head in IGNORED or s.startswith("options_.") or s.startswith("["):
-                continue
-            elif self.sim is not None or self.check or self.later:
-                self.notes.append(f"Line {line}: MATLAB code after the model was solved is not run here.")
-                break
-            elif not self.eqs and re.match(r"(for|while|if|function|load|set_param_value)\b", s):
-                raise NeedsDynare(f"Line {line}: MATLAB code ('{s.split(chr(10))[0][:40]}') before the model needs full Dynare.")
-            else:
-                raise ModError(f"Line {line}: cannot read '{s.split(chr(10))[0][:60]}'. Is a semicolon missing on the line before?")
+        if getattr(self, "loops", None) and self.runs:
+            self.notes.append(f"Line {self.loops[0]}: MATLAB loops and conditions are not followed here; the Dynare commands inside them run once.")
+        if self.runs and not self.later:                            # values given after the last stoch_simul do not belong to it
+            self.par, self.cov = dict(self.runs[-1][2]), dict(self.runs[-1][3])
         if not self.endo:
             raise ModError("No endogenous variables: the file needs a 'var' statement.")
         if not self.eqs:
@@ -513,9 +625,18 @@ class Model:
                 self.predetermined.add(n)
         self.parse_equations()
 
+    def skipped(self, line):
+        """One note for all MATLAB lines that come after the solution."""
+        self.matlab = getattr(self, "matlab", []) + [line]; t = "MATLAB code after the model was solved is not run here"
+        self.notes = [n for n in self.notes if t not in n] + [f"Line {self.matlab[0]}" + (f" and later" if len(self.matlab) > 1 else "") + f": {t}."]
+
     def declare(self, kind, rest, line):
-        rest = re.sub(r"\$[^$]*\$|\([^()]*\)", " ", rest)
-        for n in re.findall(r"[^\s,]+", rest):
+        rest = re.sub(r"\$[^$]*\$", " ", re.sub(r"'[^'\n]*'|\"[^\"\n]*\"", " ", rest)); depth, text = 0, ""
+        for ch in rest:                                        # options and long names stand in parentheses
+            depth += ch == "("; text += ch if depth == 0 else " "; depth -= ch == ")"
+        for n in re.findall(r"[^\s,]+", text):
+            if n.lower() in COMMANDS and n not in self.par:
+                raise ModError(f"Line {line}: '{n}' stands inside the {kind} statement. Is a semicolon missing before it?")
             if not re.fullmatch(r"[A-Za-z_]\w*", n):
                 raise ModError(f"Line {line}: '{n}' is not a valid name in the {kind} statement.")
             if n in self.endo or n in self.exo or n in self.par:
@@ -532,8 +653,10 @@ class Model:
             if k not in (0, "ss"):
                 raise ModError(f"Line {ln}: leads and lags are not allowed here ({n}).")
             v = extra.get(n, self.par.get(n))
-            if v is None and n in ("pi", "Inf", "inf", "NaN", "nan"):
-                v = {"pi": math.pi}.get(n, math.inf if n.lower() == "inf" else math.nan)
+            if v is None and n in ("pi", "Inf", "inf", "NaN", "nan", "true", "false", "eps"):
+                v = {"pi": math.pi, "true": 1.0, "false": 0.0, "eps": 2.0 ** -52}.get(n, math.inf if n.lower() == "inf" else math.nan)
+            if v is None and n in getattr(self, "texts", {}):
+                raise NeedsDynare(f"Line {ln}: {n} is MATLAB text, a matrix or a structure (line {self.texts[n]}), which needs full Dynare.")
             if v is None:
                 raise ModError(f"Line {ln}: {n} has no value yet.")
             if isinstance(v, float) and math.isnan(v) and n in self.par and n not in extra:
@@ -548,10 +671,21 @@ class Model:
     def assign(self, name, text, line):
         if name in self.endo or name in self.exo:
             raise ModError(f"Line {line}: {name} is a variable; give starting values inside initval.")
+        self.par_extra = getattr(self, "par_extra", {})
+        if name not in self.par and re.search(r"[\['\"{@]|[A-Za-z_)]\.[A-Za-z_(]", text):       # text, matrices and structures only matter where they are used
+            self.texts = getattr(self, "texts", {}); self.texts[name] = line
+            return
         if "[" in text or "'" in text:
             raise NeedsDynare(f"Line {line}: MATLAB matrices or text need full Dynare.")
-        self.par_extra = getattr(self, "par_extra", {})
-        v = self.number(text, line, self.par_extra)
+        try:
+            v = self.number(text, line, self.par_extra)
+        except (ModError, NeedsDynare) as e:
+            if name in self.par and "neither a known function" in str(e):
+                raise NeedsDynare(f"Line {line}: the value of {name} comes from MATLAB code ({' '.join(text.split())[:40]}), which needs full Dynare. Write the number instead.")
+            if name in self.par:
+                raise
+            self.texts = getattr(self, "texts", {}); self.texts[name] = line                 # a MATLAB variable: an error only where the model uses it
+            return
         (self.par if name in self.par else self.par_extra)[name] = v
 
     def block(self, head, rest, body, line):
@@ -578,7 +712,7 @@ class Model:
         elif head == "shocks":
             self.shocks(body, "surprise" in opt)
         elif head == "verbatim":
-            raise NeedsDynare(f"Line {line}: a verbatim block needs full Dynare.")
+            self.notes.append(f"Line {line}: the verbatim block (MATLAB code) is not run here.")
 
     def shocks(self, body, surprise=False):
         cur, periods = None, None
@@ -620,7 +754,7 @@ class Model:
 
     def parse_equations(self):
         """Python functions for the residuals; auxiliary variables carry leads and lags longer than one period."""
-        self.names, self.aux, self.aux_exo = list(self.endo), {}, {}
+        self.names, self.aux, self.aux_exo = list(self.endo) + self.mults, {}, {}
         extra_eq, uses = [], set()
         idx = {n: i for i, n in enumerate(self.names)}
         p = {n: i for i, n in enumerate(self.par)}
@@ -678,14 +812,13 @@ class Model:
                         add(nm, None, lambda me, prev=prev: f"({ref(me, 0)}-{ref(prev, -1)})"); self.aux_exo[nm] = n
                     cur = nm
                 return ref(idx[cur], -1)
-            if k != 0 and k != "ss" and n in p:
-                raise ModError(f"Line {ln}: the parameter {n} cannot have a lead or lag.")
             if n in p:
                 return f"p[{p[n]}]"
             if n == "pi":
                 return f"complex({math.pi!r})"
             raise ModError(f"Line {ln}: {n} is not declared as a variable, shock or parameter.")
 
+        bounded = any("lmmcp" in o for k in ("perfect_foresight_solver", "simul", "perfect_foresight_setup") for _, o, _ in self.later.get(k, []))
         codes, words = [], lambda t: {w.strip() for w in t.split(",") if w.strip()}
         self.used = [i for i, t in enumerate(self.tags) if words(t.get("bind", "")) <= self.regime and not words(t.get("relax", "")) & self.regime]       # OccBin: the equations of this regime
         for ln, s in [self.eqs[i] for i in self.used]:
@@ -694,7 +827,13 @@ class Model:
                 raise ModError(f"Line {ln}: this equation has two '=' signs. Is a semicolon missing?  {' '.join(s.split())[:80]}")
             c = [Expr(x, resolve, ln).code for x in sides]
             codes.append(f"({c[0]}-{c[1]})" if len(c) == 2 else c[0])
-        n, m = len(self.endo), len(codes)
+            tag = self.tags[self.used[len(codes) - 1]].get("mcp") if bounded else None
+            if tag:                                                 # complementarity: the equation holds, or the variable is at its bound
+                b = re.match(r"\s*(\w+)\s*(<|>)=?\s*(.+)$", tag)
+                if not b or b.group(1) not in self.endo:
+                    raise NeedsDynare(f"Line {ln}: the tag mcp = '{tag}' needs full Dynare. One bound such as i > 0 works here.")
+                codes[-1] = f"_f_{'min' if b.group(2) == '>' else 'max'}({codes[-1]},{resolve(b.group(1), 0, ln)}-({Expr(b.group(3), resolve, ln).code}))"
+        n, m = len(self.endo) + len(self.mults), len(codes)
         if n != m and not ((self.ramsey is not None or "discretionary_policy" in self.later) and m < n):
             raise ModError(f"The model has {m} equation{'s' * (m != 1)} for {n} endogenous variable{'s' * (n != 1)}. They must be equal.")
         self.codes, self.grouped = codes + extra_eq, {}
@@ -770,9 +909,10 @@ class Model:
         for i, name in enumerate(self.names):
             z[i] = vals.get(self.aux.get(name, name) or self.aux_exo.get(name, ""), 0.0)
         self.exo0 = [vals[v] for v in self.exo]
-        missing = [k for k, v in self.par.items() if math.isnan(v)]
+        used = {int(j) for c in self.codes for j in re.findall(r"\bp\[(\d+)\]", c)}
+        missing = [k for i, (k, v) in enumerate(self.par.items()) if math.isnan(v) and i in used]
         if missing:
-            raise ModError("These parameters have no value: " + ", ".join(missing) + ".")
+            raise ModError("These parameters have no value: " + ", ".join(missing) + "." + ("" if self.ssm else " If a separate _steadystate.m file computes them, put its equations into a steady_state_model block."))
         if not search:
             return z
         p, e0 = self.params(), [complex(v) for v in self.exo0]
@@ -1091,7 +1231,34 @@ def _part(name):
 
 
 def stochastic(m):
-    sol = m.solve()
+    """Every stoch_simul of the file: the results of the last one, and the impulse responses of the earlier ones that it does not repeat (as Dynare's oo_.irfs)."""
+    runs = getattr(m, "runs", [])
+    if len(runs) < 2 or m.later:
+        return one_solution(m)
+    found = []
+    for m.sim, m.varlist, par, cov in runs[-12:]:
+        m.par, m.cov = dict(par), dict(cov); notes = list(m.notes); found.append(one_solution(m)); m.notes = notes
+    res, have = found[-1], {(x["variable"], x["shock"]) for x in found[-1]["irfs"]}
+    for r in reversed(found[:-1]):
+        new = [x for x in r["irfs"] if (x["variable"], x["shock"]) not in have]; res["irfs"] = new + res["irfs"]; have |= {(x["variable"], x["shock"]) for x in new}
+        if "moments" not in res and "moments" in r:
+            res["moments"] = r["moments"]
+    res["notes"].append(f"The file has {len(runs)} stoch_simul commands. The tables show the last one; responses to other shocks come from the earlier ones.")
+    return res
+
+
+def one_solution(m):
+    try:
+        try:
+            if m.ramsey is not None and (m.welfare or not m.linear):
+                _part("methods").planner_equations(m)
+            sol = m.solve()
+        except NeedsDynare:
+            if m.ramsey is None:
+                raise
+            _part("methods").planner_equations(m); m.linear = True; sol = m.solve()      # linear equations, but no quadratic objective around zero
+    except RecursionError:
+        raise NeedsDynare("An expression in this file is too long for the site solver.")
     z, names = sol["z"], m.names + [f"MULT_{i + 1}" for i in range(m.multipliers)]
     show = list(range(len(m.endo)))
     opt = m.sim or {}
@@ -1181,6 +1348,9 @@ def stochastic(m):
         if two:
             res["second_order"] = {"variables": [names[i] for i in keep], "steady_state": [_n(z[i]) for i in keep], "mean": [_n(z[i] + mean[i]) for i in keep], "risk": [_n(two["ss"][i] / 2) for i in keep]}
             log += ["", "SECOND ORDER", f"{'VARIABLE':<14}{'STEADY STATE':>14}{'MEAN':>14}{'RISK TERM':>14}", *[f"{names[i]:<14}{z[i]:>14.6f}{z[i] + mean[i]:>14.6f}{two['ss'][i] / 2:>14.6g}" for i in keep]]
+        if m.welfare:
+            res["welfare"] = _part("methods").planner_welfare(m, sol, two, mean); w = res["welfare"]
+            log += ["", "OBJECTIVE OF THE PLANNER (discounted sum)", *[f"{k:<44}{w[q]:>18.8f}" for k, q in (("At the steady state", "steady"), ("Unconditional mean", "mean"), ("From the steady state", "from_steady"), ("From the steady state, no past commitments", "from_zero")) if w[q] is not None]]
         states = [names[j] + "(-1)" for j in P] + m.exo
         log += ["", "POLICY AND TRANSITION FUNCTIONS", f"{'':<14}" + "".join(f"{names[i][:12]:>13}" for i in keep),
                 *[f"{s[:13]:<14}" + "".join(f"{(G[i, k] if k < len(P) else H[i, k - len(P)]):>13.6f}" for i in keep) for k, s in enumerate(states)]]

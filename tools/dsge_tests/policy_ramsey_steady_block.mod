@@ -1,0 +1,32 @@
+// Calvo prices written recursively, a steady_state_model block for a given R, habit, a second lag and a lead of the shock
+var c n pi R x1 x2 ps v a lam x;
+varexo e_a u;
+parameters beta phi eps theta h rho_a tau;
+beta=0.99; phi=1; eps=6; theta=0.75; h=0.5; rho_a=0.9; tau=0.1;
+model;
+lam = 1/(c-h*c(-1)) - beta*h/(c(+1)-h*c);
+lam = beta*R/pi(+1)*lam(+1);
+x1 = lam*c*n^phi/(lam*exp(a))*exp(u) + theta*beta*pi(+1)^eps*x1(+1);
+x2 = lam*c + theta*beta*pi(+1)^(eps-1)*x2(+1);
+ps = eps/(eps-1)*(1-tau)*x1/x2;
+1 = theta*pi^(eps-1) + (1-theta)*ps^(1-eps);
+v = theta*pi^eps*v(-1) + (1-theta)*ps^(-eps);
+exp(a)*n = v*c;
+a = rho_a*a(-1) + e_a;
+x = c-h*c(-1);
+end;
+initval; R=1/0.99+0.001; end;
+steady_state_model;
+pi = R*beta; a = 0;
+ps = ((1-theta*pi^(eps-1))/(1-theta))^(1/(1-eps));
+v = (1-theta)*ps^(-eps)/(1-theta*pi^eps);
+// n^(phi) c/(1-theta beta pi^eps) * eps/(eps-1)*(1-tau) = ps*lam*c/(1-theta beta pi^(eps-1)), n = v c, lam = k/c
+c = (ps*(1-beta*h)/(1-h)/(1-theta*beta*pi^(eps-1))*(1-theta*beta*pi^eps)*(eps-1)/eps/(1-tau)/v^phi)^(1/(1+phi));
+n = v*c; lam = (1-beta*h)/(1-h)/c;
+x = (1-h)*c; x1 = c*n^phi/(1-theta*beta*pi^eps); x2 = lam*c/(1-theta*beta*pi^(eps-1));
+end;
+planner_objective(log(x) - n^(1+phi)/(1+phi));
+ramsey_model(planner_discount=beta, instruments=(R));
+steady;
+shocks; var e_a; stderr 0.01; var u; stderr 0.01; end;
+stoch_simul(order=1, irf=20);

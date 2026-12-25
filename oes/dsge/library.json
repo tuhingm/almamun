@@ -728,6 +728,15 @@
    "ref": "DSGE Guide"
   },
   {
+   "id": "m-ramsey",
+   "topic": "Estimation and other methods",
+   "name": "Optimal policy in a nonlinear model",
+   "blurb": "The central bank maximizes the welfare of households when changing prices is costly (commitment, second order).",
+   "file": "dsge-guide/models/methods/optimal_policy.mod",
+   "page": "",
+   "ref": "DSGE Guide"
+  },
+  {
    "id": "m-osr",
    "topic": "Estimation and other methods",
    "name": "Optimal simple rule",
