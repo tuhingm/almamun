@@ -1325,6 +1325,7 @@ def one_solution(m):
                     res["irfs"].append({"variable": names[i], "shock": m.exo[j], "values": [float(v) for v in curved[:, i]], "steady_state": _n(z[i])})
                     if two:
                         res["irfs"][-1]["first_order"] = [float(v) for v in path[:, i]]
+        res["shock_std"] = {v: _n(math.sqrt(max(S[j, j], 0))) for j, v in enumerate(m.exo)}
         if "nomoments" not in opt:
             lags = min(max(num("ar", 5), 1), 20)
             hp = float(m.number(str(opt["hp_filter"]), 0)) if "hp_filter" in opt else 0
