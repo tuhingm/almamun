@@ -43,6 +43,7 @@ Dynare labs need Dynare 6 on MATLAB or Octave. The other labs need Python 3 with
 - The whole course is also a book: [*From Decision to Dynamics*](../../dsge-book/index.html) ([PDF](../../dsge-book/From_Decision_to_Dynamics.pdf)), with one chapter for each lecture.
 - The [DSGE Research Guide](../../dsge-guide/index.html) walks through the main models step by step, from raw data to a finished empirical paper.
 - The [DSGE Lab](../../oes/dsge/index.html) in Open Econometric Systems runs a Dynare model in your browser.
+- The [DSGE Model Maker](../../oes/model-maker.html) writes a new model from features or from the problems of the agents, with its first-order conditions.
 
 ## Dynare models {#dynare-models}
 

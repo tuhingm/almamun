@@ -23,6 +23,7 @@ const GOALS = [
   ["Forecast a series", ["arima", "forecast_eval", "bvar", "dfm_nowcast", "midas", "forecast_race", "forecast_comb", "bsts", "mfbvar"]],
   ["Find an optimal policy", ["opt_loss", "opt_lqr", "opt_control", "opt_newton", "opt_frontier", "opt_zlb", "policy_rule", "policy_tree"]],
   ["Compare policy scenarios", "scenario"],
+  ["Build a DSGE model", "maker"],
   ["Work with a DSGE model", "dsge"],
   ["Solve a model with unequal households", "hank"],
   ["Write commands or a script", "cmd"]
@@ -42,8 +43,8 @@ function buildIndex() {
   INDEX.push({kind: "link", id: "hank/index.html#est", url: "hank/index.html#est", name: "Estimate a HANK model with your data", tag: "Macro models", text: plain("estimate estimation bayesian hank rank tank heterogeneous agent likelihood sequence space posterior shocks historical decomposition forecast")});
   if (!LIB) return;
   const add = (name, tag, url, more) => INDEX.push({kind: "link", id: url, url, name, tag, text: plain(`${name} ${tag} dsge dynare ${more || ""}`)});
-  add("DSGE Lab: build and run your own model", "DSGE", "dsge/index.html", "mod builder");
-  add("Write the problems of your agents: OES takes the first-order conditions", "DSGE Lab", "dsge/index.html#model=agents", "own dsge model household firm objective utility budget constraint lagrangian multiplier derivative foc first order conditions write dynare file"); add("Derivation of a DSGE model in Word, PDF or LaTeX", "DSGE Lab", "dsge/index.html", "derive derivation lagrangian first order conditions optimization problem equations report paper appendix download"); add("Equations and linearized form of a .mod file", "DSGE Lab", "dsge/index.html", "typeset equations word latex linearize linearise log-linear report");
+  add("DSGE Model Maker: build a model from features", "DSGE", "model-maker.html", "designer builder maker create design your own new model sticky prices banks trade tariffs countries tank energy carbon tax money"); add("Write your own DSGE equations in a form", "Model Maker", "model-maker.html#model=builder", "equation form builder variables parameters"); add("DSGE Lab: run ready models and your own Dynare files", "DSGE", "dsge/index.html", "mod open upload");
+  add("Write the problems of your agents: OES takes the first-order conditions", "Model Maker", "model-maker.html#model=agents", "own dsge model household firm objective utility budget constraint lagrangian multiplier derivative foc first order conditions write dynare file"); add("Derivation of a DSGE model in Word, PDF or LaTeX", "Model Maker", "model-maker.html", "derive derivation lagrangian first order conditions optimization problem equations report paper appendix download"); add("Equations and linearized form of a .mod file", "DSGE Lab", "dsge/index.html", "typeset equations word latex linearize linearise log-linear report");
   LIB.models.forEach(m => add(m.name, "DSGE Lab", "dsge/index.html#model=" + m.id, `${m.topic} ${m.blurb}`));
   LIB.guide.forEach(g => add(g.name, "DSGE Guide", "../" + g.url));
   LIB.lectures.forEach(l => add(l.name, "DSGE lecture " + l.n, "../" + l.url, l.part));
@@ -114,7 +115,7 @@ $("find-row").innerHTML = findButton("Search all models");
 document.addEventListener("click", e => {
   if (e.target.closest("[data-find]")) openFinder();
   const g = e.target.closest("[data-goal]");
-  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "scenario" || ids === "hank") location.href = ids + "/index.html"; else if (ids === "cmd") $("s-cmd").scrollIntoView({behavior: "smooth"}); else if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
+  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "maker") location.href = "model-maker.html"; else if (ids === "scenario" || ids === "hank") location.href = ids + "/index.html"; else if (ids === "cmd") $("s-cmd").scrollIntoView({behavior: "smooth"}); else if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
 });
 document.addEventListener("keydown", e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
@@ -202,7 +203,7 @@ function drawDsge() {
     lec: ["Lectures", LIB.lectures.length + LIB.other.length, () => group(LIB.lectures.map(l => ({part: l.part.replace(" · ", ": "), name: l.name, sub: "Lecture " + l.n, url: "../" + l.url})), "part") + `<h3>In other courses</h3>` + cards(LIB.other.map(l => ({name: l.name, sub: l.part, url: "../" + l.url})))]
   };
   const v = views[topic] ? topic : "run";
-  p.innerHTML = `<div class="chosen" style="margin-bottom:14px"><span><b>Build your own model</b> with a form that gives more than 150 trillion designs, from the problems of your agents, or in Dynare code.</span><a href="dsge/index.html#model=designer">Choose the features</a><a href="dsge/index.html#model=agents">Write the problems</a></div><div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
+  p.innerHTML = `<div class="chosen" style="margin-bottom:14px"><span><b>Build your own model</b> with a form that gives more than 150 trillion designs, from the problems of your agents, or in Dynare code.</span><a href="model-maker.html">Open the Model Maker</a></div><div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
     `<div class="chosen"><span>The DSGE Lab opens every model and your own Dynare files. The book teaches the whole course.</span><a href="dsge/index.html">Open the DSGE Lab</a><a href="../dsge-book/index.html">Read the book</a></div>`;
   p.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { topic = b.dataset.v; drawDsge(); });
 }

@@ -20,7 +20,7 @@
   <url><loc>https://tuhingm.github.io/almamun/bayesian-guide/sv-var.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/bayesian-guide/threshold-var.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/bayesian-guide/tvp-var.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tuhingm.github.io/almamun/bn/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://tuhingm.github.io/almamun/bn/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/causal-inference-guide/bartik.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/causal-inference-guide/bayesian-iv.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/causal-inference-guide/bayesian-synthetic-control.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
@@ -44,7 +44,7 @@
   <url><loc>https://tuhingm.github.io/almamun/dsge-guide/estimation.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/dsge-guide/higher.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/dsge-guide/identification.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tuhingm.github.io/almamun/dsge-guide/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://tuhingm.github.io/almamun/dsge-guide/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/dsge-guide/medium.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/dsge-guide/nk.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/dsge-guide/optimal.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
@@ -60,8 +60,8 @@
   <url><loc>https://tuhingm.github.io/almamun/finance-guide/volatility-forecasts.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/finance-guide/yield-curve.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/handbook/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tuhingm.github.io/almamun/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
-  <url><loc>https://tuhingm.github.io/almamun/ko/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://tuhingm.github.io/almamun/</loc><lastmod>2026-12-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://tuhingm.github.io/almamun/ko/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/markov-guide/bayesian-ms.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/markov-guide/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/markov-guide/markov-chain.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
@@ -115,10 +115,11 @@
   <url><loc>https://tuhingm.github.io/almamun/oes/consultation/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/oes/consultation.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/oes/data-cleaning.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://tuhingm.github.io/almamun/oes/model-maker.html</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/oes/scenario/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
 <url><loc>https://tuhingm.github.io/almamun/oes/hank/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://tuhingm.github.io/almamun/oes/dsge/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://tuhingm.github.io/almamun/oes/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://tuhingm.github.io/almamun/oes/dsge/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://tuhingm.github.io/almamun/oes/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/oes/reference-manual-v1.4.html</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/optimization-guide/barrier.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/optimization-guide/bfgs.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
@@ -295,7 +296,7 @@
   <url><loc>https://tuhingm.github.io/almamun/teaching/calculus/syllabus.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/teaching/dsge-modelling/calendar.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/teaching/dsge-modelling/examinations.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tuhingm.github.io/almamun/teaching/dsge-modelling/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://tuhingm.github.io/almamun/teaching/dsge-modelling/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/teaching/dsge-modelling/lecture-notes.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/teaching/dsge-modelling/lectures/01-what-is-a-dsge-model.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://tuhingm.github.io/almamun/teaching/dsge-modelling/lectures/02-the-toolkit.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
