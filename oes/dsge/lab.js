@@ -384,7 +384,7 @@ const HEARD = []; let WORDS = [null, {}];
 const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), solve: mod => ask({ cmd: "run", mod }), scenario: spec => ask({ cmd: "scenario", spec }), equations: (mod, values) => ask({ cmd: "equations", mod, values }), designer: null, agents: null, onResult: null,
   /* a variable or a shock in words: from the designer, or from long_name in the file; the name itself when there is none */
   words(mod) { if (WORDS[0] !== mod) { let W = [LAB.designer, LAB.agents].map(q => q && q.words && q.words(mod)).find(Boolean); if (W) { WORDS = [mod, W]; return W; } { W = {}; for (const m of String(mod).matchAll(/([A-Za-z_]\w*)\s*(?:\$[^$]*\$)?\s*\((?:[^()'"]|'[^'\n]*'|"[^"\n]*")*?\blong_name\s*=\s*(?:'([^'\n]*)'|"([^"\n]*)")/g)) W[m[1]] = (m[2] || m[3] || "").trim(); } const n = {}; Object.values(W).forEach(v => n[v] = (n[v] || 0) + 1); WORDS = [mod, Object.fromEntries(Object.entries(W).filter(([, v]) => v && n[v] === 1))]; } return WORDS[1]; },
-  title: (n, mod) => LAB.words(mod || (last && last.mod) || $("mod").value)[n] || n,
+  title: (n, mod) => LAB.words(mod || (last && last.mod) || $("mod").value)[n] || n, label: (n, mod) => { const t = LAB.title(n, mod); return t === n ? n : `${t} (${n})`; },
   before: null, restore() { if (!LAB.before) return; LAB.setMod(LAB.before); LAB.before = null; LAB.run(); },      // before: the file as it was before a form under the results rewrote it
   open(m, text) { current = { ...m, original: text }; setContext(current); $("mod").value = text; editedByHand = false; drawModels(); },
   keepAs(name) { if (last && (last.irfs || []).length) PIN = { name, irfs: last.irfs, from: last }; },
@@ -399,18 +399,18 @@ function table(id, head, rows, numFrom = 1) {
 function show(j) {
   $("results").style.display = "block";
   $("log").textContent = j.log || "";
-  const bk = j.blanchard_kahn, ss = j.steady_state || [];
+  const bk = j.blanchard_kahn, ss = j.steady_state || [], mod = $("mod").value;
   $("res-sub").textContent = j.solver === "browser" ? "Solved in your browser" + (j.simulation ? (j.simulation.kind === "occbin" ? " with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : " for all periods together (Newton method).") : ` by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`) : "Solved with Dynare 6 on GNU Octave.";
   $("res-notes").innerHTML = (j.notes || []).map(t => `<p style="margin:3px 0">${esc(t)}</p>`).join(""); $("res-notes").hidden = !(j.notes || []).length;
   $("metrics").innerHTML = [
     ["Status", j.ok ? "Solved" : "Error", j.ok ? "ok" : "bad"],
     ["Blanchard-Kahn", bk ? (bk.satisfied ? "Satisfied" : "Not satisfied") : "–", bk ? (bk.satisfied ? "ok" : "bad") : ""],
     ["Endogenous variables", ss.length || "–", ""],
-    ["Shocks", (j.shocks || []).join(", ") || "–", ""],
+    ["Shocks", (j.shocks || []).length > 3 ? j.shocks.length : (j.shocks || []).map(s => LAB.title(s, mod)).join(", ") || "–", ""],
     j.simulation && !(j.irfs || []).length ? ["Simulation", j.simulation.periods + " periods", ""] : ["Impulse responses", (j.irfs || []).length ? (j.irfs[0].values.length + " quarters") : "–", ""]
   ].map(([k, v, c]) => `<div class="metric ${c}"><small>${k}</small><b>${esc(v)}</b></div>`).join("");
-  table("t-ss", ["Variable", "Steady state"], ss.map(d => [d.name, fmt(d.value)]));
-  table("t-par", ["Parameter", "Value"], (j.parameters || []).map(d => [d.name, fmt(d.value)]));
+  table("t-ss", ["Variable", "Steady state"], ss.map(d => [LAB.label(d.name, mod), fmt(d.value)]));
+  table("t-par", ["Parameter", "Value"], (j.parameters || []).map(d => [LAB.label(d.name, mod), fmt(d.value)]));
   if (bk) {
     $("bk-text").textContent = `${bk.n_unstable} eigenvalue(s) larger than 1 in modulus for ${bk.n_forward} forward-looking variable(s): ` +
       (bk.satisfied ? "the model has a unique stable solution." : bk.n_unstable > bk.n_forward ? "no stable solution (explosive)." : "many stable solutions (indeterminacy).");
@@ -423,8 +423,8 @@ function show(j) {
     $("mom-note").textContent = (hp ? "Theoretical moments of HP-filtered series (λ = 1600). " : "Theoretical moments. ") + "Relative std = std of the variable / std of the first variable." + (M.std.includes(null) ? " A dash means the variable has a unit root, so its variance is not finite." : "");
     const s0 = M.std[0], rel = v => v === null || !s0 ? "–" : fmt(v / s0, 3);
     table("t-mom", ["Variable", "Std. dev.", "Variance", "Relative std", "Autocorr. lag 1"],
-      M.variables.map((v, i) => [v, fmt(M.std[i]), fmt(M.variance[i], 6), rel(M.std[i]), M.autocorrelation ? fmt(M.autocorrelation[i][0], 3) : "–"]));
-    table("t-corr", ["", ...M.variables], M.variables.map((v, i) => [v, ...M.correlation[i].map(c => fmt(c, 3))]));
+      M.variables.map((v, i) => [LAB.label(v, mod), fmt(M.std[i]), fmt(M.variance[i], 6), rel(M.std[i]), M.autocorrelation ? fmt(M.autocorrelation[i][0], 3) : "–"]));
+    table("t-corr", ["", ...M.variables], M.variables.map((v, i) => [LAB.label(v, mod), ...M.correlation[i].map(c => fmt(c, 3))]));
   }
   if (LAB.extra) LAB.extra(j);
   drawMatch(j); drawIrfs(); if (LAB.onResult) { j.mod = $("mod").value; LAB.onResult(j); }
@@ -446,7 +446,7 @@ async function drawMatch(j, chosen) {
   const ss = Object.fromEntries(j.steady_state.map(d => [d.name, d.value])), key = (current && current.id) || "", lib = current && current.match ? { y: "", c: "", i: "", pi: "", R: "", ...current.match, unit: current.unit } : null;
   let P = PAIR[key] || lib || guess(H.variables, $("mod").value, ss, H.std);
   P = { ...P }; Object.keys(WHAT).forEach(k => { if (P[k] && !H.variables.includes(P[k])) P[k] = ""; });
-  $("us-match").innerHTML = Object.entries(WHAT).map(([k, t]) => `<label>${t}<select data-k="${k}"><option value="">Not in the model</option>${H.variables.map(v => `<option${v === P[k] ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`).join("") +
+  $("us-match").innerHTML = Object.entries(WHAT).map(([k, t]) => `<label>${t}<select data-k="${k}"><option value="">Not in the model</option>${H.variables.map(v => `<option value="${esc(v)}"${v === P[k] ? " selected" : ""}>${esc(LAB.label(v))}</option>`).join("")}</select></label>`).join("") +
     `<label>Units of the model<select data-k="unit">${[["log", "Logs: 0.01 is 1%"], ["percent", "Percent: 1 is 1%"], ["level", "Levels"]].map(([v, t]) => `<option value="${v}"${v === P.unit ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
   $("us-match").querySelectorAll("select").forEach(el => el.onchange = () => { PAIR[key] = { ...P, [el.dataset.k]: el.value }; drawMatch(j, true); });
   const at = k => H.variables.indexOf(P[k]), has = k => at(k) >= 0 && H.std[at(k)] !== null;
@@ -480,7 +480,7 @@ function niceTicks(lo, hi, n = 4) {
   return { t, lo: Math.min(lo, t[0]), hi: Math.max(hi, t[t.length - 1]) };
 }
 const CHARTS = [];
-function svgChart(lines) {      // lines: [{ y, color, dash, name }]
+function svgChart(lines, label) {      // lines: [{ y, color, dash, name }]; label: what the chart shows, for screen readers
   const W = 320, H = 190, L = 46, R = 10, T = 10, B = 28, n = Math.max(...lines.map(l => l.y.length)), every = lines.flatMap(l => l.y);
   let lo = Math.min(0, ...every), hi = Math.max(0, ...every); const pad = (hi - lo) * 0.08 || 0.1; lo -= lo < 0 ? pad : 0; hi += pad;
   const tk = niceTicks(lo, hi); lo = tk.lo; hi = tk.hi;
@@ -493,7 +493,7 @@ function svgChart(lines) {      // lines: [{ y, color, dash, name }]
   if (lines.length === 1) g += `<polygon points="${X(0)},${Y(0)} ${pts(lines[0].y)} ${X(n - 1)},${Y(0)}" fill="#0033a014"/>`;
   lines.slice().reverse().forEach(l => { g += `<polyline points="${pts(l.y)}" fill="none" stroke="${l.color}" stroke-width="2"${l.dash ? ' stroke-dasharray="5 3"' : ""}/>`; });
   CHARTS.push({ lines, n, W, L, R });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" data-c="${CHARTS.length - 1}">${g}<line class="cross" y1="${T}" y2="${H - B}" stroke="#00205b" stroke-width="1" visibility="hidden"/></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" data-c="${CHARTS.length - 1}">${g}<line class="cross" y1="${T}" y2="${H - B}" stroke="#00205b" stroke-width="1" visibility="hidden"/></svg>`;
 }
 $("irfs").addEventListener("pointermove", e => {
   const svg = e.target.closest("svg[data-c]"); clearTip(svg); if (!svg) return;
@@ -523,7 +523,7 @@ function drawIrfs() {
   last.irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d));
   $("irfs").innerHTML = Object.entries(by).map(([s, ds]) =>
     `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(LAB.title(s))}</b>${LAB.title(s) === s ? "" : ` ${esc(s)}`}</p><div class="charts">` +
-    ds.map(d => `<div class="chart"><h4>${esc(LAB.title(d.variable))} <span class="hint">${LAB.title(d.variable) === d.variable ? "" : esc(d.variable) + " "}· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart([{ y: scale(d), color: "#0033a0", name: (current && current.name) || "This run" }, ...(d.first_order && !(PIN && PIN.from !== last) ? [{ y: scale({ ...d, values: d.first_order }), color: "#5b6880", dash: true, name: "First order" }] : []), ...(PIN && PIN.from !== last && kept(d) ? [{ y: kept(d), color: "#d9822b", dash: true, name: PIN.name }] : [])])}</div>`).join("") + "</div>").join("");
+    ds.map(d => `<div class="chart"><h4>${esc(LAB.title(d.variable))} <span class="hint">${LAB.title(d.variable) === d.variable ? "" : esc(d.variable) + " "}· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart([{ y: scale(d), color: "#0033a0", name: (current && current.name) || "This run" }, ...(d.first_order && !(PIN && PIN.from !== last) ? [{ y: scale({ ...d, values: d.first_order }), color: "#5b6880", dash: true, name: "First order" }] : []), ...(PIN && PIN.from !== last && kept(d) ? [{ y: kept(d), color: "#d9822b", dash: true, name: PIN.name }] : [])], `Response of ${LAB.title(d.variable)} to a shock: ${LAB.title(s)}`)}</div>`).join("") + "</div>").join("");
 }
 $("units").onchange = drawIrfs;
 
@@ -539,7 +539,7 @@ function drawSweepForm() {
   const mod = last.mod = $("mod").value, old = $("sw-par").value;
   const ps = (last.parameters || []).filter(p => p.value !== null && assignment(mod, p.name));
   $("sweep").hidden = !ps.length || !(last.irfs || []).length;
-  $("sw-par").innerHTML = ps.map(p => `<option value="${esc(p.name)}">${esc(p.name)} = ${+p.value.toPrecision(5)}</option>`).join("");
+  $("sw-par").innerHTML = ps.map(p => `<option value="${esc(p.name)}">${esc(LAB.label(p.name, mod))} = ${+p.value.toPrecision(5)}</option>`).join("");
   $("sw-par").value = ps.some(p => p.name === old) ? old : (ps.find(p => /^phi_?pi$/.test(p.name)) || ps.find(p => /^rho/.test(p.name)) || ps[0] || {}).name || "";
   $("sw-out").innerHTML = ""; suggest();
 }
@@ -567,8 +567,8 @@ function drawSweep() {
   $("sw-off").onclick = () => { SWEEP = null; $("sw-out").innerHTML = ""; drawIrfs(); };
   if (!good.length) { $("irfs").innerHTML = '<p class="hint">None of these values has a unique stable solution, so there are no impulse responses.</p>'; return; }
   const by = {}; good[0].j.irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d));
-  $("irfs").innerHTML = Object.entries(by).map(([s, ds]) => `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(s)}</b></p><div class="charts">` + ds.map((d, k) =>
-    `<div class="chart"><h4>${esc(d.variable)}</h4>${svgChart(good.map(r => { const x = r.j.irfs.find(z => z.variable === d.variable && z.shock === s); return { y: scale(x), color: r.color, name: r.name }; }))}</div>`).join("") + "</div>").join("");
+  $("irfs").innerHTML = Object.entries(by).map(([s, ds]) => `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(LAB.title(s))}</b></p><div class="charts">` + ds.map((d, k) =>
+    `<div class="chart"><h4>${esc(LAB.label(d.variable))}</h4>${svgChart(good.map(r => { const x = r.j.irfs.find(z => z.variable === d.variable && z.shock === s); return { y: scale(x), color: r.color, name: r.name }; }), `Response of ${LAB.title(d.variable)} to a shock: ${LAB.title(s)}, for each value of ${SWEEP.name}`)}</div>`).join("") + "</div>").join("");
 }
 $("pin").onclick = () => { if (!last || !(last.irfs || []).length) return; PIN = { name: (current && current.name) || "Earlier run", irfs: last.irfs, from: last }; drawIrfs(); };
 $("unpin").onclick = () => { PIN = null; $("pin-note").textContent = "Comparison cleared."; drawIrfs(); };
