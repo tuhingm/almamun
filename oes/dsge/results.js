@@ -154,6 +154,8 @@ function paint() {
 setInterval(() => { const m = $("mod").value; if (m === seen) return; seen = m; const w = read(m); if (w && want && w.base !== want.base) DATA = null; want = w; paint(); }, 400);
 $("eb-mode").onchange = paint; $("eb-pick").onclick = () => $("eb-file").click();
 $("eb-file").onchange = async e => { const x = e.target.files[0]; e.target.value = ""; if (!x) return; if (x.size > 2e7) { $("eb-info").textContent = "The file is larger than 20 MB."; return; } const bytes = await x.arrayBuffer(); DATA = { name: x.name, bytes, text: /\.(csv|txt|tsv)$/i.test(x.name) ? new TextDecoder().decode(bytes) : "" }; paint(); };
+// from the designer: a first estimation with few draws; the fields under the file change that
+L.estimate = mod => { L.setMod(mod); if (!$("eb-draws").value) $("eb-draws").value = "2000"; want = read(mod); DATA = null; paint(); L.run(); };
 L.needs = async mod => {
   const w = read(mod); if (!w) return {}; want = w; paint(); let d = DATA; const int = (id, lo, hi) => { const v = parseInt($(id).value.replace(/[,\s]/g, ""), 10); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : undefined; };
   if (!d && KNOWN[w.base]) { if (!FETCHED[w.base]) { const r = await window.fetch(SITE + KNOWN[w.base][0]); if (!r.ok) throw new Error("The data file could not be downloaded."); FETCHED[w.base] = { name: w.base + ".csv", bytes: await r.arrayBuffer() }; } d = FETCHED[w.base]; }
