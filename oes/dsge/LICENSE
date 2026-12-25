@@ -1,0 +1,24 @@
+OES DSGE software
+Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved.
+
+This notice covers the DSGE part of Open Econometric Systems: the DSGE Lab, the
+DSGE Model Maker, the HANK Lab, their solver, estimation, equation, report and
+test code, and the code of the OES Dynare service.
+
+From 26 December 2026, new versions of this part are not open source and are not
+covered by the GNU Affero General Public License used for the rest of OES.
+
+You may use it free of charge through the OES website, and publish, share or
+sell the models, files, figures and results you make with it. They are yours.
+
+You may not copy, redistribute, modify, host or sell the software, or build
+another product from its code, without prior written permission.
+
+Not covered: Dynare, GNU Octave and other third-party software, and any code
+derived from them (for example the patch in oes-dynare/mex), which keep their own
+licenses; and rights already granted for versions published before this date.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE COPYRIGHT
+HOLDER IS NOT LIABLE FOR ANY CLAIM OR DAMAGES ARISING FROM ITS USE.
+
+Permission requests: tuhin.hnu@gmail.com

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 """OES DSGE solver, second part: what a Dynare file can ask for beyond a first-order solution.
 
     solve(model, text) -> the dict of solver.stochastic plus "simulation", "estimation", "policy" or "second_order"

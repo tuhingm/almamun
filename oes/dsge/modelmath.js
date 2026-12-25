@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* Designed and implemented by Dr Tuhin Al Mamun.
    Turns the equations of a Dynare file into mathematics: code -> TeX -> MathML for the page and native Word equations. Only the TeX that
    this file and designer.js write is understood. No page is needed. */

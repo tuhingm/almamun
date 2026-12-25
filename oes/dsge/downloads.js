@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* Designed and implemented by Dr Tuhin Al Mamun.
    The same downloads for every model of the DSGE Lab and the HANK Lab: Word, PDF, LaTeX, Excel, charts, the program file and everything in one folder.
    A report is {title, author, blocks} for report.js; equations carry their TeX in lines. */

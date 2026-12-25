@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* Designed and implemented by Dr Tuhin Al Mamun.
    The model section of a paper for the economy of the HANK Lab. Every agent has one block: its problem, the first-order conditions, the equation
    that follows and what it means; every equation stands once. Text between $ signs is mathematics. The equations are those of hank.py. */

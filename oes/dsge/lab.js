@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* The engine that the DSGE Lab (oes/dsge/) and the DSGE Model Maker (oes/model-maker.html) share: the editor, the equation form, the saved
    models, the solver and the results. <body data-page="maker"> is the Model Maker. Designed and implemented by Dr Tuhin Al Mamun. */
 (() => {

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* Designed and implemented by Dr Tuhin Al Mamun.
    DSGE Lab: the equations of any .mod file as mathematics for the Word, LaTeX and PDF reports, and the tables as an Excel file.
    Needs modelmath.js for the step from TeX to MathML and Word. No page is needed. */
