@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* DSGE Lab: runs solver.py, methods.py and estimation.py in Python (Pyodide) in a background thread, so the page stays responsive.
    In: {cmd:"init"} | {cmd:"run", job, mod, estimation?, files?, settings?} | {cmd:"quick", job, mods} | {cmd:"scenario", job, spec} | {cmd:"equations", job, mod, values} | {cmd:"series", job, name, bytes, wanted} | {cmd:"stop"}
    Out: {type:"status", text} | {type:"progress", text, share, stop} | {type:"ready"} | {type:"result", job, result} | {type:"error", job, error} */

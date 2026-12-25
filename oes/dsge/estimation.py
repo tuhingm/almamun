@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 """OES DSGE solver, third part: maximum likelihood and Bayesian estimation of a linearized DSGE model.
 
     job = Estimation(text, files)       files: {"name": bytes} of the user's data (csv, xlsx, mat or m)

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* Designed and implemented by Dr Tuhin Al Mamun.
    The page part of the OES model designer. The model itself comes from designer.js, its mathematics from modelmath.js. */
 (() => {

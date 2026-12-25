@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* Designed and implemented by Dr Tuhin Al Mamun.
    All options of Dynare's estimation command as a form (DSGE Lab and Model Maker). Every choice is written into the command of the file, and a
    command typed in the file fills the form. Names and default values follow the reference manual of Dynare 7. */

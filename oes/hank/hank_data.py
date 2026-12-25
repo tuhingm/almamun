@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 """Designed and implemented by Dr Tuhin Al Mamun.
 OES HANK Lab, second part: Bayesian estimation of the shocks, the policy rules and the Phillips curves of the model in hank.py.
 

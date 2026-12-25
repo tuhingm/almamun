@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* Designed and implemented by Dr Tuhin Al Mamun.
    HANK Lab: Bayesian estimation with the user's data. The work is done by hank_data.py; this file is the form, the results and the report. */
 (function () {

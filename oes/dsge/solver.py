@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 """OES DSGE solver: reads a Dynare .mod file and solves it to first order with NumPy and SciPy, in the browser (Pyodide).
 
     solve(text) -> dict with the same fields as the Dynare service (oes-dynare/app.py)

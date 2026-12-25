@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved. Not open source: see oes/dsge/LICENSE.
 /* HANK Lab: runs hank.py in Python (Pyodide) in a background thread, so the page stays responsive.
    In: {cmd:"init"} | {cmd:"run", job, request} | {cmd:"estimate", job, request} | {cmd:"stop"}   Out: {type:"status", text} | {type:"progress", text, share, stop} | {type:"result", job, result} | {type:"error", job, error} */
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/", HOME = "/home/pyodide/";
