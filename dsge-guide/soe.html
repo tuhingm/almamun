@@ -78,12 +78,13 @@ footer{background:var(--navy2);color:#c3d0e4;padding:22px 0;font-size:10px}.foot
 \begin{aligned}
 \tilde y_t &amp;= E_t \tilde y_{t+1} - \tfrac{1}{\sigma_\alpha}\left(i_t - E_t \pi_{H,t+1} - \bar r^n_t\right) &amp;&amp; \text{IS curve, in terms of domestic inflation}\\
 \pi_{H,t} &amp;= \beta E_t \pi_{H,t+1} + \kappa_\alpha \tilde y_t &amp;&amp; \text{domestic Phillips curve}\\
-s_t &amp;= \sigma_\alpha\, y_t &amp;&amp; \text{terms of trade (world output fixed)}\\
+s_t &amp;= \sigma_\alpha\,(y_t - y^*_t) &amp;&amp; \text{terms of trade}\\
 \pi_t &amp;= \pi_{H,t} + \alpha\, \Delta s_t &amp;&amp; \text{CPI inflation}\\
-\Delta e_t &amp;= \Delta s_t + \pi_{H,t} &amp;&amp; \text{nominal exchange rate (world prices fixed)}
+\Delta e_t &amp;= \Delta s_t + \pi_{H,t} &amp;&amp; \text{nominal depreciation (world inflation is zero)}
 \end{aligned}
 \]</div>
-<p>where <span class="arithmatex">\(\tilde y_t = y_t - \bar y^n_t\)</span> is the output gap, <span class="arithmatex">\(\bar y^n_t = \Gamma_a a_t\)</span> natural output driven by domestic productivity <span class="arithmatex">\(a_t\)</span>, <span class="arithmatex">\(\bar r^n_t = -\sigma_\alpha \Gamma_a (1-\rho_a) a_t\)</span> the natural rate, <span class="arithmatex">\(\alpha\)</span> the degree of openness, and <span class="arithmatex">\(\kappa_\alpha = \lambda(\sigma_\alpha + \varphi)\)</span>.</p>
+<p>where <span class="arithmatex">\(\tilde y_t = y_t - \bar y^n_t\)</span> is the output gap, <span class="arithmatex">\(\bar y^n_t = \Gamma_a a_t\)</span> natural output driven by domestic productivity <span class="arithmatex">\(a_t\)</span>, <span class="arithmatex">\(y^*_t\)</span> world output, <span class="arithmatex">\(\bar r^n_t = -\sigma_\alpha \Gamma_a (1-\rho_a) a_t\)</span> the natural rate, <span class="arithmatex">\(\alpha\)</span> the degree of openness, and <span class="arithmatex">\(\kappa_\alpha = \lambda(\sigma_\alpha + \varphi)\)</span>. In the Cole–Obstfeld case world output does not enter natural output, but it moves the terms of trade.</p>
+<p>Two shocks drive the economy, with the processes that Galí and Monacelli estimate for Canada and the United States: domestic productivity, <span class="arithmatex">\(a_t = 0.66\,a_{t-1} + \varepsilon^a_t\)</span> with a standard deviation of 0.71 percent, and world output, <span class="arithmatex">\(y^*_t = 0.86\,y^*_{t-1} + \varepsilon^*_t\)</span> with a standard deviation of 0.78 percent. The two innovations have a correlation of 0.3.</p>
 <p>Four regimes are compared:</p>
 <table>
 <thead>
@@ -113,18 +114,21 @@ s_t &amp;= \sigma_\alpha\, y_t &amp;&amp; \text{terms of trade (world output fix
 </table>
 <div class="read">
 <p><strong>Why one model file with a switch</strong></p>
-<p>The regimes differ in one equation. Writing four files invites inconsistencies. Dynare's macro language (<code>@#if</code>, <code>@#define</code>) keeps one file and selects the rule at run time: <code>dynare soe -DRULE=2</code>.</p>
+<p>The regimes differ in one equation. Writing four files invites inconsistencies. Dynare's macro language (<code>@#if</code>, <code>@#define</code>) keeps one file and selects the rule at run time: <code>dynare soe -DRULE=2</code>. A second switch, <code>-DWORLD=0</code>, turns off the world shocks, which isolates a domestic productivity shock.</p>
 </div>
 <h2 id="s2"><span class="stepno">Step 2</span>Write the model in Dynare</h2>
 <div class="cell"><div class="cell-label">Dynare model file · soe.mod</div><pre class="code"><code>// Galí-Monacelli (2005) small open economy, Cole-Obstfeld case. Quarterly rates in percent.
 @#ifndef RULE
   @#define RULE = 1
 @#endif
-var x y yn pih pi s e i a rrn;
-varexo eps_a;
-parameters beta alpha theta varphi phi_pi rho_a sigma_a lambda kappa_a Gamma_a;
+@#ifndef WORLD
+  @#define WORLD = 1
+@#endif
+var x y yn pih pi s e de i a ys rrn;
+varexo eps_a eps_ys;
+parameters beta alpha theta varphi phi_pi rho_a rho_ys sigma_a lambda kappa_a Gamma_a;
 
-beta = 0.99;  alpha = 0.4;  theta = 0.75;  varphi = 3;  phi_pi = 1.5;  rho_a = 0.66;
+beta = 0.99;  alpha = 0.4;  theta = 0.75;  varphi = 3;  phi_pi = 1.5;  rho_a = 0.66;  rho_ys = 0.86;
 sigma_a = 1;                                            // sigma/((1-alpha)+alpha*omega) = 1 in the Cole-Obstfeld case
 lambda  = (1 - theta) * (1 - beta*theta) / theta;
 kappa_a = lambda * (sigma_a + varphi);
@@ -136,10 +140,12 @@ model(linear);
   x   = y - yn;                                           // output gap
   yn  = Gamma_a * a;                                      // natural output
   rrn = -sigma_a * Gamma_a * (1 - rho_a) * a;             // natural real rate
-  s   = sigma_a * y;                                      // terms of trade
+  s   = sigma_a * (y - ys);                               // terms of trade
   pi  = pih + alpha * (s - s(-1));                        // CPI inflation
-  e - e(-1) = s - s(-1) + pih;                            // nominal exchange rate
+  de  = s - s(-1) + pih;                                  // nominal depreciation
+  e   = e(-1) + de;                                       // nominal exchange rate
   a   = rho_a * a(-1) + eps_a;                            // domestic productivity
+  ys  = rho_ys * ys(-1) + eps_ys;                         // world output
 @#if RULE == 0
   pih = 0;                                                // strict domestic-inflation targeting (the optimum)
 @#elseif RULE == 1
@@ -152,15 +158,16 @@ model(linear);
 end;
 
 shocks;
-  var eps_a; stderr 0.712;                                // percent, as in Galí-Monacelli
+  var eps_a; stderr 0.71;                                 // percent, as in Galí-Monacelli
+@#if WORLD
+  var eps_ys; stderr 0.78;
+  corr eps_a, eps_ys = 0.3;
+@#endif
 end;
 
 steady;
 check;
-stoch_simul(order=1, irf=16, nograph) y pih pi s e i x;</code></pre><div class="cell-label out-l">Command</div><pre class="out">dynare soe</pre><div class="cell-label out-l">Output</div><pre class="out">Normalization failed with cutoff, trying symbolic normalization...
-Could not normalize the static model. Variable e is not in the maximum cardinality matching.
-
-STEADY-STATE RESULTS:
+stoch_simul(order=1, irf=16, nograph) y pih pi s de i x e;</code></pre><div class="cell-label out-l">Command</div><pre class="out">dynare soe</pre><div class="cell-label out-l">Output</div><pre class="out">STEADY-STATE RESULTS:
 
 x   		 0
 y   		 0
@@ -169,14 +176,17 @@ pih 		 0
 pi  		 0
 s   		 0
 e   		 0
+de  		 0
 i   		 0
 a   		 0
+ys  		 0
 rrn 		 0
 
 EIGENVALUES:
          Modulus             Real        Imaginary
-               0                0                0
+       4.807e-16        4.807e-16                0
             0.66             0.66                0
+            0.86             0.86                0
                1                1                0
            1.237            1.178           0.3762
            1.237            1.178          -0.3762
@@ -186,29 +196,32 @@ The rank condition is verified.
 
 MODEL SUMMARY
 
-  Number of variables:         10
-  Number of stochastic shocks: 1
-  Number of state variables:   3
+  Number of variables:         12
+  Number of stochastic shocks: 2
+  Number of state variables:   4
   Number of jumpers:           2
-  Number of static variables:  5
+  Number of static variables:  6
 
 MATRIX OF COVARIANCE OF EXOGENOUS SHOCKS
-Variables       eps_a
-eps_a        0.506944</pre><div class="dl"><a href="models/soe/soe.mod" download>Download soe.mod</a><!--run-online--> <a href="../oes/dsge/index.html#file=dsge-guide/models/soe/soe.mod" aria-label="Run soe.mod online" style="font-size:.86em;white-space:nowrap">Run online</a><!--/run-online--></div></div>
+Variables       eps_a    eps_ys
+eps_a        0.504100  0.166140
+eps_ys       0.166140  0.608400</pre><div class="dl"><a href="models/soe/soe.mod" download>Download soe.mod</a><!--run-online--> <a href="../oes/dsge/index.html#file=dsge-guide/models/soe/soe.mod" aria-label="Run soe.mod online" style="font-size:.86em;white-space:nowrap">Run online</a><!--/run-online--></div></div>
 <div class="read">
 <p><strong>How to read it</strong></p>
 <p>The default run uses the domestic-inflation rule (<code>RULE = 1</code>). The model is determinate. Note how the exchange rate enters: the level <code>e</code> appears with a lag, so it is a state variable, and under the peg it is pinned at zero.</p>
 </div>
 <h2 id="s3"><span class="stepno">Step 3</span>Impulse responses under the three regimes</h2>
 <div class="cell"><div class="cell-label">Octave / MATLAB</div><pre class="code"><code>names = {&#x27;DIT&#x27;, &#x27;DITR&#x27;, &#x27;CITR&#x27;, &#x27;PEG&#x27;};
-vars = {&#x27;y&#x27;, &#x27;pih&#x27;, &#x27;pi&#x27;, &#x27;s&#x27;, &#x27;e&#x27;, &#x27;i&#x27;};
+vars = {&#x27;y&#x27;, &#x27;pih&#x27;, &#x27;pi&#x27;, &#x27;s&#x27;, &#x27;e&#x27;, &#x27;i&#x27;};       % responses to a domestic productivity shock alone (WORLD=0)
 titles = {&#x27;Output&#x27;, &#x27;Domestic inflation&#x27;, &#x27;CPI inflation&#x27;, &#x27;Terms of trade&#x27;, &#x27;Nominal exchange rate&#x27;, &#x27;Interest rate&#x27;};
 R = struct();
 for r = 1:4
   clear functions;                               % Octave caches the compiled model; clear it before re-running
-  evalc(sprintf(&#x27;dynare soe noclearall nograph nolog -DRULE=%d&#x27;, r - 1));   % run quietly
+  evalc(sprintf(&#x27;dynare soe noclearall nograph nolog -DRULE=%d -DWORLD=0&#x27;, r - 1));   % run quietly
   for v = 1:numel(vars), R(r).(vars{v}) = oo_.irfs.([vars{v} &#x27;_eps_a&#x27;]); end
-  R(r).sd = sqrt(diag(oo_.var))&#x27;; R(r).x = oo_.irfs.x_eps_a;
+  clear functions;
+  evalc(sprintf(&#x27;dynare soe noclearall nograph nolog -DRULE=%d&#x27;, r - 1));             % both shocks, for the moments
+  R(r).sd = sqrt(diag(oo_.var))&#x27;;
 end
 f = figure(&#x27;position&#x27;, [0 0 900 420]);
 for v = 1:numel(vars)
@@ -236,26 +249,27 @@ Could not normalize the static model. Variable e is not in the maximum cardinali
 <h2 id="s4"><span class="stepno">Step 4</span>Volatility and welfare</h2>
 <div class="cell"><div class="cell-label">Octave / MATLAB</div><pre class="code"><code>eps = 6;                                        % elasticity of substitution between goods
 lam = (1 - 0.75) * (1 - 0.99*0.75) / 0.75;
-fprintf(&#x27;%-6s %8s %8s %8s %8s %8s %8s %10s\n&#x27;, &#x27;&#x27;, &#x27;sd(y)&#x27;, &#x27;sd(piH)&#x27;, &#x27;sd(pi)&#x27;, &#x27;sd(s)&#x27;, &#x27;sd(e)&#x27;, &#x27;sd(i)&#x27;, &#x27;loss&#x27;);
+fprintf(&#x27;%-6s %8s %8s %8s %8s %8s %8s %10s\n&#x27;, &#x27;&#x27;, &#x27;sd(y)&#x27;, &#x27;sd(piH)&#x27;, &#x27;sd(pi)&#x27;, &#x27;sd(s)&#x27;, &#x27;sd(de)&#x27;, &#x27;sd(i)&#x27;, &#x27;loss&#x27;);
 for r = 1:4
-  sd = R(r).sd;                                 % order: y pih pi s e i x
-  loss = (1 - 0.4)/2 * ((eps/lam) * sd(2)^2 + (1 + 3) * sd(7)^2);
+  sd = R(r).sd;                                 % order: y pih pi s de i x e
+  loss = (1 - 0.4)/2 * ((eps/lam) * sd(2)^2 + (1 + 3) * sd(7)^2) / 100;   % percent of steady-state consumption
   fprintf(&#x27;%-6s %8.3f %8.3f %8.3f %8.3f %8.3f %8.3f %10.4f\n&#x27;, names{r}, sd(1:6), loss);
-end</code></pre><div class="cell-label out-l">Output</div><pre class="out">          sd(y)  sd(piH)   sd(pi)    sd(s)    sd(e)    sd(i)       loss
-DIT       0.948    0.000    0.313    0.948      NaN    0.322     0.0000
-DITR      0.673    0.272    0.271    0.673      NaN    0.408     1.6460
-CITR      0.615    0.208    0.124    0.615      NaN    0.186     1.0808
-PEG       0.518    0.241    0.145    0.518    0.000    0.000     1.5709</pre></div>
+end</code></pre><div class="cell-label out-l">Output</div><pre class="out">          sd(y)  sd(piH)   sd(pi)    sd(s)   sd(de)    sd(i)       loss
+DIT       0.945    0.000    0.378    1.569    0.945    0.321     0.0000
+DITR      0.671    0.272    0.407    1.497    0.851    0.407     0.0164
+CITR      0.713    0.267    0.273    1.397    0.525    0.409     0.0169
+PEG       0.854    0.353    0.212    1.141    0.000    0.214     0.0313</pre></div>
 <div class="read">
 <p><strong>How to read it</strong></p>
-<p>The table follows Table 1 of Galí and Monacelli (2005). The welfare loss is their second-order approximation to household welfare, which penalises domestic-inflation variance (price dispersion) and output-gap variance:</p>
+<p>The table reproduces Table 1 of Galí and Monacelli (2005). Every entry is within 0.01 of the published value, except the terms of trade, which differ by 0.03; <a href="../oes/replications.html#gm">the replication page</a> sets the two side by side. The welfare loss is their second-order approximation to household welfare, in percent of steady-state consumption, which penalizes domestic-inflation variance (price dispersion) and output-gap variance:</p>
 <div class="arithmatex">\[
 \mathbb{L} = \frac{1-\alpha}{2}\left[\frac{\epsilon}{\lambda}\operatorname{var}(\pi_H) + (1+\varphi)\operatorname{var}(\tilde y)\right]
 \]</div>
 <ul>
 <li><strong>The optimum.</strong> Strict domestic-inflation targeting has zero loss: it reproduces the flexible-price allocation. Every simple rule falls short of it.</li>
-<li><strong>Among the simple rules</strong>, the CPI rule does best in this calibration and the domestic-inflation Taylor rule worst, with the peg close to it. The ranking of simple rules is not universal: it depends on the response coefficient, the shock process and the degree of openness. Re-run the comparison under your own calibration rather than quoting a ranking.</li>
-<li><strong>The exchange rate</strong> has a unit root under the floating regimes (its level drifts after every shock), so its unconditional standard deviation is infinite and Dynare reports <code>NaN</code>. Under the peg it is zero by construction.</li>
+<li><strong>Among the simple rules</strong>, the domestic-inflation Taylor rule does best, the CPI rule is very close to it, and the peg is clearly worst, with about twice the loss. This is the ranking of Galí and Monacelli.</li>
+<li><strong>The shocks matter for the ranking.</strong> Run the model with <code>-DWORLD=0</code>: with domestic productivity shocks alone, the CPI rule has the smallest loss of the three and the domestic-inflation rule the largest. World output shocks move the terms of trade, and a rule that reacts to import prices then moves the interest rate when domestic prices do not call for it. Re-run the comparison under your own shocks rather than quoting a ranking.</li>
+<li><strong>The exchange rate</strong> has a unit root under the floating regimes (its level drifts after every shock), so its unconditional standard deviation is infinite and Dynare reports <code>NaN</code>. Under the peg it is zero by construction. The table therefore shows the rate of depreciation, <code>de</code>.</li>
 <li><strong>Caveat.</strong> These results rest on the Cole–Obstfeld assumptions, complete risk sharing and the absence of foreign-currency debt. Emerging-market models with currency mismatch or imported-input costs can change them substantially.</li>
 </ul>
 </div>
@@ -263,13 +277,14 @@ PEG       0.518    0.241    0.145    0.518    0.000    0.000     1.5709</pre></d
 <h2 id="s5"><span class="stepno">Step 5</span>Write the paper</h2>
 <div class="write">
 <p><strong>How to write it: results</strong></p>
-<p>Figure 1 compares the responses to a domestic productivity shock under three monetary regimes. Under domestic-inflation targeting, the nominal exchange rate depreciates and the terms of trade adjust, leaving domestic inflation and the output gap nearly unchanged. Under an exchange-rate peg, the adjustment of relative prices must occur through sticky domestic prices, generating larger fluctuations in domestic inflation and the output gap. Strict domestic-inflation targeting replicates the flexible-price allocation and is optimal. Among simple rules, a CPI-inflation Taylor rule yields a smaller welfare loss than a domestic-inflation Taylor rule or a peg in our calibration.</p>
+<p>Figure 1 compares the responses to a domestic productivity shock under three monetary regimes. Under domestic-inflation targeting, the nominal exchange rate depreciates and the terms of trade adjust, leaving domestic inflation and the output gap nearly unchanged. Under an exchange-rate peg, the adjustment of relative prices must occur through sticky domestic prices, generating larger fluctuations in domestic inflation and the output gap. Strict domestic-inflation targeting replicates the flexible-price allocation and is optimal. With shocks to domestic productivity and to world output, the domestic-inflation Taylor rule yields the smallest welfare loss among the simple rules, the CPI-inflation rule is close to it, and the peg roughly doubles the loss.</p>
 </div>
 <div class="warn">
 <p><strong>Common mistakes</strong></p>
 <ul>
 <li>Writing the Phillips curve in CPI inflation. Firms set domestic prices; CPI inflation follows from the definition.</li>
 <li>Forgetting that the exchange-rate level is a state variable once a peg is possible.</li>
+<li>Leaving out the world shocks. They change the volatilities and the ranking of the rules.</li>
 <li>Ranking regimes by the volatility of the variables they target. Rank them by a welfare criterion.</li>
 <li>Using the Cole–Obstfeld special case and then generalising the ranking to economies with incomplete markets or dollar debt.</li>
 </ul>
