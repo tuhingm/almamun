@@ -43,7 +43,7 @@ function buildIndex() {
   if (!LIB) return;
   const add = (name, tag, url, more) => INDEX.push({kind: "link", id: url, url, name, tag, text: plain(`${name} ${tag} dsge dynare ${more || ""}`)});
   add("DSGE Lab: build and run your own model", "DSGE", "dsge/index.html", "mod builder");
-  add("Derivation of a DSGE model in Word, PDF or LaTeX", "DSGE Lab", "dsge/index.html", "derive derivation lagrangian first order conditions optimization problem equations report paper appendix download"); add("Equations and linearized form of a .mod file", "DSGE Lab", "dsge/index.html", "typeset equations word latex linearize linearise log-linear report");
+  add("Write the problems of your agents: OES takes the first-order conditions", "DSGE Lab", "dsge/index.html#model=agents", "own dsge model household firm objective utility budget constraint lagrangian multiplier derivative foc first order conditions write dynare file"); add("Derivation of a DSGE model in Word, PDF or LaTeX", "DSGE Lab", "dsge/index.html", "derive derivation lagrangian first order conditions optimization problem equations report paper appendix download"); add("Equations and linearized form of a .mod file", "DSGE Lab", "dsge/index.html", "typeset equations word latex linearize linearise log-linear report");
   LIB.models.forEach(m => add(m.name, "DSGE Lab", "dsge/index.html#model=" + m.id, `${m.topic} ${m.blurb}`));
   LIB.guide.forEach(g => add(g.name, "DSGE Guide", "../" + g.url));
   LIB.lectures.forEach(l => add(l.name, "DSGE lecture " + l.n, "../" + l.url, l.part));
