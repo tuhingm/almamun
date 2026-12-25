@@ -927,3 +927,90 @@ def run_all(text, files, settings=None):
     while not job.done:
         job.step(5)
     return job.result()
+
+
+# ------------------------------------------------------------------ identification
+def identification(m):
+    """Local identification at one point: the rank of the derivatives of the solution, and the information matrix of the observed
+    series from their spectral density (Whittle), so nothing is simulated."""
+    ln, opt, _ = m.later["identification"][-1]
+    if not m.later.get("varobs"):
+        raise S.ModError(f"Line {ln}: identification needs the observed variables, for example: varobs y pi;")
+    m.observed = m.later["varobs"][-1][2]; where = str(opt.get("parameter_set", "")).strip("'\"")
+    for v in m.observed:
+        if v not in m.endo:
+            raise S.ModError(f"The observed variable {v} is not declared in var.")
+    calibrated = where == "calibration" or "estimated_params" not in m.later
+    if "estimated_params" in m.later:
+        pr = read_priors(m)
+    else:
+        pr = [Prior("param", (k,), None, None, None, None, None) for k in m.par] + [Prior("stderr", (v,), None, None, None, None, None) for v in m.exo if m.cov.get(("var", v, v), 0) > 0]
+    here = lambda q: m.par[q.names[0]] if q.kind == "param" else math.sqrt(m.cov.get(("var", q.names[0], q.names[0]), 0)) if q.kind == "stderr" else m.cov.get(("corr",) + q.names, 0.0)
+    x = np.array([here(q) if calibrated or q.mean is None else q.mean for q in pr], float); T = int(value(m, opt.get("periods", 300)))
+    like = Likelihood(m, pr, np.zeros((2, len(m.observed))), {}); o, N = like.obs, 128
+    freq = np.pi * (np.arange(N) + 0.5) / N                       # midpoints of the half circle
+
+    def at(th):
+        got = like.solution(th)
+        if got is None:
+            raise S.ModError("The model has no unique stable solution at the point where identification is checked.")
+        sol, Sig, me = got; P, G, H = sol["P"], sol["G"], sol["H"]; full = np.zeros((len(G), len(G))); full[:, P] = G
+        f = S._filter(G[P], H[P], G[o], H[o]); R = [f(w) for w in freq]
+        return np.concatenate([sol["z"], full.ravel(), (H @ Sig @ H.T).ravel()]), np.array([q @ Sig @ q.conj().T + np.diag(me) for q in R]), sol["z"][o]
+    tau, spec, _ = at(x); dt, ds, dm = [], [], []
+    for i in range(len(x)):
+        h = 1e-4 * max(abs(x[i]), 1e-2); out = []
+        for k in (1, -1, 0.5, -0.5):
+            y = x.copy(); y[i] += k * h
+            try:
+                out.append(at(y))
+            except (S.ModError, ValueError, ZeroDivisionError, OverflowError, np.linalg.LinAlgError):
+                raise S.ModError(f"The model cannot be solved close to the point where identification is checked ({pr[i].label} = {y[i]:.5g}).")
+        for keep, j in ((dt, 0), (ds, 1), (dm, 2)):
+            a, b = (out[0][j] - out[1][j]) / (2 * h), (out[2][j] - out[3][j]) / h
+            keep.append((4 * b - a) / 3)
+    like.put(x)
+    J = np.array(dt).T; size = np.linalg.norm(J, axis=0); has = size > 1e-9
+    inv = np.linalg.pinv(spec, rcond=1e-10, hermitian=True); K = [np.matmul(inv, d) for d in ds]; n = len(x); I = np.zeros((n, n))
+    S0 = np.real(np.linalg.pinv(spec[0], rcond=1e-10, hermitian=True))
+    for i in range(n):
+        for j in range(i + 1):
+            I[i, j] = I[j, i] = T * (0.5 * np.real(np.einsum("wab,wba->", K[i], K[j])) / N + float(dm[i] @ S0 @ dm[j]))
+    d = np.sqrt(np.maximum(np.diag(I), 0)); seen = d > 1e-7 * max(d.max(initial=0), 1e-300)
+
+    def null(M, names, limit):
+        """Groups of parameters that only appear in combination: the directions with a zero eigenvalue."""
+        e, U = np.linalg.eigh(M); flat = U[:, e < limit]; weight = np.sqrt((flat ** 2).sum(1)); bad = [k for k in range(len(names)) if weight[k] > 1e-3]; sets = []
+        if flat.shape[1]:
+            Pn = flat @ flat.T; left = set(bad)
+            while left:
+                grp, new = set(), {min(left)}
+                while new:
+                    grp |= new; new = {b for a in new for b in left if abs(Pn[a, b]) > 1e-3} - grp
+                sets.append([names[k] for k in sorted(grp)]); left -= grp
+        return {names[k] for k in bad}, sets
+    lab = [q.label for q in pr]; a, b = np.where(has)[0], np.where(seen)[0]
+    Jn = J[:, a] / size[a]; bad1, sets1 = null(Jn.T @ Jn, [lab[k] for k in a], 1e-10); bad1 |= {lab[k] for k in range(n) if not has[k]}
+    C = I[np.ix_(b, b)] / np.outer(d[b], d[b]); bad2, sets2 = null(C, [lab[k] for k in b], 1e-8); bad2 |= {lab[k] for k in range(n) if not seen[k]}
+    good = [k for k in range(n) if lab[k] not in bad2]; se, partner = {}, {}
+    if good:
+        V = np.linalg.inv(I[np.ix_(good, good)] / np.outer(d[good], d[good])); s = np.sqrt(np.diag(V)); R = V / np.outer(s, s)
+        for q, k in enumerate(good):
+            se[k] = s[q] / d[k]
+            if len(good) > 1:
+                w = np.abs(R[q]); w[q] = 0; r = int(np.argmax(w)); partner[k] = (lab[good[r]], float(R[q, r]))
+    rows = [{"name": lab[k], "value": S._n(x[k]), "solution": lab[k] not in bad1, "observed": lab[k] not in bad2, "std": S._n(se[k]) if k in se else None, "prior_std": S._n(pr[k].sd) if pr[k].sd is not None else None,
+             "partner": partner.get(k, (None, None))[0], "correlation": partner.get(k, (None, None))[1]} for k in range(n)]
+    if m.sim is None:
+        m.sim, m.varlist = {"order": "1", "irf": "0", "nomoments": True}, []
+    z = like.steady()
+    res = S._part("methods").basics(m, z)
+    res["identification"] = {"at": "calibration" if calibrated else "prior mean", "periods": T, "observed": list(m.observed), "rows": rows, "sets": sets2, "sets_solution": sets1}
+    res["log"] = "\n".join([f"OES browser solver: local identification at the {res['identification']['at']}", "", f"{'PARAMETER':<18}{'VALUE':>12}{'SOLUTION':>12}{'OBSERVED':>12}{'STD. ERROR':>14}",
+                            *[f"{r['name'][:17]:<18}{r['value']:>12.5g}{'yes' if r['solution'] else 'NO':>12}{'yes' if r['observed'] else 'NO':>12}" + (f"{r['std']:>14.5g}" if r["std"] is not None else f"{'':>14}") for r in rows], "",
+                            *[f"Only a combination of these is identified by {', '.join(m.observed)}: {', '.join(q)}" for q in sets2]])
+    return res
+
+
+def value(m, text):
+    return m.number(str(text), 0, getattr(m, "par_extra", {}))

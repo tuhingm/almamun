@@ -63,7 +63,7 @@ function wireSimulation(j) {
 // ---------------------------------------------------------------- estimation
 const SHAPE = { beta: "Beta", gamma: "Gamma", normal: "Normal", uniform: "Uniform", inv_gamma: "Inverse gamma", inv_gamma2: "Inverse gamma (type 2)" };
 const f = (v, d = 3) => v === null || v === undefined || !isFinite(v) ? "–" : Math.abs(v) >= 1e4 ? v.toExponential(2) : v.toFixed(d).replace(/^-/, "−");
-let EST = { series: "", span: 0 };
+let EST = { series: "", span: 0 }; const RUNS = [];      // the estimations of this visit, for the comparison of models
 function posterior(e) {
   const mc = !!e.draws, B = e.method === "Bayesian", ci = Math.round(100 * e.conf);
   if (!B) return [["Parameter", "Start", "Estimate", "Std. error", "t-statistic"], e.rows.map(r => [r.name, f(r.start), f(r.mode), f(r.mode_std), f(r.mode / r.mode_std, 2)])];
@@ -73,11 +73,19 @@ function posterior(e) {
 }
 const facts = e => [["Data", `${e.file}, ${e.periods} periods${e.missing ? `, ${e.missing} missing values` : ""}`], ["Observed variables", e.observed.join(", ")], [`Log likelihood at the ${e.at}`, f(e.log_likelihood)], ...(e.method === "Bayesian" ? [["Log posterior at the mode", f(e.log_posterior_mode)], ["Log data density, Laplace approximation", f(e.laplace)]] : []), ...(e.draws ? [["Log data density, modified harmonic mean", f(e.harmonic_mean)], ["Draws", `${e.chains} chain${e.chains > 1 ? "s" : ""} of ${e.draws.toLocaleString("en-US")}, the first ${e.burn.toLocaleString("en-US")} of each dropped`], ["Acceptance rate", e.acceptance.map(v => f(100 * v, 1) + "%").join(", ")]] : []), ["Model evaluations", e.evaluations.toLocaleString("en-US")], ["Time", e.seconds < 90 ? `${Math.round(e.seconds)} s` : `${(e.seconds / 60).toFixed(1)} min`]];
 const dens = (r, o = {}) => cell(r.name, [...(r.density ? [{ x: r.density[0], y: r.density[1], color: BLUE, name: "Posterior" }] : []), ...(r.prior_density ? [{ x: r.prior_density[0], y: r.prior_density[1], color: ORANGE, dash: true, name: "Prior" }] : [])], { zero: true, ...o });
+// log data densities of models estimated on the same data, with equal prior weights
+function compared(e) {
+  const S = RUNS.filter(r => r.key === keyOf(e)); if (S.length < 2) return ""; const v = r => r.mhm === undefined || r.mhm === null ? r.laplace : r.mhm, top = Math.max(...S.map(v)), w = S.map(r => Math.exp(v(r) - top)), all = w.reduce((a, b) => a + b, 0);
+  return `<h3>Models estimated on these data</h3><p class="hint">Every estimation of this visit with the same series and periods. The posterior probability gives each model the same weight before the data.</p>${table(["Model", "Parameters", "Log data density, Laplace", "Log data density, harmonic mean", "Log Bayes factor against the best", "Posterior probability"], S.map((r, i) => [r.name, String(r.n), f(r.laplace, 2), f(r.mhm, 2), f(v(r) - top, 2), f(w[i] / all, 3)]))}<button class="btn2" id="es-clear" type="button">Clear this list</button>`;
+}
+const keyOf = e => [e.file, e.periods, ...[...e.observed].sort()].join("|");
+function remember(j) { const e = j.estimation; if (e.method !== "Bayesian" || e.laplace === null || e.laplace === undefined || !e.file) return; const base = (L.current() || {}).name || "Model"; let name = base, i = 2; while (RUNS.some(r => r.name === name && r.key === keyOf(e))) name = `${base} (${i++})`; RUNS.push({ name, key: keyOf(e), n: e.rows.length, laplace: e.laplace, mhm: e.harmonic_mean }); }
 function estimation(j) {
   const e = j.estimation, [head, rows] = posterior(e), S = e.observed.includes(EST.series) ? EST.series : e.observed[0], hist = e.history[S], n = e.periods, names = Object.keys(hist), ci = Math.round(100 * e.conf), from = 1, cut = EST.span && EST.span < n ? n - EST.span : 0, irf = {}; (e.irfs || []).forEach(d => (irf[d.shock] = irf[d.shock] || []).push(d));
   return `<h3>${e.method === "Bayesian" ? "Prior and posterior" : "Maximum likelihood estimates"}</h3>${table(head, rows, e.method === "Bayesian" ? 2 : 1)}
 <div class="bar"><button class="btn2" id="es-doc" type="button">Report (Word)</button><button class="btn2" id="es-tex" type="button">Report (LaTeX)</button><button class="btn2" id="es-csv" type="button">Table (CSV)</button><button class="btn2" id="es-series" type="button">Shocks and history (CSV)</button><button class="btn2" id="es-use" type="button">Put the estimates into the file</button></div><p class="hint" id="es-msg" role="status"></p>
 <div class="dl-facts">${table(["", "Value"], facts(e))}</div>
+${compared(e)}
 ${e.rows.some(r => r.density) ? `<h3>Prior and posterior densities</h3>${key([[BLUE, "Posterior"], [ORANGE, "Prior", true]])}<div class="charts">${e.rows.map(r => dens(r)).join("")}</div>` : ""}
 ${e.irfs ? Object.entries(irf).map(([s, D], i) => `${i ? "" : `<h3>Impulse responses with ${ci}% bands</h3><p class="hint">Mean and ${ci}% interval over draws from the posterior, for a shock of one standard deviation, in the units of the model.</p>`}<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(s)}</b></p><div class="charts">${D.map(d => cell(d.variable, [{ y: d.values, color: BLUE, name: "Mean" }], { band: { low: d.low, high: d.high }, zero: true, word: "Quarter" })).join("")}</div>`).join("") : ""}
 <h3>Data and one-step-ahead prediction</h3>${key([["#5b6880", "Data"], [BLUE, "Prediction one period ahead", true]])}<div class="charts">${e.observed.map(v => cell(v, [{ y: e.fitted[v], color: BLUE, dash: true, name: "Prediction", w: 1.3 }, { y: e.data[v], color: "#5b6880", name: "Data", w: 1.3 }], { from, sub: `root mean squared error ${f(e.rmse[v])}` })).join("")}</div>
@@ -119,6 +127,7 @@ function wireEstimation(j) {
   const write = (kind, go) => async () => { msg.textContent = "Writing the report…"; try { await word(); const [doc, figs] = await report(j); go(doc, figs); msg.textContent = ""; } catch (x) { msg.textContent = x.message || "The report could not be written."; } };
   $("es-doc").onclick = write("doc", (d, g) => give(OESReport.docx(d, g), slug() + "_estimation.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"));
   $("es-tex").onclick = write("tex", (d, g) => give(OESReport.zip([["estimation.tex", OESReport.tex(d, g)], ...d.blocks.filter(b => b.k === "fig").map(b => [`figures/figure${b.n}.png`, g[b.index].png])]), slug() + "_estimation_latex.zip", "application/zip"));
+  if ($("es-clear")) $("es-clear").onclick = () => { RUNS.length = 0; draw(j, true); };
   $("es-use").onclick = () => { const left = useEstimates(j); msg.textContent = `The ${e.draws ? "posterior means" : "estimates"} are now in the model file.${left.length ? ` Not written: ${left.join(", ")}.` : ""}`; };
 }
 
@@ -126,14 +135,16 @@ function wireEstimation(j) {
 const policy = p => p.kind === "osr" ? `<h3>Optimal simple rule</h3>${table(["Parameter", ...(p.parameters[0].start === undefined ? [] : ["Start"]), "Optimum"], p.parameters.map(q => [q.name, ...(q.start === undefined ? [] : [f(q.start, 4)]), f(q.value, 4)]))}${table(["", "Value"], [...(p.loss_start === undefined ? [] : [["Loss at the start", fmt(p.loss_start, 6)]]), ["Loss at the optimum", fmt(p.loss, 6)], ...(p.weights || []).map(w => [`Weight on the ${/,/.test(w.name) ? "covariance" : "variance"} of ${w.name}`, fmt(w.value, 4)])])}` : `<h3>Optimal policy without commitment</h3><p class="hint">The policy maker chooses ${esc((p.instruments || []).join(", ") || "the instrument")} again in every period (Markov-perfect equilibrium).</p>`;
 const second = s => `<h3>Second-order approximation</h3>${table(["Variable", "Steady state", "Mean", "Mean minus steady state", "Effect of risk, constant term"], s.variables.map((v, i) => [v, fmt(s.steady_state[i], 6), s.mean[i] === null ? "–" : fmt(s.mean[i], 6), s.mean[i] === null ? "–" : fmt(s.mean[i] - s.steady_state[i], 6), fmt(s.risk[i], 6)]))}`;
 
+const identification = q => `<h3>Identification</h3><p class="hint">Local identification at the ${esc(q.at)}, with ${esc(q.observed.join(", "))} observed. The standard error is the smallest one that ${q.periods} periods of data allow (from the information matrix, without the prior).</p>${table(["Parameter", "Value", "In the solution", "In the observed series", "Smallest std. error", ...(q.rows.some(r => r.prior_std !== null) ? ["Prior std."] : []), "Closest parameter", "Correlation of the estimates"], q.rows.map(r => [r.name, fmt(r.value), r.solution ? "identified" : "not identified", r.observed ? "identified" : "not identified", r.std === null ? "–" : fmt(r.std), ...(q.rows.some(x => x.prior_std !== null) ? [r.prior_std === null ? "∞" : fmt(r.prior_std)] : []), r.partner || "–", r.correlation === null ? "–" : f(r.correlation, 2)]))}${q.sets.length ? `<ul class="hint" style="margin:8px 0;padding-left:18px">${q.sets.map(s => `<li>${s.length > 1 ? `Only a combination of these is identified: <b>${esc(s.join(", "))}</b>.` : `<b>${esc(s[0])}</b> is not identified.`}</li>`).join("")}</ul>` : `<p class="hint">All ${q.rows.length} parameters are identified.</p>`}`;
+
 // ---------------------------------------------------------------- everything together
 function draw(j, stay) {
   const y = stay ? window.scrollY : 0; CHARTS = [];
-  box.innerHTML = [j.simulation && simulation(j), j.estimation && estimation(j), j.policy && policy(j.policy), j.second_order && second(j.second_order)].filter(Boolean).join(""); box.hidden = !box.innerHTML;
+  box.innerHTML = [j.simulation && simulation(j), j.estimation && estimation(j), j.policy && policy(j.policy), j.identification && identification(j.identification), j.second_order && second(j.second_order)].filter(Boolean).join(""); box.hidden = !box.innerHTML;
   if (j.simulation) wireSimulation(j); if (j.estimation) wireEstimation(j); if (stay) window.scrollTo(0, y);
-  $("irf-block").hidden = !!((j.simulation || j.second_order) && !(j.irfs || []).length); $("irf-title").textContent = j.estimation ? `Impulse responses at the ${j.estimation.at}` : "Impulse responses"; $("irf-order").hidden = !(j.irfs || []).some(d => d.first_order);
+  $("irf-block").hidden = !!((j.simulation || j.second_order || j.identification) && !(j.irfs || []).length); $("irf-title").textContent = j.estimation ? `Impulse responses at the ${j.estimation.at}` : "Impulse responses"; $("irf-order").hidden = !(j.irfs || []).some(d => d.first_order);
 }
-L.extra = j => { SIM.all = false; draw(j); };
+L.extra = j => { SIM.all = false; if (j.estimation) remember(j); draw(j); };
 
 // ---------------------------------------------------------------- data and settings of an estimation
 const panel = $("est-box"), SITE = "../../", KNOWN = { us_small_demeaned: ["dsge-guide/data/us_small_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], us_medium_demeaned: ["dsge-guide/data/us_medium_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], est_data: ["teaching/dsge-modelling/code/data/est_data.csv", "simulated data of the DSGE course"], hab_data: ["teaching/dsge-modelling/code/data/hab_data.csv", "simulated data of the DSGE course"] };

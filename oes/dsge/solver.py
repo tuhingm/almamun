@@ -431,10 +431,10 @@ BLOCKS = {"model", "initval", "endval", "histval", "steady_state_model", "shocks
           "mshocks", "optim_weights", "osr_params_bounds", "occbin_constraints", "moment_calibration", "irf_calibration", "verbatim", "epilogue", "ramsey_constraints", "matched_moments",
           "shock_groups", "conditional_forecast_paths", "heteroskedastic_shocks", "generate_irfs", "perfect_foresight_controlled_paths"}
 # solved in methods.py
-LATER = {"simul", "perfect_foresight_setup", "perfect_foresight_solver", "estimation", "varobs", "occbin_setup", "occbin_solver", "occbin_graph", "osr", "osr_params", "discretionary_policy"}
+LATER = {"identification", "simul", "perfect_foresight_setup", "perfect_foresight_solver", "estimation", "varobs", "occbin_setup", "occbin_solver", "occbin_graph", "osr", "osr_params", "discretionary_policy"}
 LATER_BLOCKS = {"endval", "histval", "mshocks", "estimated_params", "estimated_params_init", "estimated_params_bounds", "optim_weights", "osr_params_bounds", "occbin_constraints"}
 DYNARE_ONLY = {"perfect_foresight_with_expectation_errors_setup": "a perfect-foresight simulation with expectation errors", "perfect_foresight_controlled_paths": "controlled paths", "ramsey_policy": "ramsey_policy (use ramsey_model with stoch_simul)",
-               "identification": "identification analysis", "dynare_sensitivity": "sensitivity analysis", "sensitivity": "sensitivity analysis", "method_of_moments": "the method of moments", "extended_path": "the extended path method",
+               "dynare_sensitivity": "sensitivity analysis", "sensitivity": "sensitivity analysis", "method_of_moments": "the method of moments", "extended_path": "the extended path method",
                "markov_switching": "Markov switching", "ms_estimation": "Markov switching", "varexo_det": "deterministic exogenous variables", "forecast": "forecasts", "conditional_forecast": "conditional forecasts", "shock_decomposition": "a shock decomposition",
                "evaluate_planner_objective": "planner welfare", "homotopy_setup": "homotopy", "change_type": "change_type", "trend_var": "trend variables", "bvar_density": "BVARs"}
 IGNORED = {"resid", "model_info", "model_diagnostics", "write_latex_dynamic_model", "write_latex_static_model", "write_latex_original_model", "write_latex_definitions", "write_latex_parameter_table",
@@ -1056,6 +1056,17 @@ def _decompose(G, H, P, S, keep, hp):
     return np.where(t > 1e-20, V / np.where(t > 1e-20, t, 1), 0)
 
 
+def _horizons(G, H, P, S, keep, horizons):
+    """Share of each shock in the forecast error variance some periods ahead (Dynare: conditional_variance_decomposition)."""
+    x, total, out = H * np.sqrt(np.diag(S)), 0.0, []
+    for t in range(1, max(horizons) + 1):
+        total = total + x[keep] ** 2
+        if t in horizons:
+            s = total.sum(1, keepdims=True); out.append({"horizon": t, "share": [[_n(v) for v in r] for r in np.where(s > 1e-20, total / np.where(s > 1e-20, s, 1), 0)]})
+        x = G @ x[P]
+    return out
+
+
 def _n(v):
     v = float(v)
     return v if math.isfinite(v) else None
@@ -1066,6 +1077,8 @@ def solve(text, files=None, settings=None):
     m = Model(text)
     if "estimation" in m.later:
         return _part("estimation").run_all(text, files, settings)
+    if "identification" in m.later:
+        return _part("estimation").identification(m)
     return _part("methods").solve(m, text) if m.later else stochastic(m)
 
 
@@ -1155,6 +1168,7 @@ def stochastic(m):
         if len(m.exo) > 1 and np.allclose(S, np.diag(np.diag(S))) and len(keep) <= 80:
             vd = _decompose(G, H, P, S, keep, 1600)
             res["variance_decomposition"] = {"variables": [names[i] for i in keep], "shocks": list(m.exo), "share": [[_n(v) for v in r] for r in vd]}
+            res["variance_decomposition"]["horizons"] = _horizons(G, H, P, S, keep, sorted({1, 4, 8, 20, 40} | {int(v) for v in re.findall(r"\d+", str(opt.get("conditional_variance_decomposition", ""))) if 0 < int(v) <= 400}))
         if m.exo and (len(show) <= 80 or len(keep) <= 80):          # HP-filtered (1600) moments, for the comparison with data
             show_ = show
             show = show if len(show) <= 80 else keep
