@@ -1,11 +1,11 @@
 /* Designed and implemented by Dr Tuhin Al Mamun.
    All options of Dynare's estimation command as a form (DSGE Lab and Model Maker). Every choice is written into the command of the file, and a
-   command typed in the file fills the form. Names and default values follow the reference manual of Dynare 6. */
+   command typed in the file fills the form. Names and default values follow the reference manual of Dynare 7. */
 const OESEstimation = (() => {
 "use strict";
 /* type: flag | num | text | pick (choices [value, words]) | word (a choice in quotes) | one (one of several flags) | value (a number, or the bare option) | list
    of: the list of names and values that the setting belongs to; when: {option: values that make the setting count}; drop: options that cannot stand next to it */
-const MODES = [["", "5 · newrat (Dynare's choice)"], ["4", "4 · csminwel of Chris Sims"], ["1", "1 · fmincon"], ["3", "3 · fminunc"], ["7", "7 · fminsearch"], ["8", "8 · Nelder-Mead simplex"], ["2", "2 · Simulated annealing"], ["10", "10 · simpsa"], ["9", "9 · CMA-ES (slow, for many peaks)"], ["6", "6 · Monte Carlo search"], ["101", "101 · SolveOpt"], ["11", "11 · Liu and West online filter"], ["0", "0 · No search"]];
+const MODES = [["", "5 · newrat (Dynare's choice)"], ["4", "4 · csminwel of Chris Sims"], ["1", "1 · fmincon"], ["3", "3 · fminunc"], ["7", "7 · fminsearch"], ["8", "8 · Nelder-Mead simplex"], ["2", "2 · Simulated annealing"], ["10", "10 · simpsa"], ["9", "9 · CMA-ES (slow, for many peaks)"], ["6", "6 · Monte Carlo search"], ["101", "101 · SolveOpt"], ["0", "0 · No search"]];
 const RW = ["", "random_walk_metropolis_hastings", "independent_metropolis_hastings"], TARB = "tailored_random_block_metropolis_hastings", P = "posterior_sampler_options", F = "particle_filter_options", HIGH = {order: ["2", "3"]};
 const GROUPS = [
   ["Data and sample", [
@@ -40,7 +40,7 @@ const GROUPS = [
     ["mh_init_scale_factor", "num", "Spread of the starting points", "2"],
     ["mcmc_jumping_covariance", "pick", "Covariance of the proposals", [["", "Hessian at the mode"], ["prior_variance", "Prior variances"], ["identity_matrix", "Identity matrix"]]],
     ["mh_posterior_mode_estimation", "flag", "Skip the search and start from the prior mode"],
-    ["posterior_sampling_method", "word", "Sampler", [["", "Random-walk Metropolis-Hastings"], ["independent_metropolis_hastings", "Independent Metropolis-Hastings"], [TARB, "Tailored random blocks (TaRB)"], ["slice", "Slice sampler"], ["hssmc", "Sequential Monte Carlo (Herbst-Schorfheide)"]]],
+    ["posterior_sampling_method", "word", "Sampler", [["", "Random-walk Metropolis-Hastings"], ["independent_metropolis_hastings", "Independent Metropolis-Hastings"], [TARB, "Tailored random blocks (TaRB)"], ["slice", "Slice sampler"], ["hssmc", "Sequential Monte Carlo (Herbst-Schorfheide)"], ["dime_mcmc", "DIME ensemble sampler (Boehl)"], ["dsmh", "Dynamic striated Metropolis-Hastings"], ["online", "Online filter (Liu and West)"]]],
     ["proposal_distribution", "word", "Distribution of the proposals", [["", "Normal"], ["rand_multivariate_student", "Student t"]], "", {of: P, when: {posterior_sampling_method: [...RW, TARB]}}],
     ["student_degrees_of_freedom", "num", "Degrees of freedom of the t distribution", "3", "", {of: P, when: {posterior_sampling_method: [...RW, TARB]}}],
     ["new_block_probability", "num", "Probability of a new block", "0.25", "", {of: P, when: {posterior_sampling_method: [TARB]}}],
@@ -52,7 +52,14 @@ const GROUPS = [
     ["steps", "num", "Steps from the prior to the posterior", "25", "", {of: P, when: {posterior_sampling_method: ["hssmc"]}}],
     ["lambda", "num", "Lambda", "2", "", {of: P, when: {posterior_sampling_method: ["hssmc"]}}],
     ["target", "num", "Acceptance rate to reach", "0.25", "", {of: P, when: {posterior_sampling_method: ["hssmc"]}}],
-    ["scale", "num", "First scale of the proposals", "0.5", "", {of: P, when: {posterior_sampling_method: ["hssmc"]}}]]],
+    ["scale", "num", "First scale of the proposals", "0.5", "", {of: P, when: {posterior_sampling_method: ["hssmc"]}}],
+    ["niter", "num", "Iterations of the ensemble", "1500", "", {of: P, when: {posterior_sampling_method: ["dime_mcmc"]}}],
+    ["nchain", "num", "Chains of the ensemble", "by the number of parameters", "At least 6.", {of: P, when: {posterior_sampling_method: ["dime_mcmc"]}}],
+    ["tune", "num", "Last iterations that are kept", "by Dynare", "", {of: P, when: {posterior_sampling_method: ["dime_mcmc"]}}],
+    ["H", "num", "Steps from the prior to the posterior", "25", "", {of: P, when: {posterior_sampling_method: ["dsmh"]}}],
+    ["N", "num", "Batches of draws in each step", "200", "", {of: P, when: {posterior_sampling_method: ["dsmh"]}}],
+    ["G", "num", "Groups of chains", "10", "", {of: P, when: {posterior_sampling_method: ["dsmh"]}}],
+    ["M", "num", "Striations", "20", "Must divide the batches times the groups.", {of: P, when: {posterior_sampling_method: ["dsmh"]}}]]],
   ["Convergence of the chains", [
     ["nodiagnostic", "flag", "Do not compute the diagnostics"],
     ["raftery_lewis_diagnostics", "flag", "Raftery and Lewis: number of draws needed"],
@@ -77,6 +84,7 @@ const GROUPS = [
   ["Forecast and smoother", [
     ["forecast", "num", "Periods to forecast", "0"],
     ["smoother", "flag", "Smoothed variables with intervals"],
+    ["frequentist_smoother", "pick", "Smoothed variables without draws", [["", "Computed"], ["false", "Not computed"]]],
     ["smoother_redux", "flag", "Faster smoother for large models"],
     ["filtered_vars", "flag", "One-step-ahead predictions with intervals"],
     ["filter_step_ahead", "text", "Predictions several steps ahead", "none", "For example [1:4]."],
@@ -85,7 +93,9 @@ const GROUPS = [
     ["smoothed_state_uncertainty", "flag", "Variance of the smoothed variables"],
     ["selected_variables_only", "flag", "Smooth only the variables after the command"]]],
   ["Likelihood and Kalman filter", [
-    ["kalman_algo", "pick", "Filter", [["", "Chosen by Dynare"], ["1", "Multivariate"], ["2", "Univariate"], ["3", "Multivariate, diffuse"], ["4", "Univariate, diffuse"]]],
+    ["kalman_algo", "pick", "Filter", [["", "Chosen by Dynare"], ["1", "Multivariate"], ["2", "Univariate"], ["3", "Multivariate, diffuse"], ["4", "Univariate, diffuse"], ["5", "Pruned skewed, for skewed shocks"]]],
+    ["skewed_kalman_prune_tol", "num", "Skewed filter: tolerance for pruning", "0.01", "", {when: {kalman_algo: ["5"]}}],
+    ["skewed_kalman_rank_deficiency_transform", "flag", "Skewed filter: transform a singular model", "", "", {when: {kalman_algo: ["5"]}}],
     ["lik_init", "pick", "Start of the filter", [["", "1 · Unconditional variance (stationary)"], ["2", "2 · Wide: variance of 10"], ["3", "3 · Diffuse"], ["4", "4 · Fixed point of the Riccati equation"], ["5", "5 · Wide only for the unit roots"]]],
     ["diffuse_filter", "flag", "Diffuse filter for unit roots"],
     ["fast_kalman_filter", "flag", "Fast filter (Chandrasekhar recursions)"],
@@ -95,13 +105,18 @@ const GROUPS = [
     ["kalman_tol", "num", "Tolerance for a singular forecast error", "1e-10"],
     ["diffuse_kalman_tol", "num", "The same in the diffuse filter", "1e-6"],
     ["use_univariate_filters_if_singularity_is_detected", "pick", "When it is singular", [["", "Change to the univariate filter"], ["0", "Penalty"]]],
-    ["keep_kalman_algo_if_singularity_is_detected", "flag", "Change the filter only for that draw"],
+    ["use_univariate_smoother_if_singularity_is_detected", "pick", "Smoother when it is singular", [["", "Stop with an error"], ["true", "Change to the univariate smoother"]]],
+    ["estimate_initial_states_endogenous_prior", "pick", "States of the first period", [["", "Integrated out"], ["true", "Estimated with the parameters"]]],
     ["rescale_prediction_error_covariance", "flag", "Rescale the forecast error covariance"],
     ["lyapunov", "pick", "Lyapunov equation", [["", "Bartels-Stewart"], ["fixed_point", "Fixed point"], ["doubling", "Doubling"], ["square_root_solver", "Square root"]]],
     ["lyapunov_fixed_point_tol", "num", "Tolerance, fixed point", "1e-10"],
     ["lyapunov_doubling_tol", "num", "Tolerance, doubling", "1e-16"],
     ["solve_algo", "num", "Solver of the steady state", "4"],
-    ["aim_solver", "flag", "Anderson-Moore solver (AIM)"],
+    ["dr", "pick", "Solution of the model", [["", "Generalized Schur decomposition"], ["cycle_reduction", "Cycle reduction"], ["logarithmic_reduction", "Logarithmic reduction"]]],
+    ["dr_cycle_reduction_tol", "num", "Tolerance of the reduction", "1e-7", "", {when: {dr: ["cycle_reduction"]}}],
+    ["dr_cycle_reduction_maxiter", "num", "Most iterations of the reduction", "100", "", {when: {dr: ["cycle_reduction"]}}],
+    ["dr_logarithmic_reduction_tol", "num", "Tolerance of the reduction", "1e-12", "", {when: {dr: ["logarithmic_reduction"]}}],
+    ["dr_logarithmic_reduction_maxiter", "num", "Most iterations of the reduction", "100", "", {when: {dr: ["logarithmic_reduction"]}}],
     ["qz_zero_threshold", "num", "Zero in the QZ decomposition", "1e-6"]]],
   ["DSGE-VAR", [
     ["dsge_var", "value", "Weight of the DSGE prior", "off", "A number, or the word estimated with dsge_prior_weight in estimated_params."],
@@ -109,7 +124,7 @@ const GROUPS = [
   ["Second and third order (particle filters)", [
     ["order", "pick", "Order of the approximation", [["", "1 · Kalman filter"], ["2", "2 · Nonlinear filter"], ["3", "3 · Nonlinear filter"]], "Orders 2 and 3 are very slow and need measurement errors."],
     ["filter_algorithm", "pick", "Filter", [["", "Sequential importance sampling"], ["apf", "Auxiliary particle filter"], ["gf", "Gaussian filter"], ["gmf", "Gaussian mixture filter"], ["cpf", "Conditional particle filter"], ["nlkf", "Nonlinear Kalman filter"]], "", {when: HIGH}],
-    ["number_of_particles", "num", "Particles", "1000", "", {when: HIGH}],
+    ["number_of_particles", "num", "Particles", "5000", "", {when: HIGH}],
     ["resampling", "pick", "Resampling", [["", "In every period"], ["generic", "When few particles are left"], ["none", "Never"]], "", {when: HIGH}],
     ["resampling_threshold", "num", "Share that counts as few", "0.5", "", {when: HIGH}],
     ["resampling_method", "pick", "Method of resampling", [["", "Kitagawa"], ["stratified", "Stratified"], ["smooth", "Smooth"]], "", {when: HIGH}],
@@ -117,6 +132,7 @@ const GROUPS = [
     ["distribution_approximation", "pick", "Approximation of the particles", [["", "Unscented"], ["cubature", "Cubature"], ["montecarlo", "Monte Carlo"]], "", {when: HIGH}],
     ["cpf_weights", "pick", "Weights of the conditional filter", [["", "Amisano and Tristani"], ["murrayjonesparslow", "Murray, Jones and Parslow"]], "", {when: HIGH}],
     ["nonlinear_filter_initialization", "pick", "Start of the filter", [["", "1 · First-order solution"], ["2", "2 · Simulated second order"], ["3", "3 · Identity matrix"]], "", {when: HIGH}],
+    ["pruning", "flag", "Pruning in the results", "", "", {when: HIGH}],
     [F, "list", "Further settings", "", "For example ('pruning', true).", {when: HIGH}]]]
 ].map(([title, rows]) => ({title, rows: rows.map(([key, type, label, a, help, more]) => ({key, type, label, choices: Array.isArray(a) ? a : null, usual: Array.isArray(a) ? "" : a || "", help: help || "", ...(more || {})}))}));
 const ROWS = GROUPS.flatMap(g => g.rows);

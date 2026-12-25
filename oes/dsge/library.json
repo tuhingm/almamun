@@ -692,6 +692,15 @@
    "ref": "DSGE Guide"
   },
   {
+   "id": "m-hank",
+   "topic": "Estimation and other methods",
+   "name": "HANK: many different households",
+   "blurb": "One-asset HANK model with a borrowing limit, written for Dynare 7. Runs on the server in a few minutes.",
+   "file": "oes/dsge/models/hank.mod",
+   "page": "",
+   "ref": "OES"
+  },
+  {
    "id": "m-zlb",
    "topic": "Estimation and other methods",
    "name": "Zero lower bound",
