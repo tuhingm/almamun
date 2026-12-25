@@ -12,7 +12,7 @@ const YEAR = $("year"); if (YEAR) YEAR.textContent = new Date().getFullYear();
 // ---------------------------------------------------------------- the solver
 let worker = null, jobs = 0; const waiting = {};
 function getWorker() {
-  if (worker) return worker; worker = new Worker("scenario-worker.js?v=20261225n");
+  if (worker) return worker; worker = new Worker("scenario-worker.js?v=20261225p");
   worker.onmessage = e => { const m = e.data; if (m.type === "status") { $("status-text").textContent = m.text; return; } const p = waiting[m.job]; if (!p) return; delete waiting[m.job]; m.type === "result" ? p.ok(m.result) : p.bad(new Error(m.error)); };
   worker.onerror = () => { Object.values(waiting).forEach(p => p.bad(new Error("Python could not start."))); worker = null; }; return worker;
 }
@@ -112,7 +112,7 @@ ${table(["Variable", "Unit", ...H.map(([i, k]) => k ? `${r.dates[i]} (+${k})` : 
 function saveCsv() { const r = LAST, c = [...r.endogenous, ...r.exogenous].flatMap(v => ["data", "baseline", "scenario", "low", "high", "own"].filter(k => r.series[v][k]).map(k => [`${v}_${k === "low" || k === "high" ? "effect_" + k : k === "own" ? "model_only" : k}`, r.series[v][k]])); give([["date", ...c.map(q => q[0])], ...r.dates.map((d, i) => [d, ...c.map(q => q[1][i] === null || q[1][i] === undefined ? "" : q[1][i])])].map(x => x.join(",")).join("\n"), "scenario_series.csv", "text/csv"); }
 
 // ---------------------------------------------------------------- report
-let writer = null; const word = () => window.OESReport ? Promise.resolve() : writer = writer || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../report.js?v=20261225n"; s.onload = ok; s.onerror = () => { writer = null; no(new Error("The file writer could not be downloaded.")); }; document.head.append(s); });
+let writer = null; const word = () => window.OESReport ? Promise.resolve() : writer = writer || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../report.js?v=20261225p"; s.onload = ok; s.onerror = () => { writer = null; no(new Error("The file writer could not be downloaded.")); }; document.head.append(s); });
 async function picture(items, cols = 3) {
   const w = 320, h = 212, rows = Math.ceil(items.length / cols), W = w * Math.min(cols, items.length), H = h * rows, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Times New Roman, Liberation Serif, serif"><rect width="100%" height="100%" fill="#fff"/>${items.map(([t, s], i) => `<g transform="translate(${w * (i % cols)},${h * Math.floor(i / cols)})"><text x="187" y="14" text-anchor="middle" font-size="13">${esc(t)}</text><g transform="translate(0,18)">${s.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></g>`).join("")}</svg>`;
   const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); const c = document.createElement("canvas"); c.width = W * 3; c.height = H * 3; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); const b = await new Promise(ok => c.toBlob(ok, "image/png")); return { png: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height };
