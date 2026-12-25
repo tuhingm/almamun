@@ -5,7 +5,7 @@
 // Models are solved by Dynare 6 on GNU Octave (oes-dynare in render.yaml) when that server answers, and in the browser by solver.py.
 // ?api=... names another server.
 const HERE = new URL(".", document.currentScript.src).href, HOME = new URL("../../", HERE).href;       // this folder, and the root of the site
-const MAKER = document.body.dataset.page === "maker", MAKER_URL = HOME + "oes/model-maker.html", LAB_URL = HOME + "oes/dsge/index.html", FORMS = ["designer", "agents", "builder"];
+const MAKER = document.body.dataset.page === "maker", MAKER_URL = HOME + "oes/model-maker.html", LAB_URL = HOME + "oes/dsge/index.html", FORMS = ["designer"];
 const API = (new URLSearchParams(location.search).get("api") || "https://oes-dynare.onrender.com").replace(/\/$/, "");
 
 // Guide models of the lab. Add one: put its .mod file in dsge-guide/models/<id>/ and add a line here.
@@ -23,9 +23,7 @@ const GUIDE = [
 // The other models come from library.json (written by tools/dsge_library.py): course and guide models that solve in this service.
 let LIB = [], TOPIC = "";
 const OWN = MAKER ? [
-  { id: "designer", name: "Choose the features", blurb: "Switch on sticky prices, banks, energy, trade and more. The equations and the Dynare file are written while you choose." },
-  { id: "agents", name: "Write the problems of your agents", blurb: "Say what each agent maximizes and its constraints. OES takes the derivatives and writes the model and its text." },
-  { id: "builder", name: "Write the equations", blurb: "Type your own variables, parameters and equations. The form writes the Dynare file." }
+  { id: "designer", name: "Choose the features", blurb: "Switch on sticky prices, banks, energy, trade and more. The equations and the Dynare file are written while you choose." }
 ] : [
   { id: "blank", name: "Blank Dynare file", blurb: "An empty editor: write your whole model in Dynare code yourself." },
   { id: "open", name: "Open a .mod file", blurb: "Load a Dynare model file from your computer and run it here." }
@@ -65,17 +63,8 @@ steady;
 check;
 stoch_simul(order=1, irf=20) y x;
 `;
-const NK_EXAMPLE = {
-  name: "3-equation New Keynesian model", vars: "y pi r v rn", exo: "e_v e_a",
-  pars: [["sigma", "1"], ["beta", "0.99"], ["kappa", "0.1"], ["phi_pi", "1.5"], ["phi_y", "0.125"], ["rho_v", "0.5"], ["rho_a", "0.8"]],
-  eqs: "y = y(+1) - (1/sigma)*(r - pi(+1) - rn);   // IS curve\npi = beta*pi(+1) + kappa*y;               // Phillips curve\nr = phi_pi*pi + phi_y*y + v;              // Taylor rule\nv = rho_v*v(-1) + e_v;                    // monetary policy shock\nrn = rho_a*rn(-1) + e_a;                  // natural-rate shock",
-  ssMode: "init", init: {}, ssm: "", sd: { e_v: "0.0025", e_a: "0.01" }, irf: "20", order: "1", hp: false, show: "y pi r"
-};
-const EMPTY_B = { name: "", vars: "", exo: "", pars: [["", ""]], eqs: "", ssMode: "init", init: {}, ssm: "", sd: {}, irf: "40", order: "1", hp: false, show: "" };
-const FUNCS = new Set(["exp", "log", "ln", "log10", "sqrt", "abs", "sign", "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh",
-  "min", "max", "normcdf", "normpdf", "erf", "erfc", "steady_state", "expectation", "diff", "adl", "STEADY_STATE"]);
 const SAMPLE = {};
-let current = null, last = null, PIN = null, SWEEP = null, wokeUp = false, B = JSON.parse(JSON.stringify(EMPTY_B)), editedByHand = false;
+let current = null, last = null, PIN = null, SWEEP = null, wokeUp = false, editedByHand = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (v, d = 4) => (v === null || v === undefined || !isFinite(v)) ? "–" :
@@ -103,7 +92,7 @@ function drawModels() {
   if (!MAKER) drawLibrary();
   const my = mine();
   $("m-mine-wrap").style.display = my.length ? "block" : "none";
-  $("m-mine").innerHTML = my.map(m => `<div class="mine">${card({ id: m.id, name: m.name, blurb: `${m.design ? "Chosen features" : m.form ? "Problems of the agents" : m.builder ? "Equation form" : "Dynare file"} · saved ${new Date(m.saved).toLocaleDateString()}` }, "own")}<button type="button" class="del" data-del="${esc(m.id)}" title="Delete from My models" aria-label="Delete ${esc(m.name)}">×</button></div>`).join("");
+  $("m-mine").innerHTML = my.map(m => `<div class="mine">${card({ id: m.id, name: m.name, blurb: `${m.design ? "Chosen features" : "Dynare file"} · saved ${new Date(m.saved).toLocaleDateString()}` }, "own")}<button type="button" class="del" data-del="${esc(m.id)}" title="Delete from My models" aria-label="Delete ${esc(m.name)}">×</button></div>`).join("");
   document.querySelectorAll("#s-model button[data-id]").forEach(b => b.onclick = () => choose(b.dataset.id));
   document.querySelectorAll("#m-mine .del").forEach(b => b.onclick = () => {
     const m = mine().find(x => x.id === b.dataset.del);
@@ -118,7 +107,7 @@ function drawLibrary() {
   $("lib-topics").innerHTML = topics.length < 2 ? "" : [["", "All"], ...topics.map(t => [t, t])].map(([v, n]) =>
     `<button type="button" data-t="${esc(v)}" aria-pressed="${!q && TOPIC === v}">${esc(n)} <span class="hint">${v ? all.filter(m => m.topic === v).length : all.length}</span></button>`).join("");
   $("lib-topics").querySelectorAll("button").forEach(b => b.onclick = () => { TOPIC = b.dataset.t; $("lib-q").value = ""; drawModels(); });
-  $("m-guide").innerHTML = show.map(m => card({ ...m, blurb: m.blurb + " " + m.ref + "." })).join("") || `<p class="hint">No ready model matches. Try another word, or write the model with the builder.</p>`;
+  $("m-guide").innerHTML = show.map(m => card({ ...m, blurb: m.blurb + " " + m.ref + "." })).join("") || `<p class="hint">No ready model matches. Try another word, or build one in the Model Maker.</p>`;
 }
 if (!MAKER) $("lib-q").oninput = drawModels;
 function setContext(m) { if (window.DSGELab) DSGELab.before = null;
@@ -127,16 +116,16 @@ function setContext(m) { if (window.DSGELab) DSGELab.before = null;
   $("tips").style.display = m.tips ? "block" : "none";
   $("reality").innerHTML = reality(m); $("reality").className = "reality " + (m.kind || ""); $("reality").hidden = !m.kind;
   $("units").value = m.units || "raw";
-  if ($("builder")) $("builder").style.display = m.builder ? "block" : "none"; if (LAB.designer && !m.designer) LAB.designer.show(false); if (LAB.agents && !m.agents) LAB.agents.show(false);
-  $("sync-note").textContent = m.builder || m.designer || m.agents ? `This file is written by the ${m.designer ? "designer" : "form"} above: changes typed here are replaced when you change something there.` : "";
+  if (LAB.designer && !m.designer) LAB.designer.show(false);
+  $("sync-note").textContent = m.designer ? "This file is written by the designer above: changes typed here are replaced when you change something there." : "";
 }
 let LOADING = null;       // the model file being fetched; Run waits for it
 async function choose(id) {
   if (id === "open") { $("file").click(); return; }
   const my = mine().find(m => m.id === id);
-  if (!MAKER && (FORMS.includes(id) || my && (my.design || my.form || my.builder))) { location.href = MAKER_URL + location.search + "#model=" + id; return; }        // the forms are on the page of the Model Maker
-  const form = id === "designer" || my && my.design ? "designer" : id === "agents" || my && my.form ? "agents" : "";
-  if (form) { if (LAB[form]) { my ? LAB[form].open(my.design || my.form) : LAB[form].show(true); $(form).scrollIntoView({ behavior: "smooth" }); } return; }
+  if (!MAKER && (FORMS.includes(id) || my && my.design)) { location.href = MAKER_URL + location.search + "#model=" + id; return; }        // the designer is on the page of the Model Maker
+  const form = id === "designer" || my && my.design ? "designer" : "";
+  if (form) { if (LAB[form]) { my ? LAB[form].open(my.design) : LAB[form].show(true); $(form).scrollIntoView({ behavior: "smooth" }); } return; }
   const g = ALL().find(m => m.id === id);
   if (g) {
     current = { ...g }; setContext(current); drawModels();
@@ -153,93 +142,12 @@ async function choose(id) {
     if (/^#model=/.test(location.hash) || g.file.startsWith(HOME + "teaching")) history.replaceState(null, "", "#model=" + id);
   } else if (id === "blank") {
     current = { id: "blank", name: "My model", units: "raw", original: "" }; setContext(current); drawModels(); $("mod").value = ""; $("mod").focus();
-  } else if (id === "builder") {
-    current = { id: "builder", name: B.name || "My model", builder: true, units: "raw" }; setContext(current); drawModels(); fillBuilder(); gen();
-    $("builder").scrollIntoView({ behavior: "smooth" });
   } else if (my) {
-    current = { id: my.id, name: my.name, units: my.units || "raw", builder: !!my.builder, original: my.mod, mine: true };
+    current = { id: my.id, name: my.name, units: my.units || "raw", original: my.mod, mine: true };
     setContext(current); drawModels();
-    if (my.builder) { B = JSON.parse(JSON.stringify(my.builder)); fillBuilder(); }
     $("mod").value = my.mod;
   }
   editedByHand = false;
-}
-
-// ---------- model builder ----------
-function fillBuilder() {
-  $("b-name").value = B.name; $("b-var").value = B.vars; $("b-exo").value = B.exo; $("b-eq").value = B.eqs; $("b-ssm").value = B.ssm;
-  $("b-irf").value = B.irf; $("b-order").value = B.order; $("b-hp").checked = B.hp; $("b-show").value = B.show;
-  document.querySelectorAll("input[name=b-ssm]").forEach(r => r.checked = r.value === B.ssMode);
-  drawPars(); drawVarInputs();
-}
-function drawPars() {
-  if (!B.pars.length) B.pars.push(["", ""]);
-  $("b-par").innerHTML = B.pars.map((p, i) => `<div class="prow"><input type="text" data-p="${i}" data-k="0" value="${esc(p[0])}" placeholder="name, e.g. beta" aria-label="Parameter name"><input type="text" data-p="${i}" data-k="1" value="${esc(p[1])}" placeholder="value, e.g. 0.99" aria-label="Parameter value"><button type="button" data-rm="${i}" title="Remove" aria-label="Remove parameter">×</button></div>`).join("");
-  $("b-par").querySelectorAll("input").forEach(el => el.oninput = () => { B.pars[+el.dataset.p][+el.dataset.k] = el.value.trim(); gen(); });
-  $("b-par").querySelectorAll("button[data-rm]").forEach(el => el.onclick = () => { B.pars.splice(+el.dataset.rm, 1); drawPars(); gen(); });
-}
-function drawVarInputs() {
-  const vs = words(B.vars), xs = words(B.exo);
-  $("b-init").innerHTML = vs.map(v => `<label><span>${esc(v)}</span><input type="number" step="any" data-init="${esc(v)}" value="${esc(B.init[v] ?? "0")}"></label>`).join("") || '<span class="hint">Add endogenous variables first.</span>';
-  $("b-sd").innerHTML = xs.map(x => `<label><span>${esc(x)}</span><input type="number" step="any" min="0" data-sd="${esc(x)}" value="${esc(B.sd[x] ?? "0.01")}"></label>`).join("") || '<span class="hint">Add shocks first.</span>';
-  $("b-init").querySelectorAll("input").forEach(el => el.oninput = () => { B.init[el.dataset.init] = el.value; gen(); });
-  $("b-sd").querySelectorAll("input").forEach(el => el.oninput = () => { B.sd[el.dataset.sd] = el.value; gen(); });
-  $("b-init").style.display = B.ssMode === "init" ? "grid" : "none";
-  $("b-ssm-box").style.display = B.ssMode === "ssm" ? "grid" : "none";
-}
-function readBuilder() {
-  B.name = $("b-name").value; B.vars = $("b-var").value; B.exo = $("b-exo").value; B.eqs = $("b-eq").value; B.ssm = $("b-ssm").value;
-  B.irf = $("b-irf").value; B.order = $("b-order").value; B.hp = $("b-hp").checked; B.show = $("b-show").value;
-  B.ssMode = (document.querySelector("input[name=b-ssm]:checked") || {}).value || "init";
-}
-const eqLines = t => (t || "").split("\n").map(l => l.replace(/\/\/.*$/, "").trim()).filter(Boolean)
-  .join("\n").split(";").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
-function checkBuilder() {
-  const vs = words(B.vars), xs = words(B.exo), ps = B.pars.map(p => p[0]).filter(Boolean), eqs = eqLines(B.eqs), msgs = [];
-  const bad = [...vs, ...xs, ...ps].filter(n => !/^[A-Za-z_]\w*$/.test(n));
-  if (bad.length) msgs.push("Names must start with a letter and use only letters, digits and _: " + bad.join(", "));
-  const all = [...vs, ...xs, ...ps], dup = all.filter((n, i) => all.indexOf(n) !== i);
-  if (dup.length) msgs.push("Used twice: " + [...new Set(dup)].join(", "));
-  const known = new Set(all), unknown = new Set();
-  eqs.forEach(e => (e.match(/[A-Za-z_]\w*/g) || []).forEach(w => { if (!known.has(w) && !FUNCS.has(w)) unknown.add(w); }));
-  if (unknown.size) msgs.push("Not declared: " + [...unknown].join(", ") + " (add to variables, shocks or parameters)");
-  const miss = B.pars.filter(p => p[0] && !p[1]).map(p => p[0]);
-  if (miss.length) msgs.push("Parameters without a value: " + miss.join(", "));
-  if (!vs.length && !eqs.length && !xs.length) { $("b-check").className = "check"; $("b-check").textContent = "Start by typing your endogenous variables, shocks, parameters and equations."; return; }
-  const eqOk = vs.length > 0 && eqs.length === vs.length;
-  const head = `${eqs.length} equation${eqs.length === 1 ? "" : "s"} for ${vs.length} endogenous variable${vs.length === 1 ? "" : "s"}` + (eqOk ? " ✓" : vs.length ? " (they must be equal)" : "");
-  $("b-check").className = "check " + (eqOk && !msgs.length ? "ok" : "bad");
-  $("b-check").innerHTML = esc(head) + (msgs.length ? "<br>" + msgs.map(esc).join("<br>") : eqOk ? "<br>Ready to run." : "");
-}
-function gen() {
-  if (!current || !current.builder) return;
-  readBuilder(); drawVarInputs(); checkBuilder();
-  current.name = B.name || "My model";
-  const vs = words(B.vars), xs = words(B.exo), ps = B.pars.filter(p => p[0]);
-  if (!vs.length && !xs.length && !ps.length && !B.eqs.trim()) { $("mod").value = ""; editedByHand = false; return; }
-  const L = [`// ${B.name || "My DSGE model"}`, "// Written with the OES model builder", ""];
-  if (vs.length) L.push(`var ${vs.join(" ")};`);
-  if (xs.length) L.push(`varexo ${xs.join(" ")};`);
-  if (ps.length) { L.push(`parameters ${ps.map(p => p[0]).join(" ")};`, ""); ps.forEach(p => L.push(`${p[0]} = ${p[1] || "NaN"};`)); }
-  L.push("", "model;");
-  B.eqs.split("\n").forEach(l => { const t = l.trim(); if (!t) return; const code = t.replace(/\/\/.*$/, "").trim(), cm = t.slice(code.length).trim();
-    L.push("  " + (code && !code.endsWith(";") ? code + ";" : code) + (cm ? "   " + cm : "")); });
-  L.push("end;", "");
-  if (B.ssMode === "ssm") { L.push("steady_state_model;"); B.ssm.split("\n").forEach(l => { const t = l.trim(); if (t) L.push("  " + (t.endsWith(";") || t.startsWith("//") ? t : t + ";")); }); L.push("end;", ""); }
-  else if (vs.length) { L.push("initval;"); vs.forEach(v => L.push(`  ${v} = ${B.init[v] ?? 0};`)); L.push("end;", ""); }
-  if (xs.length) { L.push("shocks;"); xs.forEach(x => L.push(`  var ${x}; stderr ${B.sd[x] ?? 0.01};`)); L.push("end;", ""); }
-  const opts = [`order=${Math.max(1, Math.min(3, parseInt(B.order) || 1))}`, `irf=${Math.max(0, parseInt(B.irf) || 0)}`];
-  if (B.hp) opts.push("hp_filter=1600");
-  L.push("steady;", "check;", `stoch_simul(${opts.join(", ")})${words(B.show).length ? " " + words(B.show).join(" ") : ""};`);
-  $("mod").value = L.join("\n") + "\n";
-  editedByHand = false;
-}
-if ($("builder")) {
-  ["b-name", "b-var", "b-exo", "b-eq", "b-ssm", "b-irf", "b-order", "b-hp", "b-show"].forEach(id => $(id).addEventListener("input", gen));
-  document.querySelectorAll("input[name=b-ssm]").forEach(r => r.onchange = gen);
-  $("b-addpar").onclick = () => { readBuilder(); B.pars.push(["", ""]); drawPars(); gen(); };
-  $("b-example").onclick = () => { B = JSON.parse(JSON.stringify(NK_EXAMPLE)); fillBuilder(); gen(); };
-  $("b-clear").onclick = () => { if (confirm("Clear the builder?")) { B = JSON.parse(JSON.stringify(EMPTY_B)); fillBuilder(); gen(); } };
 }
 
 // ---------- editor helpers ----------
@@ -253,8 +161,7 @@ $("ins-template").onclick = () => { $("mod").value = BLANK; emptyHint(); };
 setInterval(emptyHint, 800);
 $("reset").onclick = () => {
   if (!current) return;
-  if (current.builder) gen();
-  else if (SAMPLE[current.id]) $("mod").value = SAMPLE[current.id];
+  if (SAMPLE[current.id]) $("mod").value = SAMPLE[current.id];
   else if (current.original !== undefined) $("mod").value = current.original;
 };
 $("upload").onclick = () => $("file").click();
@@ -269,13 +176,13 @@ $("download").onclick = () => save($("mod").value, slug(current && current.name)
 $("dl-log").onclick = () => last && save(last.log || "", slug(current && current.name) + "_dynare_log.txt");
 /* a model of a form is kept with the settings of the form, so that it opens there again */
 function saveMine() {
-  const list = mine(), mod = $("mod").value, design = LAB.designer && LAB.designer.state(mod), form = !design && LAB.agents && LAB.agents.state(mod), name = (prompt("Name for this model:", (current && current.name) || "My model") || "").trim();
+  const list = mine(), mod = $("mod").value, design = LAB.designer && LAB.designer.state(mod), name = (prompt("Name for this model:", (current && current.name) || "My model") || "").trim();
   if (!name) return false;
-  const old = list.find(m => current && current.mine ? m.id === current.id : m.name.toLowerCase() === name.toLowerCase()), builder = current && current.builder && !editedByHand ? JSON.parse(JSON.stringify(B)) : null;
-  const entry = { id: old ? old.id : "mine-" + Date.now(), name, mod, units: $("units").value, builder, ...(design ? { design: { ...design, n: name } } : form ? { form: { ...form, name } } : {}), saved: Date.now() };
+  const old = list.find(m => current && current.mine ? m.id === current.id : m.name.toLowerCase() === name.toLowerCase());
+  const entry = { id: old ? old.id : "mine-" + Date.now(), name, mod, units: $("units").value, ...(design ? { design: { ...design, n: name } } : {}), saved: Date.now() };
   if (old) list[list.indexOf(old)] = entry; else list.unshift(entry);
   if (!setMine(list)) { alert("This browser does not allow saving. Use Download .mod instead."); return false; }
-  if (!design && !form) { current = { id: entry.id, name, units: entry.units, builder: !!builder, original: mod, mine: true }; if (builder) B = JSON.parse(JSON.stringify(builder)); setContext(current); }
+  if (!design) { current = { id: entry.id, name, units: entry.units, original: mod, mine: true }; setContext(current); }
   drawModels(); note("Saved to My models."); return true;
 }
 $("save-mine").onclick = saveMine;
@@ -302,7 +209,7 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker(HERE + "solver-worker.js?v=20261225f");
+  worker = new Worker(HERE + "solver-worker.js?v=20261225g");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
@@ -383,7 +290,7 @@ function advise(j) {
 const HEARD = []; let WORDS = [null, {}];
 const LAB = window.DSGELab = { esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), solve: mod => ask({ cmd: "run", mod }), scenario: spec => ask({ cmd: "scenario", spec }), equations: (mod, values) => ask({ cmd: "equations", mod, values }), designer: null, agents: null, onResult: null,
   /* a variable or a shock in words: from the designer, or from long_name in the file; the name itself when there is none */
-  words(mod) { if (WORDS[0] !== mod) { let W = [LAB.designer, LAB.agents].map(q => q && q.words && q.words(mod)).find(Boolean); if (W) { WORDS = [mod, W]; return W; } { W = {}; for (const m of String(mod).matchAll(/([A-Za-z_]\w*)\s*(?:\$[^$]*\$)?\s*\((?:[^()'"]|'[^'\n]*'|"[^"\n]*")*?\blong_name\s*=\s*(?:'([^'\n]*)'|"([^"\n]*)")/g)) W[m[1]] = (m[2] || m[3] || "").trim(); } const n = {}; Object.values(W).forEach(v => n[v] = (n[v] || 0) + 1); WORDS = [mod, Object.fromEntries(Object.entries(W).filter(([, v]) => v && n[v] === 1))]; } return WORDS[1]; },
+  words(mod) { if (WORDS[0] !== mod) { let W = LAB.designer && LAB.designer.words && LAB.designer.words(mod); if (W) { WORDS = [mod, W]; return W; } { W = {}; for (const m of String(mod).matchAll(/([A-Za-z_]\w*)\s*(?:\$[^$]*\$)?\s*\((?:[^()'"]|'[^'\n]*'|"[^"\n]*")*?\blong_name\s*=\s*(?:'([^'\n]*)'|"([^"\n]*)")/g)) W[m[1]] = (m[2] || m[3] || "").trim(); } const n = {}; Object.values(W).forEach(v => n[v] = (n[v] || 0) + 1); WORDS = [mod, Object.fromEntries(Object.entries(W).filter(([, v]) => v && n[v] === 1))]; } return WORDS[1]; },
   title: (n, mod) => LAB.words(mod || (last && last.mod) || $("mod").value)[n] || n, label: (n, mod) => { const t = LAB.title(n, mod); return t === n ? n : `${t} (${n})`; },
   before: null, restore() { if (!LAB.before) return; LAB.setMod(LAB.before); LAB.before = null; LAB.run(); },      // before: the file as it was before a form under the results rewrote it
   open(m, text) { current = { ...m, original: text }; setContext(current); $("mod").value = text; editedByHand = false; drawModels(); },
