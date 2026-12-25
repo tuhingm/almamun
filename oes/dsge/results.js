@@ -405,6 +405,12 @@ function paint() {
   else t = `Choose the file <b>${esc(w.file || "with your data")}</b> from your computer. The first row must hold the names ${esc(w.obs.join(", ") || "given in varobs")}. CSV, Excel (.xlsx), .mat and .m files work.`;
   b.innerHTML = t; $("eb-draws").placeholder = String(w.draws); $("eb-chains").placeholder = String(w.chains); $("eb-draws").disabled = $("eb-chains").disabled = !w.prior || $("eb-mode").checked; $("eb-mode").disabled = !w.prior; $("eb-starts").closest("label").hidden = byServer(); FORM.paint();
 }
+/* Results stay on the page only while they belong to the model in the editor: another list of variables is another model. */
+const varsOf = t => (t.replace(/\/\*[\s\S]*?\*\/|\/\/.*|%.*/g, "").replace(/\((?:[^()']|'[^']*')*\)/g, " ").match(/(?:^|;)\s*var\s[^;]*/g) || []).filter(x => !/=/.test(x)).join(" ").replace(/\bvar\b|;/g, " ").split(/[\s,]+/).filter(Boolean).sort().join(" ");
+const oldNote = document.createElement("p"); oldNote.className = "hint"; oldNote.id = "old-results"; oldNote.hidden = true; oldNote.setAttribute("role", "status"); oldNote.textContent = "You have a different model now, so the results of the model before are hidden. Solve this model to see its own results."; $("results").before(oldNote);
+let looked = "";
+setInterval(() => { const j = L.last(), m = $("mod").value; if (!j || !j.mod || $("run").disabled) return; const key = m.length + "|" + j.mod.length + "|" + $("results").style.display + "|" + m; if (key === looked) return; looked = key;
+  const same = varsOf(m) === varsOf(j.mod), box = $("results"); if (!same && box.style.display === "block") { box.style.display = "none"; oldNote.hidden = false; } else if (same && !oldNote.hidden) { box.style.display = "block"; oldNote.hidden = true; } }, 300);
 setInterval(() => { const m = $("mod").value; if (m === seen) return; seen = m; const w = read(m); if (w && want && w.base !== want.base) DATA = null; want = w; paint(); }, 400);
 $("eb-mode").onchange = paint; $("eb-pick").onclick = () => $("eb-file").click();
 $("eb-file").onchange = async e => { const x = e.target.files[0]; e.target.value = ""; if (!x) return; if (x.size > 2e7) { $("eb-info").textContent = "The file is larger than 20 MB."; return; } const bytes = await x.arrayBuffer(); DATA = { name: x.name, bytes, text: /\.(csv|txt|tsv)$/i.test(x.name) ? new TextDecoder().decode(bytes) : "" }; paint(); };
