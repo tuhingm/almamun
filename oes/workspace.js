@@ -203,7 +203,7 @@ function drawDsge() {
     lec: ["Lectures", LIB.lectures.length + LIB.other.length, () => group(LIB.lectures.map(l => ({part: l.part.replace(" · ", ": "), name: l.name, sub: "Lecture " + l.n, url: "../" + l.url})), "part") + `<h3>In other courses</h3>` + cards(LIB.other.map(l => ({name: l.name, sub: l.part, url: "../" + l.url})))]
   };
   const v = views[topic] ? topic : "run";
-  p.innerHTML = `<div class="chosen" style="margin-bottom:14px"><span><b>Build your own model</b> with a form that gives more than 39 quadrillion designs.</span><a href="model-maker.html">Open the Model Maker</a></div><div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
+  p.innerHTML = `<div class="chosen" style="margin-bottom:14px"><span><b>Build your own model</b> with a form: choose the features, and the equations are written for you.</span><a href="model-maker.html">Open the Model Maker</a></div><div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
     `<div class="chosen"><span>The DSGE Lab opens every model and your own Dynare files. The book teaches the whole course.</span><a href="dsge/index.html">Open the DSGE Lab</a><a href="../dsge-book/index.html">Read the book</a></div>`;
   p.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { topic = b.dataset.v; drawDsge(); });
 }
