@@ -53,7 +53,7 @@ function blocks(q, o = {}) {
   const sorts = [["Variable", q.variables], ["Shock", q.shocks], ["Parameter", q.parameters]], told = sorts.flatMap(([w, L]) => L.filter(v => (q.names[v] || {}).long).map(v => [v, w, q.names[v].long])); if (told.length) B.push({k: "table", title: "Names of the model", columns: ["Name in the file", "Type", "Meaning"], rows: told, foot: [], text: true});
   if (q.definitions.length) { sub("Definitions used in the equations"); q.definitions.forEach(([v, e]) => put(`${v} = ${e}`, "", false)); }
   sub("Equations"); say(`${q.linear ? "The equations are linear; the variables are deviations from the steady state. " : ""}${q.predetermined.length ? `The stock variable${q.predetermined.length > 1 ? "s" : ""} ${q.predetermined.join(", ")} ${q.predetermined.length > 1 ? "are" : "is"} dated at the beginning of the period. ` : ""}${o.plain ? "The future is known." : "Expectations are formed with the information of period t."}`);
-  q.equations.forEach(e => { if (e.name) B.push({k: "p", text: e.name + ":"}); put(e.code, e.name); });
+  let part = ""; q.equations.forEach(e => { if (e.block && e.block !== part) sub(part = e.block); if (e.name) B.push({k: "p", text: e.name + ":"}); put(e.code, e.name); });      // the comments of the file give the blocks
   if (q.objective) { sub("Objective of the policy maker"); put(q.objective, "", false); }
   if (q.steady.length) { sub("Steady state"); say("The file computes the steady state in this order. Variables without a time index are at their steady state."); q.steady.forEach(([v, e]) => put(`${v} = ${e}`, "", false, {at: "none"})); }
   if (q.terms && !q.linear) { sub("Linearized model"); B.push(...linear(q, {sym, n, plain: o.plain})); }

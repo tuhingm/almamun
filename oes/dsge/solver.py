@@ -1431,12 +1431,48 @@ def run_json(text, files=None, settings=None):
         return json.dumps({"ok": False, "error": "The numbers became infinite or not defined on the way to the solution. Check the parameter values, the starting values and the steady state.", "log": ""})
 
 
+def remarks(text, eqs):
+    """The comments of the file next to its equations, as [heading of a block, name of the equation] for each equation. A comment on its own line is a
+    heading when it stands above several equations, and a name when nearly every equation has one; a comment behind an equation is its name."""
+    out = [["", ""] for _ in eqs]
+    if "@#" in text or not eqs:
+        return out
+    L = text.split("\n"); part = [re.match(r"((?:[^/%'\"]|/(?![/*])|'[^']*'|\"[^\"]*\")*)(.*)$", x, re.S).groups() for x in L]          # code, comment
+
+    def words(c):
+        c = re.sub(r"^\(?[\dIVX]{1,4}[.)]\s*", "", " ".join(re.sub(r"^[\s/%#*=\-_~.:|<>]+|[\s*/=\-_~.:|<>]+$", "", c).split()))
+        return c[:1].upper() + c[1:] if 2 < len(c) <= 80 and re.search(r"[A-Za-z]{3}", c) and not re.search(r"[=;]", c) else ""
+    groups = []
+    for i, (ln, _) in enumerate(eqs):
+        end = ln - 1
+        while end < len(L) - 1 and ";" not in part[end][0]:
+            end += 1
+        if part[end][1].strip() and ";" in part[end][0] and not (i and eqs[i - 1][0] == ln):
+            out[i][1] = words(part[end][1])
+        k, own = ln - 2, []                                                       # the comment lines right above, up to the last line of code
+        while k >= 0 and not part[k][0].strip():
+            own.insert(0, words(part[k][1])); k -= 1
+        own = [x for x in own if x]
+        if own and len(own) <= 2:
+            groups.append([own[0] if len(own) == 1 else own[-1], i])
+    if groups:
+        size = [b[1] - a[1] for a, b in zip(groups, groups[1:] + [["", len(eqs)]])]
+        if sum(n > 1 for n in size) * 2 >= len(size):
+            for (t, i), n in zip(groups, size):
+                for q in range(i, i + n):
+                    out[q][0] = t
+        else:
+            for t, i in groups:
+                out[i][1] = out[i][1] or t
+    return out
+
+
 def equations(text, values=None):
     """The model as it stands in the file, for a report: names, definitions, equations, the steady-state block, and the first-order terms at the
     steady state. values: {name: number} of the solved parameters and variables."""
     m = Model(text); values = values or {}; flat = lambda t: " ".join(t.split())
     out = {"ok": True, "variables": m.endo, "shocks": m.exo, "parameters": list(m.par), "names": {n: {"tex": t, "long": l} for n, (t, l) in m.tex.items()}, "linear": bool(m.linear), "predetermined": sorted(m.predetermined),
-           "definitions": [[n, flat(e)] for n, (_, e) in m.locals.items()], "equations": [{"code": flat(t), "name": g.get("name", "") or ", ".join(f"{k}: {g[k]}" for k in ("bind", "relax") if k in g)} for (_, t), g in zip(m.eqs, m.tags)], "terms": None,
+           "definitions": [[n, flat(e)] for n, (_, e) in m.locals.items()], "equations": [{"code": flat(t), "name": g.get("name", "") or ", ".join(f"{k}: {g[k]}" for k in ("bind", "relax") if k in g) or c[1], "block": c[0]} for (_, t), g, c in zip(m.eqs, m.tags, remarks(text, m.eqs))], "terms": None,
            "steady": [[n, flat(e)] for _, n, e in m.ssm], "objective": flat(m.objective[1]) if m.objective else None}
     try:
         if not hasattr(m, "codes"):

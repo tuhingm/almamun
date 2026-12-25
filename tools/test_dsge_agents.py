@@ -37,6 +37,26 @@ def main():
         if not (a.get("ok") and b.get("ok")): continue
         A, B = ({x["name"]: x["value"] for x in q["steady_state"]} for q in (a, b)); test(all(abs(A[n] - B[n]) < 1e-7 * max(1, abs(B[n])) for n in B), k, "steady state")
         I, J = ({(d["shock"], d["variable"]): d["values"] for d in q["irfs"]} for q in (a, b)); common = [z for z in J if z in I]; gap = max(max(abs(x - y) for x, y in zip(I[z], J[z])) / max(1e-12, max(map(abs, J[z]))) for z in common if max(map(abs, J[z])) > 1e-9); test(gap < 1e-6, k, "impulse responses", gap); print(f"{k}: {len(common)} impulse responses, largest relative difference {gap:.1e}")
+    # the comments of a file are the headings of its blocks and the names of its equations
+    q = solver.equations("""var c k y a w n;
+varexo e; parameters beta alpha delta rho; beta=.99;alpha=.33;delta=.025;rho=.9;
+model;
+// ----------------
+// 1. Households
+// ----------------
+1/c = beta/c(+1)*(alpha*y(+1)/k + 1 - delta);   // Euler equation
+n = w/c;
+% Firms
+y = a*k(-1)^alpha*n^(1-alpha);
+w = (1-alpha)
+    *y/n;    // labor demand
+/* Market clearing */
+y = c + k - (1-delta)*k(-1);
+log(a) = rho*log(a(-1)) + e;
+end;
+initval; c=.8;k=10;y=1;a=1;w=2;n=.4; end;
+steady; stoch_simul(order=1);""")["equations"]
+    test([(x["block"], x["name"]) for x in q] == [("Households", "Euler equation"), ("Households", ""), ("Firms", ""), ("Firms", "Labor demand"), ("Market clearing", ""), ("Market clearing", "")], "comments", q)
     print(f"{tests} checks, {bad} differ"); return bad
 
 
