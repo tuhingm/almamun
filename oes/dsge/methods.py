@@ -936,6 +936,11 @@ def planner_steady(m, entries=None, before=None, search=True):
             z = m.newton(F, J, z, good)
         except S.ModError:
             raise S.ModError("The steady state of optimal policy was not found. Give start values for all variables in initval, or a steady_state_model block that solves the model for a given policy instrument.")
+    for _ in range(3):                                          # the least-squares search stops early: a few more Newton steps
+        y = z + np.linalg.lstsq(J(z), -F(z), rcond=None)[0]
+        if not np.all(np.isfinite(F(y))) or np.max(np.abs(F(y))) > np.max(np.abs(F(z))):
+            break
+        z = y
     z[np.abs(z) < 1e-15] = 0.0
     m.found = ((tuple(m.par.values()), str(entries), str(before)), z.copy(), list(m.exo0))
     return z

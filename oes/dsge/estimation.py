@@ -417,6 +417,7 @@ class Likelihood:
                 if t >= self.presample:
                     out -= 0.5 * (ld + float(w @ w))
                 a = T @ a + B.T @ w
+            self.tail = a, P
             return float(out) if math.isfinite(out) else -math.inf
         for t in range(start, n):
             v = E[t] - Z @ a; g = np.isfinite(v)
@@ -432,6 +433,7 @@ class Likelihood:
             else:
                 a = T @ a; P = T @ P @ T.T + Q
             P = (P + P.T) / 2
+        self.tail = a, P
         return float(out) if math.isfinite(out) else -math.inf
 
     def logprior(self, th):
@@ -449,6 +451,16 @@ class Likelihood:
         except (S.ModError, S.NeedsDynare, np.linalg.LinAlgError, ZeroDivisionError, OverflowError, ValueError):
             return NO
         return -(v + p) if math.isfinite(v) else NO
+
+    def ahead(self, periods):
+        """Mean and standard deviation of the observed variables after the last period, at the parameters of the last loglik(keep=True)."""
+        q = self.last; (a, P), T, Z = self.tail, q["T"], q["Z"]
+        if not len(T):
+            return np.tile(q["d"], (periods, 1)), np.tile(np.sqrt(np.diag(q["D"] @ q["Sig"] @ q["D"].T)), (periods, 1))
+        Q, F, mean, sd = q["R"] @ q["Sig"] @ q["R"].T, q["D"] @ q["Sig"] @ q["D"].T, [], []
+        for _ in range(periods):
+            mean.append(q["d"] + Z @ a); sd.append(np.sqrt(np.maximum(np.diag(Z @ P @ Z.T + F), 0))); a, P = T @ a, T @ P @ T.T + Q
+        return np.array(mean), np.array(sd)
 
     def smooth(self):
         """Smoothed shocks and states at the last parameters given to loglik(keep=True)."""
@@ -713,6 +725,7 @@ class Estimation:
         if not self.bayes:
             self.draws_wanted = 0
         self.drop, self.conf, self.no_search = num("mh_drop", 0.5), num("mh_conf_sig", num("conf_sig", 0.9)), num("mode_compute", 5) == 0
+        self.horizon, self.future = min(60, max(0, int(num("forecast", 8)))), None
         self.irf = int(num("irf", 40)); self.first_scale = num("mh_jscale", 0) if s.get("draws") is None else 0
         self.starts = min(20, max(1, int(s.get("starts") or 1)))
         self.seed = int(s.get("seed", 1)); self.rng = np.random.default_rng(self.seed)
@@ -762,31 +775,39 @@ class Estimation:
                 s.step(); yield "Searching for the " + ("posterior mode" if self.bayes else "maximum of the likelihood") + f" ({where}step {self.steps + s.rounds}, {'log posterior' if self.bayes else 'log likelihood'} {-s.v:.2f})", min(0.95, s.rounds / (8 * len(x)))
             self.steps += s.rounds
             return s.v, s.out(s.u)
+        def others(x, v, count):
+            """Searches from other points, the best of ten draws each; returns the highest peak."""
+            for k in range(1, count):
+                pool = []
+                for i in range(200):
+                    y = inside(np.array([q.draw(self.rng) if self.bayes else a + 0.5 * max(abs(a), 0.05) * self.rng.standard_normal() for q, a in zip(pr, self.x0)])); f = like.cost(y)
+                    if f < NO:
+                        pool.append((f, i, y))
+                    if len(pool) >= 10:
+                        break
+                    if i % 20 == 0:
+                        yield f"Looking for starting point {k + 1} of {count}", i / 200
+                if pool:
+                    f, y = yield from search(min(pool)[2], f"start {k + 1} of {count}, "); self.modes.append(f)
+                    if f < v:
+                        v, x = f, y
+            return x
         while True:
             if not self.no_search:
                 v, x = yield from search(x, f"start 1 of {self.starts}, " if self.starts > 1 and not self.again else "")
                 if self.starts > 1 and not self.again:
-                    self.modes = [v]
-                    for k in range(1, self.starts):                # other starting points: the best of ten draws each
-                        pool = []
-                        for i in range(200):
-                            y = inside(np.array([q.draw(self.rng) if self.bayes else a + 0.5 * max(abs(a), 0.05) * self.rng.standard_normal() for q, a in zip(pr, self.x0)])); f = like.cost(y)
-                            if f < NO:
-                                pool.append((f, i, y))
-                            if len(pool) >= 10:
-                                break
-                            if i % 20 == 0:
-                                yield f"Looking for starting point {k + 1} of {self.starts}", i / 200
-                        if pool:
-                            f, y = yield from search(min(pool)[2], f"start {k + 1} of {self.starts}, "); self.modes.append(f)
-                            if f < v:
-                                v, x = f, y
+                    self.modes = [v]; x = yield from others(x, v, self.starts)
             self.mode, self.fmode, w = x, like.cost(x), width(x)
             for H, sh in hessian(like.cost, x, self.fmode, lo, hi, w):
                 yield "Curvature at the mode", sh
             e, U = np.linalg.eigh((H + H.T) / (2 * np.outer(1 / w, 1 / w)))              # in units of the prior standard deviation
             self.weak = bool(e.min() < 0.01); e = np.maximum(e, 1e-3)
             self.cov = (U / e) @ U.T * np.outer(w, w); self.mode_sd = np.sqrt(np.diag(self.cov))
+            if self.weak and not self.modes and not self.no_search:       # a flat top or the edge of the region with a unique solution: is there a higher peak elsewhere?
+                self.modes = [self.fmode]; y = yield from others(x, self.fmode, 4)
+                if like.cost(y) < self.fmode - 1e-6:
+                    x = y
+                    continue
             better = yield from self.tune(x, lo, hi)
             if better is None or self.no_search or self.again >= 4:
                 break
@@ -880,10 +901,12 @@ class Estimation:
     def bands(self):
         """Impulse responses over draws of the posterior (mean and band)."""
         m, n = self.m, len(self.kept); take = self.kept[np.linspace(0, n - 1, min(200, n)).astype(int)]
-        self.names = [v for v in (self.shown or m.observed) if v in m.endo]; keep = [m.endo.index(v) for v in self.names]; paths = []
+        self.names = [v for v in (self.shown or m.observed) if v in m.endo]; keep = [m.endo.index(v) for v in self.names]; paths = []; rng, means, cloud = np.random.default_rng(self.seed + 1), [], []
         for i, th in enumerate(take):
             try:
                 got = self.like.solution(th)
+                if got is not None and self.horizon and math.isfinite(self.like.loglik(th, keep=True)):
+                    mu, sd = self.like.ahead(self.horizon); means.append(mu); cloud.append(mu + sd * rng.standard_normal((50, *mu.shape)))
             except (S.ModError, ValueError, ZeroDivisionError, OverflowError, np.linalg.LinAlgError):
                 got = None
             if got is not None:
@@ -894,12 +917,17 @@ class Estimation:
             if i % 5 == 0:
                 yield "Impulse responses of the draws", i / len(take)
         q = np.array(paths)                                       # draw x horizon x variable x shock
+        if means:
+            self.future = (np.mean(means, 0), *np.percentile(np.concatenate(cloud), [100 * (1 - self.conf) / 2, 100 * (1 + self.conf) / 2], axis=0))
         self.irfs = (q.mean(0), *np.percentile(q, [100 * (1 - self.conf) / 2, 100 * (1 + self.conf) / 2], axis=0)) if len(paths) else None
 
     def result(self):
         m, like, n_ = self.m, self.like, S._n
         lst = lambda a: [n_(v) for v in a]
         value = like.loglik(self.best, keep=True); prior = like.logprior(self.best)
+        future = self.future
+        if future is None and self.horizon and math.isfinite(value):
+            mu, sd = like.ahead(self.horizon); w = float(special.ndtri((1 + self.conf) / 2)); future = mu, mu - w * sd, mu + w * sd
         states, shocks, one = like.smooth()
         q = like.last; sol, o = q["sol"], like.obs
         # history: the part of every observed series that comes from each shock
@@ -957,6 +985,8 @@ class Estimation:
         else:
             log += ["", f"{'PARAMETER':<20}{'START':>12}{'ESTIMATE':>12}{'STD. DEV.':>12}", *[f"{r['name'][:19]:<20}{f(r['start'])}{f(r['mode'])}{f(r['mode_std'])}" for r in rows]]
         res["log"] = "\n".join(log) + "\n\n" + res["log"]
+        if future is not None:
+            est["forecast"] = {"periods": self.horizon, "variables": [{"name": v, **{k: lst(a[:, i]) for k, a in zip(("mean", "low", "high"), future)}} for i, v in enumerate(m.observed)]}
         if len(self.modes) > 1:
             est["modes"] = [n_(-v) for v in self.modes]; top = min(self.modes); same = sum(v < top + 0.01 for v in self.modes); what = "log posterior" if self.bayes else "log likelihood"
             res["notes"].append(f"{same} of the {len(self.modes)} starting points end at the highest {what} ({-top:.2f})." + (f" The others end at {', '.join(f'{-v:.2f}' for v in sorted(self.modes) if v >= top + 0.01)}: the {what} has more than one peak." if same < len(self.modes) else ""))
