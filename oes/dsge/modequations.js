@@ -56,12 +56,18 @@ function blocks(q, o = {}) {
   q.equations.forEach(e => { if (e.name) B.push({k: "p", text: e.name + ":"}); put(e.code, e.name); });
   if (q.objective) { sub("Objective of the policy maker"); put(q.objective, "", false); }
   if (q.steady.length) { sub("Steady state"); say("The file computes the steady state in this order. Variables without a time index are at their steady state."); q.steady.forEach(([v, e]) => put(`${v} = ${e}`, "", false, {at: "none"})); }
-  if (q.terms && !q.linear) {
-    sub("Linearized model"); say("Each equation is replaced by its first derivatives at the steady state. A hat marks the deviation of a variable from its steady state.");
-    const V = new Set(q.variables); q.terms.forEach(L => { const T = L.map(([c, v, t], i) => { const a = Math.abs(c), s = V.has(v) ? sym.hat(v, t) : sym(v, t); return (c < 0 ? " - " : i ? " + " : "") + (Math.abs(a - 1) < 1e-10 ? "" : short(a) + "\\,") + (V.has(v) && t > (known.has(v) ? 1 : 0) && !o.plain ? `\\mathbb{E}_t\\left[${s}\\right]` : s); }), out = []; let cur = "", k = 0; T.forEach(z => { const w = z.replace(/\\[a-zA-Z]+|[{}\\_,\s]/g, "").length; if (k && k + w > 58) { out.push(cur); cur = ""; k = 0; } cur += z; k += w; }); out.push(cur + " = 0"); B.push({k: "eq", tokens: [], lines: out, omml: out.map(l => M.omml(M.nodes(l))), n: ++n}); });
-  }
+  if (q.terms && !q.linear) { sub("Linearized model"); B.push(...linear(q, {sym, n, plain: o.plain})); }
   return B;
 }
+/* the first-order terms of every equation at the steady state; o: {sym with sym.hat, n: number of the last equation, plain} */
+function linear(q, o) {
+  const V = new Set(q.variables), known = new Set(q.predetermined), sym = o.sym; let n = o.n || 0;
+  return [{k: "p", text: "Each equation is replaced by its first derivatives at the steady state. A hat marks the deviation of a variable from its steady state."}, ...q.terms.map(L => {
+    const T = L.map(([c, v, t], i) => { const a = Math.abs(c), s = V.has(v) ? sym.hat(v, t) : sym(v, t); return (c < 0 ? i ? " - " : "-" : i ? " + " : "") + (Math.abs(a - 1) < 1e-10 ? "" : short(a) + "\\,") + (V.has(v) && t > (known.has(v) ? 1 : 0) && !o.plain ? `\\mathbb{E}_t\\left[${s}\\right]` : s); }), out = []; let cur = "", k = 0;
+    T.forEach(z => { const w = z.replace(/\\[a-zA-Z]+|[{}\\_,\s]/g, "").length; if (k && k + w > 58) { out.push(cur); cur = ""; k = 0; } cur += z; k += w; }); out.push(cur + " = 0"); return {k: "eq", tokens: [], lines: out, omml: out.map(l => M.omml(M.nodes(l))), n: ++n}; })];
+}
+/* the symbols of the designer with a hat on the letter */
+const hatted = sym0 => { const sym = (n, t, at) => sym0(n, t, at); sym.hat = (n, t) => sym0(n, t).replace(/^(\\(?!mathrm|tilde|bar)[a-zA-Z]+|\\(?:mathrm|tilde|bar)\{[^{}]*\}|[A-Za-z])/, "\\hat{$1}"); return sym; };
 const html = B => B.map(b => b.k === "h" ? `<h4>${esc(b.text)}</h4>` : b.k === "p" ? `<p>${esc(b.text)}</p>` : b.k === "eq" ? `<div class="meq"><div class="mscroll">${M.math(b.lines)}</div>${b.n ? `<span class="mnum">(${b.n})</span>` : ""}</div>` : b.k === "code" ? `<p><code>${esc(b.text)}</code></p>` : b.k === "table" ? `<div class="table-wrap"><table><thead><tr>${b.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "").join(""), esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // ---------------------------------------------------------------- an Excel file: [[sheet name, [[cell, …], …]], …], numbers stay numbers
@@ -75,5 +81,5 @@ function xlsx(sheets, zip) {
     ["xl/_rels/workbook.xml.rels", `${head}<Relationships xmlns="${X}package/2006/relationships">${S.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${X}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${S.length + 1}" Type="${X}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
     ["xl/styles.xml", `${head}<styleSheet xmlns="${X}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`], ...S.map(([, R], i) => [`xl/worksheets/sheet${i + 1}.xml`, page(R)])]);
 }
-root.OESModEquations = {read, value, names, pretty, blocks, html, xlsx};
+root.OESModEquations = {read, value, names, pretty, blocks, linear, hatted, html, xlsx};
 })(typeof window === "undefined" ? globalThis : window);
