@@ -41,7 +41,7 @@ function pretty(n) {
 function names(q) {
   const V = new Set(q.variables.concat(q.shocks)), D = new Set(),  split = n => { const t = (q.names[n] || {}).tex; if (!t) return pretty(n); const s = t.replace(/^\{(.*)\}$/, "$1"), m = /^([^_]*)_(?:\{([^{}]*)\}|([A-Za-z0-9]))$/.exec(s); return m && m[1] ? [m[1], m[2] || m[3]] : /_/.test(s) ? [`{${s}}`, ""] : [s, ""]; };
   q.definitions.forEach(([n, e]) => { if ((e.match(/[A-Za-z_]\w*/g) || []).some(v => V.has(v) || D.has(v))) D.add(n); });                  // the others are constants
-  const sym = (n, t, at) => { const [b, i] = split(n), when = (V.has(n) || D.has(n)) && at !== "none" ? "t" + (t ? (t > 0 ? "+" : "-") + Math.abs(t) : "") : "", low = [i, when].filter(Boolean).join(","); return b + (low ? `_{${low}}` : ""); }; sym.hat = (n, t) => { const [b, i] = split(n), sup = /^(.*?)(\^.*)$/.exec(b); return `\\hat{${sup ? sup[1] : b}}${sup ? sup[2] : ""}_{${[i, "t" + (t ? (t > 0 ? "+" : "-") + Math.abs(t) : "")].filter(Boolean).join(",")}}`; }; return sym;
+  const sym = (n, t, at) => { const [b, i] = split(n), when = (V.has(n) || D.has(n)) && at !== "none" ? (at || "t") + (t ? (t > 0 ? "+" : "-") + Math.abs(t) : "") : "", low = [i, when].filter(Boolean).join(","); return b + (low ? `_{${low}}` : ""); }; sym.hat = (n, t) => { const [b, i] = split(n), sup = /^(.*?)(\^.*)$/.exec(b); return `\\hat{${sup ? sup[1] : b}}${sup ? sup[2] : ""}_{${[i, "t" + (t ? (t > 0 ? "+" : "-") + Math.abs(t) : "")].filter(Boolean).join(",")}}`; }; return sym;
 }
 
 // ---------------------------------------------------------------- the blocks of the report
