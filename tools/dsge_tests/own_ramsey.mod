@@ -1,0 +1,18 @@
+var pi x i rn u;
+varexo eps_r eps_u;
+parameters BETA SIGMA KAPPA PHI_PI PHI_X RHO_R RHO_U;
+BETA=0.99; SIGMA=1; KAPPA=0.1275; PHI_PI=1.5; PHI_X=0.5/4; RHO_R=0.9; RHO_U=0.5;
+model(linear);
+pi = BETA*pi(+1)+KAPPA*x+u;
+x = x(+1)-1/SIGMA*(i-pi(+1)-rn);
+rn = RHO_R*rn(-1)+eps_r;
+u = RHO_U*u(-1)+eps_u;
+end;
+shocks;
+var eps_r = 0.01^2;
+var eps_u = 0.005^2;
+corr eps_r, eps_u = 0.3;
+end;
+planner_objective pi^2+0.25*x^2;
+ramsey_model(planner_discount=0.99,instruments=(i));
+stoch_simul(order=1,irf=20) pi x i;

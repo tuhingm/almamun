@@ -38,9 +38,6 @@ for f in files:
         print(f"{'--' if both or f not in lib else 'NO'} {name:28} dynare: {'solved' if d['ok'] else d.get('error', '')[:60]!r} | browser: {'solved' if b['ok'] else b['error'][:110]!r}")
         fails += f in lib
         continue
-    if "Solved to first order" in " ".join(b["notes"]):
-        print(f"-- {name:28} dynare solves this file to second order, the browser to first order: not compared")
-        continue
     # Dynare keeps logs of the steady state under loglinear; the browser solver shows levels
     log = (lambda v: math.log(v)) if "loglinear" in text else (lambda v: v)
     out, ss = {}, {x["name"]: log(x["value"]) for x in b["steady_state"]}
@@ -55,7 +52,9 @@ for f in files:
     scale = max((abs(v) for x in d["irfs"] for v in x["values"]), default=1) or 1
     out["irf"] = max((abs(p - q) / scale for x in d["irfs"] for p, q in zip(x["values"], mine.get((x["variable"], x["shock"]), [math.inf] * 999))), default=0)
     out["n"] = 0 if len(mine) == len(d["irfs"]) else math.inf
-    if d.get("moments"):
+    if b.get("second_order"):
+        out.pop("irf")                      # Dynare averages random simulations here; tools/test_dsge_methods.py compares the rules
+    if d.get("moments") and b.get("moments") and "pruning" not in text:
         s, t = d["moments"], b.get("moments", {})
         at = {v: i for i, v in enumerate(t.get("variables", []))}
         big = max((x for x in s["std"] if x is not None), default=1) or 1

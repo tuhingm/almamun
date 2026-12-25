@@ -1,0 +1,10 @@
+var c k y a; varexo z g; parameters alpha beta delta sig; alpha=0.36; beta=0.98; delta=0.025; sig=2;
+model;
+c^(-sig)=beta*c(+1)^(-sig)*(alpha*a(+1)*k^(alpha-1)+1-delta);
+c+k+g=z*k(-1)^alpha+(1-delta)*k(-1);
+y=z*k(-1)^alpha;
+a=z;
+end;
+initval; z=1; g=0.1; a=1; k=12; c=1.5; y=2.4; end; steady; check;
+endval; z=1.1; g=0.15; a=1.1; k=15; c=1.7; y=2.8; end; steady;
+perfect_foresight_setup(periods=150); perfect_foresight_solver;

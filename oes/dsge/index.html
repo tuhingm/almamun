@@ -61,7 +61,7 @@ h2{font:800 22px/1.25 Manrope;letter-spacing:-.4px;margin:0 0 6px}h3{font:800 15
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .editor{width:100%;min-height:440px;resize:vertical;border:1px solid #2a3a5c;border-radius:10px;background:#0f1b33;color:#dce6f7;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px 16px;tab-size:2;white-space:pre;overflow:auto}
 .editor:focus{outline:2px solid var(--sky2);outline-offset:1px}
-.hint{font-size:12px;color:#5b6880}
+.hint{font-size:12px;color:#5b6880}.dl-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0}.dl-key span{display:inline-flex;align-items:center;gap:6px}.dl-key i{display:inline-block;width:18px}.dl-facts td{white-space:normal;overflow-wrap:anywhere}.est-box{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:9px;background:#f7f9fd;padding:12px 15px;margin:12px 0}.est-box .hint{font-size:13px;margin:4px 0}.eb-check{align-content:end}.eb-check span{display:flex;gap:8px;align-items:center;min-height:38px}#status .btn2{margin-left:auto}
 .status{display:none;align-items:center;gap:10px;font-size:13px;color:#41506a;background:#f5f7fc;border:1px solid #e1e7f1;border-radius:8px;padding:10px 12px;margin-top:12px}.status.on{display:flex}
 .spin{width:16px;height:16px;border:2.5px solid #c9d4ea;border-top-color:var(--navy);border-radius:50%;animation:sp .8s linear infinite;flex:none}@keyframes sp{to{transform:rotate(360deg)}}
 .error{color:var(--bad);background:#fff0f0;border:1px solid #f1cccc;padding:10px 12px;border-radius:8px;font-size:13px;margin-top:12px;white-space:pre-wrap}
@@ -173,8 +173,11 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <p class="hint" id="empty-hint" style="display:none">The editor is empty. Write your model here, or use the model builder above. <button class="btn2" id="ins-template" type="button" style="padding:5px 10px">Insert a short template</button></p>
 <div class="reality" id="reality" hidden></div>
 <div class="tips" id="tips"></div>
+<div class="est-box" id="est-box" hidden><b>Data and settings of the estimation</b><p class="hint" id="eb-info"></p>
+<div class="matchform"><label>Draws in each chain<input id="eb-draws" inputmode="numeric" autocomplete="off"></label><label>Chains<input id="eb-chains" inputmode="numeric" autocomplete="off"></label><label class="eb-check"><span><input type="checkbox" id="eb-mode"> Only the posterior mode (fast)</span></label></div>
+<button class="btn2" id="eb-pick" type="button">Choose a data file</button><input type="file" id="eb-file" accept=".csv,.txt,.tsv,.xlsx,.mat,.m" hidden></div>
 <div class="bar" style="margin-top:14px"><button class="btn" id="run" type="button">▶ Run model</button><span class="hint" id="server-note"></span></div>
-<div class="status" id="status" role="status"><span class="spin"></span><span id="status-text">Running…</span></div>
+<div class="status" id="status" role="status"><span class="spin"></span><span id="status-text">Running…</span><button class="btn2" id="stop" type="button" hidden>Stop and use these draws</button></div>
 <div id="err"></div>
 </section>
 
@@ -182,8 +185,9 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <p class="sub" id="res-sub"></p>
 <div class="notes" id="res-notes" hidden></div>
 <div class="metrics" id="metrics"></div>
+<div id="more" hidden></div>
 
-<h3>Impulse responses</h3>
+<div id="irf-block"><h3 id="irf-title">Impulse responses</h3><p class="hint" id="irf-order" hidden>Solid: second order, the expected change of an economy that starts at its mean. Dashed: first order.</p>
 <div class="unit"><label for="units">Units:</label><select id="units">
 <option value="x100">× 100 (percent, for models written in logs)</option>
 <option value="pss">% of steady state (for models written in levels)</option>
@@ -195,7 +199,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <p class="hint" style="margin:8px 0">Solves the model once for each value and draws all impulse responses together. It also shows which values have no unique stable solution.</p>
 <div class="sweepform"><label>Parameter<select id="sw-par"></select></label><label>Values, up to 6<input id="sw-val" autocomplete="off" spellcheck="false" inputmode="text"></label><button class="btn" id="sw-run" type="button">Compare values</button></div>
 <div id="sw-out" aria-live="polite"></div></details>
-<div id="irfs"></div>
+<div id="irfs"></div></div>
 
 <div class="two">
 <div><h3>Steady state</h3><div class="table-wrap"><table id="t-ss"></table></div></div>
@@ -227,7 +231,8 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <p class="sub">The lab reads your Dynare file and solves it with Python inside your browser. It takes a first-order approximation around the steady state, checks the Blanchard-Kahn conditions with the generalized Schur (QZ) decomposition, and computes impulse responses and theoretical moments. The first run downloads Python once (about 20 MB); later runs take about a second. Your model never leaves your computer.</p>
 <p class="sub">Every ready model was solved both here and in Dynare 6 on GNU Octave: the steady states, eigenvalues, impulse responses and moments agree to at least six digits. This shows that the mathematics is right. It does not show that a model matches a real economy. The <a href="solver.py" style="text-decoration:underline">solver</a> and the <a href="https://github.com/tuhingm/almamun/blob/main/tools/test_dsge_solver.py" target="_blank" rel="noopener" style="text-decoration:underline">comparison script</a> are open.</p>
 <p class="sub">Each ready model has a label. <b>Textbook calibration</b>: standard parameter values and round shock sizes, chosen to show a mechanism. <b>Experiment</b>: one special shock, so its moments do not describe a whole business cycle. <b>Estimated on US data</b>: parameters and shock sizes are the posterior means of the DSGE Guide. After a run, the table "Model against US data" puts the model next to HP-filtered US data for 1966–2007.</p>
-<div class="notes"><b>What needs Dynare on your own computer:</b> estimation, higher-order approximation, perfect foresight, OccBin, optimal simple rules, discretionary policy and MATLAB code in the file. The lab tells you when a file uses one of these. Download the file and run it in Dynare: see <a href="https://www.dynare.org/download/" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">dynare.org</a>.</div>
+<p class="sub">Besides impulse responses, the lab runs what a Dynare file asks for: Bayesian and maximum likelihood estimation with your own data (CSV, Excel, .mat or .m), second-order approximation, perfect-foresight simulation, occasionally binding constraints such as a zero lower bound, optimal policy with and without commitment, and optimal simple rules. Each of these was compared with Dynare 6 on GNU Octave (<a href="https://github.com/tuhingm/almamun/blob/main/tools/test_dsge_methods.py" target="_blank" rel="noopener" style="text-decoration:underline">comparison script</a>). Your data stay on your computer.</p>
+<div class="notes"><b>What needs Dynare on your own computer:</b> third-order approximation, particle filters, identification analysis, the extended path method, conditional forecasts and MATLAB code in the file. The lab tells you when a file uses one of these. Download the file and run it in Dynare: see <a href="https://www.dynare.org/download/" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">dynare.org</a>.</div>
 </section>
 </main>
 
@@ -529,11 +534,12 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker("solver-worker.js?v=20261225b");
+  worker = new Worker("solver-worker.js?v=20261225c");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
     if (m.type === "ready") return;
+    if (m.type === "progress") { $("status-text").textContent = m.text; $("stop").hidden = !m.stop; return; }
     const p = waiting[m.job]; if (!p) return; delete waiting[m.job];
     m.type === "result" ? p.ok(m.result) : p.bad(new Error(m.error));
   };
@@ -542,9 +548,10 @@ function getWorker() {
   return worker;
 }
 const ask = m => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ ...m, job }); });
-const solveHere = mod => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ cmd: "run", job, mod }); });
+const solveHere = (mod, more) => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ cmd: "run", job, mod, ...more }); });
+$("stop").onclick = () => { $("stop").hidden = true; $("status-text").textContent = "Finishing with the draws so far…"; getWorker().postMessage({ cmd: "stop" }); };
 async function solve(mod) {
-  const j = await solveHere(mod);
+  const j = await solveHere(mod, LAB.needs ? await LAB.needs(mod) : {});
   if (!j.needs_dynare || !API) return j;
   $("status-text").textContent = "Solving the model in Dynare…";
   const r = await fetch(API + "/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mod }) });
@@ -557,7 +564,7 @@ async function busy(text, work) {
   $("err").innerHTML = ""; $("run").disabled = $("sw-run").disabled = true; $("status").classList.add("on"); $("status-text").textContent = text;
   try { await work(); }
   catch (e) { $("err").innerHTML = `<div class="error">${esc(/fetch|start|importScripts|NetworkError/i.test(e.message) ? "Python could not be downloaded. Check the internet connection and run the model again." : e.message)}</div>`; $("err").scrollIntoView({ block: "center" }); }
-  finally { $("run").disabled = $("sw-run").disabled = false; $("status").classList.remove("on"); }
+  finally { $("stop").hidden = true; $("run").disabled = $("sw-run").disabled = false; $("status").classList.remove("on"); }
 }
 const run = () => busy("Starting the solver…", async () => {
   while (LOADING) { await LOADING.catch(() => {}); await new Promise(r => setTimeout(r)); }
@@ -602,14 +609,14 @@ function show(j) {
   $("results").style.display = "block";
   $("log").textContent = j.log || "";
   const bk = j.blanchard_kahn, ss = j.steady_state || [];
-  $("res-sub").textContent = j.solver === "browser" ? "Solved in your browser by first-order perturbation." : "Solved with Dynare 6 on GNU Octave.";
+  $("res-sub").textContent = j.solver === "browser" ? "Solved in your browser" + (j.simulation ? (j.simulation.kind === "occbin" ? " with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : " for all periods together (Newton method).") : ` by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`) : "Solved with Dynare 6 on GNU Octave.";
   $("res-notes").innerHTML = (j.notes || []).map(t => `<p style="margin:3px 0">${esc(t)}</p>`).join(""); $("res-notes").hidden = !(j.notes || []).length;
   $("metrics").innerHTML = [
     ["Status", j.ok ? "Solved" : "Error", j.ok ? "ok" : "bad"],
     ["Blanchard-Kahn", bk ? (bk.satisfied ? "Satisfied" : "Not satisfied") : "–", bk ? (bk.satisfied ? "ok" : "bad") : ""],
     ["Endogenous variables", ss.length || "–", ""],
     ["Shocks", (j.shocks || []).join(", ") || "–", ""],
-    ["Impulse responses", (j.irfs || []).length ? (j.irfs[0].values.length + " quarters") : "–", ""]
+    j.simulation && !(j.irfs || []).length ? ["Simulation", j.simulation.periods + " periods", ""] : ["Impulse responses", (j.irfs || []).length ? (j.irfs[0].values.length + " quarters") : "–", ""]
   ].map(([k, v, c]) => `<div class="metric ${c}"><small>${k}</small><b>${esc(v)}</b></div>`).join("");
   table("t-ss", ["Variable", "Steady state"], ss.map(d => [d.name, fmt(d.value)]));
   table("t-par", ["Parameter", "Value"], (j.parameters || []).map(d => [d.name, fmt(d.value)]));
@@ -628,6 +635,7 @@ function show(j) {
       M.variables.map((v, i) => [v, fmt(M.std[i]), fmt(M.variance[i], 6), rel(M.std[i]), M.autocorrelation ? fmt(M.autocorrelation[i][0], 3) : "–"]));
     table("t-corr", ["", ...M.variables], M.variables.map((v, i) => [v, ...M.correlation[i].map(c => fmt(c, 3))]));
   }
+  if (LAB.extra) LAB.extra(j);
   drawMatch(j); drawIrfs(); if (LAB.onResult) { j.mod = $("mod").value; LAB.onResult(j); }
 }
 
@@ -635,17 +643,17 @@ function show(j) {
 let US = null; const PAIR = {};        // PAIR: the choice of variables, kept per model while the page is open
 const WHAT = { y: "Output", c: "Consumption", i: "Investment", pi: "Inflation", R: "Policy rate" };
 const usData = fetch("us-moments.json").then(r => r.ok ? r.json() : null).then(d => { US = d; }).catch(() => {});
-function guess(names, mod, ss) {       // for the user's own files: only names that leave no doubt
+function guess(names, mod, ss, sd) {       // for the user's own files: only names that leave no doubt
   const find = (...l) => l.map(n => names.find(v => v.toLowerCase() === n)).find(Boolean) || "";
   const y = find("y", "gdp", "output", "yhat", "y_hat"), c = find("c", "consumption", "chat", "c_hat"), i = find("inv", "invest", "investment", "ihat", "i_hat"), at = ss[y || c];
   return { y, c, i, pi: find("pi", "infl", "inflation", "pihat", "pi_hat"), R: find("r_nom", "rnom", "ffr", "nominal_rate", "int_rate"),
-    unit: y && new RegExp("exp\\(\\s*" + y + "\\b").test(mod) ? "log" : at && Math.abs(at) > 1e-8 ? "level" : "log" };
+    unit: y && new RegExp("exp\\(\\s*" + y + "\\b").test(mod) ? "log" : at && Math.abs(at) > 1e-8 ? "level" : sd[names.indexOf(y)] > 0.2 ? "percent" : "log" };
 }
 async function drawMatch(j, chosen) {
   await usData;
   const H = j.hp_moments, box = $("us-block"); box.hidden = !US || !H; if (box.hidden || last !== j) return;
   const ss = Object.fromEntries(j.steady_state.map(d => [d.name, d.value])), key = (current && current.id) || "", lib = current && current.match ? { y: "", c: "", i: "", pi: "", R: "", ...current.match, unit: current.unit } : null;
-  let P = PAIR[key] || lib || guess(H.variables, $("mod").value, ss);
+  let P = PAIR[key] || lib || guess(H.variables, $("mod").value, ss, H.std);
   P = { ...P }; Object.keys(WHAT).forEach(k => { if (P[k] && !H.variables.includes(P[k])) P[k] = ""; });
   $("us-match").innerHTML = Object.entries(WHAT).map(([k, t]) => `<label>${t}<select data-k="${k}"><option value="">Not in the model</option>${H.variables.map(v => `<option${v === P[k] ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`).join("") +
     `<label>Units of the model<select data-k="unit">${[["log", "Logs: 0.01 is 1%"], ["percent", "Percent: 1 is 1%"], ["level", "Levels"]].map(([v, t]) => `<option value="${v}"${v === P.unit ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
@@ -724,7 +732,7 @@ function drawIrfs() {
   last.irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d));
   $("irfs").innerHTML = Object.entries(by).map(([s, ds]) =>
     `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(s)}</b></p><div class="charts">` +
-    ds.map(d => `<div class="chart"><h4>${esc(d.variable)} <span class="hint">· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart([{ y: scale(d), color: "#0033a0", name: (current && current.name) || "This run" }, ...(PIN && PIN.from !== last && kept(d) ? [{ y: kept(d), color: "#d9822b", dash: true, name: PIN.name }] : [])])}</div>`).join("") + "</div>").join("");
+    ds.map(d => `<div class="chart"><h4>${esc(d.variable)} <span class="hint">· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart([{ y: scale(d), color: "#0033a0", name: (current && current.name) || "This run" }, ...(d.first_order && !(PIN && PIN.from !== last) ? [{ y: scale({ ...d, values: d.first_order }), color: "#5b6880", dash: true, name: "First order" }] : []), ...(PIN && PIN.from !== last && kept(d) ? [{ y: kept(d), color: "#d9822b", dash: true, name: PIN.name }] : [])])}</div>`).join("") + "</div>").join("");
 }
 $("units").onchange = drawIrfs;
 
@@ -792,9 +800,10 @@ addEventListener("hashchange", () => { const id = want(); if (id && ALL().some(m
 wake();
 })();
 </script>
-<script src="designer.js?v=20261225b" defer></script>
-<script src="modelmath.js?v=20261225b" defer></script>
-<script src="designer-page.js?v=20261225b" defer></script>
+<script src="designer.js?v=20261225c" defer></script>
+<script src="modelmath.js?v=20261225c" defer></script>
+<script src="designer-page.js?v=20261225c" defer></script>
+<script src="results.js?v=20261225c" defer></script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
 <script src="../../assets/js/nav-dropdown.js" defer></script>
 </body>
