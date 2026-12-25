@@ -22,6 +22,7 @@ const GOALS = [
   ["Trace the effect of a shock", ["svar", "lp", "lp_iv", "proxy_svar", "sign_bvar", "var", "bvar", "plp", "favar", "svar_hist"]],
   ["Forecast a series", ["arima", "forecast_eval", "bvar", "dfm_nowcast", "midas", "forecast_race", "forecast_comb", "bsts", "mfbvar"]],
   ["Find an optimal policy", ["opt_loss", "opt_lqr", "opt_control", "opt_newton", "opt_frontier", "opt_zlb", "policy_rule", "policy_tree"]],
+  ["Compare policy scenarios", "scenario"],
   ["Work with a DSGE model", "dsge"],
   ["Write commands or a script", "cmd"]
 ];
@@ -109,7 +110,7 @@ $("find-row").innerHTML = findButton("Search all models");
 document.addEventListener("click", e => {
   if (e.target.closest("[data-find]")) openFinder();
   const g = e.target.closest("[data-goal]");
-  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "cmd") $("s-cmd").scrollIntoView({behavior: "smooth"}); else if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
+  if (g) { const [t, ids] = GOALS[+g.dataset.goal]; if (ids === "scenario") location.href = "scenario/index.html"; else if (ids === "cmd") $("s-cmd").scrollIntoView({behavior: "smooth"}); else if (ids === "dsge") { showDsge(); $("s-model").scrollIntoView({behavior: "smooth"}); } else openFinder(ids, t); }
 });
 document.addEventListener("keydown", e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
