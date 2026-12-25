@@ -223,6 +223,38 @@ function wireReport(j) {
   $("rep-tex").onclick = write((d, g) => give(OESReport.zip([["results.tex", OESReport.tex(d, g)], ...d.blocks.filter(b => b.k === "fig").map(b => [`figures/figure${b.n}.png`, g[b.index].png])]), slug() + "_results_latex.zip", "application/zip"));
 }
 
+// ---------------------------------------------------------------- optimal policy in place of the policy rule: the same file with ramsey_model
+// comments become blanks, so that every position in the masked text is the same position in the file
+const masked = t => t.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|%[^\n]*/g, c => c.replace(/[^\n]/g, " "));
+function modelEquations(mod) {
+  const t = masked(mod), m = /(^|[;\s])model\s*(\([^)]*\))?\s*;/.exec(t); if (!m) return null; const from = m.index + m[0].length, out = []; let a = from, depth = 0, quote = "";
+  for (let i = from; i < t.length; i++) {
+    const c = t[i]; if (quote) { if (c === quote) quote = ""; continue; } if ((c === "'" || c === '"') && depth) { quote = c; continue; } if (c === "[") depth++; if (c === "]") depth--; if (c !== ";" || depth) continue;
+    const raw = t.slice(a, i), text = raw.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(); if (/^end$/i.test(text)) return { list: out, start: m.index + m[1].length, end: i + 1, linear: /linear/.test(m[2] || "") };
+    if (text && text[0] !== "#") out.push({ from: a + raw.length - raw.trimStart().length, to: i + 1, text }); a = i + 1;
+  }
+  return null;
+}
+function planned(mod, k, { instrument, beta, goal }) {
+  const q = modelEquations(mod), e = q.list[k], cuts = [[e.from, e.to, `// the policy rule was here: ${e.text.slice(0, 160)}`]], t = masked(mod), rest = t.slice(q.start, e.from) + t.slice(e.to, q.end), left = [];
+  // shocks that only the rule used
+  for (const m of t.matchAll(/(^|[;\s])varexo\b([^;]*);/g)) { const body = m[2].replace(/\([^()]*\)|\$[^$]*\$|'[^']*'/g, " "), names = body.split(/[\s,]+/).filter(Boolean), gone = names.filter(n => !new RegExp(`\\b${n}\\b`).test(rest)); if (!gone.length) continue; left.push(...gone); const from = m.index + m[1].length, stay = names.filter(n => !gone.includes(n)); cuts.push([from, m.index + m[0].length, stay.length ? `varexo ${stay.join(" ")};` : ""]); }
+  for (const m of t.matchAll(/(^|[;\s])shocks\s*(\([^)]*\))?\s*;([\s\S]*?)(^|[;\s])end\s*;/g)) { const at = m.index + m[0].indexOf(";", m[1].length) + 1; for (const x of m[3].matchAll(/\b(var|corr)\s+([^;=]*)(=[^;]*)?;(\s*(stderr|periods)[^;]*;(\s*values[^;]*;)?)?/g)) if (left.some(n => new RegExp(`\\b${n}\\b`).test(x[2]))) cuts.push([at + x.index, at + x.index + x[0].length, ""]); }
+  // steady_state_model gives the steady state of the rule: its values are now starting values
+  const pars = (/(^|[;\s])parameters\b([^;]*);/.exec(t) || ["", "", ""])[2].split(/[\s,]+/), b = /(^|[;\s])steady_state_model\s*;([\s\S]*?)(^|[;\s])end\s*;/.exec(t);
+  if (b && !b[2].split(";").some(x => pars.includes(x.split("=")[0].trim()))) { const at = b.index + b[1].length; cuts.push([at, at + "steady_state_model".length, "initval"]); }
+  const next = /(^|[;\s])(steady|check|stoch_simul)\b/g; next.lastIndex = q.end; const s = next.exec(t), at = s ? s.index + s[1].length : mod.length; cuts.push([at, at, `planner_objective(${goal});\nramsey_model(planner_discount=${beta}, instruments=(${instrument}));\n`]);
+  return cuts.sort((x, y) => y[0] - x[0]).reduce((a, [from, to, by]) => a.slice(0, from) + by + a.slice(to), mod) + (s && /\bstoch_simul\b/.test(t.slice(at)) ? "" : "\nsteady;\nstoch_simul(order=1, irf=40);\n");
+}
+function optimal(j) {
+  const O = $("opt-box"), mod = j.mod || L.mod(), q = modelEquations(mod), t = masked(mod); O.hidden = !q || !q.list.length || !!j.estimation || !!j.simulation || !!j.identification || !!j.policy || /\b(ramsey_model|planner_objective)\b/.test(t) || !(j.irfs || []).length; O.innerHTML = ""; if (O.hidden) return;
+  const V = j.steady_state.map(v => v.name), ss = Object.fromEntries(j.steady_state.map(v => [v.name, v.value])), m = (L.current() || {}).match || {}, find = (k, re) => V.includes(m[k]) ? m[k] : V.find(x => re.test(x)) || "";
+  const isRule = e => /\b(phi|psi|gamma|alpha|r|rho)_?(pi|p|infl)\w*\b/i.test(e.text) && /\b(R|i|r|rn|inom|rnom|int|ffr)(_\w+)?\b/.test(e.text); let k = q.list.findIndex(isRule); const lhs = k < 0 ? "" : (q.list[k].text.match(/[A-Za-z_]\w*/g) || []).find(x => V.includes(x)), rate = lhs || find("R", /^(R|i|r)$/) || V[0], pi = find("pi", /^(pi|infl)/i), y = find("y", /^(ygap|x|y)$/i), part = v => Math.abs(ss[v]) < 1e-9 ? v : `(${v}/${+ss[v].toPrecision(10)}-1)`, beta = (j.parameters.find(p => /^(beta|betta|bet)$/i.test(p.name)) || {}).name || "0.99", goal = pi && y ? `${part(pi)}^2 + 0.05*${part(y)}^2` : "";
+  if (k < 0) k = q.list.length - 1;
+  O.innerHTML = `<details class="rx" id="op"><summary>Optimal policy instead of the rule</summary><p class="hint" style="margin:8px 0">Takes the policy rule out of the file and solves for the policy that is best for the objective, with commitment (ramsey_model). The responses under the rule stay in the charts. The objective can be a loss, as here, or the utility of households; it may use every variable of the model without leads and lags.</p><div class="matchform"><label style="grid-column:1/-1">Equation that is taken out<select id="op-eq">${q.list.map((e, i) => `<option value="${i}"${i === k ? " selected" : ""}>${esc(e.text.length > 110 ? e.text.slice(0, 107) + "…" : e.text)}</option>`).join("")}</select></label><label style="grid-column:1/-1">Objective in each period<input type="text" id="op-goal" autocomplete="off" value="${esc(goal)}"></label><label>Policy instrument<select id="op-i">${V.map(v => `<option${v === rate ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></label><label>Discount factor<input type="text" id="op-b" autocomplete="off" value="${esc(beta)}"></label></div><div class="bar"><button class="btn2" id="op-run" type="button">Solve with optimal policy</button></div><p class="hint" id="op-msg" role="status">The new file replaces the one in the editor.</p></details>`;
+  $("op-run").onclick = () => { const goal = $("op-goal").value.trim().replace(/;+$/, ""); if (!goal) { $("op-msg").textContent = "Write the objective, for example pi^2 + 0.25*y^2."; $("op-goal").focus(); return; } L.keepAs("Policy rule"); L.setMod(planned(mod, +$("op-eq").value, { instrument: $("op-i").value, beta: $("op-b").value.trim() || "0.99", goal })); L.run(); };
+}
+
 // ---------------------------------------------------------------- everything together
 function draw(j, stay) {
   const y = stay ? window.scrollY : 0; CHARTS = [];
@@ -230,7 +262,7 @@ function draw(j, stay) {
   if (j.simulation) wireSimulation(j); if (j.estimation) wireEstimation(j); if (j.estimation || j.conditional_forecast) wirePath(j); if (stay) window.scrollTo(0, y);
   $("irf-block").hidden = !!((j.simulation || j.second_order || j.identification) && !(j.irfs || []).length); $("irf-title").textContent = j.estimation ? `Impulse responses at the ${j.estimation.at}` : "Impulse responses"; $("irf-order").hidden = !(j.irfs || []).some(d => d.first_order);
 }
-L.extra = j => { SIM.all = false; if (j.estimation) remember(j); draw(j); wireReport(j); };
+L.extra = j => { SIM.all = false; if (j.estimation) remember(j); draw(j); wireReport(j); optimal(j); };
 
 // ---------------------------------------------------------------- data and settings of an estimation
 const panel = $("est-box"), SITE = "../../", KNOWN = { us_small_demeaned: ["dsge-guide/data/us_small_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], us_medium_demeaned: ["dsge-guide/data/us_medium_demeaned.csv", "US data of the DSGE Guide, 1966–2007"], est_data: ["teaching/dsge-modelling/code/data/est_data.csv", "simulated data of the DSGE course"], hab_data: ["teaching/dsge-modelling/code/data/hab_data.csv", "simulated data of the DSGE course"] };
