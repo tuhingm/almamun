@@ -110,7 +110,7 @@ if PICK in "conditional forecast":
 
 # estimation: Dynare evaluates the log posterior and smooths the shocks at the mode found here, and searches on from there
 C = "teaching/dsge-modelling/code/"
-for f, d, *more in [("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_demeaned.csv"), ("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_demeaned.csv", ",lik_init=2,presample=4"), ("tools/dsge_tests/estimation/loglinear.mod", "tools/dsge_tests/estimation/loglinear.csv", ",loglinear"), (C + "dynare/est_bayes4.mod", C + "data/est_data.csv"), (C + "dynare/est30_1A.mod", C + "data/est_data.csv"),
+for f, d, *more in [("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_demeaned.csv"), ("dsge-guide/models/estimation/as.mod", "dsge-guide/data/us_small_demeaned.csv", ",lik_init=2,presample=4"), ("tools/dsge_tests/estimation/unit_roots.mod", "tools/dsge_tests/estimation/unit_roots.csv", ",diffuse_filter"), ("tools/dsge_tests/estimation/loglinear.mod", "tools/dsge_tests/estimation/loglinear.csv", ",loglinear"), (C + "dynare/est_bayes4.mod", C + "data/est_data.csv"), (C + "dynare/est30_1A.mod", C + "data/est_data.csv"),
              (C + "dynare/est30_0B.mod", C + "data/hab_data.csv"), (C + "dynare/est_hab.mod", C + "data/hab_data.csv"), ("dsge-guide/models/medium/med.mod", "dsge-guide/data/us_medium_demeaned.csv")]:
     if PICK not in "estimation " + f:
         continue
