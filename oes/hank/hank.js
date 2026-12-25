@@ -66,7 +66,7 @@ function shocks() {
 // ---------------------------------------------------------------- the solver
 let worker = null, jobs = 0; const waiting = {};
 function getWorker() {
-  if (worker) return worker; worker = new Worker("hank-worker.js?v=20261225q");
+  if (worker) return worker; worker = new Worker("hank-worker.js?v=20261226a");
   worker.onmessage = e => { const m = e.data; if (m.type === "status") { $("status-text").textContent = m.text; return; } if (m.type === "progress") { if (window.HANKLab.onProgress) window.HANKLab.onProgress(m); return; } const p = waiting[m.job]; if (!p) return; delete waiting[m.job]; m.type === "result" ? p.ok(m.result) : p.bad(new Error(m.error)); };
   worker.onerror = () => { Object.values(waiting).forEach(p => p.bad(new Error("Python could not start."))); worker = null; }; return worker;
 }
@@ -158,7 +158,7 @@ function sweepView() {
   return `${bad.map(([v, r]) => `<p class="hint">${esc(n)} ${num(v)}: ${esc(r.error)}</p>`).join("")}${key(ok.map(([v], i) => [PAL[i], `${n}: ${num(v)}`]))}<div class="charts irf">${VARS.slice(0, 4).concat([VARS[9]]).map(([k, t, u]) => cell(t, ok.map(([v, r], i) => ({ y: cut(r.shocks[VIEW.shock].irf[k].hank), color: PAL[i], name: num(v) })), { zero: true, sub: u, irf: true })).join("")}</div>${table([n, "Propensity to consume, % a quarter", "Without assets or at the limit, %", "GDP on impact, %", "GDP, sum of the first year, %"], ok.map(([v, r]) => { const y = r.shocks[VIEW.shock].irf.y.hank; return [num(v), f(r.steady_state.mpc, 1), f(r.steady_state.limit, 1), f(y[0]), f(y[0] + y[1] + y[2] + y[3])]; }))}`;
 }
 async function program() {
-  const r = await fetch("hank.py?v=20261225q"); if (!r.ok) throw new Error("The program could not be downloaded."); const code = await r.text(), at = code.indexOf('if __name__ == "__main__":'), keep = S; S = { ...LAST.settings }; const p = request(); S = keep; const py = v => v === null ? "None" : typeof v === "string" ? `"${v}"` : String(v);
+  const r = await fetch("hank.py?v=20261226a"); if (!r.ok) throw new Error("The program could not be downloaded."); const code = await r.text(), at = code.indexOf('if __name__ == "__main__":'), keep = S; S = { ...LAST.settings }; const p = request(); S = keep; const py = v => v === null ? "None" : typeof v === "string" ? `"${v}"` : String(v);
     return `${code.slice(0, at)}if __name__ == "__main__":                                 # python hank.py: the economy of the page\n    z = run({"parameters": {${Object.entries(p).map(([k, v]) => `"${k}": ${py(v)}`).join(", ")}},\n             "shocks": [${LAST.shocks.map(d => `{"name": "${d.name}", "size": ${d.size}, "rho": ${d.rho}}`).join(", ")}], "horizon": 40})\n    for k, v in z["steady_state"].items():\n        if isinstance(v, float):\n            print(f"{k:14}{v:12.4f}")\n    for d in z["shocks"]:\n        print(d["label"], "GDP:", [round(v, 4) for v in d["irf"]["y"]["hank"][:9]])\n    # every response is in z["shocks"][j]["irf"][variable]["hank" | "rank" | "tank"]\n`;
 }
 
