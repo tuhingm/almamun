@@ -136,7 +136,7 @@ async function picture(items, cols = 3) {      // items: [title, svg text]; one 
 }
 // the equations of the file for the reports; without them the report still holds the results
 /* nt: numbers the tables; H: starts a main section of the report. A model of the designer comes with the problems of its agents and the derivation. */
-const source = mod => [L.designer, L.agents].find(x => x && x.report && x.report(mod)) || null;      // the form that wrote this file
+const source = mod => [L.designer].find(x => x && x.report && x.report(mod)) || null;      // the form that wrote this file
 async function modelPart(j, nt, H) {
   const mod = j.mod || L.mod(), values = {}, from = source(mod), own = from ? from.report(mod) : null;
   (j.parameters || []).forEach(x => values[x.name] = x.value); (j.steady_state || []).forEach(x => values[x.name] = x.value);

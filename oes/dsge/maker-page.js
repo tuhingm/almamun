@@ -1,9 +1,8 @@
 /* Designed and implemented by Dr Tuhin Al Mamun.
-   The step bar and the first buttons of the DSGE Model Maker (oes/model-maker.html). The forms are in designer-page.js, agents-page.js and
-   lab.js. */
+   The step bar and the first buttons of the DSGE Model Maker (oes/model-maker.html). The form is in designer-page.js. */
 (() => {
 "use strict";
-const L = window.DSGELab, $ = id => document.getElementById(id), bar = $("steps"), B = [...bar.querySelectorAll("[data-s]")], FORMS = {designer: ["dz-solve", "dz-tabs", "[data-tab=eq]"], agents: ["ag-solve", "ag-tabs", "[data-ag=eq]"], builder: ["run", "b-check"]};
+const L = window.DSGELab, $ = id => document.getElementById(id), bar = $("steps"), B = [...bar.querySelectorAll("[data-s]")], FORMS = {designer: ["dz-solve", "dz-tabs", "[data-tab=eq]"]};
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), to = (el, block = "start") => { if (el) el.scrollIntoView({behavior: calm.matches ? "instant" : "smooth", block}); };
 const form = () => Object.keys(FORMS).find(id => $(id).style.display === "block"), solved = () => { const j = L.last(); return !!j && $("results").style.display === "block" && j.mod === L.mod(); };
 function mark(n) { B.forEach(b => { const k = +b.dataset.s; b.classList.toggle("done", k < n); if (k === n) { b.setAttribute("aria-current", "step"); bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute("aria-current"); }); }
@@ -19,7 +18,7 @@ async function go(n) {
 B.forEach(b => { b.onclick = () => go(+b.dataset.s); });
 document.querySelectorAll("[data-go]").forEach(a => { a.onclick = e => { e.preventDefault(); L.choose(a.dataset.go); mark(1); }; });
 const before = L.onResult; L.onResult = j => { if (before) before(j); if (j.ok) mark(3); };
-["designer", "agents", "builder"].forEach(id => $(id).addEventListener("input", () => { if (!solved()) mark(1); }));
+$("designer").addEventListener("input", () => { if (!solved()) mark(1); });
 // the step bar stays below the header of the site, when that one stays in view
 const head = document.querySelector(".site-header"), under = () => document.documentElement.style.setProperty("--under", head && getComputedStyle(head).position === "sticky" ? head.offsetHeight + "px" : "0px"); under(); addEventListener("resize", under);
 mark(1);
