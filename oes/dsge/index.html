@@ -242,8 +242,8 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <script>
 (() => {
 "use strict";
-// Models are solved in the browser by solver.py. A Dynare server (oes-dynare in render.yaml) is optional: put its address here,
-// Files that need full Dynare are sent to it as well. ?api=... names another server.
+// Models are solved by Dynare 6 on GNU Octave (oes-dynare in render.yaml) when that server answers, and in the browser by solver.py.
+// ?api=... names another server.
 const API = (new URLSearchParams(location.search).get("api") || "https://oes-dynare.onrender.com").replace(/\/$/, "");
 
 // Guide models of the lab. Add one: put its .mod file in dsge-guide/models/<id>/ and add a line here.
