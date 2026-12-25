@@ -1,0 +1,859 @@
+"""OES DSGE solver, third part: maximum likelihood and Bayesian estimation of a linearized DSGE model.
+
+    job = Estimation(text, files)       files: {"name": bytes} of the user's data (csv, xlsx, mat or m)
+    while not job.done: job.step(0.5)   does about half a second of work; job.stage and job.share tell how far it is
+    job.result()                        the dict of solver.stochastic at the estimate, plus "estimation"
+
+The likelihood comes from the Kalman filter in innovations form, started from the stationary distribution (Dynare's lik_init=1).
+Priors follow Dynare's parameterization (mean and standard deviation). The posterior mode is found with a BFGS method that accepts
+infinite values, the draws come from random-walk Metropolis-Hastings with the inverse Hessian at the mode as proposal.
+tools/test_dsge_methods.py compares log likelihood, log prior, mode, smoothed shocks and Laplace approximation with Dynare 6."""
+import io
+import math
+import re
+import time
+import zipfile
+
+import numpy as np
+from scipy import linalg, optimize, special, stats
+
+S = None            # the solver module, set by solver
+SHAPES = {"beta_pdf": "beta", "gamma_pdf": "gamma", "normal_pdf": "normal", "uniform_pdf": "uniform", "inv_gamma_pdf": "inv_gamma", "inv_gamma1_pdf": "inv_gamma", "inv_gamma2_pdf": "inv_gamma2"}
+POTRF, TRTRS = linalg.lapack.dpotrf, linalg.lapack.dtrtrs
+NO = 1e300          # minus the log posterior where the model has no solution
+
+
+# ------------------------------------------------------------------ data
+def _xlsx(raw):
+    """First sheet of an .xlsx file as rows of cells, with the standard library only."""
+    from xml.etree import ElementTree as ET
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    z = zipfile.ZipFile(io.BytesIO(raw)); names = z.namelist()
+    text = ["".join(t.text or "" for t in si.iter("{%s}t" % ns["m"])) for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns)] if "xl/sharedStrings.xml" in names else []
+    sheet = min((n for n in names if re.match(r"xl/worksheets/sheet\d+\.xml$", n)), key=lambda n: int(re.search(r"(\d+)\.xml", n).group(1)))
+    rows = []
+    for r in ET.fromstring(z.read(sheet)).iter("{%s}row" % ns["m"]):
+        row = {}
+        for c in r.findall("m:c", ns):
+            col = 0
+            for ch in re.match(r"[A-Z]+", c.get("r", "A1")).group(0):
+                col = col * 26 + ord(ch) - 64
+            v, kind = c.find("m:v", ns), c.get("t")
+            row[col - 1] = text[int(v.text)] if kind == "s" and v is not None else "".join(t.text or "" for t in c.iter("{%s}t" % ns["m"])) if kind == "inlineStr" else v.text if v is not None else ""
+        rows.append([row.get(i, "") for i in range(max(row, default=-1) + 1)])
+    return rows
+
+
+def read_data(name, raw, wanted):
+    """Columns with the names in wanted, as an array periods x names; empty cells are NaN."""
+    low = name.lower()
+    if low.endswith(".mat"):
+        from scipy.io import loadmat
+        d = {k: np.asarray(v, float).reshape(-1) for k, v in loadmat(io.BytesIO(raw)).items() if not k.startswith("__") and np.issubdtype(np.asarray(v).dtype, np.number)}
+    elif low.endswith(".m"):
+        d = {k: np.array([float(x) if x.lower() != "nan" else math.nan for x in re.split(r"[\s,;]+", re.sub(r"%[^\n]*|\.\.\.", " ", v).strip()) if x]) for k, v in re.findall(r"([A-Za-z_]\w*)\s*=\s*\[(.*?)\]", raw.decode("utf-8", "replace"), re.S)}
+    else:
+        if raw[:2] == b"PK":
+            rows = _xlsx(raw)
+        else:
+            text = raw.decode("utf-8-sig", "replace").strip()
+            head = text.split("\n", 1)[0]
+            sep = max(",;\t", key=head.count) if max(head.count(c) for c in ",;\t") else None
+            rows = [[c.strip().strip('"') for c in (r.split(sep) if sep else r.split())] for r in text.splitlines() if r.strip()]
+        if not rows:
+            raise S.ModError(f"The data file {name} is empty.")
+        head, d = [str(c).strip() for c in rows[0]], {}
+
+        def num(x):
+            try:
+                return float(str(x).replace(",", ".") if sep_is_semicolon else x)
+            except ValueError:
+                return math.nan
+        sep_is_semicolon = raw[:2] != b"PK" and sep == ";"
+        for i, h in enumerate(head):
+            d[h] = np.array([num(r[i]) if i < len(r) else math.nan for r in rows[1:]])
+    missing = [v for v in wanted if v not in d]
+    if missing:
+        raise S.ModError(f"The data file {name} has no column named {', '.join(missing)}. It has: {', '.join(list(d)[:20])}. The columns must have the names given in varobs.")
+    size = {len(d[v]) for v in wanted}
+    if len(size) > 1:
+        raise S.ModError("The observed series have different lengths.")
+    Y = np.column_stack([d[v] for v in wanted])
+    good = np.where(np.any(np.isfinite(Y), axis=1))[0]
+    if not len(good):
+        raise S.ModError(f"The data file {name} has no numbers for {', '.join(wanted)}.")
+    return Y[:good[-1] + 1]
+
+
+# ------------------------------------------------------------------ priors
+class Prior:
+    """One estimated parameter: where it goes in the model, its prior and its bounds."""
+
+    def __init__(self, kind, names, shape, mean, sd, p3, p4):
+        self.kind, self.names, self.shape = kind, names, shape
+        self.label = {"param": names[0], "stderr": f"stderr {names[0]}", "corr": f"corr {', '.join(names)}"}[kind]
+        self.mean, self.sd, self.p3, self.p4, self.start, self.lb, self.ub, self.scale = mean, sd, p3, p4, None, None, None, None
+        self.dist, inf = None, math.inf
+        if shape == "uniform":
+            if p3 is not None and p4 is not None:
+                a, b = p3, p4
+            else:
+                a, b = mean - math.sqrt(3) * sd, mean + math.sqrt(3) * sd
+            self.dist, self.mean, self.sd, self.support = stats.uniform(a, b - a), (a + b) / 2, (b - a) / math.sqrt(12), (a, b)
+        elif shape == "normal":
+            self.dist, self.support = stats.norm(mean, sd), (-inf if p3 is None else p3, inf if p4 is None else p4)
+        elif shape == "beta":
+            a, b = 0.0 if p3 is None else p3, 1.0 if p4 is None else p4
+            mu, v = (mean - a) / (b - a), (sd / (b - a)) ** 2
+            if not 0 < mu < 1 or v >= mu * (1 - mu):
+                raise S.ModError(f"The beta prior of {self.label} is not possible: the mean must lie between {a:g} and {b:g}, and the standard deviation is too large for it.")
+            k = mu * (1 - mu) / v - 1
+            self.dist, self.support = stats.beta(mu * k, (1 - mu) * k, a, b - a), (a, b)
+        elif shape == "gamma":
+            a = p3 or 0.0
+            if mean <= a:
+                raise S.ModError(f"The gamma prior of {self.label} needs a mean above {a:g}.")
+            th = sd ** 2 / (mean - a)
+            self.dist, self.support = stats.gamma((mean - a) / th, a, th), (a, inf)
+        elif shape in ("inv_gamma", "inv_gamma2"):
+            a = p3 or 0.0; mu = mean - a
+            if mu <= 0:
+                raise S.ModError(f"The inverse gamma prior of {self.label} needs a positive mean.")
+            if shape == "inv_gamma2":
+                nu, s = (4.0, 2 * mu) if math.isinf(sd) else (2 * (2 + mu * mu / sd ** 2), 2 * mu * (1 + mu * mu / sd ** 2))
+                self.dist = stats.invgamma(nu / 2, a, s / 2)
+            else:                                                  # x with 1/x^2 gamma: nu solves the ratio of the moments
+                if math.isinf(sd):
+                    nu, s = 2.0, 2 * mu * mu / math.pi
+                else:
+                    ratio = lambda v: math.log(2 / (v - 2)) + 2 * (special.gammaln(v / 2) - special.gammaln((v - 1) / 2)) - math.log1p(sd ** 2 / mu ** 2)
+                    hi = 4.0
+                    while ratio(hi) > 0 and hi < 1e9:
+                        hi *= 2
+                    nu = optimize.brentq(ratio, 2 + 1e-12, hi, xtol=1e-13, rtol=1e-14); s = (sd ** 2 + mu ** 2) * (nu - 2)
+                self.nu, self.s = nu, s
+            self.support = (a, inf)
+        else:
+            self.support = (0.0, inf) if kind == "stderr" else (-1.0, 1.0) if kind == "corr" else (-inf, inf)
+        self.a = self.support[0]
+        # constants of the log density, so that one evaluation needs no scipy object
+        d = self.dist
+        if shape == "beta":
+            p, q = d.args[:2]; self.c = (p, q, self.support[0], self.support[1], -special.betaln(p, q) - (p + q - 1) * math.log(self.support[1] - self.support[0]))
+        elif shape == "gamma":
+            k, _, th = d.args; self.c = (k, th, -special.gammaln(k) - k * math.log(th))
+        elif shape == "inv_gamma":
+            self.c = (self.nu, self.s, math.log(2) - special.gammaln(self.nu / 2) - self.nu / 2 * math.log(2 / self.s))
+        elif shape == "inv_gamma2":
+            k, _, th = d.args; self.c = (k, th, k * math.log(th) - special.gammaln(k))
+
+    def logpdf(self, x):
+        lo, hi = self.support
+        if x < lo or x > hi:
+            return -math.inf
+        if self.shape is None:
+            return 0.0
+        if self.shape == "uniform":
+            return -math.log(hi - lo)
+        if self.shape == "normal":
+            return -0.5 * ((x - self.mean) / self.sd) ** 2 - math.log(self.sd) - 0.5 * math.log(2 * math.pi)
+        x -= self.a
+        if self.shape == "beta":
+            p, q, a, b, c = self.c
+            return c + (p - 1) * math.log(x) + (q - 1) * math.log(b - a - x) if 0 < x < b - a else -math.inf
+        if x <= 0:
+            return -math.inf
+        if self.shape == "gamma":
+            k, th, c = self.c
+            return c + (k - 1) * math.log(x) - x / th
+        if self.shape == "inv_gamma":
+            nu, s, c = self.c
+            return c - (nu + 1) * math.log(x) - 0.5 * s / (x * x)
+        k, th, c = self.c
+        return c - (k + 1) * math.log(x) - th / x
+
+    def bounds(self, trunc=1e-10):
+        """Where the search stays: the prior between two far quantiles, as Dynare's prior_trunc, and the bounds of the file."""
+        lo, hi = self.support
+        if self.shape == "inv_gamma":
+            g = stats.gamma(self.nu / 2, 0, 2 / self.s); lo, hi = self.a + g.ppf(1 - trunc) ** -0.5, self.a + g.ppf(trunc) ** -0.5
+        elif self.shape and self.shape != "uniform":
+            lo, hi = max(lo, self.dist.ppf(trunc)), min(hi, self.dist.ppf(1 - trunc))
+        if self.kind == "stderr":
+            lo = max(lo, 0.0)
+        if self.kind == "corr":
+            lo, hi = max(lo, -1.0), min(hi, 1.0)
+        return max(lo, -math.inf if self.lb is None else self.lb), min(hi, math.inf if self.ub is None else self.ub)
+
+    def draw(self, rng):
+        if self.shape == "inv_gamma":
+            return self.a + rng.gamma(self.nu / 2, 2 / self.s) ** -0.5
+        return self.dist.rvs(random_state=rng) if self.dist is not None else None
+
+    def curve(self, lo, hi, k=80):
+        x = np.linspace(lo, hi, k)
+        return x, np.exp([self.logpdf(v) for v in x])
+
+
+def read_priors(m):
+    """estimated_params, estimated_params_init and estimated_params_bounds."""
+    def split(s, ln):
+        q = re.match(r"(stderr|corr)\s+(.+)$", s, re.S)
+        cells = [c.strip() for c in re.split(r",(?![^()]*\))", q.group(2) if q else s)]
+        k = q.group(1) if q else "param"
+        names = tuple(cells[:2] if k == "corr" else cells[:1]); rest = cells[2 if k == "corr" else 1:]
+        for v in names:
+            if v not in (m.par if k == "param" else m.exo + m.endo):
+                raise S.ModError(f"Line {ln}: {v} is not a {'parameter' if k == 'param' else 'shock or an observed variable'} of the model.")
+        return k, names, rest
+
+    def number(c, ln):
+        return None if c in ("", "[]") else m.number(c, ln, getattr(m, "par_extra", {}))
+    out = {}
+    for _, _, body in m.later["estimated_params"]:
+        for ln, s in body:
+            k, names, cells = split(s, ln)
+            at = next((i for i, c in enumerate(cells) if c.lower() in SHAPES or c.lower().endswith("_pdf")), None)
+            before, after = (cells, []) if at is None else (cells[:at], cells[at + 1:])
+            if at is not None and cells[at].lower() not in SHAPES:
+                raise S.NeedsDynare(f"Line {ln}: the prior {cells[at]} needs full Dynare.")
+            b, a = [number(c, ln) for c in before], [number(c, ln) for c in after] + [None] * 5
+            shape = SHAPES[cells[at].lower()] if at is not None else None
+            if shape and shape != "uniform" and (a[0] is None or a[1] is None) or shape == "uniform" and (a[0] is None or a[1] is None) and (a[2] is None or a[3] is None):
+                raise S.ModError(f"Line {ln}: the prior of {names[0]} needs a mean and a standard deviation.")
+            q = Prior(k, names, shape, a[0], a[1], a[2], a[3]); q.scale = a[4]; q.line = ln
+            q.start = b[0] if b else None
+            if len(b) > 2:
+                q.lb, q.ub = b[1], b[2]
+            out[(k, names)] = q
+    for _, opt, body in m.later.get("estimated_params_init", []):
+        if "use_calibration" in opt:
+            for q in out.values():
+                if q.kind == "param":
+                    q.start = m.par[q.names[0]]
+                elif q.kind == "stderr" and ("var", q.names[0], q.names[0]) in m.cov:
+                    q.start = math.sqrt(m.cov[("var", q.names[0], q.names[0])])
+        for ln, s in body:
+            k, names, cells = split(s, ln)
+            if (k, names) in out and cells:
+                out[(k, names)].start = number(cells[0], ln)
+    for _, _, body in m.later.get("estimated_params_bounds", []):
+        for ln, s in body:
+            k, names, cells = split(s, ln)
+            if (k, names) in out and len(cells) > 1:
+                out[(k, names)].lb, out[(k, names)].ub = number(cells[0], ln), number(cells[1], ln)
+    if not out:
+        raise S.ModError("The estimated_params block is empty.")
+    shapes = [q.shape is None for q in out.values()]
+    if any(shapes) and not all(shapes):
+        raise S.ModError("Some parameters in estimated_params have a prior and some have none. Give all of them a prior, or none (maximum likelihood).")
+    return list(out.values())
+
+
+# ------------------------------------------------------------------ the likelihood
+class Likelihood:
+    def __init__(self, m, priors, Y, opt, presample=0, lik_init=1, demean=False):
+        self.m, self.priors, self.presample, self.lik_init = m, priors, presample, lik_init
+        self.obs = [m.endo.index(v) for v in m.observed]
+        self.demean = demean
+        self.Y = Y - np.nanmean(Y, axis=0) if demean else Y
+        self.full = np.all(np.isfinite(self.Y))
+        self.z = None
+        if m.ssm:
+            self.block = self.compile_steady()
+        self.calls = 0
+
+    def compile_steady(self):
+        """steady_state_model as one Python function: assignments one after another."""
+        m, slot, codes = self.m, {}, []
+        extra = getattr(m, "par_extra", {})
+        plist = list(m.par)
+
+        def resolve(n, k, ln):
+            if n in slot:
+                return f"v[{slot[n]}]"
+            if n in m.par:
+                return f"p[{plist.index(n)}]"
+            if n in extra:
+                return f"complex({float(extra[n])!r})"
+            if n in m.exo:
+                return "complex(0.0)"
+            if n == "pi":
+                return f"complex({math.pi!r})"
+            raise S.ModError(f"Line {ln}: {n} has no value yet.")
+        for ln, name, e in m.ssm:
+            codes.append(S.Expr(e, resolve, ln).code)
+            slot.setdefault(name, len(slot)); codes[-1] = f" v[{slot[name]}]={codes[-1]}"
+        env = {"_f_" + k: v for k, v in S.FUN.items()}; env.update(_pow=S._pow, complex=complex, __builtins__={})
+        exec(compile("def g(p,v):\n" + "\n".join(codes) + "\n return v", "<steady>", "exec"), env)
+        self.slot = slot
+        self.zmap = [(i, slot[self.m.aux.get(n, n) or ""]) for i, n in enumerate(m.names) if (m.aux.get(n, n) or "") in slot]
+        self.pmap = [(n, slot[n]) for n in m.par if n in slot]
+        return env["g"]
+
+    def put(self, th):
+        """Writes the parameters into the model; returns the variances of the measurement errors."""
+        m, me = self.m, np.zeros(len(self.obs))
+        for q, v in zip(self.priors, th):
+            if q.kind == "param":
+                m.par[q.names[0]] = float(v)
+            elif q.kind == "stderr":
+                if q.names[0] in m.exo:
+                    m.cov[("var", q.names[0], q.names[0])] = float(v) ** 2
+                else:
+                    me[m.observed.index(q.names[0])] = float(v) ** 2
+            else:
+                m.cov[("corr",) + q.names] = float(v)
+        return me
+
+    def steady(self):
+        m = self.m
+        if m.ssm:
+            v = self.block([complex(x) for x in m.par.values()], [0j] * len(self.slot))
+            for n, k in self.pmap:
+                m.par[n] = v[k].real
+            z = np.zeros(len(m.names))
+            for i, k in self.zmap:
+                z[i] = v[k].real
+            m.exo0 = [0.0] * len(m.exo)
+            c = [complex(x) for x in z]
+            r = max(abs(x) for x in m.f(c, c, c, [0j] * len(m.exo), [complex(x) for x in m.par.values()], c))
+            if not r < 1e-5:
+                raise S.ModError("The steady_state_model block does not solve the model.")
+            return z
+        if self.z is None:
+            z = m.steady()
+        else:
+            names = {n: v for n, v in zip(m.names, self.z)}
+            z = m.steady([], {n: names[n] for n in m.endo})
+        self.z = z
+        return z
+
+    def solution(self, th):
+        me = self.put(th)
+        old = self.m.steady
+        z = self.steady()
+        try:
+            self.m.steady = lambda *a, **k: z
+            sol = self.m.solve()
+        finally:
+            del self.m.steady
+        if "G" not in sol:
+            return None
+        return sol, S._sigma(self.m), me
+
+    def loglik(self, th, keep=False):
+        got = self.solution(th)
+        if got is None:
+            return -math.inf
+        sol, Sig, me = got
+        if me.any() is False and np.any(np.diag(Sig) < 0):
+            return -math.inf
+        G, H, P, o = sol["G"], sol["H"], sol["P"], self.obs
+        T, R, Z, D = G[P], H[P], G[o], H[o]
+        Q, C, F0 = R @ Sig @ R.T, R @ Sig @ D.T, D @ Sig @ D.T + np.diag(me)
+        d = np.zeros(len(o)) if self.demean else sol["z"][o]
+        if len(P) == 0:
+            V = np.zeros((0, 0))
+        elif self.lik_init == 2:
+            V = 10 * np.eye(len(P))
+        else:
+            V, A = Q.copy(), T
+            for _ in range(60):                                  # stationary variance, by doubling
+                step = A @ V @ A.T; V = V + step
+                if not np.isfinite(step).all() or np.abs(V).max(initial=0) > 1e12:
+                    raise S.ModError("unit root")
+                if np.abs(step).max(initial=0) <= 1e-14 * np.abs(V).max(initial=0):
+                    break
+                A = A @ A
+        E = self.Y - d
+        value = self.filter(E, T, Z, Q, C, F0, V)
+        if keep:
+            self.last = dict(sol=sol, Sig=Sig, me=me, T=T, R=R, Z=Z, D=D, V=V, E=E, d=d)
+        return value
+
+    def filter(self, E, T, Z, Q, C, F0, P):
+        """Log likelihood; the state is the vector of predetermined variables of the period before."""
+        n, k = E.shape
+        m, a, out, steady = len(T), np.zeros(len(T)), 0.0, False
+        l2 = math.log(2 * math.pi)
+        if not m:                                                  # no state variables: independent periods
+            T, Z, Q, C, P, a, m = np.zeros((1, 1)), np.zeros((k, 1)), np.zeros((1, 1)), np.zeros((1, k)), np.zeros((1, 1)), np.zeros(1), 1
+        if self.full:
+            A, W, limit = np.asfortranarray(np.vstack([T, Z])), np.block([[Q, C], [C.T, F0]]), 1e-10 * max(1e-300, np.abs(P).max())
+            At = A.T
+            for t in range(n):
+                if not steady:
+                    X = A @ P @ At + W
+                    L, bad = POTRF(X[m:, m:], 1)
+                    if bad:
+                        return -math.inf
+                    B, bad = TRTRS(L, X[m:, :m], 1); d = math.prod(L.diagonal().tolist())
+                    if bad or not d > 0:
+                        return -math.inf
+                    ld, P2 = 2 * math.log(d) + k * l2, X[:m, :m] - B.T @ B
+                    if t % 5 == 4:
+                        steady = abs(P2 - P).max() < limit
+                    P = P2
+                    if steady:
+                        Li = TRTRS(L, np.eye(k), 1)[0]
+                w = TRTRS(L, E[t] - Z @ a, 1)[0] if not steady else Li @ (E[t] - Z @ a)
+                if t >= self.presample:
+                    out -= 0.5 * (ld + float(w @ w))
+                a = T @ a + B.T @ w
+            return float(out) if math.isfinite(out) else -math.inf
+        for t in range(n):
+            v = E[t] - Z @ a; g = np.isfinite(v)
+            if g.any():
+                v = v[g]; Zg = Z[g]; PZ = P @ Zg.T; F = Zg @ PZ + F0[np.ix_(g, g)]; F = (F + F.T) / 2
+                L, bad = POTRF(F, 1)
+                if bad:
+                    return -math.inf
+                B = TRTRS(L, (T @ PZ + C[:, g]).T, 1)[0]; w = TRTRS(L, v, 1)[0]
+                if t >= self.presample:
+                    out -= 0.5 * (2 * np.log(np.diag(L)).sum() + g.sum() * l2 + w @ w)
+                a = T @ a + B.T @ w; P = T @ P @ T.T + Q - B.T @ B
+            else:
+                a = T @ a; P = T @ P @ T.T + Q
+            P = (P + P.T) / 2
+        return float(out) if math.isfinite(out) else -math.inf
+
+    def logprior(self, th):
+        return sum(q.logpdf(float(v)) for q, v in zip(self.priors, th))
+
+    def cost(self, th):
+        """Minus the log posterior (or likelihood). NO where there is no unique stable solution."""
+        self.calls += 1
+        p = self.logprior(th)
+        if not math.isfinite(p):
+            return NO
+        try:
+            with np.errstate(all="ignore"):
+                v = self.loglik(th)
+        except (S.ModError, S.NeedsDynare, np.linalg.LinAlgError, ZeroDivisionError, OverflowError, ValueError):
+            return NO
+        return -(v + p) if math.isfinite(v) else NO
+
+    def smooth(self):
+        """Smoothed shocks and states at the last parameters given to loglik(keep=True)."""
+        q = self.last
+        T, R, Z, D, E = q["T"], q["R"], q["Z"], q["D"], q["E"]
+        nP, ne = len(T), R.shape[1]
+        TT, ZZ = np.block([[T, R], [np.zeros((ne, nP + ne))]]), np.hstack([Z, D])
+        QQ = np.zeros((nP + ne,) * 2); QQ[nP:, nP:] = q["Sig"]
+        P = QQ.copy(); P[:nP, :nP] = q["V"]; a = np.zeros(nP + ne); H = np.diag(q["me"])
+        store = []
+        for e in E:
+            g = np.isfinite(e); Zg = ZZ[g]; v = e[g] - Zg @ a
+            F = Zg @ P @ Zg.T + H[np.ix_(g, g)]; Fi = np.linalg.pinv((F + F.T) / 2) if g.any() else F
+            K = TT @ P @ Zg.T @ Fi; store.append((a, P, Zg, v, Fi, TT - K @ Zg, g, e[g] - v))
+            a, P = TT @ a + K @ v, TT @ P @ (TT - K @ Zg).T + QQ
+        r, out = np.zeros(nP + ne), np.zeros((len(E), nP + ne))
+        for t in range(len(E) - 1, -1, -1):
+            a, P, Zg, v, Fi, L, g, _ = store[t]
+            r = Zg.T @ Fi @ v + L.T @ r; out[t] = a + P @ r
+        one = np.full(E.shape, np.nan)
+        for t, s in enumerate(store):
+            one[t] = ZZ @ s[0]
+        return out[:, :nP], out[:, nP:], one
+
+
+# ------------------------------------------------------------------ the search for the mode
+class Search:
+    """BFGS on minus the log posterior in unbounded coordinates; infinite values only shorten the step."""
+
+    def __init__(self, f, x0, lo, hi):
+        self.f, self.lo, self.hi = f, lo, hi
+        both, low = np.isfinite(lo) & np.isfinite(hi), np.isfinite(lo) & ~np.isfinite(hi)
+        up = ~np.isfinite(lo) & np.isfinite(hi)
+        self.kind = np.where(both, 0, np.where(low, 1, np.where(up, 2, 3)))
+        self.u = self.back(np.asarray(x0, float)); self.v = f(x0); self.H = None; self.fails, self.done, self.rounds, self.first = 0, False, 0, self.v
+
+    def back(self, x):
+        with np.errstate(all="ignore"):
+            t = np.clip((x - self.lo) / (self.hi - self.lo), 1e-12, 1 - 1e-12)
+            return np.choose(self.kind, [np.log(t / (1 - t)), np.log(np.maximum(x - self.lo, 1e-300)), np.log(np.maximum(self.hi - x, 1e-300)), x])
+
+    def out(self, u):
+        with np.errstate(all="ignore"):
+            s = special.expit(u); e = np.exp(np.clip(u, -700, 700))
+            return np.choose(self.kind, [self.lo + (np.where(np.isfinite(self.hi), self.hi, 0) - np.where(np.isfinite(self.lo), self.lo, 0)) * s, self.lo + e, self.hi - e, u])
+
+    def g(self, u, v):
+        out = np.zeros(len(u))
+        for i in range(len(u)):
+            h = 1e-5 * max(1.0, abs(u[i]))
+            a, b = u.copy(), u.copy(); a[i] += h; b[i] -= h
+            fa, fb = self.f(self.out(a)), self.f(self.out(b))
+            out[i] = (fa - fb) / (2 * h) if fa < NO and fb < NO else (fa - v) / h if fa < NO else (v - fb) / h if fb < NO else 0.0
+        return out
+
+    def step(self):
+        """One iteration."""
+        u, v = self.u, self.v
+        if self.H is None:
+            self.G = self.g(u, v); self.H = np.eye(len(u)) / max(1.0, np.linalg.norm(self.G)); self.fresh = True
+        d = -self.H @ self.G
+        if d @ self.G >= 0:
+            d = -self.G / max(1.0, np.linalg.norm(self.G)); self.H = np.eye(len(u)) / max(1.0, np.linalg.norm(self.G)); self.fresh = True
+        big = np.max(np.abs(d))
+        if big > 2:
+            d *= 2 / big
+        t, slope, w = 1.0, self.G @ d, None
+        for _ in range(28):
+            w = self.f(self.out(u + t * d))
+            if w <= v + 1e-4 * t * slope:
+                break
+            t /= 2 if w < NO else 3
+        else:
+            w = None
+        self.rounds += 1
+        if w is None or v - w < 1e-10 * max(1.0, abs(v)):
+            if w is not None and w < v:
+                self.u, self.v = u + t * d, w
+            if self.fresh and self.fails >= 1 or self.fails >= 3:
+                self.done = True
+            self.fails += 1; self.H = None
+            return
+        new = u + t * d; G2 = self.g(new, w); s, y = new - u, G2 - self.G; sy = s @ y
+        if sy > 1e-12:
+            if self.fresh:
+                self.H = np.eye(len(u)) * sy / (y @ y)
+            Hy = self.H @ y; self.H = self.H + (1 + y @ Hy / sy) * np.outer(s, s) / sy - (np.outer(Hy, s) + np.outer(s, Hy)) / sy
+        self.fresh = False
+        self.u, self.v, self.G = new, w, G2
+        if self.rounds > 400:
+            self.done = True
+
+
+def hessian(f, x, v, lo, hi, scale):
+    """Second derivatives of f at x (central differences); the step of each parameter raises f by about 0.1."""
+    n = len(x); h = np.maximum(1e-3 * scale, 1e-6 * np.maximum(1e-3, np.abs(x))); I = np.eye(n)
+    fp, fm = np.zeros(n), np.zeros(n)
+    for i in range(n):
+        room = min(x[i] - lo[i], hi[i] - x[i]) * 0.45; h[i] = min(h[i], room) if room > 0 else h[i]
+        for q in range(30):
+            fp[i], fm[i] = f(x + h[i] * I[i]), f(x - h[i] * I[i]); rise = (fp[i] + fm[i]) / 2 - v
+            if rise > 1e6:                                         # one side has no solution: come closer
+                h[i] /= 3; room = min(room, h[i]) if room > 0 else h[i]
+                continue
+            if 0.02 < rise < 0.3 or q > 20:
+                break
+            k = min(5.0, math.sqrt(0.1 / rise)) if rise > 1e-9 else 5.0
+            if h[i] * k > room > 0:
+                if h[i] >= room * 0.99:
+                    break
+                h[i] = room
+            else:
+                h[i] *= k
+    H = np.zeros((n, n))
+    for i in range(n):
+        H[i, i] = (fp[i] + fm[i] - 2 * v) / h[i] ** 2
+        for j in range(i):
+            a, b = h[i] * I[i], h[j] * I[j]; same = f(x + a + b) + f(x - a - b)
+            if same < 1e6:
+                H[i, j] = (same - fp[i] - fm[i] - fp[j] - fm[j] + 2 * v) / (2 * h[i] * h[j])
+            else:
+                other = f(x + a - b) + f(x - a + b)
+                H[i, j] = -(other - fp[i] - fm[i] - fp[j] - fm[j] + 2 * v) / (2 * h[i] * h[j]) if other < 1e6 else 0.0
+            H[j, i] = H[i, j]
+        yield H, (i + 1) * (i + 2) / (n * (n + 1))
+
+
+# ------------------------------------------------------------------ the whole estimation, in small pieces of work
+def _hpd(x, share):
+    x = np.sort(x); k = max(1, int(round(share * len(x)))); w = x[k - 1:] - x[:len(x) - k + 1]; i = int(np.argmin(w))
+    return float(x[i]), float(x[i + k - 1])
+
+
+def _rhat(c):
+    """Split R-hat and effective sample size of one parameter; c is chains x draws."""
+    n = c.shape[1] // 2
+    if n < 4:
+        return math.nan, math.nan
+    h = np.vstack([c[:, :n], c[:, -n:]]); k = len(h)
+    W = h.var(axis=1, ddof=1).mean(); B = n * h.mean(axis=1).var(ddof=1); V = (n - 1) / n * W + B / n
+    if W <= 0:
+        return math.nan, math.nan
+    e = h - h.mean(axis=1, keepdims=True); size = 2 ** int(math.ceil(math.log2(2 * n)))
+    f = np.fft.rfft(e, size, axis=1); ac = np.fft.irfft(f * np.conj(f), size, axis=1)[:, :n].mean(axis=0) / n
+    rho = 1 - (W - ac * n / (n - 1)) / V
+    tau, t = 1.0, 1
+    while t + 1 < n and rho[t] + rho[t + 1] > 0:
+        tau += 2 * (rho[t] + rho[t + 1]); t += 2
+    return math.sqrt(V / W), min(k * n / tau, float(k * n))
+
+
+def _density(x, lo=None, hi=None, k=100):
+    """Kernel density with the rule of thumb; mass beyond the bounds is reflected."""
+    sd, iq = x.std(ddof=1), np.subtract(*np.percentile(x, [75, 25])) / 1.349
+    s = min(sd, iq) if iq > 0 else sd
+    if not s > 0:
+        return [float(x[0])], [1.0]
+    h = 0.9 * s * len(x) ** -0.2; a, b = x.min() - 3 * h, x.max() + 3 * h
+    a, b = max(a, lo) if lo is not None and math.isfinite(lo) else a, min(b, hi) if hi is not None and math.isfinite(hi) else b
+    g = np.linspace(a, b, k); y = x[::max(1, len(x) // 4000)]
+    kern = lambda q: np.exp(-0.5 * ((g[:, None] - q[None, :]) / h) ** 2).sum(axis=1) / (len(y) * h * math.sqrt(2 * math.pi))
+    d = kern(y)
+    for w in (lo, hi):
+        if w is not None and math.isfinite(w):
+            d += kern(2 * w - y)
+    return g.tolist(), d.tolist()
+
+
+def marginal_density(draws, logpost):
+    """Modified harmonic mean of Geweke (1999), averaged over the truncation 0.1, 0.2, ..., 0.9."""
+    n, k = draws.shape
+    mu, C = draws.mean(0), np.atleast_2d(np.cov(draws.T)); L = np.linalg.cholesky(C); w = np.linalg.solve(L, (draws - mu).T); q = (w * w).sum(0)
+    ln = -0.5 * k * math.log(2 * math.pi) - np.log(np.diag(L)).sum() - 0.5 * q; out = []
+    for p in np.arange(1, 10) / 10:
+        inside = q <= stats.chi2.ppf(p, k); v = (ln - math.log(p) - logpost)[inside]
+        if len(v):
+            top = v.max(); out.append(-(top + math.log(np.exp(v - top).sum() / n)))
+    return float(np.mean(out)) if out else math.nan
+
+
+class Estimation:
+    def __init__(self, text, files, settings=None):
+        self.m = m = S.Model(text)
+        if not m.later.get("estimated_params"):
+            raise S.ModError("The file has no estimated_params block.")
+        if not m.later.get("varobs"):
+            raise S.ModError("Name the observed variables, for example: varobs y pi;")
+        m.observed = m.later["varobs"][-1][2]
+        for v in m.observed:
+            if v not in m.endo:
+                raise S.ModError(f"Line {m.later['varobs'][-1][0]}: the observed variable {v} is not declared in var.")
+        ln, opt, self.shown = m.later["estimation"][-1] if m.later.get("estimation") else (0, {}, [])
+        num = lambda k, d: float(m.number(str(opt[k]), ln, getattr(m, "par_extra", {}))) if k in opt and opt[k] is not True else d
+        for k in ("diffuse_filter", "dsge_var", "dsge_varlag", "loglinear", "logdata", "particle_filter", "heteroskedastic_filter", "analytic_derivation_mode", "endogenous_prior", "bayesian_fevd"):
+            if k in opt:
+                raise S.NeedsDynare(f"Line {ln}: the estimation option {k} needs full Dynare.")
+        if num("order", 1) > 1:
+            raise S.NeedsDynare(f"Line {ln}: estimation at order {int(num('order', 1))} (particle filter) needs full Dynare.")
+        if m.ramsey is not None:
+            raise S.NeedsDynare("Estimation of a model with optimal policy needs full Dynare.")
+        if "observation_trends" in m.steps:
+            raise S.NeedsDynare("observation_trends needs full Dynare.")
+        self.priors = read_priors(m); self.bayes = self.priors[0].shape is not None
+        for q in self.priors:
+            if q.kind == "stderr" and q.names[0] in m.endo and q.names[0] not in m.observed:
+                raise S.ModError(f"{q.label}: a measurement error needs an observed variable (varobs).")
+            if q.kind == "corr" and any(v in m.endo for v in q.names):
+                raise S.NeedsDynare(f"{q.label}: correlated measurement errors need full Dynare.")
+        name = str(opt.get("datafile", "")).strip("'\"")
+        if not files:
+            raise S.ModError(f"The estimation needs data: choose the file {name or 'with the observed variables'}.")
+        base = re.sub(r"\.\w+$", "", name.split("/")[-1])
+        pick = next((k for k in files if re.sub(r"\.\w+$", "", k) == base), next(iter(files)))
+        Y = read_data(pick, files[pick], m.observed); self.file = pick
+        a = int(num("first_obs", 1)); n = int(num("nobs", len(Y) - a + 1)); Y = Y[a - 1:a - 1 + n]
+        if len(Y) < 2 or len(m.observed) > int(np.count_nonzero([m.cov.get(("var", v, v), 0) for v in m.exo])) + sum(q.kind == "stderr" for q in self.priors) and not m.cov:
+            raise S.ModError("There are too few observations.")
+        self.like = Likelihood(m, self.priors, Y, opt, int(num("presample", 0)), int(num("lik_init", 1)), num("prefilter", 0) == 1)
+        s = settings or {}
+        self.chains, self.draws_wanted = max(1, int(s.get("chains") or num("mh_nblocks", 2))), int(s["draws"] if s.get("draws") is not None else num("mh_replic", 20000))
+        if not self.bayes:
+            self.draws_wanted = 0
+        self.drop, self.conf, self.no_search = num("mh_drop", 0.5), num("mh_conf_sig", num("conf_sig", 0.9)), num("mode_compute", 5) == 0
+        self.irf = int(num("irf", 40)); self.first_scale = num("mh_jscale", 0) if s.get("draws") is None else 0
+        self.seed = int(s.get("seed", 1)); self.rng = np.random.default_rng(self.seed)
+        self.done, self.stage, self.share, self.stop, self.t0 = False, "Reading the model and the data", 0.0, False, time.time()
+        self.work = self.run()
+
+    def step(self, seconds=0.4):
+        end = time.time() + seconds
+        while not self.done and time.time() < end:
+            try:
+                self.stage, self.share = next(self.work)
+            except StopIteration:
+                self.done = True
+        return {"done": self.done, "stage": self.stage, "share": round(float(self.share), 4)}
+
+    # each yield: (what is going on, share done)
+    def run(self):
+        like, pr = self.like, self.priors
+        lo, hi = (np.array(v, float) for v in zip(*[q.bounds() for q in pr]))
+        x = np.array([q.start if q.start is not None else q.mean if q.mean is not None else self.current(q) for q in pr], float)
+        inside = lambda x: np.minimum(np.maximum(x, np.where(np.isfinite(lo), lo + 1e-8 * np.maximum(1, np.abs(lo)), lo)), np.where(np.isfinite(hi), hi - 1e-8 * np.maximum(1, np.abs(hi)), hi))
+        self.x0 = x.copy(); x = inside(x)
+        self.at_start = like.cost(x)
+        if self.at_start >= NO and self.bayes:
+            for i in range(1000):                               # the prior mean has no solution: start from a draw of the prior
+                y = inside(np.array([q.draw(self.rng) for q in pr])); v = like.cost(y)
+                if v < NO:
+                    x = y
+                    break
+                if i % 20 == 0:
+                    yield "Looking for a starting point with a unique stable solution", i / 1000
+        if like.cost(x) >= NO:
+            why = "The likelihood cannot be computed at the starting values. "
+            try:
+                got = like.solution(x)
+                why += "The model has no unique stable solution there." if got is None else "Are there at least as many shocks and measurement errors as observed variables?"
+                if got is not None:
+                    like.loglik(x)
+            except (S.ModError, ValueError, ZeroDivisionError, OverflowError) as e:
+                why += "A state variable has a unit root; the filter starts from the stationary distribution, so use growth rates or stationary variables." if str(e) == "unit root" else str(e)
+            raise S.ModError(why)
+        if not self.no_search:
+            s = Search(like.cost, x, lo, hi); v0 = s.v
+            while not s.done:
+                s.step(); yield "Searching for the " + ("posterior mode" if self.bayes else "maximum of the likelihood") + f" (step {s.rounds}, {'log posterior' if self.bayes else 'log likelihood'} {-s.v:.2f})", min(0.95, s.rounds / (8 * len(x)))
+            x = s.out(s.u); self.steps = s.rounds
+        self.mode, self.fmode = x, like.cost(x)
+        width = np.array([q.sd if q.sd is not None and math.isfinite(q.sd) else max(0.1 * abs(v), 1e-3) for q, v in zip(pr, x)])
+        for H, sh in hessian(like.cost, x, self.fmode, lo, hi, width):
+            yield "Curvature at the mode", sh
+        e, U = np.linalg.eigh((H + H.T) / (2 * np.outer(1 / width, 1 / width)))          # in units of the prior standard deviation
+        self.weak = bool(e.min() < 0.01); e = np.maximum(e, 1e-3)
+        self.cov = (U / e) @ U.T * np.outer(width, width); self.mode_sd = np.sqrt(np.diag(self.cov))
+        k = len(x)
+        self.laplace = 0.5 * k * math.log(2 * math.pi) + 0.5 * np.linalg.slogdet(self.cov)[1] - self.fmode
+        self.draws = None
+        if self.draws_wanted > 0:
+            yield from self.sample(x, lo, hi)
+        best = self.kept.mean(0) if self.draws is not None else x
+        if self.draws is not None and like.cost(best) >= NO:
+            best = x
+        self.best = best
+        if self.draws is not None:
+            yield from self.bands()
+        yield "Smoothed shocks", 1.0
+
+    def current(self, q):
+        """Starting value of a parameter without prior and without a value in estimated_params: its value in the file."""
+        v = self.m.par[q.names[0]] if q.kind == "param" else math.sqrt(self.m.cov.get(("var", q.names[0], q.names[0]), 0.01)) if q.kind == "stderr" else 0.0
+        return v
+
+    def sample(self, x, lo, hi):
+        """Random-walk Metropolis-Hastings. The scale is tuned to about 30% acceptance before the draws that are kept."""
+        cost, rng, k = self.like.cost, self.rng, len(x)
+        L = np.linalg.cholesky(self.cov); c = self.first_scale or 2.38 / math.sqrt(k)
+        inside = lambda y: np.all(y > lo) and np.all(y < hi)
+        y, v, warm = x.copy(), self.fmode, max(200, min(1000, self.draws_wanted // 10)); got = 0
+        for i in range(warm):
+            w = y + c * (L @ rng.standard_normal(k)); f = cost(w) if inside(w) else NO
+            p = math.exp(min(0.0, v - f)) if f < NO else 0.0
+            if rng.random() < p:
+                y, v = w, f
+            c *= math.exp((p - 0.3) * 6 / (i + 10) ** 0.6)
+            if i % 10 == 0:
+                yield "Tuning the size of the steps", i / warm
+        self.scale, n, C = c, self.draws_wanted, self.chains
+        X, V, A = np.zeros((C, n, k)), np.zeros((C, n)), np.zeros(C)
+        at = []
+        for j in range(C):                                       # spread starting points around the mode
+            for spread in (2.0, 1.0, 0.5, 0.2, 0.0):
+                w = x + spread * c * (L @ rng.standard_normal(k)) * (spread > 0); f = cost(w) if inside(w) else NO
+                if f < NO:
+                    break
+            at.append((w, f) if f < NO else (x.copy(), self.fmode))
+        done, began = 0, time.time()
+        for i in range(n):
+            for j in range(C):
+                y, v = at[j]; w = y + c * (L @ rng.standard_normal(k)); f = cost(w) if inside(w) else NO
+                if f < NO and math.log(rng.random()) < v - f:
+                    at[j] = (w, f); A[j] += 1
+                X[j, i], V[j, i] = at[j]
+            done = i + 1
+            if self.stop and done >= 50:
+                break
+            if i % 5 == 0:
+                left = (time.time() - began) / done * (n - done)
+                yield f"Drawing from the posterior: {done:,} of {n:,} draws in each of {C} chain{'s' * (C > 1)}" + (f", about {left / 60:.0f} min left" if left > 90 else f", about {left:.0f} s left" if done > 20 else ""), done / n
+        self.draws, self.logs, self.accept = X[:, :done], V[:, :done], A / done
+        b = min(int(self.drop * done), done - 10); self.burn = b
+        self.kept, self.kept_log = X[:, b:done].reshape(-1, k), -V[:, b:done].reshape(-1)
+
+    def bands(self):
+        """Impulse responses over draws of the posterior (mean and band)."""
+        m, n = self.m, len(self.kept); take = self.kept[np.linspace(0, n - 1, min(200, n)).astype(int)]
+        self.names = [v for v in (self.shown or m.observed) if v in m.endo]; keep = [m.endo.index(v) for v in self.names]; paths = []
+        for i, th in enumerate(take):
+            try:
+                got = self.like.solution(th)
+            except (S.ModError, ValueError, ZeroDivisionError, OverflowError, np.linalg.LinAlgError):
+                got = None
+            if got is not None:
+                sol, Sig, _ = got; x = sol["H"] * np.sqrt(np.diag(Sig)); P = [x[keep]]
+                for _ in range(self.irf - 1):
+                    x = sol["G"] @ x[sol["P"]]; P.append(x[keep])
+                paths.append(P)
+            if i % 5 == 0:
+                yield "Impulse responses of the draws", i / len(take)
+        q = np.array(paths)                                       # draw x horizon x variable x shock
+        self.irfs = (q.mean(0), *np.percentile(q, [100 * (1 - self.conf) / 2, 100 * (1 + self.conf) / 2], axis=0)) if len(paths) else None
+
+    def result(self):
+        m, like, n_ = self.m, self.like, S._n
+        lst = lambda a: [n_(v) for v in a]
+        value = like.loglik(self.best, keep=True); prior = like.logprior(self.best)
+        states, shocks, one = like.smooth()
+        q = like.last; sol, o = q["sol"], like.obs
+        # history: the part of every observed series that comes from each shock
+        T, nP = len(shocks), len(sol["P"]); parts = np.zeros((T, len(o), len(m.exo) + 1))
+        for j in range(len(m.exo) + 1):
+            s = np.zeros(nP) if j < len(m.exo) else states[0]
+            for t in range(T):
+                u = shocks[t, j] if j < len(m.exo) else 0.0
+                parts[t, :, j] = q["Z"] @ s + (q["D"][:, j] * u if j < len(m.exo) else 0); s = q["T"] @ s + (q["R"][:, j] * u if j < len(m.exo) else 0)
+        put = like.put(self.best)
+        if m.ssm:
+            like.steady()
+        if m.sim is None:
+            m.sim, m.varlist = {"order": "1", "irf": str(self.irf)}, [v for v in self.shown if v in m.endo] or list(m.observed)
+        elif not m.linear:
+            m.sim["order"] = "1"
+        res = S.stochastic(m)
+        rows = []
+        for i, p in enumerate(self.priors):
+            r = {"name": p.label, "kind": p.kind, "prior": p.shape, "prior_mean": n_(p.mean) if p.mean is not None else None, "prior_std": n_(p.sd) if p.sd is not None else None, "start": n_(self.x0[i]), "mode": n_(self.mode[i]), "mode_std": n_(self.mode_sd[i])}
+            if self.draws is not None:
+                d = self.kept[:, i]; lo, hi = _hpd(d, self.conf); rh, ess = _rhat(self.draws[:, self.burn:, i])
+                r.update(mean=n_(d.mean()), std=n_(d.std(ddof=1)), median=n_(np.median(d)), low=lo, high=hi, rhat=n_(rh), ess=n_(ess))
+                gx, gy = _density(d, *p.support); a, b = gx[0], gx[-1]
+                if p.dist is not None:
+                    a, b = min(a, float(p.dist.ppf(0.005))), max(b, float(p.dist.ppf(0.98 if p.shape.startswith("inv") else 0.995)))
+                px, py = p.curve(max(a, p.support[0]) + 1e-9, min(b, p.support[1]) - 1e-9)
+                r.update(density=[lst(gx), lst(gy)], prior_density=[lst(px), lst(py)], trace=[lst(c[::max(1, len(c) // 250), i]) for c in self.draws])
+            elif p.dist is not None:
+                a, b = float(p.dist.ppf(0.005)), float(p.dist.ppf(0.98 if p.shape.startswith("inv") else 0.995)); px, py = p.curve(a, b); r["prior_density"] = [lst(px), lst(py)]
+            rows.append(r)
+        E = like.Y - (0 if like.demean else 0)
+        err = like.Y - (one + q["d"])
+        est = {"method": "Bayesian" if self.bayes else "Maximum likelihood", "file": self.file, "observed": list(m.observed), "periods": len(like.Y), "missing": int(np.sum(~np.isfinite(like.Y))), "rows": rows, "conf": self.conf,
+               "at": "posterior mean" if self.draws is not None else "posterior mode" if self.bayes else "maximum of the likelihood", "log_likelihood": n_(value), "log_prior": n_(prior) if self.bayes else None,
+               "log_posterior_mode": n_(-self.fmode), "laplace": n_(self.laplace) if self.bayes else None, "weak": self.weak, "seconds": round(time.time() - self.t0, 1), "evaluations": like.calls, "seed": self.seed,
+               "data": {v: lst(like.Y[:, i]) for i, v in enumerate(m.observed)}, "fitted": {v: lst(one[:, i] + q["d"][i]) for i, v in enumerate(m.observed)}, "rmse": {v: n_(np.sqrt(np.nanmean(err[:, i] ** 2))) for i, v in enumerate(m.observed)},
+               "smoothed_shocks": {v: lst(shocks[:, j]) for j, v in enumerate(m.exo)}, "history": {v: {**{e: lst(parts[:, i, j]) for j, e in enumerate(m.exo)}, "Starting point": lst(parts[:, i, -1])} for i, v in enumerate(m.observed)},
+               "constant": {v: n_(q["d"][i]) for i, v in enumerate(m.observed)}}
+        if self.draws is not None:
+            est.update(draws=int(self.draws.shape[1]), chains=self.chains, burn=self.burn, acceptance=lst(self.accept), scale=n_(self.scale), harmonic_mean=n_(marginal_density(self.kept, self.kept_log)))
+            if self.irfs:
+                mean, low, high = self.irfs
+                est["irfs"] = [{"variable": v, "shock": e, "values": lst(mean[:, i, j]), "low": lst(low[:, i, j]), "high": lst(high[:, i, j])} for j, e in enumerate(m.exo) for i, v in enumerate(self.names)]
+        res["estimation"] = est
+        f = lambda v, d=4: f"{v:>12.{d}f}" if v is not None else f"{'':>12}"
+        log = ["OES browser solver: " + ("Bayesian estimation" if self.bayes else "maximum likelihood estimation") + f" of a linearized DSGE model", "", f"Data: {self.file}, {len(like.Y)} periods, observed: {', '.join(m.observed)}",
+               f"Log likelihood at the {est['at']}: {value:.4f}", *([f"Log posterior at the mode: {-self.fmode:.4f}", f"Log data density (Laplace): {self.laplace:.4f}"] if self.bayes else [])]
+        if self.draws is not None:
+            log += [f"Log data density (modified harmonic mean): {est['harmonic_mean']:.4f}", f"{self.chains} chains of {est['draws']} draws, the first {self.burn} of each dropped; acceptance " + ", ".join(f"{v:.2f}" for v in self.accept),
+                    "", f"{'PARAMETER':<20}{'PRIOR MEAN':>12}{'MODE':>12}{'MEAN':>12}{'STD. DEV.':>12}{'LOW':>12}{'HIGH':>12}{'R-HAT':>12}", *[f"{r['name'][:19]:<20}{f(r['prior_mean'])}{f(r['mode'])}{f(r['mean'])}{f(r['std'])}{f(r['low'])}{f(r['high'])}{f(r['rhat'], 3)}" for r in rows]]
+        else:
+            log += ["", f"{'PARAMETER':<20}{'START':>12}{'ESTIMATE':>12}{'STD. DEV.':>12}", *[f"{r['name'][:19]:<20}{f(r['start'])}{f(r['mode'])}{f(r['mode_std'])}" for r in rows]]
+        res["log"] = "\n".join(log) + "\n\n" + res["log"]
+        if self.weak:
+            res["notes"].append("The curvature at the mode is close to zero in some direction: the data and the prior hardly pin down one of the parameters.")
+        if self.draws is not None:
+            bad = [r["name"] for r in rows if r["rhat"] is None or r["rhat"] > 1.1]
+            if bad:
+                res["notes"].append(f"The chains have not converged for {', '.join(bad[:6])}{' and others' if len(bad) > 6 else ''} (R-hat above 1.1). Use more draws.")
+        return res
+
+
+def run_all(text, files, settings=None):
+    job = Estimation(text, files, settings)
+    while not job.done:
+        job.step(5)
+    return job.result()

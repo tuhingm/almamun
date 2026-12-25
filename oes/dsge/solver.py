@@ -430,15 +430,15 @@ def _func(args, codes):
 BLOCKS = {"model", "initval", "endval", "histval", "steady_state_model", "shocks", "estimated_params", "estimated_params_init", "estimated_params_bounds", "homotopy_setup",
           "mshocks", "optim_weights", "osr_params_bounds", "occbin_constraints", "moment_calibration", "irf_calibration", "verbatim", "epilogue", "ramsey_constraints", "matched_moments",
           "shock_groups", "conditional_forecast_paths", "heteroskedastic_shocks", "generate_irfs", "perfect_foresight_controlled_paths"}
-DYNARE_ONLY = {"estimation": "Bayesian or maximum-likelihood estimation", "simul": "a deterministic simulation", "perfect_foresight_setup": "a perfect-foresight simulation",
-               "perfect_foresight_solver": "a perfect-foresight simulation", "perfect_foresight_with_expectation_errors_setup": "a perfect-foresight simulation", "endval": "a perfect-foresight simulation",
-               "occbin_constraints": "an occasionally binding constraint (OccBin)", "occbin_setup": "OccBin", "occbin_solver": "OccBin",
-               "osr": "optimal simple rules", "osr_params": "optimal simple rules", "optim_weights": "optimal simple rules", "discretionary_policy": "discretionary policy", "ramsey_policy": "ramsey_policy (use ramsey_model with stoch_simul)",
+# solved in methods.py
+LATER = {"simul", "perfect_foresight_setup", "perfect_foresight_solver", "estimation", "varobs", "occbin_setup", "occbin_solver", "occbin_graph", "osr", "osr_params", "discretionary_policy"}
+LATER_BLOCKS = {"endval", "histval", "mshocks", "estimated_params", "estimated_params_init", "estimated_params_bounds", "optim_weights", "osr_params_bounds", "occbin_constraints"}
+DYNARE_ONLY = {"perfect_foresight_with_expectation_errors_setup": "a perfect-foresight simulation with expectation errors", "perfect_foresight_controlled_paths": "controlled paths", "ramsey_policy": "ramsey_policy (use ramsey_model with stoch_simul)",
                "identification": "identification analysis", "dynare_sensitivity": "sensitivity analysis", "sensitivity": "sensitivity analysis", "method_of_moments": "the method of moments", "extended_path": "the extended path method",
                "markov_switching": "Markov switching", "ms_estimation": "Markov switching", "varexo_det": "deterministic exogenous variables", "forecast": "forecasts", "conditional_forecast": "conditional forecasts", "shock_decomposition": "a shock decomposition",
                "evaluate_planner_objective": "planner welfare", "homotopy_setup": "homotopy", "change_type": "change_type", "trend_var": "trend variables", "bvar_density": "BVARs"}
-IGNORED = {"varobs", "resid", "model_info", "model_diagnostics", "write_latex_dynamic_model", "write_latex_static_model", "write_latex_original_model", "write_latex_definitions", "write_latex_parameter_table",
-           "close", "clc", "clear", "warning", "disp", "save_params_and_steady_state", "print_bytecode_dynamic_model", "collect_latex_files", "figure", "histval", "dynatype", "dynasave"}
+IGNORED = {"resid", "model_info", "model_diagnostics", "write_latex_dynamic_model", "write_latex_static_model", "write_latex_original_model", "write_latex_definitions", "write_latex_parameter_table",
+           "close", "clc", "clear", "warning", "disp", "save_params_and_steady_state", "print_bytecode_dynamic_model", "collect_latex_files", "figure", "dynatype", "dynasave"}
 
 
 class Model:
@@ -447,6 +447,7 @@ class Model:
         self.eqs, self.init, self.ssm, self.cov = [], [], [], {}
         self.linear, self.locals, self.sim, self.varlist, self.ramsey, self.objective = False, {}, None, [], None, None
         self.check, self.notes, self.predetermined = False, [], set()
+        self.steps, self.later, self.tags, self.timed, self.surprise = [], {}, [], [], []      # for methods.py: the order of the commands and what they ask for
         st, early = _statements(_preprocess(text)), []
         i = 0
         while i < len(st):
@@ -462,7 +463,11 @@ class Model:
                 i += 1
                 if head in DYNARE_ONLY:
                     raise NeedsDynare(f"Line {line}: this file uses {DYNARE_ONLY[head]}, which needs full Dynare.")
-                self.block(head, rest, body, line)
+                self.steps.append(head)
+                if head in LATER_BLOCKS:
+                    self.later.setdefault(head, []).append((line, _options(rest.strip("()")) if rest else {}, body))
+                else:
+                    self.block(head, rest, body, line)
             elif head in ("var", "varexo", "parameters") and not rest.startswith("="):
                 self.declare(head, rest, line)
             elif head == "predetermined_variables":
@@ -472,6 +477,7 @@ class Model:
             elif head in ("stoch_simul", "ramsey_model", "steady", "check"):
                 m = re.match(r"(?:\((.*)\))?\s*(.*)$", rest, re.S)
                 opt = _options(m.group(1) or "")
+                self.steps.append(head)
                 if head == "stoch_simul":
                     self.sim, self.varlist = opt, re.findall(r"[A-Za-z_]\w*", re.sub(r"\$[^$]*\$", " ", m.group(2)))
                 elif head == "ramsey_model":
@@ -480,11 +486,14 @@ class Model:
                     self.check = True
             elif head == "planner_objective":
                 self.objective = (line, rest)
+            elif head in LATER:
+                m = re.match(r"(?:\((.*)\))?\s*(.*)$", rest, re.S)
+                self.steps.append(head); self.later.setdefault(head, []).append((line, _options(m.group(1) or ""), re.findall(r"[A-Za-z_]\w*", re.sub(r"\$[^$]*\$", " ", m.group(2)))))
             elif head in DYNARE_ONLY:
                 raise NeedsDynare(f"Line {line}: this file uses {DYNARE_ONLY[head]}, which needs full Dynare.")
             elif head in IGNORED or s.startswith("options_.") or s.startswith("["):
                 continue
-            elif self.sim is not None or self.check:
+            elif self.sim is not None or self.check or self.later:
                 self.notes.append(f"Line {line}: MATLAB code after the model was solved is not run here.")
                 break
             elif not self.eqs and re.match(r"(for|while|if|function|load|set_param_value)\b", s):
@@ -550,12 +559,14 @@ class Model:
                 pass
             self.linear = "linear" in opt
             for ln, s in body:
-                s = re.sub(r"^\s*\[[^\]]*\]", "", s).strip()
+                tag = re.match(r"\s*\[([^\]]*)\]", s)
+                tags = dict((a, b) for a, _, b in re.findall(r"(\w+)\s*=\s*(['\"])(.*?)\2", tag.group(1))) if tag else {}
+                s = s[tag.end():].strip() if tag else s.strip()
                 if s.startswith("#"):
                     n, _, e = s[1:].partition("=")
                     self.locals[n.strip()] = (ln, e)
                 else:
-                    self.eqs.append((ln, s))
+                    self.eqs.append((ln, s)); self.tags.append(tags)
         elif head in ("initval", "steady_state_model"):
             for ln, s in body:
                 n, eq, e = s.partition("=")
@@ -563,12 +574,12 @@ class Model:
                     raise NeedsDynare(f"Line {ln}: a steady state found by a MATLAB function needs full Dynare.")
                 (self.init if head == "initval" else self.ssm).append((ln, n.strip(), e))
         elif head == "shocks":
-            self.shocks(body)
+            self.shocks(body, "surprise" in opt)
         elif head == "verbatim":
             raise NeedsDynare(f"Line {line}: a verbatim block needs full Dynare.")
 
-    def shocks(self, body):
-        cur = None
+    def shocks(self, body, surprise=False):
+        cur, periods = None, None
         val = lambda t, ln: self.number(t, ln, getattr(self, "par_extra", {}))
         for ln, s in body:
             c = re.match(r"(var|corr)\s+(\w+)\s*(?:,\s*(\w+)\s*)?(?:=\s*(.+))?$", s, re.S)
@@ -582,14 +593,32 @@ class Model:
                     self.cov[(k, a, b or a)] = val(v, ln)
             elif s.startswith("stderr") and cur:
                 self.cov[("var", cur, cur)] = val(s[6:], ln) ** 2
-            elif s.startswith("periods") or s.startswith("values"):
-                raise NeedsDynare(f"Line {ln}: shocks with 'periods' and 'values' are a perfect-foresight simulation, which needs full Dynare.")
+            elif s.startswith("periods") and cur:
+                periods = [(int(a), int(b or a)) for a, b in re.findall(r"(\d+)(?:\s*:\s*(\d+))?", s[7:])]
+            elif s.startswith("values") and periods:
+                given = self.value_list(s[6:], ln)
+                if len(given) not in (1, len(periods)):
+                    raise ModError(f"Line {ln}: {len(periods)} periods but {len(given)} values for {cur}. Give one value for each period or range of periods.")
+                (self.surprise if surprise else self.timed).append((cur, periods, given * (len(periods) if len(given) == 1 else 1), False)); periods = None
             else:
                 raise ModError(f"Line {ln}: cannot read '{s[:40]}' in the shocks block.")
 
+    def value_list(self, text, ln):
+        """Numbers after 'values': separated by spaces or commas; expressions stand in parentheses."""
+        parts, depth, cur = [], 0, ""
+        for c in text.strip() + " ":
+            depth += (c == "(") - (c == ")")
+            if depth == 0 and c in " ,\n\t":
+                if cur:
+                    parts.append(cur)
+                cur = ""
+            else:
+                cur += c
+        return [self.number(x, ln, getattr(self, "par_extra", {})) for x in parts]
+
     def parse_equations(self):
         """Python functions for the residuals; auxiliary variables carry leads and lags longer than one period."""
-        self.names, self.aux = list(self.endo), {}
+        self.names, self.aux, self.aux_exo = list(self.endo), {}, {}
         extra_eq, uses = [], set()
         idx = {n: i for i, n in enumerate(self.names)}
         p = {n: i for i, n in enumerate(self.par)}
@@ -633,12 +662,12 @@ class Model:
                     raise NeedsDynare(f"Line {ln}: a lead on the shock {n} needs full Dynare.")
                 cur = f"AUX_{n}_0"
                 if cur not in idx:
-                    add(cur, None, lambda me: f"({ref(me, 0)}-e[{j}])")
+                    add(cur, None, lambda me: f"({ref(me, 0)}-e[{j}])"); self.aux_exo[cur] = n
                 for m in range(1, -k):
                     nm = f"AUX_{n}_{m}"
                     if nm not in idx:
                         prev = idx[cur]
-                        add(nm, None, lambda me, prev=prev: f"({ref(me, 0)}-{ref(prev, -1)})")
+                        add(nm, None, lambda me, prev=prev: f"({ref(me, 0)}-{ref(prev, -1)})"); self.aux_exo[nm] = n
                     cur = nm
                 return ref(idx[cur], -1)
             if k != 0 and k != "ss" and n in p:
@@ -659,7 +688,8 @@ class Model:
         n, m = len(self.endo), len(codes)
         if n != m and not (self.ramsey is not None and m < n):
             raise ModError(f"The model has {m} equation{'s' * (m != 1)} for {n} endogenous variable{'s' * (n != 1)}. They must be equal.")
-        self.f = _func("l,y,f,e,p,s", codes + extra_eq)
+        self.codes, self.grouped = codes + extra_eq, {}
+        self.f = _func("l,y,f,e,p,s", self.codes)
         # which numbers each equation uses: columns that share no equation are differentiated together
         self.powers = sorted({int(j) for c in codes + extra_eq for j in re.findall(r"[lyfs]\[(\d+)\]\s*\)?\s*\*\*|/\(?[lyfs]\[(\d+)\]|log\([lyfs]\[(\d+)\]", c) for j in j if j})
         self.uses = [{(w, int(j)) for w, j in re.findall(r"\b([lyfse])\[(\d+)\]", c)} for c in codes + extra_eq]
@@ -667,6 +697,8 @@ class Model:
 
     def groups(self, kinds, n):
         """Columns (numbers of the kinds) in groups whose members never meet in one equation; with the rows of each column."""
+        if kinds in self.grouped:
+            return self.grouped[kinds]
         rows = {}
         for r, u in enumerate(self.uses):
             for w, j in u:
@@ -680,33 +712,61 @@ class Model:
                     break
             else:
                 out.append([[j], set(rows[j])])
-        return [[(j, sorted(rows[j])) for j in g[0]] for g in out]
+        self.grouped[kinds] = [[(j, sorted(rows[j])) for j in g[0]] for g in out]
+        return self.grouped[kinds]
+
+    def mixed_groups(self):
+        """As groups, for past, present and future variables and shocks together: (kind, number, rows)."""
+        if "mixed" not in self.grouped:
+            rows, out = {}, []
+            for r, u in enumerate(self.uses):
+                for q in u:
+                    if q[0] != "s":
+                        rows.setdefault(q, set()).add(r)
+            for q in sorted(rows, key=lambda k: (-len(rows[k]), k)):
+                for g in out:
+                    if not g[1] & rows[q]:
+                        g[0].append(q); g[1] |= rows[q]
+                        break
+                else:
+                    out.append([[q], set(rows[q])])
+            self.grouped["mixed"] = [[(w, j, sorted(rows[(w, j)])) for w, j in g[0]] for g in out]
+        return self.grouped["mixed"]
 
     # -------------------------------------------------------------- steady state
     def params(self):
         return [complex(v) for v in self.par.values()]
 
-    def steady(self):
+    def steady(self, entries=None, before=None, search=True):
+        """Steady state from initval (or the entries of endval, on top of the values in before). It also sets exo0, the values of the shocks there."""
         n, ne = len(self.names), len(self.exo)
         idx = {k: i for i, k in enumerate(self.names)}
         z = np.zeros(n)
         vals = dict(getattr(self, "par_extra", {}))
         vals.update({v: 0.0 for v in self.exo})
-        if self.ssm:
+        vals.update(before or {})
+        entries = self.init if entries is None else entries
+        for ln, name, e in entries:
+            if name in self.exo:
+                vals[name] = self.number(e, ln, vals)
+        if self.ssm and search:
             for ln, name, e in self.ssm:
                 v = self.number(e, ln, vals)
                 if name in self.par:
                     self.par[name] = v
                 vals[name] = v
         else:
-            for ln, name, e in self.init:
+            for ln, name, e in entries:
                 vals[name] = self.number(e, ln, vals)
         for i, name in enumerate(self.names):
-            z[i] = vals.get(self.aux.get(name, name) or "", 0.0)
+            z[i] = vals.get(self.aux.get(name, name) or self.aux_exo.get(name, ""), 0.0)
+        self.exo0 = [vals[v] for v in self.exo]
         missing = [k for k, v in self.par.items() if math.isnan(v)]
         if missing:
             raise ModError("These parameters have no value: " + ", ".join(missing) + ".")
-        p, e0 = self.params(), [0j] * ne
+        if not search:
+            return z
+        p, e0 = self.params(), [complex(v) for v in self.exo0]
 
         def F(x):
             c = [complex(v) for v in x]
@@ -813,23 +873,20 @@ class Model:
     # -------------------------------------------------------------- first-order solution
     def jacobian(self, z):
         n, ne, p = len(self.names), len(self.exo), self.params()
-        base = [complex(v) for v in z]
-
-        m = len(self.uses)
-
-        def block(which, k):
-            out = np.zeros((m, k))
-            for g in self.groups(which, k):
-                a = {"l": list(base), "y": list(base), "f": list(base), "e": [0j] * ne}
-                for j, _ in g:
-                    a[which][j] += 1e-20j
-                v = self.f(a["l"], a["y"], a["f"], a["e"], p, base)
-                for j, rows in g:
-                    for r in rows:
-                        out[r, j] = v[r].imag / 1e-20
-            return out
-        self.f(base, base, base, [0j] * ne, p, base)
-        C, B, A, D = block("l", n), block("y", n), block("f", n), block("e", ne)
+        base, e0 = [complex(v) for v in z], [complex(v) for v in self.exo0]
+        self.f(base, base, base, e0, p, base)
+        out = {"l": np.zeros((len(self.uses), n)), "y": np.zeros((len(self.uses), n)), "f": np.zeros((len(self.uses), n)), "e": np.zeros((len(self.uses), ne))}
+        for g in self.mixed_groups():
+            a = {"l": base, "y": base, "f": base, "e": e0}
+            for w, j, _ in g:
+                if a[w] is (e0 if w == "e" else base):
+                    a[w] = list(a[w])
+                a[w][j] += 1e-20j
+            v = self.f(a["l"], a["y"], a["f"], a["e"], p, base)
+            for w, j, rows in g:
+                for r in rows:
+                    out[w][r, j] = v[r].imag / 1e-20
+        C, B, A, D = (out[w] for w in "lyfe")
         if not all(np.all(np.isfinite(x)) for x in (A, B, C, D)):
             raise ModError("The derivatives are not finite at the steady state. Is a variable zero inside log() or a denominator?")
         return A, B, C, D
@@ -995,8 +1052,23 @@ def _n(v):
     return v if math.isfinite(v) else None
 
 
-def solve(text):
+def solve(text, files=None, settings=None):
+    """files: {"name": bytes} of the data for an estimation; settings: draws, chains and seed of the page."""
     m = Model(text)
+    if "estimation" in m.later:
+        return _part("estimation").run_all(text, files, settings)
+    return _part("methods").solve(m, text) if m.later else stochastic(m)
+
+
+def _part(name):
+    """methods.py: second order, perfect foresight, occasionally binding constraints, policy. estimation.py: estimation."""
+    import importlib
+    import sys
+    part = importlib.import_module(__name__.replace("solver", name)); part.S = sys.modules[__name__]
+    return part
+
+
+def stochastic(m):
     sol = m.solve()
     z, names = sol["z"], m.names + [f"MULT_{i + 1}" for i in range(m.multipliers)]
     show = list(range(len(m.endo)))
@@ -1010,7 +1082,7 @@ def solve(text):
     mod = sol["moduli"]
     res["blanchard_kahn"] = {"eigenvalue_moduli": [_n(v) for v in mod], "n_unstable": sol["unstable"], "n_forward": sol["forward"], "satisfied": good}
     res["irfs"] = []
-    log = ["OES browser solver (first-order perturbation, method of Klein 2000)", "", "STEADY STATE", *[f"{names[i]:<14}{z[i]:>16.6f}" for i in show], "",
+    log = ["OES browser solver (perturbation around the steady state, first-order solution as in Klein 2000)", "", "STEADY STATE", *[f"{names[i]:<14}{z[i]:>16.6f}" for i in show], "",
            "EIGENVALUES (modulus)", *[f"{v:>16.6g}" for v in mod], "", f"There are {sol['unstable']} eigenvalue(s) larger than 1 in modulus for {sol['forward']} forward-looking variable(s).",
            "The rank condition is " + ("verified." if good else "NOT verified.")]
     if not good:
@@ -1018,8 +1090,14 @@ def solve(text):
         res["notes"].append(f"Blanchard-Kahn conditions are not satisfied: {why}. Impulse responses exist only for a unique stable solution.")
     if good and m.sim is not None:
         G, H, P, S = sol["G"], sol["H"], sol["P"], _sigma(m)
-        if opt.get("order", "2") not in ("1", True) and not m.linear:
-            res["notes"].append("Solved to first order. The file asks for order " + str(opt.get("order", "2 (Dynare's default when order is not given)")) + "; higher orders need full Dynare.")
+        two, mean, order = None, None, 1 if m.linear or m.ramsey is not None else num("order", 2)
+        if order > 1 and "loglinear" not in opt:
+            if len(names) <= 250 and len(P) <= 80:
+                more = _part("methods"); two = more.second_order(m, sol, S); mean = more.second_order_mean(sol, two, S) if two else None
+                if two is None:
+                    order = 1
+            if order > 2 or order == 2 and two is None:
+                res["notes"].append(f"Solved to {'second' if two else 'first'} order. The file asks for order {order}" + ("; higher orders need full Dynare." if order > 2 else ", which is limited to 250 variables here."))
         if num("periods", 0) > 0:
             res["notes"].append("Moments are theoretical; the file asks for a random simulation (periods), which is not run here.")
         if "loglinear" in opt:
@@ -1047,13 +1125,16 @@ def solve(text):
                 x = H @ K[:, j]; path = [x]
                 for _ in range(T - 1):
                     x = G @ x[P]; path.append(x)
-                path = np.array(path)
+                path = np.array(path); curved = more.second_order_response(sol, two, K[:, j], T) if two else path
                 for i in keep:
-                    res["irfs"].append({"variable": names[i], "shock": m.exo[j], "values": [float(v) for v in path[:, i]], "steady_state": _n(z[i])})
+                    res["irfs"].append({"variable": names[i], "shock": m.exo[j], "values": [float(v) for v in curved[:, i]], "steady_state": _n(z[i])})
+                    if two:
+                        res["irfs"][-1]["first_order"] = [float(v) for v in path[:, i]]
         if "nomoments" not in opt:
             lags = min(max(num("ar", 5), 1), 20)
             hp = float(m.number(str(opt["hp_filter"]), 0)) if "hp_filter" in opt else 0
-            ac = _moments(G, H, P, S, keep, hp, lags)
+            pruned = two and "pruning" in opt and not hp and len(P) <= 20 and len(P) * len(m.exo) <= 150 and mean[0] == mean[0]
+            ac = more.pruned_moments(sol, two, S, keep, lags) if pruned else _moments(G, H, P, S, keep, hp, lags)
             v0 = np.diag(ac[0]); v0 = np.where(np.abs(v0) < 1e-24, 0, v0); sd = np.sqrt(np.maximum(v0, 0))
             with np.errstate(divide="ignore", invalid="ignore"):
                 corr = ac[0] / np.outer(sd, sd)
@@ -1074,6 +1155,9 @@ def solve(text):
                 res["hp_moments"] = {"variables": [names[i] for i in show], "std": [_n(v) for v in sd], "loglinear": "loglinear" in opt,
                                      "autocorrelation": [_n(v) for v in np.diag(ac[1]) / v0], "correlation": [[_n(v) for v in r] for r in ac[0] / np.outer(sd, sd)]}
             show = show_
+        if two:
+            res["second_order"] = {"variables": [names[i] for i in keep], "steady_state": [_n(z[i]) for i in keep], "mean": [_n(z[i] + mean[i]) for i in keep], "risk": [_n(two["ss"][i] / 2) for i in keep]}
+            log += ["", "SECOND ORDER", f"{'VARIABLE':<14}{'STEADY STATE':>14}{'MEAN':>14}{'RISK TERM':>14}", *[f"{names[i]:<14}{z[i]:>14.6f}{z[i] + mean[i]:>14.6f}{two['ss'][i] / 2:>14.6g}" for i in keep]]
         states = [names[j] + "(-1)" for j in P] + m.exo
         log += ["", "POLICY AND TRANSITION FUNCTIONS", f"{'':<14}" + "".join(f"{names[i][:12]:>13}" for i in keep),
                 *[f"{s[:13]:<14}" + "".join(f"{(G[i, k] if k < len(P) else H[i, k - len(P)]):>13.6f}" for i in keep) for k, s in enumerate(states)]]
@@ -1083,10 +1167,10 @@ def solve(text):
     return res
 
 
-def run_json(text):
+def run_json(text, files=None, settings=None):
     import json
     try:
-        return json.dumps(solve(text))
+        return json.dumps(solve(text, files, settings))
     except NeedsDynare as e:
         return json.dumps({"ok": False, "needs_dynare": True, "error": str(e), "log": ""})
     except ModError as e:
