@@ -557,7 +557,13 @@ class Model:
                 for ln, s in src.native():
                     if known:
                         raise ModError(f"Line {ln}: cannot read '{s.split(chr(10))[0][:60]}'. Is a semicolon missing on the line before?")
-                    word = (re.match(r"[A-Za-z_]\w*", s) or [""])[0]
+                    word = (re.match(r"[A-Za-z_]\w*", s) or [""])[0]; own = re.match(r"(oo_|M_|options_)\s*\.\s*([\w.]+)[^=]*=(?!=)", s)
+                    if own and own.group(1) != "options_" and "perfect_foresight_setup" in self.later and "perfect_foresight_solver" not in self.later:
+                        raise NeedsDynare(f"Line {ln}: MATLAB code changes the simulation before it is solved ({' '.join(s.split())[:40]}), which needs full Dynare.")
+                    if own and own.group(1) == "M_" and re.match(r"params|Sigma_e", own.group(2)) and not self.runs and not self.later:
+                        raise NeedsDynare(f"Line {ln}: M_.{own.group(2)} gets its value in MATLAB code, which needs full Dynare. Write the value of the parameter instead.")
+                    if own and own.group(1) == "options_" and re.match(r"(order|irf|ar|hp_filter|periods|loglinear|relative_irf|qz_criterium|qz_zero_threshold|pruning)$", own.group(2)) and not self.runs and not any("options_" in n for n in self.notes):
+                        self.notes.append(f"Line {ln}: settings in options_ are not used here. Write them as options of the command, for example stoch_simul(order=1, irf=40).")
                     q = re.match(r"set_param_value\s*\(\s*['\"](\w+)['\"]\s*,\s*(.+)\)$", s, re.S)
                     if q and q.group(1) in self.par and not flow:
                         self.assign(q.group(1), q.group(2), ln)
