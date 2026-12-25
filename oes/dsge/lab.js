@@ -209,7 +209,7 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker(HERE + "solver-worker.js?v=20261225i");
+  worker = new Worker(HERE + "solver-worker.js?v=20261225k");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
@@ -429,17 +429,16 @@ function niceTicks(lo, hi, n = 4) {
 }
 const CHARTS = [];
 function svgChart(lines, label) {      // lines: [{ y, color, dash, name }]; label: what the chart shows, for screen readers
-  const W = 320, H = 190, L = 46, R = 10, T = 10, B = 28, n = Math.max(...lines.map(l => l.y.length)), every = lines.flatMap(l => l.y);
+  const W = 240, H = 170, L = 42, R = 8, T = 6, B = 22, n = Math.max(...lines.map(l => l.y.length)), every = lines.flatMap(l => l.y);
   let lo = Math.min(0, ...every), hi = Math.max(0, ...every); const pad = (hi - lo) * 0.08 || 0.1; lo -= lo < 0 ? pad : 0; hi += pad;
   const tk = niceTicks(lo, hi); lo = tk.lo; hi = tk.hi;
   const X = i => L + (W - L - R) * i / Math.max(n - 1, 1), Y = v => T + (H - T - B) * (hi - v) / (hi - lo);
   let g = "";
-  tk.t.forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f7"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="#5b6880">${v && Math.max(...tk.t.map(Math.abs)) < 1e-3 ? (+v.toPrecision(2)).toExponential().replace("-", "−").replace("e-", "e−") : +v.toPrecision(3)}</text>`; });
-  for (let q = 0; q < n; q += n > 60 ? 20 : n > 20 ? 10 : 5) g += `<text x="${X(q)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#5b6880">${q}</text>`;
-  g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9aa6bd" stroke-dasharray="3 3"/>`;
+  tk.t.forEach(v => { g += `<line x1="${L}" x2="${L + 3}" y1="${Y(v)}" y2="${Y(v)}" stroke="#000" stroke-width=".7"/><text x="${L - 4}" y="${Y(v) + 3.5}" text-anchor="end" font-size="10" fill="#000">${v && Math.max(...tk.t.map(Math.abs)) < 1e-3 ? (+v.toPrecision(2)).toExponential().replace("-", "−").replace("e-", "e−") : +v.toPrecision(3)}</text>`; });
+  for (let q = 0; q < n; q += n > 60 ? 20 : n > 20 ? 10 : 5) g += `<line x1="${X(q)}" x2="${X(q)}" y1="${H - B}" y2="${H - B - 3}" stroke="#000" stroke-width=".7"/><text x="${X(q)}" y="${H - 9}" text-anchor="middle" font-size="10" fill="#000">${q}</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#000" stroke-width=".6"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="none" stroke="#000" stroke-width=".7"/>`;
   const pts = y => y.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
-  if (lines.length === 1) g += `<polygon points="${X(0)},${Y(0)} ${pts(lines[0].y)} ${X(n - 1)},${Y(0)}" fill="#0033a014"/>`;
-  lines.slice().reverse().forEach(l => { g += `<polyline points="${pts(l.y)}" fill="none" stroke="${l.color}" stroke-width="2"${l.dash ? ' stroke-dasharray="5 3"' : ""}/>`; });
+  lines.slice().reverse().forEach(l => { g += `<polyline points="${pts(l.y)}" fill="none" stroke="${l.color}" stroke-width="1.6"${l.dash ? ' stroke-dasharray="5 3"' : ""}/>`; });
   CHARTS.push({ lines, n, W, L, R });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" data-c="${CHARTS.length - 1}">${g}<line class="cross" y1="${T}" y2="${H - B}" stroke="#00205b" stroke-width="1" visibility="hidden"/></svg>`;
 }
@@ -470,8 +469,8 @@ function drawIrfs() {
   }
   last.irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d));
   $("irfs").innerHTML = Object.entries(by).map(([s, ds]) =>
-    `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(LAB.title(s))}</b>${LAB.title(s) === s ? "" : ` ${esc(s)}`}</p><div class="charts">` +
-    ds.map(d => `<div class="chart"><h4>${esc(LAB.title(d.variable))} <span class="hint">${LAB.title(d.variable) === d.variable ? "" : esc(d.variable) + " "}· impact ${fmt(scale(d)[0], 3)}</span></h4>${svgChart([{ y: scale(d), color: "#0033a0", name: (current && current.name) || "This run" }, ...(d.first_order && !(PIN && PIN.from !== last) ? [{ y: scale({ ...d, values: d.first_order }), color: "#5b6880", dash: true, name: "First order" }] : []), ...(PIN && PIN.from !== last && kept(d) ? [{ y: kept(d), color: "#d9822b", dash: true, name: PIN.name }] : [])], `Response of ${LAB.title(d.variable)} to a shock: ${LAB.title(s)}`)}</div>`).join("") + "</div>").join("");
+    `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(LAB.title(s))}</b>${LAB.title(s) === s ? "" : ` ${esc(s)}`}</p><div class="charts irf">` +
+    ds.map(d => `<div class="chart"><h4>${esc(LAB.title(d.variable))}</h4>${svgChart([{ y: scale(d), color: "#0033a0", name: (current && current.name) || "This run" }, ...(d.first_order && !(PIN && PIN.from !== last) ? [{ y: scale({ ...d, values: d.first_order }), color: "#5b6880", dash: true, name: "First order" }] : []), ...(PIN && PIN.from !== last && kept(d) ? [{ y: kept(d), color: "#d9822b", dash: true, name: PIN.name }] : [])], `Response of ${LAB.title(d.variable)} to a shock: ${LAB.title(s)}`)}</div>`).join("") + "</div>").join("");
 }
 $("units").onchange = drawIrfs;
 
@@ -515,8 +514,8 @@ function drawSweep() {
   $("sw-off").onclick = () => { SWEEP = null; $("sw-out").innerHTML = ""; drawIrfs(); };
   if (!good.length) { $("irfs").innerHTML = '<p class="hint">None of these values has a unique stable solution, so there are no impulse responses.</p>'; return; }
   const by = {}; good[0].j.irfs.forEach(d => (by[d.shock] = by[d.shock] || []).push(d));
-  $("irfs").innerHTML = Object.entries(by).map(([s, ds]) => `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(LAB.title(s))}</b></p><div class="charts">` + ds.map((d, k) =>
-    `<div class="chart"><h4>${esc(LAB.label(d.variable))}</h4>${svgChart(good.map(r => { const x = r.j.irfs.find(z => z.variable === d.variable && z.shock === s); return { y: scale(x), color: r.color, name: r.name }; }), `Response of ${LAB.title(d.variable)} to a shock: ${LAB.title(s)}, for each value of ${SWEEP.name}`)}</div>`).join("") + "</div>").join("");
+  $("irfs").innerHTML = Object.entries(by).map(([s, ds]) => `<p class="hint" style="margin:12px 0 0"><b>Shock: ${esc(LAB.title(s))}</b></p><div class="charts irf">` + ds.map((d, k) =>
+    `<div class="chart"><h4>${esc(LAB.title(d.variable))}</h4>${svgChart(good.map(r => { const x = r.j.irfs.find(z => z.variable === d.variable && z.shock === s); return { y: scale(x), color: r.color, name: r.name }; }), `Response of ${LAB.title(d.variable)} to a shock: ${LAB.title(s)}, for each value of ${SWEEP.name}`)}</div>`).join("") + "</div>").join("");
 }
 $("pin").onclick = () => { if (!last || !(last.irfs || []).length) return; PIN = { name: (current && current.name) || "Earlier run", irfs: last.irfs, from: last }; drawIrfs(); };
 $("unpin").onclick = () => { PIN = null; $("pin-note").textContent = "Comparison cleared."; drawIrfs(); };
