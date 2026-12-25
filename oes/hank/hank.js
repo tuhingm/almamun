@@ -66,8 +66,8 @@ function shocks() {
 // ---------------------------------------------------------------- the solver
 let worker = null, jobs = 0; const waiting = {};
 function getWorker() {
-  if (worker) return worker; worker = new Worker("hank-worker.js?v=20261225a");
-  worker.onmessage = e => { const m = e.data; if (m.type === "status") { $("status-text").textContent = m.text; return; } const p = waiting[m.job]; if (!p) return; delete waiting[m.job]; m.type === "result" ? p.ok(m.result) : p.bad(new Error(m.error)); };
+  if (worker) return worker; worker = new Worker("hank-worker.js?v=20261225e");
+  worker.onmessage = e => { const m = e.data; if (m.type === "status") { $("status-text").textContent = m.text; return; } if (m.type === "progress") { if (window.HANKLab.onProgress) window.HANKLab.onProgress(m); return; } const p = waiting[m.job]; if (!p) return; delete waiting[m.job]; m.type === "result" ? p.ok(m.result) : p.bad(new Error(m.error)); };
   worker.onerror = () => { Object.values(waiting).forEach(p => p.bad(new Error("Python could not start."))); worker = null; }; return worker;
 }
 const solve = (request, text) => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ cmd: "run", job, request, text }); });
@@ -102,14 +102,14 @@ function chart(lines, o = {}) {
   if (!o.mono) CHARTS.push({ lines: [...lines, ...(o.band ? [{ name: "Low", y: o.band.low }, { name: "High", y: o.band.high }] : []), ...stack], n, W, l, r, num, from: o.from || 0, x0, x1, word: o.word || "Period" });
   return `<svg viewBox="0 0 ${W} ${H}" role="img"${o.mono ? "" : ` data-m="${CHARTS.length - 1}"`}>${g}${o.mono ? "" : `<line class="cross" y1="${t}" y2="${H - b}" stroke="#00205b" stroke-width="1" visibility="hidden"/>`}</svg>`;
 }
-const clear = keep => box.querySelectorAll("svg[data-m]").forEach(s => { if (s === keep) return; const t = s.parentElement.querySelector(".tip"); if (t) t.remove(); s.querySelector(".cross").setAttribute("visibility", "hidden"); });
-box.addEventListener("pointermove", e => {
+const clear = keep => document.querySelectorAll("svg[data-m]").forEach(s => { if (s === keep) return; const t = s.parentElement.querySelector(".tip"); if (t) t.remove(); s.querySelector(".cross").setAttribute("visibility", "hidden"); });
+const hover = el => { el.addEventListener("pointerleave", () => clear()); el.addEventListener("pointermove", e => {
   const s = e.target.closest("svg[data-m]"); clear(s); if (!s) return; const c = CHARTS[+s.dataset.m]; if (!c) return; const b = s.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * c.W, f = (px - c.l) / (c.W - c.l - c.r); if (f < -0.02 || f > 1.02) return clear();
   const main = c.lines[0], i = c.num ? null : Math.max(0, Math.min(c.n - 1, Math.round(f * (c.n - 1)))), at = c.num ? c.x0 + f * (c.x1 - c.x0) : i, cr = s.querySelector(".cross"), cx = c.num ? px : c.l + (c.W - c.l - c.r) * i / Math.max(c.n - 1, 1); cr.setAttribute("x1", cx); cr.setAttribute("x2", cx); cr.setAttribute("visibility", "visible");
   const near = q => { let k = 0; q.x.forEach((v, j) => { if (Math.abs(v - at) < Math.abs(q.x[k] - at)) k = j; }); return at < q.x[0] - 1e-9 || at > q.x[q.x.length - 1] + 1e-9 ? 0 : q.y[k]; }, p = s.parentElement; let t = p.querySelector(".tip"); if (!t) { t = document.createElement("div"); t.className = "tip"; p.append(t); }
   t.innerHTML = (c.num ? f(at, 4) : `${c.word} ${i + c.from}`) + c.lines.map(q => { const v = q.x ? near(q) : q.y[i]; return v === undefined || v === null ? "" : `<br>${esc(q.name || main.name || "")}: <b>${f(v)}</b>`; }).join(""); const pb = p.getBoundingClientRect(), x = b.left - pb.left + cx / c.W * b.width; t.style.top = b.top - pb.top + 2 + "px"; t.style.left = Math.max(4, x + 12 + t.offsetWidth > p.clientWidth ? x - t.offsetWidth - 12 : x + 12) + "px";
-});
-box.addEventListener("pointerleave", () => clear());
+}); };
+hover(box);
 const cell = (title, lines, o = {}) => `<div class="chart"><h4>${esc(title)}${o.sub ? ` <span class="hint">${esc(o.sub)}</span>` : ""}</h4>${chart(lines, o)}</div>`;
 function bars(groups, o = {}) {                      // groups: [[label, value]]
   const W = 320, H = 190, l = 46, r = 10, t = 10, b = 26, V = groups.map(g => g[1]); let lo = Math.min(0, ...V), hi = Math.max(0, ...V); if (hi - lo < 1e-12) hi = 1; const pad = (hi - lo) * 0.08; if (lo < 0) lo -= pad; if (hi > 0) hi += pad; const Y = v => t + (H - t - b) * (hi - v) / (hi - lo), w = (W - l - r) / groups.length, ink = o.mono ? "#000" : GREY; let g = "";
@@ -130,10 +130,10 @@ const key = items => `<p class="hint dl-key">${items.map(([c, n, d]) => `<span><
 const irfTable = d => [["Variable", "Unit", ...[0, 1, 4, 8, 20].map(h => h ? `Quarter ${h}` : "Impact")], VARS.map(([k, n, u]) => [n, u, ...[0, 1, 4, 8, 20].map(h => f(d.irf[k].hank[h]))])];
 const multTable = d => [["Model", "Impact", "First year", "Present value"], who(d).map(([k, n]) => [n, f(d.multiplier[k].impact, 2), f(d.multiplier[k].year, 2), f(d.multiplier[k].total, 2)])];
 function draw() {
-  const r = LAST, s = r.steady_state, d = r.shocks[VIEW.shock]; CHARTS = []; $("results").style.display = "block"; $("res-notes").hidden = !r.notes.length; $("res-notes").innerHTML = r.notes.map(esc).join("<br>");
+  const r = LAST, s = r.steady_state, d = r.shocks[VIEW.shock]; $("results").style.display = "block"; $("res-notes").hidden = !r.notes.length; $("res-notes").innerHTML = r.notes.map(esc).join("<br>");
   $("metrics").innerHTML = [["Propensity to consume", f(s.mpc, 0) + "% a quarter"], ["In the first year", f(s.mpc_year, 0) + "%"], ["Without assets or at the limit", f(s.limit, 0) + "%"], ["Gini index of wealth", f(s.gini, 2)], ["Discount factor", f(s.beta, 3) + " a year"]].map(([k, v]) => `<div class="metric"><small>${k}</small><b>${esc(v)}</b></div>`).join("");
   const parts = Object.entries(d.decomposition);
-  box.innerHTML = `<div class="bar"><button class="btn2" id="hk-doc" type="button">Report (Word)</button><button class="btn2" id="hk-tex" type="button">Report (LaTeX)</button><button class="btn2" id="hk-csv" type="button">Responses (CSV)</button><button class="btn2" id="hk-py" type="button">Python program</button></div><p class="hint" id="hk-msg" role="status"></p>
+  box.innerHTML = `<h3>Download the model and its results</h3><div id="hk-get"></div>
 <h3>Responses of the economy</h3><div class="unit"><label for="v-shock">Shock:</label><select id="v-shock">${r.shocks.map((x, i) => `<option value="${i}"${i === VIEW.shock ? " selected" : ""}>${esc(x.label)}</option>`).join("")}</select><label for="v-len">Quarters:</label><select id="v-len">${[20, 40, 60].map(k => `<option${k === VIEW.len ? " selected" : ""}>${k}</option>`).join("")}</select><span class="hint">${esc(size(d))}${s.tank_share ? `. TANK: ${f(s.tank_share, 0)}% of households are hand-to-mouth.` : ""}</span></div>
 ${key(who(d).map(([, n, c], i) => [c, n, i > 0]))}<div class="charts">${VARS.map(([k, n, u]) => cell(n, who(d).map(([m, t, c], i) => ({ y: cut(d.irf[k][m]), color: c, name: t.replace(/.*\((.*)\)/, "$1"), dash: i > 0, w: i ? 1.4 : 2 })), { zero: true, sub: u })).join("")}</div>
 ${table(...irfTable(d), 2)}
@@ -142,7 +142,8 @@ ${d.multiplier ? `<h3>Multiplier</h3><p class="hint">GDP for one unit of ${d.nam
 <h3>Households in the steady state</h3><div class="charts">${barCell("Propensity to consume, by wealth", deciles(s.mpc_by_wealth), "percent a quarter; tenths of households")}${cell("Lorenz curve of wealth", [{ x: s.lorenz.map((_, i) => i), y: s.lorenz.map(v => 100 * v), color: BLUE, name: "Wealth" }, { x: [0, 100], y: [0, 100], color: GREY, dash: true, name: "Equality", w: 1.2 }], { sub: "percent of wealth, percent of households", word: "Households" })}${cell("Spending out of income in one quarter", profile(s), { sub: "percent of the income", zero: true })}</div>${key(profile(s).map(q => [q.color, q.name]))}
 ${table(["", "Value"], steadyRows(s))}
 <details class="rx" id="hk-vary"${SWEEP ? " open" : ""}><summary>Vary a setting</summary><p class="hint" style="margin:8px 0">Solves the economy once for each value and draws the responses together.</p><div class="sweepform"><label>Setting<select id="sw-k">${Object.keys(START).filter(k => typeof START[k] === "number" && !off(k) && !["htm", "mpc"].includes(k)).map(k => `<option value="${k}"${(SWEEP ? SWEEP.k : "debt") === k ? " selected" : ""}>${esc(NAME[k])}</option>`).join("")}</select></label><label>Values<input id="sw-v" autocomplete="off" value="${esc(SWEEP ? SWEEP.text : "30, 60, 120")}"></label><button class="btn" id="sw-run" type="button">Compare</button></div><div id="sw-out">${SWEEP ? sweepView() : ""}</div></details>`;
-  $("v-shock").onchange = e => { VIEW.shock = +e.target.value; keepPlace(draw); }; $("v-len").onchange = e => { VIEW.len = +e.target.value; keepPlace(draw); }; $("hk-csv").onclick = saveCsv; $("hk-doc").onclick = () => write("doc"); $("hk-tex").onclick = () => write("tex"); $("hk-py").onclick = program; $("sw-run").onclick = sweep;
+  $("v-shock").onchange = e => { VIEW.shock = +e.target.value; keepPlace(draw); }; $("v-len").onchange = e => { VIEW.len = +e.target.value; keepPlace(draw); }; OESDownloads.mount($("hk-get"), { build: report, name: () => "hank_model", sheets: () => LAST.shocks.flatMap(d => OESDownloads.series(d.label, "Quarter", who(d).flatMap(([m, , ], i) => VARS.map(([k, n, u]) => [`${n}, ${u}, ${["HANK", "RANK", "TANK"][i]}`, d.irf[k][m]])))), file: { label: "Python program", name: () => "hank.py", text: program, about: "the program that solves this model. Type: python hank.py" } });
+  $("sw-run").onclick = sweep;
   $("sw-k").onchange = e => { const v = val(LAST.settings[e.target.value]); $("sw-v").value = (v ? [v / 2, v, v * 2] : [0, 0.25, 0.5]).map(x => +x.toPrecision(3)).join(", "); };
 }
 const keepPlace = go => { const y = window.scrollY; go(); window.scrollTo(0, y); };
@@ -156,10 +157,9 @@ function sweepView() {
   const ok = SWEEP.R.filter(([, r]) => r.ok), bad = SWEEP.R.filter(([, r]) => !r.ok), n = NAME[SWEEP.k];
   return `${bad.map(([v, r]) => `<p class="hint">${esc(n)} ${num(v)}: ${esc(r.error)}</p>`).join("")}${key(ok.map(([v], i) => [PAL[i], `${n}: ${num(v)}`]))}<div class="charts">${VARS.slice(0, 4).concat([VARS[9]]).map(([k, t, u]) => cell(t, ok.map(([v, r], i) => ({ y: cut(r.shocks[VIEW.shock].irf[k].hank), color: PAL[i], name: num(v) })), { zero: true, sub: u })).join("")}</div>${table([n, "Propensity to consume, % a quarter", "Without assets or at the limit, %", "GDP on impact, %", "GDP, sum of the first year, %"], ok.map(([v, r]) => { const y = r.shocks[VIEW.shock].irf.y.hank; return [num(v), f(r.steady_state.mpc, 1), f(r.steady_state.limit, 1), f(y[0]), f(y[0] + y[1] + y[2] + y[3])]; }))}`;
 }
-function saveCsv() { const rows = [["shock", "model", "quarter", ...VARS.map(v => v[1].toLowerCase().replace(/ /g, "_"))]]; LAST.shocks.forEach(d => who(d).forEach(([m]) => d.irf.y[m].forEach((_, t) => rows.push([d.name, m, t, ...VARS.map(([k]) => d.irf[k][m][t])])))); give(rows.map(x => x.join(",")).join("\n"), "hank_responses.csv", "text/csv"); }
 async function program() {
-  const msg = $("hk-msg"); try { const r = await fetch("hank.py?v=20261225a"); if (!r.ok) throw new Error(); const code = await r.text(), at = code.indexOf('if __name__ == "__main__":'), keep = S; S = { ...LAST.settings }; const p = request(); S = keep; const py = v => v === null ? "None" : typeof v === "string" ? `"${v}"` : String(v);
-    give(`${code.slice(0, at)}if __name__ == "__main__":                                 # python hank.py: the economy of the page\n    z = run({"parameters": {${Object.entries(p).map(([k, v]) => `"${k}": ${py(v)}`).join(", ")}},\n             "shocks": [${LAST.shocks.map(d => `{"name": "${d.name}", "size": ${d.size}, "rho": ${d.rho}}`).join(", ")}], "horizon": 40})\n    for k, v in z["steady_state"].items():\n        if isinstance(v, float):\n            print(f"{k:14}{v:12.4f}")\n    for d in z["shocks"]:\n        print(d["label"], "GDP:", [round(v, 4) for v in d["irf"]["y"]["hank"][:9]])\n    # every response is in z["shocks"][j]["irf"][variable]["hank" | "rank" | "tank"]\n`, "hank.py", "text/x-python"); msg.textContent = "The program needs Python with NumPy and SciPy."; } catch (e) { msg.textContent = "The program could not be downloaded."; }
+  const r = await fetch("hank.py?v=20261225e"); if (!r.ok) throw new Error("The program could not be downloaded."); const code = await r.text(), at = code.indexOf('if __name__ == "__main__":'), keep = S; S = { ...LAST.settings }; const p = request(); S = keep; const py = v => v === null ? "None" : typeof v === "string" ? `"${v}"` : String(v);
+    return `${code.slice(0, at)}if __name__ == "__main__":                                 # python hank.py: the economy of the page\n    z = run({"parameters": {${Object.entries(p).map(([k, v]) => `"${k}": ${py(v)}`).join(", ")}},\n             "shocks": [${LAST.shocks.map(d => `{"name": "${d.name}", "size": ${d.size}, "rho": ${d.rho}}`).join(", ")}], "horizon": 40})\n    for k, v in z["steady_state"].items():\n        if isinstance(v, float):\n            print(f"{k:14}{v:12.4f}")\n    for d in z["shocks"]:\n        print(d["label"], "GDP:", [round(v, 4) for v in d["irf"]["y"]["hank"][:9]])\n    # every response is in z["shocks"][j]["irf"][variable]["hank" | "rank" | "tank"]\n`;
 }
 
 // ---------------------------------------------------------------- the equations and the report
@@ -171,14 +171,13 @@ const EQS = q => [["Households choose consumption c and savings a. Productivity 
   ["Government: B is debt, X are taxes, G are purchases and T are transfers.", ["B_t = (1+r_t) B_{t-1} + G_t + T_t - X_t"], ["X_t = \\bar X + \\phi_b (B_{t-1}-\\bar B) + s (G_t-\\bar G+T_t-\\bar T)"]], ["Goods market", ["Y_t = C_t + G_t"]]];
 function showEquations() { if (window.OESModelMath) $("hk-eqs").innerHTML = EQS(S).map(([t, ...e]) => `<p class="sub" style="margin:12px 0 2px">${esc(t)}</p>${e.map(l => `<div class="hk-eq">${OESModelMath.math(l)}</div>`).join("")}`).join(""); }
 $("hk-model").addEventListener("toggle", () => { if ($("hk-model").open) showEquations(); });
-let writer = null; const word = () => window.OESReport ? Promise.resolve() : writer = writer || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../report.js?v=20261225j"; s.onload = ok; s.onerror = () => { writer = null; no(new Error("The file writer could not be downloaded.")); }; document.head.append(s); });
 async function picture(items, cols = 3) {      // items: [title, svg text]; one black-and-white figure as PNG
   const w = 320, h = 212, rows = Math.ceil(items.length / cols), W = w * cols, H = h * rows, left = w * Math.max(0, cols - items.length) / 2, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Times New Roman, Liberation Serif, serif"><rect width="100%" height="100%" fill="#fff"/>${items.map(([t, s], i) => `<g transform="translate(${left + w * (i % cols)},${h * Math.floor(i / cols)})"><text x="185" y="14" text-anchor="middle" font-size="13">${esc(t)}</text><g transform="translate(0,18)">${s.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></g>`).join("")}</svg>`;
-  const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); const c = document.createElement("canvas"); c.width = W * 3; c.height = H * 3; const x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height); const b = await new Promise(ok => c.toBlob(ok, "image/png")); return { png: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height };
+  const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); const c = document.createElement("canvas"); c.width = W * 3; c.height = H * 3; const x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height); const b = await new Promise(ok => c.toBlob(ok, "image/png")); return { png: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height, svg };
 }
 async function report() {
   const r = LAST, q = r.settings, s = r.steady_state, blocks = [], figs = []; let nt = 0, nf = 0, ns = 0, ne = 0; const H = t => blocks.push({ k: "h", text: `${++ns}. ${t}` }), P = text => blocks.push({ k: "p", text }), T = (title, columns, rows) => blocks.push({ k: "table", n: ++nt, title, columns, rows, foot: [] }), F = async (title, items) => { for (let i = 0; i < items.length; i += 12) { const at = figs.length; figs.push(await picture(items.slice(i, i + 12))); blocks.push({ k: "fig", n: ++nf, index: at, title: title + (i ? " (continued)" : "") }); } };
-  H("Model"); P("One period is a quarter, and GDP is 1 in the steady state."); EQS(q).forEach(([t, ...e]) => { P(/[.]$/.test(t) ? t : t + "."); e.forEach(l => blocks.push({ k: "eq", n: ++ne, lines: l })); });
+  H("Model"); P("One period is a quarter, and GDP is 1 in the steady state."); EQS(q).forEach(([t, ...e]) => { P(/[.]$/.test(t) ? t : t + "."); e.forEach(l => blocks.push({ k: "eq", n: ++ne, lines: l.map(texed) })); });
   P("The policy functions come from the endogenous grid method and the distribution of households from iteration on the transition of wealth. The aggregate paths are solved in the sequence space over 300 quarters, with the Jacobians of Auclert, Bardóczy, Rognlie and Straub (2021).");
   T("Parameters", ["Parameter", "Value"], GROUPS.flatMap(g => g[2]).filter(([k]) => !hidden(q, k)).map(([k, n]) => [n.replace(/, percent.*/, x => x), CHOICE[k] ? CHOICE[k][q[k]] : num(val(q[k]))]));
   H("Steady state"); T("Households in the steady state", ["", "Value"], steadyRows(s)); await F("Households in the steady state", [["Propensity to consume by tenth of wealth, percent", bars(deciles(s.mpc_by_wealth), { mono: true })], ["Lorenz curve of wealth, percent", chart([{ x: s.lorenz.map((_, i) => i), y: s.lorenz.map(v => 100 * v) }, { x: [0, 100], y: [0, 100], dash: true }], { mono: true })], ["Spending out of a transfer, percent", chart([{ y: s.impc }], { mono: true, zero: true })]]);
@@ -191,14 +190,11 @@ async function report() {
   return [{ title: "Heterogeneous-agent New Keynesian model", author: "", blocks }, figs];
 }
 const hidden = (q, k) => { const keep = S; S = q; const h = off(k); S = keep; return h; };
-async function write(kind) {
-  const msg = $("hk-msg"); msg.textContent = "Writing the report…";
-  try {
-    await word(); const [d, g] = await report();
-    if (kind === "doc") give(OESReport.docx(OESModelMath.wordDoc(d), g), "hank_report.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
-    else { const eq = d.blocks.filter(b => b.k === "eq"), t = OESReport.tex({ ...d, blocks: d.blocks.map(b => b.k === "eq" ? { k: "p", text: `EQUATION${b.n}HERE` } : b) }, g).replace(/EQUATION(\d+)HERE/g, (_, n) => `\\begin{equation}\n${eq[+n - 1].lines.join("\n").replace(/≥/g, "\\geq").replace(/∫/g, "\\int").replace(/ , /g, ",\\quad ")}\n\\end{equation}`); give(OESReport.zip([["hank_report.tex", t], ...d.blocks.filter(b => b.k === "fig").map(b => [`figures/figure${b.n}.png`, g[b.index].png])]), "hank_report_latex.zip", "application/zip"); }
-    msg.textContent = "";
-  } catch (e) { msg.textContent = e.message || "The report could not be written."; }
-}
+const texed = t => t.replace(/≥/g, "\\geq ").replace(/∫/g, "\\int ").replace(/ , /g, ",\\quad ");
+const estimate = request => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ cmd: "estimate", job, request }); });
+/* new values for the settings and the shocks, for example from an estimation */
+function set(values, sizes) { S = { ...S, ...values }; form(); sizes.forEach(z => { document.querySelector(`[data-s="${z.name}"]`).checked = true; document.querySelector(`[data-z="${z.name}"]`).value = z.size; document.querySelector(`[data-r="${z.name}"]`).value = z.rho; }); }
+window.HANKLab = { esc, f, num, val, chart, cell, key, table, picture, hover, busy, request, estimate, set, texed, stop: () => getWorker().postMessage({ cmd: "stop" }), settings: () => S, equations: () => EQS(S), SHOCKS, VARS, NAME, CHOICE, PAL, onProgress: null,
+  parameters: () => GROUPS.flatMap(g => g[2]).filter(([k]) => !off(k)).map(([k, n]) => [n, CHOICE[k] ? CHOICE[k][S[k]] : num(val(S[k]))]) };
 form(); getWorker().postMessage({ cmd: "init" });
 })();

@@ -97,7 +97,7 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 @media(max-width:700px){section.step{padding:18px 16px}.charts{grid-template-columns:1fr}.hero{padding:38px 0 34px}}
 
 .sc-rows{display:grid;gap:8px;margin:8px 0}.sc-row{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(190px,1.8fr) minmax(80px,.8fr) minmax(90px,.8fr) minmax(90px,.8fr) 40px;gap:8px;align-items:end}.sc-row label{display:grid;gap:3px;font-size:12px;font-weight:700;color:#41506a}.sc-row select,.sc-row input,.sc-set input,.sc-set select{min-height:40px;padding:7px 9px;border:1px solid #ccd6e5;border-radius:7px;background:#fff;color:var(--ink);font:500 14px/1.3 "DM Sans",sans-serif;width:100%;min-width:0;box-sizing:border-box}.sc-row button{min-height:40px;border:1px solid #d5dcea;background:#fff;border-radius:7px;font-size:18px;color:#5b6880;cursor:pointer}.sc-set{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px;margin:8px 0}.sc-set label{display:grid;gap:3px;font-size:12px;font-weight:700;color:#41506a;align-content:start}.sc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.sc-chips span{background:#eef2fa;border:1px solid #d5dcea;border-radius:20px;padding:2px 10px;font-size:12.5px}.sc-chips span.ex{background:#fff7e8;border-color:#f1dfb8}.editor.sc-eq{height:300px}.eqtab td:first-child{max-width:520px;white-space:normal;overflow-wrap:anywhere}#sc-check.bad{color:var(--bad)}.dl-facts td{white-space:normal}
-@media(max-width:700px){.sc-row{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;padding:10px}.sc-row label:nth-child(2){grid-column:1/-1;grid-row:2}}.hk-rows{display:grid;gap:8px;margin:8px 0}.hk-row{display:grid;grid-template-columns:minmax(200px,1.6fr) minmax(130px,1fr) minmax(110px,1fr);gap:8px 16px;align-items:end;border-bottom:1px solid #eef1f7;padding:6px 0 10px}.hk-row label{display:grid;gap:3px;font-size:12px;font-weight:700;color:#41506a}.hk-row .hk-on{display:flex;gap:9px;align-items:center;font-size:14.5px;color:var(--ink);min-height:40px;cursor:pointer}.hk-on input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--navy)}.hk-row input:not([type=checkbox]){min-height:40px;padding:7px 9px;border:1px solid #ccd6e5;border-radius:7px;background:#fff;color:var(--ink);font:500 14px/1.3 "DM Sans",sans-serif;width:100%;box-sizing:border-box}.sc-set .hint{font-weight:500}.hk-eq{overflow-x:auto;padding:4px 0;font-size:17px}
+@media(max-width:700px){.sc-row{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;padding:10px}.sc-row label:nth-child(2){grid-column:1/-1;grid-row:2}}.hk-file{position:absolute;opacity:0;width:1px;height:1px}.hk-file:focus-visible+*{outline:2px solid #0033a0}.hk-ticks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 14px}.hk-ticks label{display:inline-flex;gap:7px;align-items:center;font-size:.92rem}.hk-rows{display:grid;gap:8px;margin:8px 0}.hk-row{display:grid;grid-template-columns:minmax(200px,1.6fr) minmax(130px,1fr) minmax(110px,1fr);gap:8px 16px;align-items:end;border-bottom:1px solid #eef1f7;padding:6px 0 10px}.hk-row label{display:grid;gap:3px;font-size:12px;font-weight:700;color:#41506a}.hk-row .hk-on{display:flex;gap:9px;align-items:center;font-size:14.5px;color:var(--ink);min-height:40px;cursor:pointer}.hk-on input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--navy)}.hk-row input:not([type=checkbox]){min-height:40px;padding:7px 9px;border:1px solid #ccd6e5;border-radius:7px;background:#fff;color:var(--ink);font:500 14px/1.3 "DM Sans",sans-serif;width:100%;box-sizing:border-box}.sc-set .hint{font-weight:500}.hk-eq{overflow-x:auto;padding:4px 0;font-size:17px}
 @media(max-width:700px){.hk-row{grid-template-columns:1fr 1fr}.hk-row .hk-on{grid-column:1/-1}.hk-row input:not([type=checkbox]),.sc-set input,.sc-set select{font-size:16px}}</style>
 <link rel="stylesheet" href="../../assets/css/mobile-nav.css">
 <link rel="stylesheet" href="../../assets/css/site-header.css">
@@ -129,6 +129,13 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 
 <section class="step" id="results"><span class="stepno">03 · Results</span><h2>Results</h2><div class="notes" id="res-notes" hidden></div><div class="metrics" id="metrics"></div><div id="more"></div></section>
 
+<section class="step" id="est"><span class="stepno">04 · Data</span><h2>Estimate the model with your data</h2>
+<p class="sub">Bayesian estimation of the policy rules, the Phillips curves and the shocks. The households and the steady state keep the values of step 01. Your file stays on your computer.</p>
+<div class="bar"><label class="btn2" for="ed-file" style="cursor:pointer">Choose a CSV file</label><input id="ed-file" type="file" accept=".csv,.txt,text/csv" class="hk-file"><button class="btn2" id="ed-demo" type="button">Use US data, 1966–2007</button><span class="hint" id="ed-name">Quarterly data, one column for each series, names in the first row.</span></div>
+<div id="ed-form" hidden></div>
+<div class="status" id="ed-status" role="status"><span class="spin"></span><span id="ed-text">Running…</span><button class="btn2" id="ed-stop" type="button" hidden>Finish with the draws so far</button></div><div id="ed-err"></div>
+<div id="ed-out"></div></section>
+
 <section class="step"><span class="stepno">About</span><h2>How it works</h2>
 <p class="sub">Households face income risk that they cannot insure, and they can save only in public debt. The endogenous grid method gives their decisions, and the distribution of wealth follows from them. The discount factor is found so that households hold the public debt at the interest rate you choose. The aggregate economy is solved to first order in the sequence space over 300 quarters, with the fake-news algorithm of <a href="https://doi.org/10.3982/ECTA17434" target="_blank" rel="noopener" style="text-decoration:underline">Auclert, Bardóczy, Rognlie and Straub (2021)</a>.</p>
 <p class="sub">The representative household (RANK) faces the same prices, policy and public debt but no risk. In the TANK economy a share of households spends all its income; the share gives the same average propensity to consume as HANK.</p>
@@ -138,8 +145,11 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <footer><div class="wrap foot"><span><b>Tuhin G. M. Al Mamun, Ph.D.</b> · Open Econometric Systems · HANK Lab</span><span><a href="https://github.com/tuhingm/open-econometric-systems" target="_blank" rel="noopener">Source code</a> · © <span id="year"></span></span></div></footer>
 
 
-<script src="../dsge/modelmath.js?v=20261225d" defer></script>
-<script src="hank.js?v=20261225a" defer></script>
+<script src="../dsge/modelmath.js?v=20261225e" defer></script>
+<script src="../dsge/modequations.js?v=20261225e" defer></script>
+<script src="../dsge/downloads.js?v=20261225e" defer></script>
+<script src="hank.js?v=20261225e" defer></script>
+<script src="hank-data.js?v=20261225e" defer></script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
 <script src="../../assets/js/nav-dropdown.js" defer></script>
 </body>
