@@ -61,7 +61,7 @@ h2{font:800 22px/1.25 Manrope;letter-spacing:-.4px;margin:0 0 6px}h3{font:800 15
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .editor{width:100%;min-height:440px;resize:vertical;border:1px solid #2a3a5c;border-radius:10px;background:#0f1b33;color:#dce6f7;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px 16px;tab-size:2;white-space:pre;overflow:auto}
 .editor:focus{outline:2px solid var(--sky2);outline-offset:1px}
-.hint{font-size:12px;color:#5b6880}.dl-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0}.dl-key span{display:inline-flex;align-items:center;gap:6px}.dl-key i{display:inline-block;width:18px}.dl-facts td{white-space:normal;overflow-wrap:anywhere}.est-box{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:9px;background:#f7f9fd;padding:12px 15px;margin:12px 0}.est-box .hint{font-size:13px;margin:4px 0}.eb-check{align-content:end}.eb-check span{display:flex;gap:8px;align-items:center;min-height:38px}#status .btn2{margin-left:auto}
+.hint{font-size:12px;color:#5b6880}.dl-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0}.dl-key span{display:inline-flex;align-items:center;gap:6px}.dl-key i{display:inline-block;width:18px}.dl-facts td{white-space:normal;overflow-wrap:anywhere}.engine{border:1px solid var(--line);border-radius:9px;padding:8px 14px 10px;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 24px;background:#fff}.engine legend{font:800 13px Manrope;color:var(--navy);padding:0 4px}.engine label{display:flex;gap:7px;align-items:baseline;font-size:14px;font-weight:600;min-height:28px;flex-wrap:wrap}.est-box{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:9px;background:#f7f9fd;padding:12px 15px;margin:12px 0}.est-box .hint{font-size:13px;margin:4px 0}.eb-check{align-content:end}.eb-check span{display:flex;gap:8px;align-items:center;min-height:38px}#status .btn2{margin-left:auto}
 .status{display:none;align-items:center;gap:10px;font-size:13px;color:#41506a;background:#f5f7fc;border:1px solid #e1e7f1;border-radius:8px;padding:10px 12px;margin-top:12px}.status.on{display:flex}
 .spin{width:16px;height:16px;border:2.5px solid #c9d4ea;border-top-color:var(--navy);border-radius:50%;animation:sp .8s linear infinite;flex:none}@keyframes sp{to{transform:rotate(360deg)}}
 .error{color:var(--bad);background:#fff0f0;border:1px solid #f1cccc;padding:10px 12px;border-radius:8px;font-size:13px;margin-top:12px;white-space:pre-wrap}
@@ -176,8 +176,9 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 <div class="est-box" id="est-box" hidden><b>Data and settings of the estimation</b><p class="hint" id="eb-info"></p>
 <div class="matchform"><label>Draws in each chain<input id="eb-draws" inputmode="numeric" autocomplete="off"></label><label>Chains<input id="eb-chains" inputmode="numeric" autocomplete="off"></label><label class="eb-check"><span><input type="checkbox" id="eb-mode"> Only the posterior mode (fast)</span></label></div>
 <button class="btn2" id="eb-pick" type="button">Choose a data file</button><input type="file" id="eb-file" accept=".csv,.txt,.tsv,.xlsx,.mat,.m" hidden></div>
+<fieldset class="engine" id="engine" hidden><legend>Solve with</legend><label><input type="radio" name="engine" value="dynare" checked> Dynare 6 on GNU Octave <span class="hint">on the server; can take a minute</span></label><label><input type="radio" name="engine" value="here"> Site solver <span class="hint">in your browser; about a second</span></label></fieldset>
 <div class="bar" style="margin-top:14px"><button class="btn" id="run" type="button">▶ Run model</button><span class="hint" id="server-note"></span></div>
-<div class="status" id="status" role="status"><span class="spin"></span><span id="status-text">Running…</span><button class="btn2" id="stop" type="button" hidden>Stop and use these draws</button></div>
+<div class="status" id="status" role="status"><span class="spin"></span><span id="status-text">Running…</span><button class="btn2" id="stop" type="button" hidden>Stop and use these draws</button><button class="btn2" id="skip" type="button" hidden>Use the site solver instead</button></div>
 <div id="err"></div>
 </section>
 
@@ -242,8 +243,8 @@ footer{background:#00205b;color:#dce7f6;padding:25px 0;font-size:12px}footer .fo
 (() => {
 "use strict";
 // Models are solved in the browser by solver.py. A Dynare server (oes-dynare in render.yaml) is optional: put its address here,
-// or in ?api=..., and files that need full Dynare are sent to it.
-const API = (new URLSearchParams(location.search).get("api") || "").replace(/\/$/, "");
+// Files that need full Dynare are sent to it as well. ?api=... names another server.
+const API = (new URLSearchParams(location.search).get("api") || "https://oes-dynare.onrender.com").replace(/\/$/, "");
 
 // Guide models of the lab. Add one: put its .mod file in dsge-guide/models/<id>/ and add a line here.
 const GUIDE = [
@@ -534,7 +535,7 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker("solver-worker.js?v=20261225c");
+  worker = new Worker("solver-worker.js?v=20261225d");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
@@ -550,14 +551,33 @@ function getWorker() {
 const ask = m => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ ...m, job }); });
 const solveHere = (mod, more) => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ cmd: "run", job, mod, ...more }); });
 $("stop").onclick = () => { $("stop").hidden = true; $("status-text").textContent = "Finishing with the draws so far…"; getWorker().postMessage({ cmd: "stop" }); };
-async function solve(mod) {
-  const j = await solveHere(mod, LAB.needs ? await LAB.needs(mod) : {});
-  if (!j.needs_dynare || !API) return j;
-  $("status-text").textContent = "Solving the model in Dynare…";
-  const r = await fetch(API + "/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mod }) });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Server error " + r.status);
-  return d;
+let SERVER = false, giveUp = null;        // SERVER: the Dynare server answers. It sleeps when nobody uses it; the first question wakes it
+const withDynare = () => SERVER && document.querySelector("input[name=engine]:checked").value === "dynare";
+document.querySelectorAll("input[name=engine]").forEach(r => r.onchange = () => { try { localStorage.setItem("oes-dsge-engine", r.value); } catch (e) { /* the choice holds for this visit */ } });
+fetch(API + "/health").then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || d.service !== "oes-dynare") return; SERVER = true; $("engine").hidden = false; let v = null; try { v = localStorage.getItem("oes-dsge-engine"); } catch (e) { /* no storage */ }
+  if (v === "here") document.querySelector("input[name=engine][value=here]").checked = true;
+}).catch(() => { /* no server: the site solver does the work */ });
+async function askDynare(mod) {
+  const t0 = Date.now(), stop = new AbortController(), tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); $("status-text").textContent = `Dynare is solving the model… ${s} s`; if (s > 8) $("skip").hidden = false; }, 1000); giveUp = () => stop.abort();
+  try {
+    const r = await fetch(API + "/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mod }), signal: stop.signal }), d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(typeof d.detail === "string" ? d.detail : "Server error " + r.status); e.refused = r.status === 422; throw e; }
+    return d;
+  } finally { clearInterval(tick); $("skip").hidden = true; giveUp = null; }
+}
+$("skip").onclick = () => { if (giveUp) giveUp(); };
+async function solve(mod, main) {
+  const more = LAB.needs ? await LAB.needs(mod) : {};
+  if (main && withDynare() && !more.estimation) {
+    $("status-text").textContent = "Dynare is solving the model…"; let why = "";
+    try { const d = await askDynare(mod); if (d.ok || !/longer than \d+ s/.test(d.error || "")) return d; why = "The model takes longer than the Dynare server allows"; }
+    catch (e) { why = e.name === "AbortError" ? "You chose the site solver" : e.refused ? "The Dynare server does not run this file. " + e.message.replace(/ Rename it.*$/, "") : "The Dynare server did not answer (" + e.message + ")"; }
+    $("status-text").textContent = "Solving the model in your browser…"; const j = await solveHere(mod, more); j.notes = [`${why.replace(/\.$/, "")}. This result comes from the site solver.`, ...(j.notes || [])]; return j;
+  }
+  const j = await solveHere(mod, more);
+  if (!j.needs_dynare || !SERVER || more.estimation) return j;
+  $("status-text").textContent = "Solving the model in Dynare…"; return askDynare(mod);
 }
 function wake() { idle(); getWorker(); }
 async function busy(text, work) {
@@ -568,7 +588,7 @@ async function busy(text, work) {
 }
 const run = () => busy("Starting the solver…", async () => {
   while (LOADING) { await LOADING.catch(() => {}); await new Promise(r => setTimeout(r)); }
-  const j = await solve($("mod").value);
+  const j = await solve($("mod").value, true);
   if (!j.ok) {
     $("err").innerHTML = `<div class="error"><b>${j.needs_dynare ? "This file needs Dynare on your computer." : "The model was not solved."}</b> ${esc(j.error || "See the output below.")}${j.needs_dynare ? " Use Download .mod above and run it there." : ""}${showLine(j.error)}</div>`;
     $("results").style.display = "none";                    // these belong to the model that was solved before
@@ -800,10 +820,10 @@ addEventListener("hashchange", () => { const id = want(); if (id && ALL().some(m
 wake();
 })();
 </script>
-<script src="designer.js?v=20261225c" defer></script>
-<script src="modelmath.js?v=20261225c" defer></script>
-<script src="designer-page.js?v=20261225c" defer></script>
-<script src="results.js?v=20261225c" defer></script>
+<script src="designer.js?v=20261225d" defer></script>
+<script src="modelmath.js?v=20261225d" defer></script>
+<script src="designer-page.js?v=20261225d" defer></script>
+<script src="results.js?v=20261225d" defer></script>
 <script src="../../assets/js/mobile-nav.js" defer></script>
 <script src="../../assets/js/nav-dropdown.js" defer></script>
 </body>
