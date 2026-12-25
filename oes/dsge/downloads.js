@@ -17,7 +17,7 @@ const cell = v => { const t = String(v ?? "").replace(/−/g, "-").replace(/\u20
 /* columns [[name, values], …] as one sheet with the period in front */
 const series = (name, first, cols, from = 0) => cols.length ? [[name, [[first, ...cols.map(c => c[0])], ...Array.from({ length: Math.max(...cols.map(c => c[1].length)) }, (_, i) => [i + from, ...cols.map(c => c[1][i] ?? "")])]]] : [];
 const ready = b => b.k === "eq" && b.lines ? { ...b, tokens: b.tokens || [], omml: b.omml || b.lines.map(l => M.omml(M.nodes(l))), mathml: b.mathml || M.math(b.lines) } : b;
-/* o: {build: async () => [doc, figs], name: () => text, sheets: () => [[name, rows], …], file: {label, name: () => file name, text: async () => text}, about: [what the program file is, …]} */
+/* o: {build: async () => [doc, figs], name: () => text, sheets: () => [[name, rows], …], file: {label, name: () => file name, text: async () => text}, about: what it is}, skip: [formats without a button], extra: () => [[file name, bytes], …] for the folder} */
 function mount(el, o) {
   const buttons = [...FORMATS.filter(([k]) => !(o.skip || []).includes(k)), ...(o.file ? [["file", o.file.label]] : []), ["zip", "Everything (.zip)"]]; el.innerHTML = `<div class="bar">${buttons.map(([k, t]) => `<button class="btn2" data-rep="${k}" type="button">${esc(t)}</button>`).join("")}</div><p class="hint" role="status"></p>`; const msg = el.lastElementChild;
   const latex = (d, g) => [["paper.tex", OESReport.tex(d, g)], ...d.blocks.filter(b => b.k === "fig").map(b => [`figures/figure${b.n}.png`, g[b.index].png])], charts = (d, g) => d.blocks.filter(b => b.k === "fig" && g[b.index]).flatMap(b => [[`figure${b.n}.png`, g[b.index].png], [`figure${b.n}.svg`, g[b.index].svg]]);
@@ -31,12 +31,14 @@ function mount(el, o) {
         await word(); const [d0, g] = await o.build(), d = { ...d0, blocks: d0.blocks.map(ready) }, Z = OESReport.zip, excel = () => OESModEquations.xlsx([...tables(d), ...(o.sheets ? o.sheets() : [])], Z);
         if (k === "docx") give(OESReport.docx(d, g), n + ".docx", DOCX); else if (k === "pdf") toPrint(w, d, g); else if (k === "tex") give(Z(latex(d, g)), n + "_latex.zip", "application/zip"); else if (k === "xlsx") give(excel(), n + ".xlsx", XLSX);
         else if (k === "fig") { const c = charts(d, g); if (!c.length) throw new Error("This run has no charts."); give(Z(c), n + "_charts.zip", "application/zip"); }
-        else give(Z([[`${n}/README.txt`, readme(n)], ...(o.file ? [[`${n}/${o.file.name()}`, await o.file.text()]] : []), [`${n}/${n}.docx`, OESReport.docx(d, g)], [`${n}/${n}.xlsx`, excel()], ...latex(d, g).map(([f, x]) => [`${n}/latex/${f}`, x]), ...charts(d, g).map(([f, x]) => [`${n}/charts/${f}`, x])]), n + ".zip", "application/zip");
+        else give(Z([[`${n}/README.txt`, readme(n)], ...(o.file ? [[`${n}/${o.file.name()}`, await o.file.text()]] : []), ...(o.extra ? o.extra() : []).map(([f, x]) => [`${n}/${f}`, x]), [`${n}/${n}.docx`, OESReport.docx(d, g)], [`${n}/${n}.xlsx`, excel()], ...latex(d, g).map(([f, x]) => [`${n}/latex/${f}`, x]), ...charts(d, g).map(([f, x]) => [`${n}/charts/${f}`, x])]), n + ".zip", "application/zip");
       }
       msg.textContent = k === "pdf" ? "In the new window choose Save as PDF." : "";
     } catch (x) { if (w) w.close(); msg.textContent = x.message || "The files could not be written."; }
     b.disabled = false;
   });
 }
-window.OESDownloads = { mount, series, word, give };
+/* a CSV file with names in the first row as a program file with one vector for each series: Dynare reads it in MATLAB and in Octave without a package */
+function vectors(csv, about) { const L = csv.trim().split(/\r?\n/).map(r => r.split(",").map(c => c.trim().replace(/^"|"$/g, ""))), num = c => c === "" || !isFinite(+c) ? "NaN" : c; return `% ${about}\n` + L[0].map((h, i) => [h, i]).filter(([h, i]) => /^[A-Za-z]\w*$/.test(h) && L.slice(1).some(r => r[i] !== "" && isFinite(+r[i]))).map(([h, i]) => `${h} = [${L.slice(1).map(r => num(r[i] ?? "")).join("; ")}];`).join("\n") + "\n"; }
+window.OESDownloads = { mount, series, word, give, vectors };
 })();
