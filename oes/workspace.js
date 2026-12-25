@@ -174,13 +174,13 @@ function groups() {
     b.onclick = showDsge;
     divs.querySelectorAll("button:not([data-d=dsge])").forEach(x => x.addEventListener("click", () => { wantDsge = false; }, true));
   }
-  b.innerHTML = `DSGE <span class="hint">${LIB ? LIB.models.length + 1 : ""}</span>`;
+  b.innerHTML = `DSGE <span class="hint">${LIB ? LIB.models.length + 1 + " + your own" : ""}</span>`;
   b.setAttribute("aria-pressed", wantDsge); divs.classList.toggle("is-dsge", wantDsge);
   if (wantDsge) divs.querySelectorAll("button:not([data-d=dsge])").forEach(x => x.setAttribute("aria-pressed", "false"));
   $("groups").hidden = $("models").hidden = wantDsge; $("groups").style.display = $("models").style.display = wantDsge ? "none" : "";
   $("dsge-panel").hidden = !wantDsge;
   $("chosen").hidden = wantDsge || !O.model;
-  if (wantDsge) drawDsge(); else shorten();
+  if (wantDsge) { document.querySelector(".moremodels")?.remove(); drawDsge(); } else shorten();
 }
 function shorten() {      // phones: the first 10 models of a long group, the rest on request
   const box = $("models"), all = [...box.children].filter(x => x.dataset.id), old = document.querySelector(".moremodels"); if (old) old.remove();
@@ -202,8 +202,8 @@ function drawDsge() {
     lec: ["Lectures", LIB.lectures.length + LIB.other.length, () => group(LIB.lectures.map(l => ({part: l.part.replace(" · ", ": "), name: l.name, sub: "Lecture " + l.n, url: "../" + l.url})), "part") + `<h3>In other courses</h3>` + cards(LIB.other.map(l => ({name: l.name, sub: l.part, url: "../" + l.url})))]
   };
   const v = views[topic] ? topic : "run";
-  p.innerHTML = `<div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
-    `<div class="chosen"><span><b>Build your own model</b> with the form or in Dynare code, or read the whole course as a book.</span><a href="dsge/index.html">Open the DSGE Lab</a><a href="../dsge-book/index.html">Read the book</a></div>`;
+  p.innerHTML = `<div class="chosen" style="margin-bottom:14px"><span><b>Build your own model</b> with a form that gives more than 150 trillion designs, from the problems of your agents, or in Dynare code.</span><a href="dsge/index.html#model=designer">Choose the features</a><a href="dsge/index.html#model=agents">Write the problems</a></div><div class="tabs" role="group" aria-label="DSGE resources">${Object.entries(views).map(([k, x]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${x[0]} <span class="hint">${x[1]}</span></button>`).join("")}</div>` + views[v][2]() +
+    `<div class="chosen"><span>The DSGE Lab opens every model and your own Dynare files. The book teaches the whole course.</span><a href="dsge/index.html">Open the DSGE Lab</a><a href="../dsge-book/index.html">Read the book</a></div>`;
   p.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { topic = b.dataset.v; drawDsge(); });
 }
 function model() {
