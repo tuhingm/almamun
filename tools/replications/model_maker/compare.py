@@ -63,5 +63,31 @@ for tag, m in (("as distributed", mod), ("corrected", fixed)):
     for s, q in T:
         x, z = irf(A, s, 1), irf(mm, q, 0.01); z = {v: z[w] / mm["ss"][w] for v, w in V.items()}; k = x[ref[s]][0] / z[ref[s]][0]      # the two files measure a shock in other units
         OUT["sw"][tag][s] = max(float(np.abs(x[v] - k * z[v]).max() / np.abs(x[v]).max()) for v in V if np.abs(x[v]).max() > 1e-9)
+# --------------------------------------------------------------------------- hand-to-mouth households: Bilbiie and Straub; Galí, López-Salido and Vallés
+def put(f, **p):
+    s = (M / f"{f}.mod").read_text(encoding="utf-8")
+    for k, v in p.items(): s, n = re.subn(rf"^{k} = [^;]*;", f"{k} = {v:.12f};", s, flags=re.M); assert n == 1, k
+    return re.sub(r"stoch_simul\([^)]*\)[^;]*;", QUIET, s)
+unique = lambda f, **p: dynare(put(f, **p)) is not None
+def edge(g, a, b, n=11):
+    assert g(a) and not g(b)
+    for _ in range(n):
+        m = (a + b) / 2; a, b = (m, b) if g(m) else (a, m)
+    return (a + b) / 2
+F = "bilbiie_straub_2012"; OUT["bilbiie"] = []
+def slope(lam, phi, rule):
+    r = dynare(put(F, lam=lam, varphi=phi, phipi=rule));
+    if r is None: return None
+    x = irf(r, "e_m", 0.0025, 2); return float((x["y"][0] - x["y"][1]) / r["ss"]["y"] / (x["R"][0] / r["ss"]["R"] - x["pi"][1] / r["ss"]["pi"]))
+for phi in (1, 3):
+    for lam in (0.1, 0.25, 0.4, 0.5, 0.7):
+        d = (1 - lam * (1 + phi / 1.2)) / (1 - lam); OUT["bilbiie"].append(dict(phi=phi, lam=lam, formula=-1 / d, here=next((s for s in (slope(lam, phi, q) for q in ((1.5,) if d > 0 else (0.5, 0, 5, 20, 100))) if s is not None), None)))
+F2 = "gali_lopezsalido_valles_2004"; OUT["glv"] = dict(share=edge(lambda l: unique(F2, lam=l, phipi=1.001), 0.4, 0.75), rule=edge(lambda f: not unique(F2, lam=2 / 3, phipi=f), 1.5, 15, 12))
+for f in (F, F2, "bernanke_gertler_gilchrist_1999", "bernanke_gertler_gilchrist_1999_fixed"): gap.append(site(f, sd(dynare(quiet(f)))))
+# --------------------------------------------------------------------------- Bernanke, Gertler and Gilchrist
+import accelerator
+z = []
+for s in ("", "_fixed"): r = dynare(quiet("bernanke_gertler_gilchrist_1999" + s)); x = irf(r, "e_m", 0.000625, 1); z.append([float(x[v][0] / r["ss"][v]) for v in ("y", "i")])
+OUT["bgg"] = dict(here=[a / b for a, b in zip(*z)], steps={k: accelerator.ratios(solver, **o) for k, o in accelerator.STEPS})
 OUT["site_gap"] = max(gap); OUT["files"] = len(gap)
 (H / "results.json").write_text(json.dumps(OUT, indent=1)); print(json.dumps(OUT, indent=1))
