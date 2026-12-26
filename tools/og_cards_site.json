@@ -862,5 +862,82 @@
   "kicker": "Productivity Guide · Model guide",
   "title": "Stochastic Frontier Analysis",
   "sub": "A step-by-step guide to writing the empirical paper, with Python code, real output and sample text."
+ },
+ {
+  "out": "assets/og/oes/models/nk.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "New Keynesian model",
+  "sub": "Sticky prices and an interest-rate rule. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/medium.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "New Keynesian model with capital",
+  "sub": "Capital, sticky prices and monetary policy. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/rbc.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Real business cycle model",
+  "sub": "Flexible prices and real shocks. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/tank.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Two-agent model",
+  "sub": "Savers and hand-to-mouth households. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/credit.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Financial accelerator model",
+  "sub": "Lending premium and net worth. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/energy.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Energy and climate model",
+  "sub": "Energy in production. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/money.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Model with money",
+  "sub": "Money demand and money growth. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/small.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Small open economy model",
+  "sub": "Trade with the rest of the world. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/two.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Two-country model",
+  "sub": "Trade, exchange rates and policy. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/world.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Multi-country model",
+  "sub": "Several countries that trade. Open it, change it and solve it online.",
+  "nowho": true
+ },
+ {
+  "out": "assets/og/oes/models/union.jpg",
+  "kicker": "Built with the DSGE Model Maker",
+  "title": "Currency union model",
+  "sub": "Several countries, one interest rate. Open it, change it and solve it online.",
+  "nowho": true
  }
 ]
