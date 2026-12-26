@@ -47,6 +47,7 @@ python3 tools/make_sitemap.py
 |---|---|
 | `assets/css/site-header.css` | the one menu style for every page (desktop row; dropdown below 1040px) |
 | `tools/site_polish.py` | menu markup, name variants for search (`ALT_NAMES`), structured data |
+| `tools/make_maker_pages.py` | the 11 pages behind "Share this model" in the Model Maker (`oes/m/maker-*.html`), one per kind of model |
 | `tools/og_cards_site.json` | preview cards for the panel, causal-inference and DSGE guide pages (written by `site_polish.py`) |
 
 ## Machine Learning Guide (`ml-guide/`)
