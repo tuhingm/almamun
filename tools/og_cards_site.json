@@ -865,79 +865,79 @@
  },
  {
   "out": "assets/og/oes/models/nk.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "New Keynesian model",
-  "sub": "Sticky prices and an interest-rate rule. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/medium.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "New Keynesian model with capital",
-  "sub": "Capital, sticky prices and monetary policy. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/rbc.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Real business cycle model",
-  "sub": "Flexible prices and real shocks. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/tank.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Two-agent model",
-  "sub": "Savers and hand-to-mouth households. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/credit.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Financial accelerator model",
-  "sub": "Lending premium and net worth. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/energy.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Energy and climate model",
-  "sub": "Energy in production. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/money.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Model with money",
-  "sub": "Money demand and money growth. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/small.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Small open economy model",
-  "sub": "Trade with the rest of the world. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/two.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Two-country model",
-  "sub": "Trade, exchange rates and policy. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/world.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Multi-country model",
-  "sub": "Several countries that trade. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  },
  {
   "out": "assets/og/oes/models/union.jpg",
-  "kicker": "Built with the DSGE Model Maker",
+  "kicker": "Build · Solve · Estimate online",
   "title": "Currency union model",
-  "sub": "Several countries, one interest rate. Open it, change it and solve it online.",
+  "sub": "Run it in full in the DSGE Model Maker: equations, impulse responses, estimation and report.",
   "nowho": true
  }
 ]
