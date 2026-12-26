@@ -190,8 +190,9 @@ $("save-mine").onclick = saveMine;
 const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
 $("share").onclick = async () => {
-  const url = LAB_URL + "#m=" + b64(JSON.stringify({ n: (current && current.name) || "Shared model", m: $("mod").value, u: $("units").value }));
-  try { await navigator.clipboard.writeText(url); note("Share link copied. Anyone who opens it gets this model in the editor."); }
+  const made = LAB.designer && LAB.designer.link && LAB.designer.link($("mod").value); // an unedited file of the Model Maker: the link with a preview of the model
+  const url = made || LAB_URL + "#m=" + b64(JSON.stringify({ n: (current && current.name) || "Shared model", m: $("mod").value, u: $("units").value }));
+  try { await navigator.clipboard.writeText(url); note(made ? "Link copied. When you post it, a preview of your model appears." : "Share link copied. Anyone who opens it gets this model in the editor."); }
   catch (e) { prompt("Copy this link:", url); }
 };
 function note(t) { $("server-note").textContent = t; setTimeout(idle, 4000); }
