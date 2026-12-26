@@ -89,5 +89,34 @@ import accelerator
 z = []
 for s in ("", "_fixed"): r = dynare(quiet("bernanke_gertler_gilchrist_1999" + s)); x = irf(r, "e_m", 0.000625, 1); z.append([float(x[v][0] / r["ss"][v]) for v in ("y", "i")])
 OUT["bgg"] = dict(here=[a / b for a, b in zip(*z)], steps={k: accelerator.ratios(solver, **o) for k, o in accelerator.STEPS})
+# --------------------------------------------------------------------------- Nakamura and Steinsson: two-year changes of annual sums, relative output at local prices over the regional CPI, spending at local prices
+def pc(r, shock, size, n): x = irf(r, shock, size, n); return {v: x[v] / r["ss"][v] if r["ss"][v] else x[v] for v in x}
+def multiplier(y, g):
+    y, g = (np.concatenate([np.zeros(12), v]) for v in (y, g)); d = lambda x, t: x[t - 3:t + 1].sum() - x[t - 11:t - 7].sum(); D = [(d(y, t), d(g, t)) for t in range(11, len(y))]; return float(sum(p * q for p, q in D) / sum(q * q for _, q in D))
+OUT["ns"] = {}
+for k, s in (("sticky", ""), ("flexible", "_flexible")):
+    a, b = (dynare(quiet("nakamura_steinsson_2014" + c + s)) for c in ("", "_closed")); gap.extend([site("nakamura_steinsson_2014" + s, sd(a)), site("nakamura_steinsson_2014_closed" + s, sd(b))]); x, z = pc(a, "e_g_H", 0.01, 400), pc(b, "e_g", 0.01, 400)
+    OUT["ns"][k] = dict(relative=multiplier(x["y_H"] + x["ph_H"] - x["y_F"] - x["ph_F"], 0.2 * (x["g_H"] + x["ph_H"] - x["ph_F"] - x["rer_F"])), closed=multiplier(z["y"], 0.2 * z["g"]))
+# --------------------------------------------------------------------------- Auclert, Rognlie and Straub: output after a one-time tariff, per point of the tariff
+A2 = "auclert_rognlie_straub_2025"; hit = lambda f, **p: float(pc(dynare(put(f, **p)), "e_tar", 0.001, 2)["y_H"][0] / 0.001); OUT["ars"] = dict(rows=[], share=[])
+for s, e, q in ((1.79, 1.15, 0), (1, 1.15, 0), (1.79, 3, 0), (1.79, 1.15, 1)): OUT["ars"]["rows"].append(dict(sigma=s, eta=e, retal=q, formula=-0.11 * 0.89 * (s - e) - q * 0.11 * 1.5, here=hit(A2, sigma=1 / s, eta_H=e, retal=q)))
+for m in (0.1, 0.3, 0.5):
+    f = lambda s: hit(A2 + "_four_countries", lam=m, sigma=1 / s); a, b = 0.8, 2.0
+    for _ in range(11): c = (a + b) / 2; a, b = (c, b) if f(c) > 0 else (a, c)
+    OUT["ars"]["share"].append(dict(share=m, formula=(1.15 - m) / (1 - m), here=(a + b) / 2))
+gap.extend([site(f, sd(dynare(quiet(f)))) for f in (A2, A2 + "_four_countries")])
+# --------------------------------------------------------------------------- Fischer and Springborn: 100 years from the steady state, 4,000 runs
+OUT["fs"] = {}
+for k in ("none", "tax"):
+    r = dynare(quiet("fischer_springborn_2011_" + k)); gap.append(site("fischer_springborn_2011_" + k, sd(r))); g = np.random.default_rng(2011); V5 = ("c", "n", "k", "en", "y"); ix = [r["name"].index(v) for v in V5]; s = np.zeros((4000, r["A"].shape[0])); x = np.zeros((4000, 100, 5)); L = np.sqrt(np.diag(r["S"]))
+    for t0 in range(100): e = g.standard_normal((4000, len(L))) * L; x[:, t0] = s @ r["ghx"][ix].T + e @ r["ghu"][ix].T; s = s @ r["A"].T + e @ r["B"].T
+    OUT["fs"][k] = dict(level={v: r["ss"][v] for v in V5}, sd=dict(zip(V5, (x.std(1, ddof=1).mean(0) / [r["ss"][v] for v in V5] * 100).tolist())))
+# --------------------------------------------------------------------------- McCandless, chapter 9, and Galí (2015), chapter 6: the textbook files of J. Pfeifer's collection
+def rel(x, z, V): return max(float(np.abs(x[v] - z[w]).max() / np.abs(x[v]).max()) for v, w in V.items() if np.abs(x[v]).max() > 1e-9)
+t = (pathlib.Path(sys.argv[1]) / "McCandless_2008/McCandless_2008_Chapter_9.mod").read_text(encoding="latin1"); a = dynare(t[:t.index("steady;\n")] + "steady;\nshocks;\nvar eps_g; stderr 0.01;\nvar eps_lambda; stderr 0.01;\nend;\n" + QUIET + "\n"); f = "mccandless_2008_chapter_9"; b = dynare(quiet(f)); gap.append(site(f, sd(b))); OUT["mccandless"] = {}
+for s, q in (("eps_g", "e_m"), ("eps_lambda", "e_a")): x, z = pc(a, s, 0.01, 40), pc(b, q, 0.01, 40); x["mr"] = x["m"] - x["p"]; OUT["mccandless"][s] = rel(x, z, dict(y="y", c="c", h="n", w="w", r="rk", mr="m"))
+t = (pathlib.Path(sys.argv[1]) / "Gali_2015/Gali_2015_chapter_6.mod").read_text(encoding="latin1"); t = t[:t.index("shocks;\n")]
+for u, v in ((r"^alppha=[^;]*;", "alppha=0;"), (r"^rho_nu =[^;]*;", "rho_nu =0;"), (r"phi_y\*yhat\+nu;", "phi_y*y_gap+nu;")): t, n = re.subn(u, v, t, flags=re.M); assert n == 1, u
+a = dynare(t + "shocks;\nvar eps_nu; stderr 1;\nvar eps_a; stderr 1;\nend;\nsteady;\n" + QUIET + "\n"); f = "gali_2015_chapter_6"; b = dynare(quiet(f)); gap.append(site(f, sd(b))); OUT["gali6"] = {s: rel(irf(a, s, 0.01), pc(b, q, 0.01, 40), dict(y="y", y_nat="y_f", y_gap="ygap", pi_p="pi", i="R", w_real="w", n="n")) for s, q in (("eps_nu", "e_m"), ("eps_a", "e_a"))}
 OUT["site_gap"] = max(gap); OUT["files"] = len(gap)
 (H / "results.json").write_text(json.dumps(OUT, indent=1)); print(json.dumps(OUT, indent=1))
