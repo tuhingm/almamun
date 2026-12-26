@@ -189,11 +189,24 @@ function saveMine() {
 $("save-mine").onclick = saveMine;
 const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
-$("share").onclick = async () => {
-  const made = LAB.designer && LAB.designer.link && LAB.designer.link($("mod").value); // an unedited file of the Model Maker: the link with a preview of the model
-  const url = made || LAB_URL + "#m=" + b64(JSON.stringify({ n: (current && current.name) || "Shared model", m: $("mod").value, u: $("units").value }));
-  try { await navigator.clipboard.writeText(url); note(made ? "Link copied. When you post it, a preview of your model appears." : "Share link copied. Anyone who opens it gets this model in the editor."); }
-  catch (e) { prompt("Copy this link:", url); }
+/* "Share this model": a window with the link, the social networks and a copy button. The link of a design has a preview of its own. */
+const ICON = { LinkedIn: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.03-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9V21H9z", Facebook: "M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.55V4.47A20 20 0 0 0 14.3 4.3c-2.2 0-3.7 1.34-3.7 3.8v2.4H8.1v3h2.5V21z", X: "M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.2h1.7L7.4 4.73H5.58z" };
+async function copyText(url, field) {
+  try { field.focus(); field.select(); if (document.execCommand("copy")) return true; } catch (e) { /* the other way below */ }
+  try { await Promise.race([navigator.clipboard.writeText(url), new Promise((ok, no) => setTimeout(no, 1500))]); return true; } catch (e) { return false; }
+}
+function shareModel(url, name, made) {
+  const u = encodeURIComponent(url), text = `${name}: a DSGE model that you can open and run online`, t = encodeURIComponent(text);
+  const go = [["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u], ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u], ["X", `https://twitter.com/intent/tweet?url=${u}&text=${t}`], ["WhatsApp", `https://wa.me/?text=${t}%20${u}`], ["Email", `mailto:?subject=${encodeURIComponent(name)}&body=${t}%0A%0A${u}`]];
+  let d = $("share-box"); if (!d) { d = document.createElement("dialog"); d.id = "share-box"; d.setAttribute("aria-labelledby", "share-title"); document.body.append(d); d.addEventListener("click", e => { if (e.target === d) d.close(); }); }
+  d.innerHTML = `<form method="dialog"><button class="share-x" aria-label="Close">×</button></form><h3 id="share-title">Share this model</h3><p class="share-name">${esc(name)}</p>${made ? `<div class="share-to">${go.map(([k, h]) => `<a class="btn2" href="${esc(h)}" target="_blank" rel="noopener noreferrer">${ICON[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>` : ""}${k}</a>`).join("")}</div>` : ""}<label for="share-url">Link</label><div class="share-row"><input id="share-url" readonly value="${esc(url)}"><button class="btn" type="button" id="share-copy">Copy link</button></div><p class="hint" id="share-note" role="status">${made ? "The post shows a preview with the name of your model. Anyone who opens the link gets this model and can run it." : "Anyone who opens the link gets this file in the DSGE Lab and can run it. A file that was written or edited by hand has no preview of its own."}</p>${navigator.share ? '<button class="btn2" type="button" id="share-more">More ways to share</button>' : ""}`;
+  d.showModal(); const field = $("share-url"); field.scrollLeft = 0; $("share-copy").focus();
+  $("share-copy").onclick = async () => { const ok = await copyText(url, field); $("share-copy").textContent = ok ? "Copied ✓" : "Copy link"; $("share-note").textContent = ok ? "Link copied. Paste it into your post or message." : "Your browser blocked the copy. The link is selected: press Ctrl+C (Cmd+C on a Mac)."; if (!ok) { field.focus(); field.select(); } };
+  if (navigator.share) $("share-more").onclick = () => navigator.share({ title: name, text, url }).catch(() => {});
+}
+$("share").onclick = () => {
+  const mod = $("mod").value, made = LAB.designer && LAB.designer.link && LAB.designer.link(mod), name = made ? LAB.designer.state(mod).n : (current && current.name) || "Shared model"; // made: an unedited file of the Model Maker
+  shareModel(made || LAB_URL + "#m=" + b64(JSON.stringify({ n: name, m: mod, u: $("units").value })), name, !!made);
 };
 function note(t) { $("server-note").textContent = t; setTimeout(idle, 4000); }
 function loadShared() {
@@ -331,7 +344,7 @@ function advise(j) {
   $("res-notes").innerHTML += `<p style="margin:3px 0"><b>What to try:</b> ${tips.join("; ") || "change the policy rule or the shares of sticky prices and wages"}. The stability map below shows which values work.</p>`; $("res-notes").hidden = false;
 }
 const HEARD = []; let WORDS = [null, {}];
-const LAB = window.DSGELab = { files: id => `${API}/jobs/${id}/files`, esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), solve: mod => ask({ cmd: "run", mod }), scenario: spec => ask({ cmd: "scenario", spec }), equations: (mod, values) => ask({ cmd: "equations", mod, values }), designer: null, agents: null, onResult: null,
+const LAB = window.DSGELab = { share: shareModel, files: id => `${API}/jobs/${id}/files`, esc, fmt, assignment, run: () => run(), mod: () => $("mod").value, setMod(t) { $("mod").value = t; editedByHand = true; }, current: () => current, last: () => last, unit: d => [scale(d), $("units").value], quick: mods => ask({ cmd: "quick", mods }), solve: mod => ask({ cmd: "run", mod }), scenario: spec => ask({ cmd: "scenario", spec }), equations: (mod, values) => ask({ cmd: "equations", mod, values }), designer: null, agents: null, onResult: null,
   /* a variable or a shock in words: from the designer, or from long_name in the file; the name itself when there is none */
   words(mod) { if (WORDS[0] !== mod) { let W = LAB.designer && LAB.designer.words && LAB.designer.words(mod); if (W) { WORDS = [mod, W]; return W; } { W = {}; for (const m of String(mod).matchAll(/([A-Za-z_]\w*)\s*(?:\$[^$]*\$)?\s*\((?:[^()'"]|'[^'\n]*'|"[^"\n]*")*?\blong_name\s*=\s*(?:'([^'\n]*)'|"([^"\n]*)")/g)) W[m[1]] = (m[2] || m[3] || "").trim(); } const n = {}; Object.values(W).forEach(v => n[v] = (n[v] || 0) + 1); WORDS = [mod, Object.fromEntries(Object.entries(W).filter(([, v]) => v && n[v] === 1))]; } return WORDS[1]; },
   title: (n, mod) => LAB.words(mod || (last && last.mod) || $("mod").value)[n] || n, label: (n, mod) => { const t = LAB.title(n, mod); return t === n ? n : `${t} (${n})`; },
