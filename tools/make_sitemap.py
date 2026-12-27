@@ -19,14 +19,14 @@ def lastmod(p):
 
 
 def priority(rel):
-    if rel in ("index.html",): return "1.0"
+    if rel in ("index.html", "oes/index.html", "oes/model-maker.html"): return "1.0"
     if rel in ("working-papers/index.html", "teaching/index.html", "time-series-guide/index.html"): return "0.9"
     if rel.startswith("time-series-guide/"): return "0.8"
     if rel.count("/") == 2 and rel.endswith("index.html"): return "0.8"
     return "0.6" if "/lectures/" in rel else "0.5"
 
 
-pages = sorted(p for p in (q for q in ROOT.rglob("*.html") if "oes/m/" not in q.as_posix() and "optimisation-guide/" not in q.as_posix())
+pages = sorted(p for p in (q for q in ROOT.rglob("*.html") if "oes/m/" not in q.as_posix() and "optimisation-guide/" not in q.as_posix() and "research-guide/" not in q.relative_to(ROOT).parts[0] + "/")
                if not p.name.startswith("google") and not any(part.startswith((".", "tools", "node_modules")) for part in p.relative_to(ROOT).parts))
 rows = []
 for p in pages:
@@ -39,4 +39,5 @@ if cv.exists():
     rows.append(f"  <url><loc>{SITE}Tuhin%20Al%20Mamun_CV.pdf</loc><lastmod>{lastmod(cv)}</lastmod><priority>0.8</priority></url>")
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
+(ROOT / "sitemap-pages.xml").write_text((ROOT / "sitemap.xml").read_text())      # second address, submitted to Google when it could not fetch the first
 print(f"sitemap.xml: {len(rows)} URLs")

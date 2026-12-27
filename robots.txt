@@ -5,3 +5,4 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://tuhingm.github.io/almamun/sitemap.xml
+Sitemap: https://tuhingm.github.io/almamun/sitemap-pages.xml
