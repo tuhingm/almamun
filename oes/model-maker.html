@@ -15,7 +15,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dsge/lab.css?v=20261226b">
+<link rel="stylesheet" href="dsge/lab.css?v=20261228a">
 <style>
 .byline{margin:-4px 0 14px;font-size:15px;font-weight:600;color:#ffffffd9}.byline a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.cta a{display:inline-flex;align-items:center;padding:12px 20px;border-radius:10px;border:1.5px solid #ffffff70;color:#fff;font:800 13px Manrope,DM Sans,system-ui,sans-serif}.cta a:first-child{background:#fff;border-color:#fff;color:#0033a0;box-shadow:0 8px 22px #00103c59}.cta a:hover{background:#ffffff1f}.cta a:first-child:hover{background:#e9f0fc}
@@ -84,9 +84,13 @@
 <div class="est-box" id="est-box" hidden><b>Data and settings of the estimation</b><p class="hint" id="eb-info"></p>
 <div class="matchform"><label>Draws in each chain<input id="eb-draws" inputmode="numeric" autocomplete="off"></label><label>Chains<input id="eb-chains" inputmode="numeric" autocomplete="off"></label><label>Starting points of the search<input id="eb-starts" inputmode="numeric" autocomplete="off" placeholder="1"></label><label class="eb-check"><span><input type="checkbox" id="eb-mode"> Only the posterior mode (fast)</span></label></div>
 <button class="btn2" id="eb-pick" type="button">Choose a data file</button><input type="file" id="eb-file" accept=".csv,.txt,.tsv,.xlsx,.mat,.m" hidden>
-<fieldset class="engine"><legend>Estimate with</legend><label><input type="radio" name="est-engine" value="here" checked> Site solver <span class="hint">in your browser; minutes</span></label><label><input type="radio" name="est-engine" value="dynare"> Dynare 7 on GNU Octave <span class="hint">on the server, with all options below; slower. The observed series are sent there and deleted within an hour. Keep the page open.</span></label></fieldset><p class="hint" id="eb-note" role="status"></p>
+<fieldset class="engine"><legend>Estimate with</legend><label><input type="radio" name="est-engine" value="here" checked> Site solver <span class="hint">in your browser; minutes</span></label><label><input type="radio" name="est-engine" value="dynare"> Dynare 7 on GNU Octave <span class="hint">on the server, with all options below; slower. The observed series are sent there and deleted within an hour. Keep the page open.</span></label><label class="ml" hidden><input type="radio" name="est-engine" value="matlab"> My MATLAB <span class="hint">on this computer, with your own Dynare and all options below. The data stay here.</span></label></fieldset><p class="hint" id="eb-note" role="status"></p>
 <div id="eb-options" class="eo"></div></div>
-<fieldset class="engine" id="engine" hidden><legend>Solve with</legend><label><input type="radio" name="engine" value="dynare" checked> Dynare 7 on GNU Octave <span class="hint">on the server; can take a minute</span></label><label><input type="radio" name="engine" value="here"> Site solver <span class="hint">in your browser; about a second</span></label></fieldset>
+<fieldset class="engine" id="engine" hidden><legend>Solve with</legend><label><input type="radio" name="engine" value="dynare" checked> Dynare 7 on GNU Octave <span class="hint">on the server; can take a minute</span></label><label><input type="radio" name="engine" value="here"> Site solver <span class="hint">in your browser; about a second</span></label><label class="ml" hidden><input type="radio" name="engine" value="matlab"> My MATLAB <span class="hint">on this computer, with your own Dynare</span></label></fieldset>
+<div class="est-box" id="ml-box" hidden><b id="ml-state">MATLAB is not connected</b>
+<ol class="hint" id="ml-steps" style="padding-left:20px"><li>Download <a href="/almamun/oes/matlab/oes_connect.m" download="oes_connect.m" style="text-decoration:underline;font-weight:700">oes_connect.m</a> and save it in your MATLAB folder (Documents\MATLAB).</li><li>In MATLAB, type <code>oes_connect</code> and press Enter.</li><li>Come back here and press “Check again”. The browser may ask whether this page may reach devices or apps on your computer; allow it.</li></ol>
+<p class="hint">You need Windows, MATLAB R2018b or newer, and Dynare 6 or 7. The model and the data stay on this computer. Every run is saved in Documents\MATLAB\OES runs.</p>
+<button class="btn2" id="ml-check" type="button">Check again</button></div>
 <div class="bar" style="margin-top:14px"><button class="btn" id="run" type="button">▶ Run model</button><span class="hint" id="server-note"></span></div>
 <div class="status" id="status" role="status"><span class="spin"></span><span id="status-text">Running…</span><button class="btn2" id="stop" type="button" hidden>Stop and use these draws</button><button class="btn2" id="skip" type="button" hidden>Use the site solver instead</button></div>
 <div id="err"></div>
@@ -177,7 +181,7 @@
 
 <!--tool-links--><div class="wrap" style="padding:8px 0 24px;font-size:14px"><strong>Learn the methods:</strong> <a href="../teaching/dsge-modelling/" style="color:#0033a0;text-decoration:underline;text-underline-offset:2px">DSGE Modelling course</a> · <a href="../dsge-guide/#guides" style="color:#0033a0;text-decoration:underline;text-underline-offset:2px">Step-by-step guides</a> · <a href="dsge/" style="color:#0033a0;text-decoration:underline;text-underline-offset:2px">DSGE Lab</a> · <a href="data-cleaning.html" style="color:#0033a0;text-decoration:underline;text-underline-offset:2px">Data Cleaning Lab</a></div><!--/tool-links--><footer><div class="wrap foot"><span><b>Tuhin G. M. Al Mamun, Ph.D.</b> · Open Econometric Systems · DSGE Model Maker</span><span>© <span id="year"></span> · <span>All rights reserved</span></span></div></footer>
 
-<script src="dsge/lab.js?v=20261226d" defer></script>
+<script src="dsge/lab.js?v=20261228a" defer></script>
 <script src="dsge/designer-catalog.js?v=20261226d" defer></script>
 <script src="dsge/modelmath.js?v=20261226a" defer></script>
 <script src="dsge/modequations.js?v=20261226a" defer></script>
@@ -185,7 +189,7 @@
 <script src="dsge/downloads.js?v=20261226a" defer></script>
 <script src="dsge/tools-page.js?v=20261226a" defer></script>
 <script src="dsge/estimation-options.js?v=20261226a" defer></script>
-<script src="dsge/results.js?v=20261226b" defer></script>
+<script src="dsge/results.js?v=20261228a" defer></script>
 <script src="dsge/maker-page.js?v=20261226b" defer></script>
 <script src="../assets/js/mobile-nav.js" defer></script>
 <script src="../assets/js/nav-dropdown.js" defer></script>

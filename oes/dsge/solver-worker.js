@@ -2,7 +2,7 @@
 /* DSGE Lab: runs solver.py, methods.py and estimation.py in Python (Pyodide) in a background thread, so the page stays responsive.
    In: {cmd:"init"} | {cmd:"run", job, mod, estimation?, files?, settings?} | {cmd:"quick", job, mods} | {cmd:"scenario", job, spec} | {cmd:"equations", job, mod, values} | {cmd:"series", job, name, bytes, wanted} | {cmd:"stop"}
    Out: {type:"status", text} | {type:"progress", text, share, stop} | {type:"ready"} | {type:"result", job, result} | {type:"error", job, error} */
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/", HOME = "/home/pyodide/", PARTS = ["solver", "methods", "estimation"];
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/", HOME = "/home/pyodide/", PARTS = ["solver", "methods", "estimation", "matlab"];
 let py = null, booting = null, stop = false;
 const say = text => postMessage({type: "status", text});
 async function boot() {
@@ -37,6 +37,8 @@ onmessage = async e => {
     await booting;
     if (m.cmd === "init") { postMessage({type: "ready"}); return; }
     say("Solving the model…");
+    if (m.cmd === "matlab-file") { py.globals.set("mod_text", m.mod); py.globals.set("with_series", m.data ? "true" : "false"); postMessage({type: "result", job: m.job, result: JSON.parse(py.runPython("import oes_dsge_matlab; oes_dsge_matlab.prepare_json(mod_text, with_series)"))}); return; }
+    if (m.cmd === "matlab-result") { py.globals.set("mod_text", m.text); py.globals.set("matlab_reply", m.reply); postMessage({type: "result", job: m.job, result: JSON.parse(py.runPython("import oes_dsge_matlab; oes_dsge_matlab.shape_json(mod_text, matlab_reply)"))}); return; }
     if (m.cmd === "quick") { py.globals.set("mod_texts", JSON.stringify(m.mods)); postMessage({type: "result", job: m.job, result: JSON.parse(py.runPython("oes_dsge_solver.quick_json(mod_texts)"))}); return; }
     if (m.cmd === "scenario") { py.globals.set("scenario_spec", JSON.stringify(m.spec)); postMessage({type: "result", job: m.job, result: JSON.parse(py.runPython("oes_dsge_solver.scenario_json(scenario_spec)"))}); return; }
     if (m.cmd === "equations") { py.globals.set("mod_text", m.mod); py.globals.set("mod_values", JSON.stringify(m.values || {})); postMessage({type: "result", job: m.job, result: JSON.parse(py.runPython("oes_dsge_solver.equations_json(mod_text, mod_values)"))}); return; }
