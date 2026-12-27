@@ -224,7 +224,7 @@ let worker = null, jobs = 0; const waiting = {};
 const idle = () => { $("server-note").textContent = "Ctrl+Enter also runs the model."; };
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker(HERE + "solver-worker.js?v=20261226a");
+  worker = new Worker(HERE + "solver-worker.js?v=20261228a");
   worker.onmessage = e => {
     const m = e.data;
     if (m.type === "status") { $("status-text").textContent = m.text; return; }
@@ -241,11 +241,46 @@ const ask = m => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = {
 const solveHere = (mod, more) => new Promise((ok, bad) => { const job = ++jobs; waiting[job] = { ok, bad }; getWorker().postMessage({ cmd: "run", job, mod, ...more }); });
 $("stop").onclick = () => { if (JOB) { JOB.stop(); return; } $("stop").hidden = true; $("status-text").textContent = "Finishing with the draws so far…"; getWorker().postMessage({ cmd: "stop" }); };
 let SERVER = false, giveUp = null, JOB = null;        // SERVER: the Dynare server answers. It sleeps when nobody uses it; the first question wakes it
+const picked = n => document.querySelector(`input[name=${n}]:checked`).value;
+/* The reader's own MATLAB: oes/matlab/oes_connect.m answers on this computer */
+const ML = "http://localhost:8765"; let MATLAB = null;
+const estimates = () => !$("est-box").hidden, inMatlab = () => picked(estimates() ? "est-engine" : "engine") === "matlab";
+if (/Windows/.test(navigator.userAgent)) document.querySelectorAll("label.ml").forEach(l => { l.hidden = false; });
+async function matlab() {
+  MATLAB = await fetch(ML + "/health").then(r => r.ok ? r.json() : null).catch(() => null); if (MATLAB && MATLAB.service !== "oes-connect") MATLAB = null;
+  $("ml-state").textContent = MATLAB ? `Connected: MATLAB ${MATLAB.matlab} with Dynare ${MATLAB.dynare}` : "MATLAB is not connected"; $("ml-steps").hidden = !!MATLAB; $("ml-check").hidden = !!MATLAB; return MATLAB;
+}
+const matlabBox = () => { const on = inMatlab(); if ($("ml-box").hidden === on) { $("ml-box").hidden = !on; if (on) matlab(); } };
+$("ml-check").onclick = () => { $("ml-state").textContent = "Looking for MATLAB…"; matlab(); };
+async function runInMatlab(mod, data) {
+  $("status-text").textContent = "Looking for MATLAB on this computer…";
+  if (!await matlab()) { $("ml-box").hidden = false; throw new Error("MATLAB is not connected. Type oes_connect in MATLAB, then run the model again. The steps are below the file."); }
+  if (/\bheterogeneity_dimension\b/.test(mod) && !/^7/.test(MATLAB.dynare)) throw new Error("A model with many different households needs Dynare 7. Your MATLAB has Dynare " + MATLAB.dynare + ".");
+  const text = (await ask({ cmd: "matlab-file", mod, data: !!data })).mod, name = (current && current.name) || "My model";
+  const r = await fetch(ML + "/jobs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mod: text, name, ...(data ? { data } : {}) }) }), d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.detail || "MATLAB answered with error " + r.status);
+  const t0 = Date.now(), url = `${ML}/jobs/${d.id}`, label = $("stop").textContent; let gone = false, missed = 0, said = "", at = "";
+  const tick = setInterval(() => { $("status-text").textContent = `Your MATLAB · ${said || "Dynare is working"}${at} · ${clock(Math.round((Date.now() - t0) / 1000))}`; }, 500);
+  JOB = { stop() { gone = true; fetch(url + "/stop", { method: "POST" }).catch(() => {}); } }; $("stop").textContent = "Stop the run"; $("stop").hidden = !data;
+  try {
+    for (let n = 0; ; n++) {
+      await nap(n < 10 ? 300 : 1500); if (gone) throw new Error("You stopped the run. If MATLAB still works, press Ctrl+C there.");
+      let q; try { const a = await fetch(url); if (a.status === 404) throw new Error("gone"); q = await a.json(); missed = 0; } catch (e) { if (e.message === "gone" || ++missed > 20) throw new Error("The connection to MATLAB is lost. Type oes_connect in MATLAB and run the model again."); await nap(2000); continue; }
+      if (q.state === "done") { clearInterval(tick); $("status-text").textContent = "Reading the results…"; return await ask({ cmd: "matlab-result", text, reply: JSON.stringify(q) }); }
+      said = q.state === "waiting" ? "waiting for the run before" : q.text; at = typeof q.share === "number" ? ` · ${Math.round(100 * q.share)}%` : "";
+    }
+  } finally { clearInterval(tick); JOB = null; $("stop").textContent = label; $("stop").hidden = true; }
+}
 const withDynare = () => SERVER && document.querySelector("input[name=engine]:checked").value === "dynare";
 document.querySelectorAll("input[name=engine]").forEach(r => r.onchange = () => { try { localStorage.setItem("oes-dsge-engine", r.value); } catch (e) { /* the choice holds for this visit */ } });
+setInterval(matlabBox, 400);
+const server = on => { document.querySelector("input[name=engine][value=dynare]").closest("label").hidden = !on; };
+if (/Windows/.test(navigator.userAgent)) {              // without the server there are still two ways to solve the model
+  server(false); $("engine").hidden = false; let v = null; try { v = localStorage.getItem("oes-dsge-engine"); } catch (e) { /* no storage */ }
+  document.querySelector(`input[name=engine][value=${v === "matlab" ? "matlab" : "here"}]`).checked = true;
+}
 fetch(API + "/health").then(r => r.ok ? r.json() : null).then(d => {
-  if (!d || d.service !== "oes-dynare") return; SERVER = d; $("engine").hidden = false; waiting4job(); let v = null; try { v = localStorage.getItem("oes-dsge-engine"); } catch (e) { /* no storage */ }
-  if (v === "here") document.querySelector("input[name=engine][value=here]").checked = true;
+  if (!d || d.service !== "oes-dynare") return; SERVER = d; $("engine").hidden = false; server(true); waiting4job(); let v = null; try { v = localStorage.getItem("oes-dsge-engine"); } catch (e) { /* no storage */ }
+  document.querySelector(`input[name=engine][value=${v === "here" || v === "matlab" ? v : "dynare"}]`).checked = true;
 }).catch(() => { /* no server: the site solver does the work */ });
 async function askDynare(mod) {
   const t0 = Date.now(), stop = new AbortController(), tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); $("status-text").textContent = `Dynare is solving the model… ${s} s`; if (s > 8) $("skip").hidden = false; }, 1000); giveUp = () => stop.abort();
@@ -290,6 +325,11 @@ async function waiting4job() {         // a run from before the reload
 }
 async function solve(mod, main) {
   const more = LAB.needs ? await LAB.needs(mod) : {};
+  if (more.dynare && picked("est-engine") === "matlab") {
+    const s = await ask({ cmd: "series", name: more.name, bytes: more.bytes, wanted: more.wanted }); if (!s.ok) throw new Error(s.error);
+    if (more.mod !== mod) { $("mod").value = more.mod; editedByHand = true; } const j = await runInMatlab(more.mod, s.data); if (j.estimation) j.estimation.file = more.name; return j;
+  }
+  if (main && !more.estimation && !more.dynare && picked("engine") === "matlab") return runInMatlab(mod);
   if (more.dynare) {
     await awake(); const s = await ask({ cmd: "series", name: more.name, bytes: more.bytes, wanted: more.wanted }); if (!s.ok) throw new Error(s.error);
     if (more.mod !== mod) { $("mod").value = more.mod; editedByHand = true; } const j = await longRun(more.mod, s.data, { file: more.name }); if (j.estimation) j.estimation.file = more.name; return j;
@@ -363,7 +403,7 @@ function show(j) {
   $("results").style.display = "block";
   $("log").textContent = j.log || "";
   const bk = j.blanchard_kahn, ss = j.steady_state || [], mod = $("mod").value;
-  $("res-sub").textContent = j.solver === "browser" ? "Solved in your browser" + (j.simulation ? (j.simulation.kind === "occbin" ? " with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : " for all periods together (Newton method).") : ` by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`) : `Solved with Dynare ${SERVER && SERVER.dynare || 7} on GNU Octave.`;
+  $("res-sub").textContent = j.solver === "browser" ? "Solved in your browser" + (j.simulation ? (j.simulation.kind === "occbin" ? " with the piecewise-linear method of Guerrieri and Iacoviello (2015)." : " for all periods together (Newton method).") : ` by a ${j.second_order ? "second" : "first"}-order approximation around the steady state.`) : j.machine ? `Solved with ${j.machine}, on your computer. The files are in ${j.folder}.` : `Solved with Dynare ${SERVER && SERVER.dynare || 7} on GNU Octave.`;
   $("res-notes").innerHTML = (j.notes || []).map(t => `<p style="margin:3px 0">${esc(t)}</p>`).join(""); $("res-notes").hidden = !(j.notes || []).length;
   $("metrics").innerHTML = [
     ["Status", j.ok ? "Solved" : "Error", j.ok ? "ok" : "bad"],
