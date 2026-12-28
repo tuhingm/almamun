@@ -14,7 +14,7 @@ function varargout = oes_connect(varargin)
 %   Designed and implemented by Dr Tuhin Al Mamun.    https://tuhingm.github.io/almamun/oes/model-maker.html
 %   Copyright (c) 2026 Tuhin G. M. Al Mamun. All rights reserved.
 
-if nargin == 0, start(); return; end
+if nargin == 0, turn_on(); return; end
 switch varargin{1}
   case 'stop',  stop_all(true);
   case 'pulse', pulse(varargin{2:end});         % called by the wait bars of Dynare during a run
@@ -23,7 +23,7 @@ end
 end
 
 % ------------------------------------------------------------------------------------------------ connection
-function start()
+function turn_on()
 if ~ispc, error('oes_connect:windows', 'OES Connect works on Windows. On another computer, download the folder of the model and run it with Dynare.'); end
 stop_all(false);
 d = find_dynare();
@@ -40,7 +40,7 @@ S.task = S.listener.GetContextAsync();
 S.timer = timer('Name', 'oes_connect', 'ExecutionMode', 'fixedSpacing', 'Period', 0.1, 'BusyMode', 'drop', 'ObjectVisibility', 'off', ...
   'TimerFcn', @(~, ~) tick(), 'StopFcn', @(~, ~) again());
 setappdata(0, 'oes_connect', S);
-builtin('start', S.timer);
+start(S.timer);
 fprintf('\nOES Connect is on: MATLAB R%s with Dynare %s.\n', version('-release'), d);
 fprintf('Open the <a href="https://tuhingm.github.io/almamun/oes/model-maker.html">DSGE Model Maker</a>, choose "My MATLAB" under "Solve with", and run your model.\n');
 fprintf('Keep this window open. To end the connection, type: oes_connect stop\n\n');
@@ -54,7 +54,7 @@ if isempty(S)
 end
 rmappdata(0, 'oes_connect');
 try, S.listener.Close(); catch, end
-try, builtin('stop', S.timer); delete(S.timer); catch, end
+try, stop(S.timer); delete(S.timer); catch, end
 if say, fprintf('OES Connect is off.\n'); end
 end
 
@@ -63,7 +63,7 @@ S = getappdata(0, 'oes_connect');
 if isempty(S), return; end
 t = timer('Name', 'oes_connect', 'ExecutionMode', 'fixedSpacing', 'StartDelay', 0.2, 'Period', 0.1, 'BusyMode', 'drop', 'ObjectVisibility', 'off', ...
   'TimerFcn', @(~, ~) tick(), 'StopFcn', @(~, ~) again());
-S.timer = t; setappdata(0, 'oes_connect', S); builtin('start', t);
+S.timer = t; setappdata(0, 'oes_connect', S); start(t);
 end
 
 function v = find_dynare()
@@ -80,7 +80,7 @@ if isempty(which('dynare'))
   end
   addpath(at); fprintf('Dynare was found in %s and added for this session.\n', at);
 end
-v = dynare_version();
+v = regexp(dynare_version(), '^[\d.]+(-unstable)?', 'match', 'once');
 if sscanf(v, '%d', 1) < 6, error('oes_connect:old', 'Dynare %s is too old. OES Connect needs Dynare 6 or 7.', v); end
 end
 
@@ -119,7 +119,12 @@ for n = 1:50
   end
   S.task = S.listener.GetContextAsync(); setappdata(0, 'oes_connect', S);
   if ~isempty(ctx)
-    try, answer(ctx); catch, try, ctx.Response.Abort(); catch, end; end
+    try
+      answer(ctx);
+    catch e
+      fprintf('OES Connect could not answer the page: %s\n', e.message);
+      try, ctx.Response.Abort(); catch, end
+    end
   end
 end
 end
@@ -203,11 +208,11 @@ if ~isempty(j.data)
   for i = 1:numel(f), t = [t, f{i}, ' = [', strtrim(sprintf('%.17g ', j.data.(f{i}))), ']'';', newline]; end %#ok<AGROW>
   write(fullfile(folder, 'oesdata.m'), t);
 end
-write(fullfile(folder, 'dyn_waitbar.m'), sprintf('function h = dyn_waitbar(x, varargin)\n%% The progress goes to the OES page.\nt = ''''; if nargin > 2 && ischar(varargin{2}), t = varargin{2}; elseif nargin > 1 && ischar(varargin{1}), t = varargin{1}; end\nh = 0; oes_connect(''pulse'', x(1), t);\nend\n'));
-write(fullfile(folder, 'dyn_waitbar_close.m'), sprintf('function dyn_waitbar_close(varargin)\nend\n'));
+write(fullfile(folder, 'dyn_waitbar.m'), sprintf('function h = dyn_waitbar(x, varargin)\n%% The progress goes to the OES page.\nt = ''''; if nargin > 2 && ischar(varargin{2}), t = varargin{2}; elseif nargin > 1 && ischar(varargin{1}), t = varargin{1}; end\npersistent w\nif isempty(w) || ~isgraphics(w), w = figure(''Visible'', ''off'', ''IntegerHandle'', ''off'', ''HandleVisibility'', ''off''); end\nh = w; oes_connect(''pulse'', x(1), t);\nend\n'));
+write(fullfile(folder, 'dyn_waitbar_close.m'), sprintf('function dyn_waitbar_close(h, varargin)\nif nargin && isgraphics(h, ''figure''), delete(h); end\nend\n'));
 mkdir(fullfile(folder, '+wait_bar'));
 write(fullfile(folder, '+wait_bar', 'run.m'), fileread_of('dyn_waitbar', folder));
-write(fullfile(folder, '+wait_bar', 'close.m'), sprintf('function close(varargin)\nend\n'));
+write(fullfile(folder, '+wait_bar', 'close.m'), sprintf('function close(h, varargin)\nif nargin && isgraphics(h, ''figure''), delete(h); end\nend\n'));
 j.folder = folder; j.state = 'running'; j.begun = tic; S.jobs{k} = j; S.active = k; S.share = []; S.text = 'Dynare is working'; S.stopping = false; setappdata(0, 'oes_connect', S);
 fprintf('\n--- OES: %s ---\n%s\n', j.name, folder);
 before = cd(folder); was = get(0, 'Diary'); if strcmp(was, 'on'), was = get(0, 'DiaryFile'); else, was = ''; end
@@ -234,7 +239,7 @@ diary off; cd(before); if ~isempty(was), diary(was); end
 end
 
 function t = fileread_of(name, folder)
-t = strrep(fileread(fullfile(folder, [name '.m'])), ['h = ' name], 'h = run');
+t = strrep(fileread(fullfile(folder, [name '.m'])), ['h = ' name '('], 'h = run(');
 end
 
 function write(file, text)
