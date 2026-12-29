@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DSGE model canvas | Tuhin Al Mamun</title>
+<meta name="description" content="Draw a DSGE model: drag households, firms, markets, banks, governments and countries onto a canvas, connect them, and get the equations, the Dynare file and impulse responses.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="dsge/canvas.css">
+</head>
+<body>
+<header class="top"><h1>DSGE model canvas</h1>
+<label class="pre"><span>Start from</span><select id="preset"></select></label>
+<div class="acts"><button class="btn" id="undo">Undo</button><button class="btn" id="redo">Redo</button><button class="btn" id="clear">Clear</button><button class="btn hot" id="solve">See results</button></div></header>
+<div class="pal" id="pal" aria-label="Blocks"></div>
+<main><section><div id="cv" aria-label="Model canvas"><div id="w"></div><div id="toast" role="status"></div><div class="zm"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div><div id="st" role="status"></div></section>
+<section id="side"><div class="tabs" role="tablist" id="tabs"></div><div class="pane" id="pane"></div></section></main>
+<script src="dsge/designer-catalog.js"></script>
+<script src="dsge/modelmath.js"></script>
+<!-- local maker -->
+<script src="dsge/canvas-page.js"></script>
+</body>
+</html>
