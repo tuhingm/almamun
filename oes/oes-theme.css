@@ -1,0 +1,25 @@
+/* OES colors: navy stays; method groups and steps get their own colors. */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 460px at 90% 0,#6d3fd9cc,transparent 70%),radial-gradient(760px 400px at 45% 112%,#0b7f80aa,transparent 70%),linear-gradient(120deg,#00205b,#0033a0 60%,#1c2f9e)}
+body{background:linear-gradient(180deg,#eef1ff 0,#f6f4fb 45%,#eefaf7 100%)}
+.hero .kicker{display:inline-block;background:#f5a524;color:#1b2437;border-radius:99px;padding:4px 14px}
+.hero .hbtn-primary{background:linear-gradient(90deg,#ff7a45,#f5a524);color:#1b1030;border-color:transparent}
+.hstats>div{border-top:4px solid var(--c);transition:transform .2s}.hstats>div:hover{transform:translateY(-4px)}.hstats>div:nth-child(1){--c:#ff7a66}.hstats>div:nth-child(2){--c:#f5a524}.hstats>div:nth-child(3){--c:#38d6c4}.hstats>div:nth-child(4){--c:#b79cff}
+.hero-tools-card :is(a,button):not(input){transition:transform .15s}.hero-tools-card :is(a,button):hover{transform:translateX(5px)}
+section.step{border:0;border-radius:18px;box-shadow:0 10px 34px #25317014}
+.stepno{display:inline-block;background:linear-gradient(90deg,#0033a0,#6d3fd9);color:#fff;border-radius:99px;padding:3px 14px}
+#divs button[data-d=stat]{background:#e3f4f4;border-color:#0b7f80;color:#06595a}#divs button[data-d=stat][aria-pressed=true]{background:#0b7f80;border-color:#0b7f80;color:#fff}#divs button[data-d=stat] .hint{color:inherit}
+#divs button[data-d]:not([data-d=econ]):not([data-d=stat]){border-color:#6d3fd9;color:#4c25a8;background:#efe9fd}#divs button[data-d]:not([data-d=econ]):not([data-d=stat])[aria-pressed=true]{background:#6d3fd9;color:#fff}#divs button[data-d]:not([data-d=econ]):not([data-d=stat]) .hint{color:inherit}
+#groups button:nth-child(6n+1){--c:#0033a0}#groups button:nth-child(6n+2){--c:#d6452f}#groups button:nth-child(6n+3){--c:#0b7f80}#groups button:nth-child(6n+4){--c:#6d3fd9}#groups button:nth-child(6n+5){--c:#a85f00}#groups button:nth-child(6n){--c:#0f7a4f}
+#groups button{border:1px solid transparent!important;background:color-mix(in srgb,var(--c) 11%,#fff)!important;color:var(--c)!important;transition:transform .15s}#groups button:hover{transform:translateY(-2px)}
+#groups button[aria-pressed=true]{background:var(--c)!important;color:#fff!important;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 40%,transparent)}#groups button .hint{color:inherit!important}
+#s-model{--g:#0033a0}#s-model:has(#groups button:nth-child(6n+2)[aria-pressed=true]){--g:#d6452f}#s-model:has(#groups button:nth-child(6n+3)[aria-pressed=true]){--g:#0b7f80}#s-model:has(#groups button:nth-child(6n+4)[aria-pressed=true]){--g:#6d3fd9}#s-model:has(#groups button:nth-child(6n+5)[aria-pressed=true]){--g:#a85f00}#s-model:has(#groups button:nth-child(6n)[aria-pressed=true]){--g:#0f7a4f}
+.models button{border:0;border-left:5px solid var(--g,#0033a0);border-radius:12px;background:linear-gradient(150deg,color-mix(in srgb,var(--g,#0033a0) 10%,#fff),#fff 65%);box-shadow:0 2px 8px #25317010;transition:transform .15s,box-shadow .15s;animation:ot-in .35s ease both}
+.models button:hover{transform:translateY(-4px);box-shadow:0 12px 24px color-mix(in srgb,var(--g,#0033a0) 28%,transparent)}
+.models button[aria-pressed=true]{background:var(--g,#0033a0);color:#fff}.models button[aria-pressed=true] *{color:#fff}
+@keyframes ot-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0}}
+.hero-layout{position:relative}.ot-chart{position:absolute;right:0;bottom:6px;width:300px;height:170px;pointer-events:none}
+.ot-chart path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.ot-chart text{font:700 11px "DM Sans",sans-serif}.ot-chart .fan{stroke:none;fill:#f5a52455;animation:ot-fan 7s ease infinite}
+.ot-chart .data{stroke:#5ee6d6;stroke-dasharray:1;stroke-dashoffset:1;animation:ot-data 7s linear infinite}.ot-chart .fc{stroke:#ffb454;stroke-dasharray:1;stroke-dashoffset:1;animation:ot-fc 7s ease infinite}
+@keyframes ot-data{0%{opacity:1}45%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes ot-fc{0%,45%{stroke-dashoffset:1;opacity:1}70%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes ot-fan{0%,45%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+@media(max-width:1100px){.ot-chart{position:static;width:100%;max-width:420px;height:150px}}
+@media(prefers-reduced-motion:reduce){.ot-chart path{animation:none!important;stroke-dashoffset:0!important}.models button{animation:none}}
