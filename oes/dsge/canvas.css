@@ -57,3 +57,12 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:32px}
 @media(min-width:1180px){:is(#cv,#fcv){height:max(600px,calc(100vh - 290px))}}
 @media(max-width:700px){:is(#cv,#fcv){height:500px}.pb{max-width:calc(100% - 24px);bottom:66px}}
 @media(prefers-reduced-motion:no-preference){.flow{animation:flow 2s linear infinite}.flow.back{animation-direction:reverse}@keyframes flow{from{stroke-dashoffset:34.1}to{stroke-dashoffset:0}}.nd.new{animation:land .35s ease-out}@keyframes land{from{opacity:0;translate:0 -16px}}.irf path[stroke="#0033a0"]{stroke-dasharray:1;animation:pen .9s ease-out}@keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+.wire.dim{opacity:.28}
+/* phones: two columns of blocks at a readable size, the page scrolls over the canvas, and nothing lies on the blocks */
+@media(max-width:899px){.head{padding:14px 16px 16px;gap:6px}.head h1{font-size:28px}.head p{font-size:15px;line-height:1.4}.head .crumb{margin-bottom:2px;font-size:13px}
+.top{padding:10px 14px;gap:9px}.pre{flex:1 1 100%}.pre select{max-width:none}.acts{width:100%;gap:7px}.btn{padding:0 11px;flex:0 1 auto}.btn.hot{flex:1 1 auto;padding:0 8px;white-space:nowrap}.pal{padding:8px 14px}
+:is(#cv,#fcv){height:480px;touch-action:pan-y pinch-zoom;cursor:default}:is(#cv,#fcv) .hd{touch-action:pan-y pinch-zoom;cursor:pointer}:is(#cv,#fcv) .zm{display:none}:is(#cv,#fcv) .pb{left:0;right:0;bottom:0;max-width:none;padding:10px 14px;background:#fff;border-top:1px solid var(--line);min-height:98px;align-content:center}.pb select{flex:1 1 0;max-width:none;min-width:0}.pb span{flex:1 1 100%;padding:0;font-size:14.5px;color:var(--soft)}
+.bd select,.pane input,.pane select,.par input,.modbox,#mod,.pb select{font-size:16px!important}.bd small{font-size:14.5px}.bd .more{font-size:15px;padding:5px 0}.hd{font-size:16.5px}.hd button{width:42px;height:42px;font-size:24px}.wl{font-size:15px;padding:2px 9px}.wl b{font-size:19px}.live{font-size:14px}.nd.may>em{font-size:14px}
+:is(#side,#fside){scroll-margin-top:66px}.pane{padding:14px 16px 24px}:is(#st,#fst){padding:10px 16px}
+.hit{pointer-events:none!important}.work>section:first-child::before{content:"Tap a block to see, make or cut its connections.";display:block;padding:9px 16px;font-size:14.5px;color:var(--soft);background:#fff;border-bottom:1px solid var(--line)}
+:is(#wl,#fwl){position:absolute;z-index:3}.wl{box-shadow:0 1px 5px #25317040}:is(#toast,#ftoast){position:fixed;top:auto;bottom:18px;width:max-content;max-width:calc(100vw - 32px);z-index:20}}
