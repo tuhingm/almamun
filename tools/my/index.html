@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Private page</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;color:#1a2340;background:#f4f6fc}p{max-width:34em;padding:24px;text-align:center}</style>
+</head>
+<body>
+<p id="m" role="status">Opening…</p>
+<script>
+(async () => {
+  const say = t => { document.getElementById("m").textContent = t; }, k = location.hash.slice(1);
+  if (!/^[\w-]{43}$/.test(k)) return say("This page is private. It opens only with its full personal link.");
+  try {
+    const raw = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/") + "="), c => c.charCodeAt(0)), r = await fetch("data.bin", {cache: "no-cache"});
+    if (!r.ok) throw 0; const d = new Uint8Array(await r.arrayBuffer()), key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    let z; try { z = await crypto.subtle.decrypt({name: "AES-GCM", iv: d.slice(0, 12)}, key, d.slice(12)); } catch (e) { return say("This link is not complete or no longer valid."); }
+    const html = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    document.open(); document.write(html); document.close();
+  } catch (e) { say("The page could not be loaded. Please try again."); }
+})();
+</script>
+</body>
+</html>
