@@ -190,7 +190,6 @@ nav a{position:relative}nav a:after{content:"";position:absolute;left:0;right:0;
     </div>
   </div>
 </article>
-<script>document.querySelectorAll('.tour-mini').forEach(function(f){var v=f.querySelector('video');if(!v)return;v.removeAttribute('controls');var b=document.createElement('button');b.type='button';b.className='tour-play';b.setAttribute('aria-label','Play '+(v.getAttribute('aria-label')||'tour video'));b.innerHTML='<span></span>';f.insertBefore(b,v.nextSibling);b.addEventListener('click',function(){v.controls=true;b.remove();v.play();});});</script>
 <div class="oes-doc-grid">
 <article class="card oes-documentation">
   <div class="kicker">TECHNICAL DOCUMENTATION · 2026</div>
@@ -203,6 +202,12 @@ nav a{position:relative}nav a:after{content:"";position:absolute;left:0;right:0;
   <div class="kicker">RESEARCH DATA · FREE · IN YOUR BROWSER</div>
   <h3>Data Cleaning Lab</h3>
   <p>Download indicators from the World Bank, IMF, ECB, Eurostat, OECD and BIS, clean them with a full record of every change, and send the dataset straight into OES.</p>
+  <figure class="tour-mini" style="max-width:240px;margin:4px 0 18px">
+    <video controls preload="metadata" playsinline poster="oes/media/data-cleaning-tour.jpg" aria-label="Data Cleaning Lab: 90-second tour video">
+      <source src="oes/media/data-cleaning-tour.mp4" type="video/mp4">
+    </video>
+    <figcaption>1:31 TOUR</figcaption>
+  </figure>
   <a class="btn btn-blue" href="https://tuhingm.github.io/almamun/oes/data-cleaning.html" target="_blank" rel="noopener">Open Data Cleaning Lab ↗</a>
 </article>
 <article class="card oes-documentation">
@@ -212,6 +217,7 @@ nav a{position:relative}nav a:after{content:"";position:absolute;left:0;right:0;
   <a class="btn btn-blue" href="/almamun/tools/">Open research tools ↗</a>
 </article>
 </div>
+<script>document.querySelectorAll('.tour-mini').forEach(function(f){var v=f.querySelector('video');if(!v)return;v.removeAttribute('controls');var b=document.createElement('button');b.type='button';b.className='tour-play';b.setAttribute('aria-label','Play '+(v.getAttribute('aria-label')||'tour video'));b.innerHTML='<span></span>';f.insertBefore(b,v.nextSibling);b.addEventListener('click',function(){v.controls=true;b.remove();v.play();});});</script>
 </div></section>
 <style>.jmp-glance{margin:0 0 22px}.jmp-glance>small{display:block;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--blue);margin-bottom:10px}.jmp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.jmp-tiles div{background:#f3f6fc;border:1px solid #cfdaf0;border-radius:12px;padding:14px 16px}.jmp-tiles strong{display:block;font-size:22px;line-height:1.15;color:var(--blue)}.jmp-tiles span{font-size:12.5px;line-height:1.4;color:#44516b;display:block;margin-top:4px}</style>
 <section id="jmp" class="white"><div class="wrap">
